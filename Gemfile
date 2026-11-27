@@ -52,7 +52,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   # Testing framework [https://rspec.info/]
-  gem "rspec-rails", "~> 8.0"
+  gem "rspec-rails", "~> 8.1"
 
   # Test data factories shared by every model/policy/request spec
   gem "factory_bot_rails", "~> 6.5"
