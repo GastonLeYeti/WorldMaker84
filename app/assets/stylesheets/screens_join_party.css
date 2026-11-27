@@ -1,0 +1,98 @@
+/*
+ * Screen « Rejoindre une partie »: the two coexisting entries (code, invitations
+ * received) as two cards of equal weight.
+ * Tokens only: no literal colour, font or radius here.
+ */
+@layer pages {
+  .join-party {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-section);
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: var(--space-section) 64px;
+  }
+
+  .join-party__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 32px;
+  }
+
+  .join-party__heading {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .join-party__title {
+    font-size: var(--text-h1);
+    letter-spacing: -0.02em;
+  }
+
+  .join-party__intro {
+    max-width: 560px;
+    color: var(--color-ink-2);
+    font-size: 15px;
+  }
+
+  .join-party__entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-grid);
+    align-items: start;
+  }
+
+  .join-party__card {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .join-party__section-title {
+    font-family: var(--font-ui);
+    font-size: var(--text-block-title);
+  }
+
+  .join-party__form {
+    display: grid;
+    gap: 16px;
+  }
+
+  .join-party__empty {
+    color: var(--color-ink-2);
+  }
+
+  .join-party__answer {
+    display: grid;
+    justify-items: end;
+    gap: 8px;
+  }
+
+  .join-party__answer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .join-party__refusal {
+    max-width: 320px;
+    color: var(--color-danger-text);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .join-party {
+      padding: var(--space-section) 24px;
+    }
+
+    .join-party__entries {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

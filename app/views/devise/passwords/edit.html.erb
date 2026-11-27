@@ -1,0 +1,8 @@
+<% content_for :title, t("access_page.title.reset_password") %>
+<% content_for :flash_in_card, true %>
+
+<main class="access-page">
+  <%= render AccessPanelComponent.new(step: :reset_password, reset_password_token: resource.reset_password_token,
+                                      minimum_password_length: @minimum_password_length, errors: resource.errors,
+                                      notice: notice, alert: alert, autofocus: true) %>
+</main>

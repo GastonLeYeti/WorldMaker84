@@ -1,0 +1,881 @@
+fr:
+  # Rarity scale shared by every graded referential (Armory, Creature...).
+  rarities:
+    common: "Commun"
+    uncommon: "Peu commun"
+    rare: "Rare"
+    epic: "Épique"
+    legendary: "Légendaire"
+  accounts:
+    # Pseudo stored on an account deleted (anonymised) by its owner.
+    deleted_pseudo: "Compte supprimé"
+    # Word to type exactly to confirm the deletion of one's account.
+    deletion_confirmation_word: "supprimer"
+  activerecord:
+    models:
+      user:
+        one: "compte"
+        other: "comptes"
+      party:
+        one: "partie"
+        other: "parties"
+      party_membership:
+        one: "appartenance"
+        other: "appartenances"
+      universe:
+        one: "univers"
+        other: "univers"
+      race:
+        one: "race"
+        other: "races"
+      job:
+        one: "métier"
+        other: "métiers"
+      armory:
+        one: "objet d'arsenal"
+        other: "objets d'arsenal"
+      creature:
+        one: "créature"
+        other: "créatures"
+      armory_race:
+        one: "restriction d'objet d'arsenal"
+        other: "restrictions d'objets d'arsenal"
+      armory_job:
+        one: "restriction d'objet d'arsenal"
+        other: "restrictions d'objets d'arsenal"
+      game_session:
+        one: "séance"
+        other: "séances"
+      game_session_attendance:
+        one: "réponse de présence"
+        other: "réponses de présence"
+      notification_preference:
+        one: "réglage de notification"
+        other: "réglages de notification"
+    attributes:
+      character:
+        name: "Nom"
+      game_session:
+        party: "Partie"
+        author: "Auteur"
+        starts_at: "Début"
+        duration_minutes: "Durée (minutes)"
+        location: "Lieu"
+        locations:
+          online: "En ligne"
+          at_gm_home: "Chez le MJ"
+          other: "Autre lieu"
+        location_details: "Précision du lieu"
+        message: "Message à la table"
+      game_session_attendance:
+        game_session: "Séance"
+        party_membership: "Membre"
+        status: "Réponse"
+        statuses:
+          present: "Présent"
+          maybe: "Peut-être"
+          absent: "Absent"
+      notification_preference:
+        user: "Compte"
+        category: "Catégorie"
+        categories:
+          sessions: "Notification de séances"
+          reminder_24h: "Rappel 24 h avant"
+          player_response: "Réponse d'un joueur"
+          invitation: "Invitation"
+        enabled: "Activé"
+      universe:
+        name: "Nom de l'univers"
+        official: "Officiel"
+        owner: "Propriétaire"
+        races: "Races"
+        jobs: "Métiers"
+      race:
+        universe: "Univers"
+        source_universe: "Univers d'origine"
+        name: "Nom de la race"
+        own_skill: "Compétence propre"
+        strength_modifier: "Modificateur de Force"
+        dexterity_modifier: "Modificateur de Dextérité"
+        constitution_modifier: "Modificateur de Constitution"
+        intelligence_modifier: "Modificateur d'Intelligence"
+        wisdom_modifier: "Modificateur de Sagesse"
+        charisma_modifier: "Modificateur de Charisme"
+      armory:
+        universe: "Univers"
+        source_universe: "Univers d'origine"
+        name: "Nom de l'objet"
+        kind: "Genre"
+        damage: "Dégâts"
+        range: "Portée (en cases)"
+        rarity: "Rareté"
+        range_type: "Type de portée"
+        all_races: "Toutes les races"
+        all_jobs: "Tous les métiers"
+        allowed_races: "Races autorisées"
+        allowed_jobs: "Métiers autorisés"
+      armory/kind:
+        melee: "Corps à corps"
+        ranged: "Tir"
+        thrown: "Lancer"
+        explosive: "Explosif"
+        power: "Pouvoir"
+      creature:
+        universe: "Univers"
+        source_universe: "Univers d'origine"
+        name: "Nom de la créature"
+        description: "Description"
+        strength: "Force"
+        dexterity: "Dextérité"
+        constitution: "Constitution"
+        intelligence: "Intelligence"
+        wisdom: "Sagesse"
+        charisma: "Charisme"
+        hit_points: "Points de vie"
+        behavior: "Comportement"
+        rarity: "Rareté"
+      job:
+        universe: "Univers"
+        source_universe: "Univers d'origine"
+        name: "Nom du métier"
+        own_skill: "Compétence propre"
+        strength_modifier: "Modificateur de Force"
+        dexterity_modifier: "Modificateur de Dextérité"
+        constitution_modifier: "Modificateur de Constitution"
+        intelligence_modifier: "Modificateur d'Intelligence"
+        wisdom_modifier: "Modificateur de Sagesse"
+        charisma_modifier: "Modificateur de Charisme"
+      user:
+        pseudo: "Pseudo"
+        readable_id: "Identifiant lisible"
+        email: "Adresse e-mail"
+        password: "Mot de passe"
+        password_confirmation: "Confirmation du mot de passe"
+        current_password: "Mot de passe actuel"
+        remember_me: "Se souvenir de moi"
+        reset_password_token: "Jeton de réinitialisation"
+      party:
+        name: "Nom de la partie"
+        status: "Statut de génération"
+        statuses:
+          generating: "En génération"
+          ready: "Prête"
+          failed: "Échec"
+      party_membership:
+        role: "Rôle"
+        user: "Compte"
+        party: "Partie"
+    errors:
+      messages:
+        restrict_dependent_destroy:
+          has_one: "Suppression impossible : un(e) %{record} en dépend"
+          has_many: "Suppression impossible : des %{record} en dépendent"
+      models:
+        armory:
+          attributes:
+            allowed_races:
+              other_universe: "doivent appartenir à l'univers de l'objet"
+              present: "doivent rester vides quand toutes les races sont autorisées"
+              blank: "doivent être renseignées quand les races sont restreintes"
+            allowed_jobs:
+              other_universe: "doivent appartenir à l'univers de l'objet"
+              present: "doivent rester vides quand tous les métiers sont autorisés"
+              blank: "doivent être renseignés quand les métiers sont restreints"
+        game_session:
+          attributes:
+            author:
+              not_game_master: "doit être le MJ de la partie"
+        game_session_attendance:
+          attributes:
+            party_membership:
+              other_party: "doit appartenir à la partie de la séance"
+        game_session_response_token:
+          attributes:
+            party_membership:
+              other_party: "doit appartenir à la partie de la séance"
+            game_session:
+              started: "a déjà commencé : la réponse par lien est close"
+        character:
+          attributes:
+            name:
+              too_long: "doit comporter %{count} caractères au plus"
+            base:
+              points_total: "Les points répartis doivent totaliser exactement %{count}."
+            race:
+              invalid: "doit appartenir à l'univers de la partie."
+            job:
+              invalid: "doit appartenir à l'univers de la partie."
+            bonus_skill:
+              already_acquired: "est déjà acquise par la race ou le métier."
+        token_position:
+          attributes:
+            base:
+              outside_grid: "La case doit se trouver dans la grille."
+              on_wall: "Un pion ne peut pas être placé sur un mur."
+              occupied: "Cette case est déjà occupée par un autre pion."
+            character:
+              invalid: "doit appartenir à la partie de la carte."
+        map_state:
+          attributes:
+            cells:
+              outside_grid: "doit contenir exactement autant de lignes que la hauteur et de colonnes que la largeur."
+              unknown_kind: "contient un type de case inconnu."
+              too_many_cities: "ne peut pas contenir plus de %{count} villes."
+            start_points:
+              invalid: "est invalide."
+              too_many: "ne peut contenir plus de %{count} point de départ."
+              outside_grid: "doit désigner une case de la grille."
+              on_wall: "ne peut pas être placé sur un mur."
+        party:
+          attributes:
+            closed_at:
+              frozen: "ne peut plus être modifiée : une partie fermée l'est définitivement."
+        party_invitation:
+          attributes:
+            invited_user:
+              present: "ne doit pas être renseigné pour une invitation par code."
+            creator:
+              invalid: "doit être le MJ de la partie."
+        party_membership:
+          attributes:
+            base:
+              too_many_players: "La partie compte déjà %{count} joueurs au maximum."
+        universe:
+          attributes:
+            owner:
+              required: "est obligatoire pour un univers qui n'est pas officiel"
+              forbidden: "doit être absent pour un univers officiel"
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "doit être rempli(e)"
+      inclusion: "n'est pas une valeur autorisée"
+      required: "doit exister"
+      not_a_number: "n'est pas un nombre"
+      not_an_integer: "doit être un nombre entier"
+      greater_than_or_equal_to: "doit être supérieur(e) ou égal(e) à %{count}"
+      in: "doit être compris entre %{count}"
+      confirmation: "ne correspond pas à %{attribute}"
+      invalid: "n'est pas valide"
+      taken: "est déjà utilisé(e)"
+      too_long:
+        one: "est trop long (1 caractère maximum)"
+        other: "est trop long (%{count} caractères maximum)"
+      too_short:
+        one: "est trop court (1 caractère minimum)"
+        other: "est trop court (%{count} caractères minimum)"
+      record_invalid: "La validation a échoué : %{errors}"
+      already_confirmed: "a déjà été confirmé(e), essayez de vous connecter"
+      expired: "a expiré, veuillez en demander un nouveau"
+      not_found: "introuvable"
+      not_locked: "n'était pas verrouillé(e)"
+      not_saved:
+        one: "1 erreur a empêché l'enregistrement de ce %{resource} :"
+        other: "%{count} erreurs ont empêché l'enregistrement de ce %{resource} :"
+  home:
+    show:
+      title: "World Maker84"
+      wordmark: "WorldMaker"
+      wordmark_accent: "84"
+      nav_label: "Présentation"
+      nav_how: "Comment ça marche"
+      nav_roles: "MJ, joueurs, écran de table"
+      nav_access: "Accès au compte"
+      access_label: "Accès au compte"
+      eyebrow: "Jeu de rôle sur table, en ligne"
+      headline: "Un monde généré, une table partagée."
+      lead: "Le MJ choisit un univers, WorldMaker84 génère la bible, la carte, les PNJ et les créatures. Les joueurs rejoignent avec leur identifiant, créent leur fiche et explorent la carte en temps réel, brouillard compris."
+      steps_title: "Comment ça marche"
+      steps:
+        create:
+          number: "01"
+          title: "Le MJ crée la table"
+          text: "Univers existant ou vierge, joueurs invités par identifiant, taille de campagne. La génération tourne en arrière-plan."
+        join:
+          number: "02"
+          title: "Les joueurs rejoignent"
+          text: "Un compte, un identifiant lisible, une fiche créée dans le référentiel de l'univers : races, métiers, compétences."
+        play:
+          number: "03"
+          title: "La table joue"
+          text: "Carte partagée, brouillard de guerre, combats au tour par tour, dés synchronisés, et un écran TV pour la pièce."
+      facts_title: "MJ, joueurs, écran de table"
+      facts:
+        players:
+          big: "10 joueurs"
+          text: "par table, MJ compris. Le rôle dépend de la table, jamais du compte."
+        realtime:
+          big: "Temps réel"
+          text: "Déplacements, brouillard, dés et combats diffusés à tous les joueurs de la table."
+        tv:
+          big: "Écran TV"
+          text: "Une vue en lecture seule, ouverte par un lien du MJ, sans compte, pour la pièce."
+      footer: "WorldMaker84, projet open source."
+  support:
+    array:
+      words_connector: ", "
+      two_words_connector: " et "
+      last_word_connector: " et "
+  mailer_layout:
+    brand: "WorldMaker84"
+    footer: "Ce message est envoyé automatiquement à l'adresse de votre compte : merci de ne pas y répondre."
+  devise:
+    mailer:
+      address_intro: "Si le bouton ne fonctionne pas, copiez cette adresse complète dans votre navigateur :"
+      reset_password_instructions:
+        subject: "Réinitialisation de votre mot de passe"
+        title: "Réinitialiser votre mot de passe"
+        greeting: "Bonjour %{pseudo},"
+        request: "Une demande de réinitialisation du mot de passe a été faite pour votre compte. Vous pouvez choisir un nouveau mot de passe avec le lien ci-dessous."
+        change_password: "Choisir un nouveau mot de passe"
+        validity:
+          one: "Ce lien ne peut servir qu'une seule fois et reste valable %{count} heure."
+          other: "Ce lien ne peut servir qu'une seule fois et reste valable %{count} heures."
+        ignore_if_not_requested: "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message."
+        password_unchanged_until_link: "Votre mot de passe ne change pas tant que vous n'avez pas ouvert le lien ci-dessus et choisi un nouveau mot de passe."
+      password_change:
+        subject: "Votre mot de passe a été modifié"
+        title: "Mot de passe modifié"
+        greeting: "Bonjour %{pseudo},"
+        notice: "Le mot de passe de votre compte vient d'être modifié."
+        not_you: "Si vous n'êtes pas à l'origine de ce changement, réinitialisez votre mot de passe sans attendre."
+        reset_password: "Réinitialiser mon mot de passe"
+      email_changed:
+        subject: "L'adresse e-mail de votre compte a été modifiée"
+        title: "Adresse e-mail modifiée"
+        greeting: "Bonjour %{pseudo},"
+        notice: "L'adresse e-mail de votre compte est désormais %{email}."
+        not_you: "Si vous n'êtes pas à l'origine de ce changement, réinitialisez votre mot de passe sans attendre."
+        reset_password: "Réinitialiser mon mot de passe"
+  dashboard:
+    show:
+      title: "Vos tables"
+      eyebrow: "Tableau de bord"
+      intro: "Le rôle dépend de la table, pas du compte."
+      create: "Créer une partie"
+      join: "Rejoindre une partie"
+      led:
+        title: "Vous menez"
+        empty: "Vous ne menez aucune partie pour le moment. Créez une partie pour en devenir le MJ."
+      sheet_todo:
+        title: "Fiches à créer"
+        state: "Invitation acceptée, fiche à créer"
+        action: "Créer votre fiche"
+      played:
+        title: "Vous jouez"
+        empty: "Vous ne jouez dans aucune partie pour le moment. Rejoignez une partie avec l'invitation ou le code de son MJ."
+    card:
+      players:
+        zero: "Aucun joueur"
+        one: "%{count} joueur"
+        other: "%{count} joueurs"
+      game_master: "MJ %{pseudo}, %{readable_id}"
+      failed_note: "La génération n'a pas abouti"
+  characters:
+    new:
+      title: "Créez votre personnage"
+      context: "Vous rejoignez %{party} — MJ %{pseudo}, univers %{universe}"
+      step_of: "Étape %{current} sur %{total}"
+      later: "Plus tard"
+      back: "Retour"
+      continue: "Continuer"
+      continue_needs_race: "Choisissez une race pour continuer."
+      continue_needs_job: "Choisissez un métier pour continuer."
+      create: "Créer ma fiche"
+      name:
+        label: "Nom du personnage"
+        hint: "%{count} caractères au plus ; il s'affiche sur votre pion."
+      create_needs_bonus_skill: "Choisissez une compétence bonus pour créer votre fiche."
+      race:
+        heading: "Choisissez votre race"
+        hint: "La race apporte plusieurs modificateurs de caractéristiques, bonus et malus, ainsi qu'une compétence raciale."
+        count:
+          one: "%{count} race disponible"
+          other: "%{count} races disponibles"
+      job:
+        heading: "Choisissez votre métier"
+        hint: "Le métier se choisit indépendamment de la race : toutes les combinaisons sont possibles. Il apporte ses propres modificateurs et une compétence de métier."
+        count:
+          one: "%{count} métier disponible"
+          other: "%{count} métiers disponibles"
+      characteristics:
+        heading: "Répartition des caractéristiques"
+        hint: "Six points libres s'ajoutent aux modificateurs de race et de métier. Un point réparti peut être repris, sans descendre sous zéro."
+        budget:
+          one: "%{count} point sur 6 à répartir"
+          other: "%{count} points sur 6 à répartir"
+        remaining:
+          one: "%{count} point restant à répartir"
+          other: "%{count} points restants à répartir"
+      bonus_skill:
+        heading: "Compétence bonus"
+        hint: "Ce pool est commun à tous les univers. Choisissez une seule compétence, distincte de votre compétence raciale et de votre compétence de métier."
+        count:
+          one: "%{count} compétence disponible"
+          other: "%{count} compétences disponibles"
+  character_creation:
+    acquired:
+      racial: "déjà acquise — raciale"
+      job: "déjà acquise — métier"
+    allocation:
+      add: "Ajouter un point en %{name}"
+      remove: "Retirer un point en %{name}"
+    stepper_label: "Étapes de création"
+    steps:
+      race: "Race"
+      job: "Métier"
+      characteristics: "Caractéristiques"
+      bonus_skill: "Compétence bonus"
+    skill_labels:
+      race: "Compétence raciale"
+      job: "Compétence de métier"
+    origin: "Origine"
+    modifier: "Modificateur"
+    characteristics:
+      strength: "Force"
+      dexterity: "Dextérité"
+      constitution: "Constitution"
+      intelligence: "Intelligence"
+      wisdom: "Sagesse"
+      charisma: "Charisme"
+    breakdown:
+      base: "Base"
+      race: "Race"
+      job: "Métier"
+      points: "Points"
+    preview:
+      title: "Aperçu de la fiche"
+      race: "Race"
+      job: "Métier"
+      race_missing: "Non choisie"
+      job_missing: "Non choisi"
+      skills: "Compétences"
+      origins:
+        racial: "Raciale"
+        job: "Métier"
+        bonus: "Bonus"
+  my_sheets:
+    show:
+      page_title: "Ma fiche : %{name}"
+      title: "Ma fiche"
+      identity: "%{race} · %{job}"
+      hit_points: "Points de vie"
+      characteristics: "Caractéristiques"
+      skills: "Compétences"
+  profiles:
+    throttled: "Trop de tentatives. Patientez quelques minutes avant de réessayer."
+    show:
+      title: "Votre profil"
+      eyebrow: "Compte"
+      intro: "Un seul compte, des rôles par table. L'identifiant est ce que les MJ saisissent pour vous inviter."
+      identity: "Identité"
+      pseudo: "Pseudo"
+      readable_id: "Identifiant"
+      readable_id_note: "Fixé à la création du compte, il ne suit pas les changements de pseudo."
+      copy: "Copier"
+      copy_label: "Copier l'identifiant"
+      copied: "Identifiant copié."
+      copy_failed: "Copie impossible : sélectionnez l'identifiant et copiez-le à la main."
+      email_title: "Adresse e-mail"
+      change_password: "Changer le mot de passe"
+      email: "Adresse e-mail"
+      new_password: "Nouveau mot de passe"
+      password_confirmation: "Confirmation du nouveau mot de passe"
+      current_password: "Mot de passe actuel"
+      current_password_hint: "Demandé pour changer l'adresse e-mail ou le mot de passe."
+      save: "Enregistrer"
+      deletion:
+        title: "Supprimer le compte"
+        consequences: "Votre adresse e-mail, votre pseudo et votre mot de passe sont effacés et vous ne pourrez plus vous connecter. Aux tables où vous jouez, votre place reste, au nom de « Compte supprimé » ; votre identifiant ne sera jamais réattribué. Cette action est définitive."
+        blocked: "Vous menez encore au moins une partie qui n'est pas fermée : fermez d'abord la ou les parties que vous menez, puis revenez supprimer votre compte."
+        label: "Saisissez « supprimer » pour confirmer"
+        hint: "En minuscules, sans espace."
+        submit: "Supprimer mon compte"
+    update:
+      updated: "Votre profil a été mis à jour."
+    destroy:
+      deleted: "Votre compte a été supprimé."
+      refused:
+        not_confirmed: "Confirmation incorrecte : saisissez exactement « supprimer ». Votre compte n'a pas été supprimé."
+        leads_active_party: "Suppression refusée : fermez d'abord la ou les parties que vous menez."
+  common_header:
+    brand_label: "World Maker84, retour à vos tables"
+    identifier_caption: "Votre identifiant"
+    sign_out: "Se déconnecter"
+    nav:
+      label: "Navigation principale"
+      tables: "Mes tables"
+  access_page:
+    title:
+      sign_in: "Connexion"
+      forgot_password: "Mot de passe oublié"
+      reset_password: "Nouveau mot de passe"
+      sign_up: "Inscription"
+  access_card:
+    tabs:
+      label: "Accès au compte"
+      sign_in: "Se connecter"
+      sign_up: "Créer un compte"
+    fields:
+      pseudo: "Pseudo"
+      email: "Adresse e-mail"
+      email_placeholder: "vous@exemple.fr"
+      password: "Mot de passe"
+    sign_in:
+      eyebrow: "Connexion"
+      title: "Bon retour."
+      intro: "Vos tables vous attendent, que vous y soyez MJ ou joueur."
+      forgot_password: "Mot de passe oublié"
+      show_password: "Afficher le mot de passe"
+      remember_me: "Rester connecté sur cet appareil"
+      submit: "Se connecter"
+      note: "Un seul compte pour toutes vos tables : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
+    sign_up:
+      eyebrow: "Inscription"
+      title: "Créer un compte"
+      intro: "Un pseudo, une adresse, un mot de passe. Votre identifiant est généré à l'inscription."
+      identifier_label: "Votre identifiant"
+      identifier_note: "Généré à l'inscription, définitif"
+      preview_badge: "Aperçu"
+      preview_placeholder: "#???-????"
+      submit: "Créer mon compte"
+      note: "Un seul compte pour toutes vos tables : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
+    forgot_password:
+      eyebrow: "Mot de passe oublié"
+      title: "Un lien, un nouveau mot de passe."
+      intro: "Saisissez l'adresse de votre compte. Vous recevrez un lien pour choisir un nouveau mot de passe."
+      submit: "Envoyer le lien"
+      back: "Retour à la connexion"
+    reset_password:
+      eyebrow: "Nouveau mot de passe"
+      title: "Choisissez-en un nouveau."
+      intro: "Il remplace l'ancien dès que vous validez."
+      new_password: "Nouveau mot de passe"
+      confirm_new_password: "Confirmer le nouveau mot de passe"
+      submit: "Changer mon mot de passe"
+  access_panel:
+    sign_up:
+      headline: "Un identifiant, dix tables."
+      sub: "Votre identifiant lisible sert aux invitations : un MJ le saisit, vous apparaissez à sa table."
+    sign_in:
+      headline: "La table est prête avant vous."
+      sub: "Univers, PNJ, armes et créatures sont générés à la création de la partie. Tout reste modifiable."
+    forgot_password:
+      headline: "Rien ne se perd."
+      sub: "Vos parties, vos fiches et vos univers restent en place. Seul le mot de passe change."
+    reset_password:
+      headline: "Rien ne se perd."
+      sub: "Vos parties, vos fiches et vos univers restent en place. Seul le mot de passe change."
+  auth_visual:
+    eyebrow: "Jeu de rôle sur table, en ligne"
+    headline: "La table est prête avant vous."
+    sub: "Univers, PNJ, armes et créatures sont générés à la création de la partie. Tout reste modifiable."
+    table_name: "Les Cendres de Valmorne"
+    online: "4 connectés"
+    mode_exploration: "Exploration"
+    mode_combat: "Combat"
+  tv_screens:
+    title: "Écran de jeu"
+  attendance_links:
+    title: "Réponse à une séance"
+    answers:
+      present: "Je serai là"
+      absent: "Je ne peux pas"
+    confirm:
+      intro: "Confirmez votre réponse à la séance :"
+      submit: "Confirmer « %{answer} »"
+    recorded:
+      heading: "Réponse enregistrée"
+      body: "Votre réponse « %{answer} » est enregistrée."
+    change_in_app: "Pour la modifier, ou répondre « peut-être », ouvrez la partie dans World Maker84."
+    invalid:
+      heading: "Lien de réponse invalide"
+      body: "Ce lien ne permet plus de répondre : il a peut-être déjà servi ou expiré. Répondez depuis l'application."
+  attendances:
+    errors:
+      invalid_status: "La réponse doit être présent, peut-être ou absent."
+      started: "La séance a déjà commencé : la réponse ne peut plus changer."
+  date:
+    formats:
+      default: "%d/%m/%Y"
+  archives:
+    title: "Archives"
+    count:
+      zero: "Aucune partie"
+      one: "%{count} partie"
+      other: "%{count} parties"
+    empty: "Aucune partie fermée pour le moment. Les parties que vous fermez, ou que votre MJ ferme, sont archivées ici en lecture seule."
+    closed_on: "Fermée le %{date}"
+  maps:
+    publish:
+      success: "La carte est publiée aux joueurs."
+  parties:
+    cancel:
+      success: "La partie est annulée : elle n'existe plus."
+      errors:
+        not_generating: "Seule une partie en cours de génération peut être annulée."
+    close:
+      button: "Fermer la partie"
+      dialog:
+        title: "Fermer cette partie ?"
+        definitive: "La fermeture est définitive : une partie fermée ne se rouvre jamais."
+        consequences:
+          archive: "La partie est archivée, en lecture seule pour tous ses membres."
+          tv: "Les écrans TV connectés sont déconnectés."
+          sessions: "Les séances à venir sont annulées."
+          mail: "Les joueurs sont prévenus par e-mail."
+        label: "Pour confirmer, saisissez le nom de la partie : %{name}"
+        cancel: "Annuler"
+        confirm: "Fermer définitivement"
+        network_error: "La fermeture n'a pas pu être envoyée : vérifiez votre connexion puis réessayez."
+      success: "La partie est fermée : elle est désormais en archive, en lecture seule."
+      errors:
+        name_mismatch: "Le nom saisi ne correspond pas exactement au nom de la partie : elle n'a pas été fermée."
+        not_ready: "Seule une partie prête peut être fermée, et une partie déjà fermée ne se ferme pas deux fois."
+    map:
+      errors:
+        width: "La largeur doit être un nombre entier de 1 à %{max} cases."
+        height: "La hauteur doit être un nombre entier de 1 à %{max} cases."
+        ambiance: "L'ambiance choisie n'existe pas."
+        cities: "Le nombre de villes doit être un nombre entier de 0 à %{max}."
+        cities_capacity: "La carte ne peut pas contenir autant de villes : %{capacity} au plus (une par case) pour ces dimensions."
+        density: "La densité d'obstacles doit être un nombre entier de 0 à 100."
+        seed: "La graine doit être un nombre entier."
+        mode: "Le mode doit être « generated » (générée) ou « empty » (grille vide)."
+        already_exists: "Cette partie a déjà sa carte principale : elle n'est pas remplacée."
+        edit_changes: "Les modifications de cases doivent être une liste de cases (x, y, type)."
+        edit_start_point: "Le point de départ doit être une paire de coordonnées entières (x, y)."
+        edit_too_many_changes: "Le lot de modifications est trop volumineux : %{max} cases au plus par envoi."
+        edit_cell_outside_grid: "Une case modifiée se trouve hors de la grille."
+        edit_unknown_kind: "Le type de case « %{kind} » est inconnu."
+        no_free_cell: "La carte n'est pas enregistrée : il n'y a pas assez de place pour poser le pion de chaque fiche. Libérez de la place (agrandissez la carte ou réduisez les murs) puis réessayez."
+    pitch:
+      success: "Le pitch est enregistré. La bible n'a pas été régénérée."
+      errors:
+        too_long: "Le pitch dépasse la taille maximale autorisée : il n'a pas été enregistré, raccourcissez-le puis réessayez."
+  party_roles:
+    gm: "MJ"
+    player: "Joueur"
+  gm_party_tabs:
+    show:
+      title: "Partie : %{name}"
+      status_label: "Génération du monde"
+      sensitive:
+        title: "Actions sensibles"
+        close: "Fermer la partie archive la table pour tous ses membres, définitivement."
+      members:
+        title: "Membres de la table"
+        count:
+          one: "%{count} membre"
+          other: "%{count} membres"
+        own: "Vous"
+      pitch:
+        title: "Pitch"
+        text: "Votre texte de départ : l'ambiance, l'intrigue et les idées dont la bible est tirée."
+        edit: "Modifier le pitch"
+  party_invitations:
+    success: "Invitation envoyée."
+    errors:
+      unknown_readable_id: "Aucun compte ne correspond à cet identifiant."
+      already_member: "Ce joueur participe déjà à la partie."
+      self_invitation: "Vous ne pouvez pas vous inviter vous-même."
+      already_invited: "Ce joueur a déjà une invitation en attente."
+      party_full: "Cette partie compte déjà 10 joueurs : l'invitation ne peut pas être acceptée pour le moment."
+      party_closed: "Cette partie est terminée : l'invitation ne peut plus être acceptée."
+  party_code:
+    errors:
+      invalid: "Ce code est invalide."
+      rate_limited: "Trop de tentatives : patientez quelques minutes avant de saisir un nouveau code."
+    joined: "Vous avez rejoint la partie."
+  received_invitations:
+    accepted: "Invitation acceptée : créez maintenant votre fiche."
+    declined: "Invitation refusée."
+  join_party_screens:
+    show:
+      title: "Rejoindre une partie"
+      eyebrow: "Parcours joueur"
+      intro: "Saisissez le code de la table, ou répondez à une invitation reçue."
+      back: "Vos tables"
+      code:
+        title: "J'ai un code"
+        label: "Code de table"
+        hint: "Le MJ vous a transmis ce code."
+        submit: "Rejoindre la table"
+      invitations:
+        title: "Invitations reçues"
+        empty: "Aucune invitation en attente."
+        game_master: "MJ %{pseudo}, %{readable_id}"
+        accept: "Accepter"
+        decline: "Refuser"
+        accept_label: "Accepter l'invitation à la table %{party}"
+        decline_label: "Refuser l'invitation à la table %{party}"
+  party_pitches:
+    edit:
+      title: "Pitch : %{name}"
+      heading: "Pitch de la partie"
+      back: "Retour à la partie"
+      intro: "Votre texte libre : l'ambiance, l'intrigue, les idées que la génération doit suivre."
+      label: "Pitch"
+      hint: "Votre texte, aussi détaillé que vous le souhaitez : il peut rester vide, jusqu'à %{max} caractères. Modifiable ensuite, sans relancer la génération."
+      save: "Enregistrer le pitch"
+  player_party_tabs:
+    show:
+      title: "Partie : %{name}"
+      role_label: "Votre rôle"
+      members:
+        title: "Membres de la table"
+        count:
+          one: "%{count} membre"
+          other: "%{count} membres"
+        own: "Vous"
+  map_tabs:
+    show:
+      title: "Carte — %{name}"
+      heading: "Carte"
+      island:
+        region: "Carte de la partie"
+        token_list: "Pions sur la carte"
+        token_cell: "%{label} : colonne %{x}, ligne %{y}"
+        move_hint: "Flèches du clavier : déplacer le pion d'une case."
+        move_refused: "Déplacement refusé."
+        empty: "Aucune carte n'est affichée pour le moment."
+        publication:
+          action: "Publier aux joueurs"
+          consequence: "La carte deviendra visible des joueurs."
+          unpublished: "Non publiée"
+          published: "Publiée"
+          failed: "La publication a échoué. Réessayez."
+        legend:
+          title: "Légende"
+          terrain: "Terrain"
+          wall: "Mur"
+          city: "Ville"
+          building: "Bâtiment"
+          start_point: "Point de départ"
+          own_token: "Mon pion"
+          token: "Pion"
+        generation:
+          heading: "Cette table n’a pas encore de carte"
+          intro: "Générez-en une à partir de quelques réglages, ou partez d’une grille vide. Dans les deux cas vous la retouchez dans l’éditeur avant de la publier aux joueurs."
+          generate_title: "Générer une carte"
+          size: "Dimensions de la grille"
+          custom_size: "Personnalisée"
+          width: "Largeur"
+          height: "Hauteur"
+          ambiance: "Ambiance"
+          ambiances:
+            forest: "Forêt"
+            underground: "Souterrain"
+            coast: "Côte"
+            city: "Cité"
+            ruins: "Ruines"
+          cities: "Nombre de villes"
+          cities_hint: "deux au maximum"
+          density: "Densité d’obstacles"
+          notice: "La génération ne touche ni aux PNJ ni à la bible déjà produits."
+          preview: "Aperçu du tirage"
+          seed: "Tirage %{seed}"
+          stale: "Les réglages ont changé : demandez un autre tirage pour le voir."
+          reroll: "Autre tirage"
+          use: "Utiliser et retoucher"
+          blank_title: "Carte vierge"
+          blank_intro: "Une grille vide aux dimensions choisies. Vous dessinez terrain, murs, villes et point de départ vous-même dans l’éditeur."
+          open_editor: "Ouvrir l’éditeur"
+          request_failed: "La demande n’a pas abouti. Réessayez dans un instant."
+  shell:
+    rail:
+      label: "Onglets de la partie"
+    tabs:
+      map: "Carte"
+      combat: "Combat"
+      sheets: "Fiches"
+      my_sheet: "Ma fiche"
+      npcs_met: "PNJ rencontrés"
+      bible: "Bible"
+      dice: "Dés"
+      npcs: "PNJ"
+      weapons: "Armes"
+      universe: "Univers"
+      party: "Partie"
+  design_system:
+    show:
+      title: "Composants du design system"
+      eyebrow: "Développement uniquement"
+      intro: "Chaque composant de socle dans chacun de ses états. Cette page n'existe pas en production."
+      buttons:
+        title: "Boutons"
+        primary: "Créer une table"
+        secondary: "Annuler"
+        tertiary: "Voir le détail"
+        danger: "Supprimer"
+        disabled: "Indisponible"
+        icon_add: "Ajouter un joueur"
+        icon_remove: "Retirer un joueur"
+        icon_edit: "Modifier la fiche"
+        icon_disabled: "Suppression impossible"
+      cards:
+        title: "Cartes et panneaux"
+        normal: "Panneau"
+        normal_body: "Surface plate, rayon 16, contour en hairline, aucune ombre."
+        selected: "Panneau sélectionné"
+        selected_body: "L'anneau cuivre de 2 px marque la sélection."
+      fields:
+        title: "Champs et interrupteur"
+        email: "Adresse e-mail"
+        email_hint: "Utilisée uniquement pour la connexion."
+        pseudo: "Pseudo"
+        disabled: "Champ désactivé"
+        switch: "Notifications par e-mail"
+        switch_on: "Rappels de séance"
+        switch_disabled: "Option indisponible"
+      segmented:
+        title: "Segmented"
+        group: "Affichage des tables"
+        cards: "Cartes"
+        list: "Liste"
+        map: "Plan"
+        group_three: "Mode d'affichage"
+        group_disabled: "Affichage indisponible"
+      chips:
+        title: "Chips et badges de statut"
+        neutral: "Humain"
+        bonus: "FOR +1"
+        malus: "CHA −1"
+        vision: "Fusionnés"
+        status_ready: "Prête"
+        status_generating: "En génération"
+        status_failed: "Échec"
+        status_idle: "Brouillon"
+      list:
+        title: "Lignes de liste"
+        row_one: "Les Cendres de Valmorne"
+        row_one_detail: "5 joueurs sur 10"
+        row_two: "Sous les Racines d'Ombrelieu"
+        row_two_detail: "Génération en cours"
+        row_action: "Ouvrir la table Les Cendres de Valmorne"
+      tab_rail:
+        title: "Rail d'onglets"
+        intro: "Le rail est ancré en haut à droite d'une partie. Le libellé apparaît au survol et au focus clavier."
+        gm_off: "MJ, hors mode combat (Combat désactivé)"
+        gm_on: "MJ, en mode combat"
+        player: "Joueur"
+      typography:
+        title: "Typographie"
+        display: "Instrument Serif pour les titres"
+        ui: "Manrope pour l'interface : libellés, boutons, formulaires."
+        narrative: "Spectral pour le texte narratif : la bible, les PNJ, les noms de compétences d'une fiche."
+        figures: "Chiffres tabulaires : 1 111 et 8 888 s'alignent. Malus : −2 en Dextérité."
+  demo:
+    island:
+      show:
+        title: "Démonstration de l'île React"
+        intro: "Page technique, disponible en développement et en test uniquement."
+        stimulus: "Stimulus n'a pas démarré."
+        turbo_link: "Quitter la page (navigation Turbo)"
+        island:
+          canvas_label: "Canevas de démonstration"
+          status:
+            connecting: "Connexion au canal en cours"
+            connected: "Canal connecté, en attente d'un message"
+            disconnected: "Canal non connecté (connexion refusée si vous n'êtes pas connecté·e)"
+          last_message: "Dernier message reçu : %{message}"

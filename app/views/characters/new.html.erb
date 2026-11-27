@@ -1,0 +1,88 @@
+<% content_for :title, t(".title") %>
+
+<main class="character-creation">
+  <%# The whole screen is one Turbo Frame: a choice re-requests the page (GET), the server renders the preview, and only the frame is replaced. %>
+  <%= turbo_frame_tag "character-creation", data: { turbo_action: "advance", controller: "character-creation",
+                                                      action: "submit->character-creation#remember turbo:frame-render->character-creation#restoreFocus" } do %>
+    <header class="character-creation__header">
+      <% if @game_master %>
+        <p class="ds-eyebrow character-creation__context"><%= t(".context", party: party.name, pseudo: @game_master[:pseudo], universe: party.universe.name) %></p>
+      <% end %>
+      <h1 class="character-creation__title"><%= t(".title") %></h1>
+    </header>
+
+    <%= render CreationStepperComponent.new(current: @step, links: stepper_links) %>
+
+    <% if @errors.present? %>
+      <div class="character-creation__alert" role="alert">
+        <% @errors.each do |message| %>
+          <p><%= message %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="character-creation__body">
+      <% if @step == 4 %>
+        <%= render "characters/bonus_skill" %>
+      <% elsif @step == 3 %>
+        <%= render "characters/allocation" %>
+      <% else %>
+        <%= form_with url: new_character_path(party), method: :get, class: "character-creation__step", data: { turbo_frame: "character-creation" } do %>
+          <%# The choice of the other step travels with the form; the choice of this step is the pressed button. %>
+          <%= hidden_field_tag :step, @step, id: nil if @step == 2 %>
+          <%= carried_fields(race: @step == 2, job: @step == 1) %>
+
+          <% if @step == 1 %>
+            <%= render "characters/choices", field: "race_id", records: @races, selected: @race, skill_label: t("character_creation.skill_labels.race"),
+                                            heading: t(".race.heading"), hint: t(".race.hint"), count_key: "characters.new.race.count" %>
+          <% else %>
+            <%= render "characters/choices", field: "job_id", records: @jobs, selected: @job, skill_label: t("character_creation.skill_labels.job"),
+                                            heading: t(".job.heading"), hint: t(".job.hint"), count_key: "characters.new.job.count" %>
+          <% end %>
+        <% end %>
+      <% end %>
+
+      <%= render SheetPreviewComponent.new(sheet: @sheet, race: @race, job: @job) %>
+    </div>
+
+    <footer class="character-creation__footer">
+      <p class="character-creation__progress ds-tabular">
+        <span class="character-creation__step-count"><%= t(".step_of", current: @step, total: 4) %></span>
+        <span class="character-creation__step-name"><%= t("character_creation.steps.#{CharactersHelper::STEP_KEYS.fetch(@step)}") %></span>
+      </p>
+      <% if continue_note %>
+        <p class="character-creation__note"><%= continue_note %></p>
+      <% end %>
+      <div class="character-creation__actions">
+        <% if @step == 1 %>
+          <%= render ButtonComponent.new(variant: :secondary, href: dashboard_path, data: { turbo_frame: "_top" }).with_content(t(".later")) %>
+        <% else %>
+          <%= render ButtonComponent.new(variant: :secondary, href: step_path(@step - 1)) do %>
+            <%= render IconComponent.new(name: :arrow_left) %>
+            <%= t(".back") %>
+          <% end %>
+        <% end %>
+        <% if @step == 4 %>
+          <% if can_create? %>
+            <%# Turbo drives the form (the submitter is disabled while it runs); the answer replaces the whole page. %>
+            <%= form_with url: characters_path(party), method: :post, class: "character-creation__create", data: { turbo_frame: "_top" } do %>
+              <%= creation_fields %>
+              <div class="character-creation__name">
+                <%= label_tag :character_name, t(".name.label"), class: "character-creation__name-label" %>
+                <%= text_field_tag :name, @name, id: "character_name", maxlength: Character::NAME_MAX_LENGTH, required: true,
+                                   autocomplete: "off", "aria-describedby": "character_name_hint" %>
+                <p id="character_name_hint" class="character-creation__hint"><%= t(".name.hint", count: Character::NAME_MAX_LENGTH) %></p>
+              </div>
+              <%= render ButtonComponent.new(variant: :primary, type: "submit").with_content(t(".create")) %>
+            <% end %>
+          <% end %>
+        <% else %>
+          <%= render ButtonComponent.new(variant: :primary, href: (step_path(@step + 1) if continue_enabled?), disabled: !continue_enabled?) do %>
+            <%= t(".continue") %>
+            <%= render IconComponent.new(name: :arrow_right) %>
+          <% end %>
+        <% end %>
+      </div>
+    </footer>
+  <% end %>
+</main>

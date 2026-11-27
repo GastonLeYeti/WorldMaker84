@@ -1,0 +1,33 @@
+<%= render CardComponent.new(class: "access-card", data: { access_card: true, controller: "access-card" }) do %>
+  <div class="access-card__tabs" role="tablist" aria-label="<%= t("access_card.tabs.label") %>"
+       data-access-card-target="tablist" data-action="keydown->access-card#navigate">
+    <span class="access-card__indicator" aria-hidden="true" data-access-card-target="indicator"></span>
+    <% @tabs.each do |tab| %>
+      <button type="button" role="tab" id="<%= tab_id(tab) %>" class="access-card__tab"
+              data-tab-key="<%= tab.key %>" aria-selected="<%= selected?(tab) %>" aria-controls="<%= panel_id(tab) %>"
+              tabindex="<%= selected?(tab) ? 0 : -1 %>" data-access-card-target="tab"
+              data-action="access-card#selectTab"><%= tab.text %></button>
+    <% end %>
+  </div>
+
+  <div class="access-card__messages" data-access-card-target="messages">
+    <% messages.each do |message| %>
+      <div class="access-card__message access-card__message--<%= message[:tone] %>" data-access-message
+           role="<%= message[:tone] == :alert ? "alert" : "status" %>">
+        <%= render IconComponent.new(name: message[:tone] == :alert ? :alert : :check) %>
+        <p><%= message[:text] %></p>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="access-card__panels" data-access-card-target="panels">
+    <% @tabs.each do |tab| %>
+      <div role="tabpanel" id="<%= panel_id(tab) %>" class="access-card__panel" aria-labelledby="<%= tab_id(tab) %>"
+           data-access-card-target="panel" <%= "hidden" unless selected?(tab) %>>
+        <% steps_for(tab).each do |step| %>
+          <%= render step_component(step) %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

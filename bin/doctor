@@ -1,0 +1,91 @@
+#!/usr/bin/env ruby
+# Diagnoses the development environment of this worktree: Ruby version,
+# DATABASE_URL, PostgreSQL, HTTP port and required environment variables.
+# Prints one line per check and exits with a non-zero code when any check fails.
+APP_ROOT = File.expand_path("..", __dir__)
+
+require_relative "../config/worktree_identity"
+require_relative "../lib/dev_support/database_url"
+require_relative "../lib/dev_support/env_example"
+require_relative "../lib/dev_support/ports"
+
+# Prints the outcome of one check and returns whether it passed.
+def report(passed, message)
+  puts "#{passed ? 'OK  ' : 'FAIL'}  #{message}"
+  passed
+end
+
+# Ruby version against .ruby-version.
+def check_ruby
+  expected = File.read(File.join(APP_ROOT, ".ruby-version")).strip.delete_prefix("ruby-")
+  report(RUBY_VERSION == expected, "Ruby version #{RUBY_VERSION} (expected #{expected} from .ruby-version)")
+end
+
+# Node.js major version against .node-version (Vite and the island tests).
+def check_node
+  expected = File.read(File.join(APP_ROOT, ".node-version")).strip.delete_prefix("v").split(".").first
+  actual = `node --version 2>/dev/null`.strip.delete_prefix("v")
+  report(actual.split(".").first == expected, "Node version #{actual.empty? ? 'not found' : actual} (expected #{expected}.x from .node-version)")
+end
+
+# DATABASE_URL, when set: well formed and without a database name. The
+# message never shows the URL, which may contain a password.
+def check_database_url
+  url = ENV.fetch("DATABASE_URL", "")
+  DevSupport::DatabaseUrl.verify!(url)
+  report(true, url.strip.empty? ? "DATABASE_URL unset: local socket" : "DATABASE_URL gives the connection only (no database name)")
+rescue DevSupport::DatabaseUrl::Invalid => error
+  report(false, error.message)
+end
+
+# PostgreSQL server of the development database, as configured (DATABASE_URL
+# included); not checked when DATABASE_URL itself is unusable.
+def check_postgresql(database_url_valid)
+  return report(false, "PostgreSQL not checked: fix DATABASE_URL first") unless database_url_valid
+
+  require_relative "../config/environment"
+  require_relative "../lib/dev_support/postgresql_probe"
+  result = DevSupport::PostgresqlProbe.new(ActiveRecord::Base.connection_db_config.configuration_hash).call
+  report(result.reachable, "#{result.message} (database #{ActiveRecord::Base.connection_db_config.database})")
+rescue LoadError, StandardError => error
+  report(false, "PostgreSQL not checked: the application does not boot (#{error.class}: #{error.message.lines.first&.strip}); run bin/setup")
+end
+
+# HTTP port bin/dev will use for this worktree: PORT when set, otherwise the
+# worktree default or the next free one. Only fails when bin/dev could not
+# start: PORT taken, or every port of the fallback range taken.
+def check_port
+  requested = DevSupport::Ports.parse(ENV["PORT"])
+  default = WorktreeIdentity.default_port
+  return report_requested_port(requested) if requested
+
+  port = DevSupport::Ports.first_free_from(default)
+  return report(false, "no free port from #{default} to #{default + DevSupport::Ports::FALLBACK_ATTEMPTS - 1} for bin/dev (set PORT)") unless port
+
+  report(true, port == default ? "port #{port} free for bin/dev (http://localhost:#{port})" : "bin/dev will use port #{port} (http://localhost:#{port}): the default port #{default} of this worktree is in use")
+rescue DevSupport::Ports::Invalid => error
+  report(false, error.message)
+end
+
+# Outcome of the check of the port explicitly set by PORT.
+def report_requested_port(port)
+  return report(true, "port #{port} free for bin/dev (http://localhost:#{port})") if DevSupport::Ports.free?(port)
+
+  report(false, "port #{port} already in use (bin/dev already running in this worktree, or set another PORT)")
+end
+
+# Required variables of .env.example present in the environment.
+def check_environment_variables
+  missing = DevSupport::EnvExample.new(File.join(APP_ROOT, ".env.example")).missing_variables
+  if missing.empty?
+    report(true, "environment variables: no required variable of .env.example is missing")
+  else
+    report(false, "environment variables missing (see .env.example): #{missing.join(', ')}")
+  end
+end
+
+puts "== WorldMaker84 doctor (worktree #{WorktreeIdentity.slug}) =="
+ruby_valid = check_ruby
+database_url_valid = check_database_url
+results = [ ruby_valid, check_node, database_url_valid, check_port, check_postgresql(database_url_valid), check_environment_variables ]
+exit(results.all? ? 0 : 1)

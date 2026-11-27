@@ -1,0 +1,64 @@
+<% content_for :header_active, :tables %>
+<% content_for :title, t(".title") %>
+
+<% content_for :flash_in_main, true %>
+<main class="join-party">
+  <%# Only the answer to an action of this screen is announced, not a message left by an earlier page (the sign-in, for instance). %>
+  <%= render FlashMessagesComponent.new(notice: flash[:answer], alert: alert) %>
+  <header class="join-party__header">
+    <div class="join-party__heading">
+      <p class="ds-eyebrow"><%= t(".eyebrow") %></p>
+      <h1 class="join-party__title"><%= t(".title") %></h1>
+      <p class="join-party__intro"><%= t(".intro") %></p>
+    </div>
+    <%= render ButtonComponent.new(variant: :tertiary, href: dashboard_path).with_content(t(".back")) %>
+  </header>
+
+  <div class="join-party__entries">
+    <%= render CardComponent.new(aria: { labelledby: "join-code-title" }, class: "join-party__card") do %>
+      <h2 id="join-code-title" class="join-party__section-title"><%= t(".code.title") %></h2>
+      <%# The code travels in the body of a POST, never in an URL. %>
+      <%= form_with url: join_party_by_code_path, method: :post, class: "join-party__form" do %>
+        <%= render FieldComponent.new(name: "code", id: "join-code", label: t(".code.label"), value: @code, hint: t(".code.hint"),
+                                      error: @code_error, autofocus: @code_error.present?, autocomplete: "off",
+                                      autocapitalize: "characters", spellcheck: false, required: true) %>
+        <div class="join-party__actions">
+          <%= render ButtonComponent.new(type: "submit").with_content(t(".code.submit")) %>
+        </div>
+      <% end %>
+    <% end %>
+
+    <%= render CardComponent.new(aria: { labelledby: "join-invitations-title" }, class: "join-party__card") do %>
+      <h2 id="join-invitations-title" class="join-party__section-title"><%= t(".invitations.title") %></h2>
+      <% if @invitations.empty? %>
+        <p class="join-party__empty"><%= t(".invitations.empty") %></p>
+      <% else %>
+        <ul class="ds-list">
+          <% @invitations.each do |invitation| %>
+            <% game_master = @game_masters.fetch(invitation.id) %>
+            <%= render ListRowComponent.new(title: invitation.party.name,
+                                            detail: t(".invitations.game_master", pseudo: game_master[:pseudo], readable_id: game_master[:readable_id])) do |row| %>
+              <% row.with_trailing do %>
+                <div class="join-party__answer">
+                  <div class="join-party__answer-buttons">
+                    <%= form_with url: accept_received_invitation_path(invitation), method: :post do %>
+                      <%= render ButtonComponent.new(type: "submit", "aria-label": t(".invitations.accept_label", party: invitation.party.name))
+                                 .with_content(t(".invitations.accept")) %>
+                    <% end %>
+                    <%= form_with url: decline_received_invitation_path(invitation), method: :post do %>
+                      <%= render ButtonComponent.new(variant: :secondary, type: "submit", "aria-label": t(".invitations.decline_label", party: invitation.party.name))
+                                 .with_content(t(".invitations.decline")) %>
+                    <% end %>
+                  </div>
+                  <% if @refusals[invitation.id] %>
+                    <p class="join-party__refusal" role="alert"><%= @refusals[invitation.id] %></p>
+                  <% end %>
+                </div>
+              <% end %>
+            <% end %>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
+  </div>
+</main>

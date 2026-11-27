@@ -1,0 +1,18 @@
+<%= render CardComponent.new(tag_name: :a, href: href, class: "party-card") do %>
+  <span class="party-card__sigil" aria-hidden="true"><%= initial %></span>
+  <span class="party-card__body">
+    <span class="party-card__name"><%= party.name %></span>
+    <% if meta %>
+      <span class="party-card__meta ds-tabular"><%= meta %></span>
+    <% end %>
+    <span class="party-card__slot">
+      <% if failed? %>
+        <%= t("dashboard.card.failed_note") %>
+      <% end %>
+    </span>
+  </span>
+  <span class="party-card__aside">
+    <%= render(StatusBadgeComponent.new(tone: status_tone)) { party.status_label } %>
+    <%= render IconComponent.new(name: :chevron_right) %>
+  </span>
+<% end %>

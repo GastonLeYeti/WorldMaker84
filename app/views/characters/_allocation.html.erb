@@ -1,0 +1,14 @@
+<%# Step 3: the six points are spread over the six characteristics, each shown decomposed. The server computes every value. %>
+<section class="character-creation__choices" aria-labelledby="character-creation-points-title">
+  <div class="character-creation__choices-head">
+    <h2 id="character-creation-points-title" class="character-creation__choices-title" tabindex="-1" data-character-creation-target="heading"><%= t("characters.new.characteristics.heading") %></h2>
+    <%# Live region: the count of points left is announced after each press. %>
+    <span class="character-creation__count ds-tabular" role="status"><%= t("characters.new.characteristics.budget", count: remaining_points) %></span>
+  </div>
+  <p class="character-creation__hint"><%= t("characters.new.characteristics.hint") %></p>
+  <div class="character-creation__grid">
+    <% @sheet.characteristics.each do |key, values| %>
+      <%= render CharacteristicTileComponent.new(key: key, values: values, allocation: allocation_for(key)) %>
+    <% end %>
+  </div>
+</section>

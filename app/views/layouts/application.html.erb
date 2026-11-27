@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title><%= content_for(:title) || "World Maker84" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="World Maker84">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <%# Pages outside a party share the common header; a party (nested layout) has its rail instead. %>
+    <% if user_signed_in? && !content_for?(:content) %>
+      <%= render CommonHeaderComponent.new(user: current_user, active: content_for(:header_active)) %>
+    <% end %>
+
+    <%# A page that displays the flash messages itself says so: the access card with content_for(:flash_in_card), a page with its own <main> with content_for(:flash_in_main) (it renders FlashMessagesComponent inside). %>
+    <% unless content_for?(:flash_in_card) || content_for?(:flash_in_main) %>
+      <%= render FlashMessagesComponent.new(notice: notice, alert: alert) %>
+    <% end %>
+
+    <%# A nested layout (party_shell) hands its markup over through content_for(:content). %>
+    <%= content_for?(:content) ? yield(:content) : yield %>
+  </body>
+</html>

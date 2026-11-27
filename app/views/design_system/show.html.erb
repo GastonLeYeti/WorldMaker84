@@ -1,0 +1,120 @@
+<% content_for :title, t(".title") %>
+
+<main class="ds-demo">
+  <header>
+    <p class="ds-eyebrow"><%= t(".eyebrow") %></p>
+    <h1 class="ds-demo__title"><%= t(".title") %></h1>
+    <p><%= t(".intro") %></p>
+  </header>
+
+  <section class="ds-demo__section" aria-labelledby="demo-buttons">
+    <h2 id="demo-buttons" class="ds-demo__section-title"><%= t(".buttons.title") %></h2>
+    <div class="ds-demo__row">
+      <%= render ButtonComponent.new(variant: :primary).with_content(t(".buttons.primary")) %>
+      <%= render ButtonComponent.new(variant: :secondary).with_content(t(".buttons.secondary")) %>
+      <%= render ButtonComponent.new(variant: :tertiary).with_content(t(".buttons.tertiary")) %>
+      <%= render ButtonComponent.new(variant: :danger).with_content(t(".buttons.danger")) %>
+      <%= render ButtonComponent.new(variant: :primary, disabled: true).with_content(t(".buttons.disabled")) %>
+      <%= render IconButtonComponent.new(label: t(".buttons.icon_add"), icon: :plus) %>
+      <%= render IconButtonComponent.new(label: t(".buttons.icon_remove"), icon: :minus) %>
+      <%= render IconButtonComponent.new(label: t(".buttons.icon_edit"), icon: :pencil) %>
+      <%= render IconButtonComponent.new(label: t(".buttons.icon_disabled"), icon: :lock, disabled: true) %>
+    </div>
+  </section>
+
+  <section class="ds-demo__section" aria-labelledby="demo-cards">
+    <h2 id="demo-cards" class="ds-demo__section-title"><%= t(".cards.title") %></h2>
+    <div class="ds-demo__grid">
+      <%= render CardComponent.new do %>
+        <h3><%= t(".cards.normal") %></h3>
+        <p><%= t(".cards.normal_body") %></p>
+      <% end %>
+      <%= render CardComponent.new(selected: true) do %>
+        <h3><%= t(".cards.selected") %></h3>
+        <p><%= t(".cards.selected_body") %></p>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="ds-demo__section" aria-labelledby="demo-fields">
+    <h2 id="demo-fields" class="ds-demo__section-title"><%= t(".fields.title") %></h2>
+    <div class="ds-demo__grid">
+      <%= render FieldComponent.new(name: "email", type: "email", label: t(".fields.email"), hint: t(".fields.email_hint")) %>
+      <%= render FieldComponent.new(name: "pseudo", label: t(".fields.pseudo")) %>
+      <%= render FieldComponent.new(name: "locked", label: t(".fields.disabled"), disabled: true) %>
+    </div>
+    <div class="ds-demo__row">
+      <%= render SwitchComponent.new(name: "mail", label: t(".fields.switch")) %>
+      <%= render SwitchComponent.new(name: "reminders", label: t(".fields.switch_on"), checked: true) %>
+      <%= render SwitchComponent.new(name: "unavailable", label: t(".fields.switch_disabled"), disabled: true) %>
+    </div>
+  </section>
+
+  <section class="ds-demo__section" aria-labelledby="demo-segmented">
+    <h2 id="demo-segmented" class="ds-demo__section-title"><%= t(".segmented.title") %></h2>
+    <div class="ds-demo__row">
+      <%= render SegmentedComponent.new(label: t(".segmented.group"), selected: "cards",
+                                        options: [ [ "cards", t(".segmented.cards") ], [ "list", t(".segmented.list") ] ]) %>
+      <%= render SegmentedComponent.new(label: t(".segmented.group_three"), selected: "cards",
+                                        options: [ [ "cards", t(".segmented.cards") ], [ "list", t(".segmented.list") ],
+                                                   [ "map", t(".segmented.map") ] ]) %>
+      <%= render SegmentedComponent.new(label: t(".segmented.group_disabled"), selected: "list", disabled: true,
+                                        options: [ [ "cards", t(".segmented.cards") ], [ "list", t(".segmented.list") ] ]) %>
+    </div>
+  </section>
+
+  <section class="ds-demo__section" aria-labelledby="demo-chips">
+    <h2 id="demo-chips" class="ds-demo__section-title"><%= t(".chips.title") %></h2>
+    <div class="ds-demo__row">
+      <%= render(ChipComponent.new.with_content(t(".chips.neutral"))) %>
+      <%= render(ChipComponent.new(tone: :copper).with_content(t(".chips.bonus"))) %>
+      <%= render(ChipComponent.new(tone: :danger).with_content(t(".chips.malus"))) %>
+      <%= render(ChipComponent.new(tone: :vision).with_content(t(".chips.vision"))) %>
+    </div>
+    <div class="ds-demo__row">
+      <%= render(StatusBadgeComponent.new(tone: :vision).with_content(t(".chips.status_ready"))) %>
+      <%= render(StatusBadgeComponent.new(tone: :copper).with_content(t(".chips.status_generating"))) %>
+      <%= render(StatusBadgeComponent.new(tone: :danger).with_content(t(".chips.status_failed"))) %>
+      <%= render(StatusBadgeComponent.new.with_content(t(".chips.status_idle"))) %>
+    </div>
+  </section>
+
+  <section class="ds-demo__section" aria-labelledby="demo-list">
+    <h2 id="demo-list" class="ds-demo__section-title"><%= t(".list.title") %></h2>
+    <ul class="ds-list">
+      <%= render ListRowComponent.new(title: t(".list.row_one"), detail: t(".list.row_one_detail")) do |row| %>
+        <% row.with_trailing do %>
+          <%= render IconButtonComponent.new(label: t(".list.row_action"), icon: :pencil) %>
+        <% end %>
+      <% end %>
+      <%= render ListRowComponent.new(title: t(".list.row_two"), detail: t(".list.row_two_detail")) %>
+    </ul>
+  </section>
+
+  <section class="ds-demo__section" aria-labelledby="demo-tab-rail">
+    <h2 id="demo-tab-rail" class="ds-demo__section-title"><%= t(".tab_rail.title") %></h2>
+    <p><%= t(".tab_rail.intro") %></p>
+    <div class="ds-demo__rails">
+      <figure class="ds-demo__rail">
+        <%= render TabRailComponent.new(role: :gm, active: :map, combat_mode: false, delivered_only: false) %>
+        <figcaption><%= t(".tab_rail.gm_off") %></figcaption>
+      </figure>
+      <figure class="ds-demo__rail">
+        <%= render TabRailComponent.new(role: :gm, active: :combat, combat_mode: true, delivered_only: false) %>
+        <figcaption><%= t(".tab_rail.gm_on") %></figcaption>
+      </figure>
+      <figure class="ds-demo__rail">
+        <%= render TabRailComponent.new(role: :player, active: :map, delivered_only: false) %>
+        <figcaption><%= t(".tab_rail.player") %></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ds-demo__section" aria-labelledby="demo-typography">
+    <h2 id="demo-typography" class="ds-demo__section-title"><%= t(".typography.title") %></h2>
+    <p class="ds-display"><%= t(".typography.display") %></p>
+    <p><%= t(".typography.ui") %></p>
+    <p class="ds-narrative"><%= t(".typography.narrative") %></p>
+    <p class="ds-tabular"><%= t(".typography.figures") %></p>
+  </section>
+</main>

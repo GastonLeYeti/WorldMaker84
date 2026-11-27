@@ -1,0 +1,87 @@
+# A role-playing campaign. Membership (and therefore the contextual role of
+# an account) lives in PartyMembership, never on User.
+class Party < ApplicationRecord
+  # Nullable in the database (rows predating the attachment); required by the
+  # model on creation and whenever the reference changes.
+  belongs_to :universe, optional: true
+  has_many :party_memberships, dependent: :restrict_with_error
+  has_many :game_sessions, dependent: :restrict_with_error
+  has_many :characters, dependent: :restrict_with_error
+  has_one :map_state, dependent: :restrict_with_error
+
+  # Generation status, written by the server only (generation jobs): it is
+  # never part of a request whitelist. Stored as text, checked in the database.
+  enum :status, { generating: "generating", ready: "ready", failed: "failed" }, validate: true
+
+  # Technical bound of the pitch, in characters: wide enough for a detailed
+  # pitch (about 3,000 words, several pages), it only caps the size of the
+  # stored text and of the input sent to the generation. Not a functional
+  # limit; mirrored by the parties_pitch_max_length CHECK constraint.
+  PITCH_MAX_LENGTH = 20_000
+
+  validates :name, presence: true
+  validates :universe, presence: true, if: -> { new_record? || universe_id_changed? }
+  # The pitch is free text: empty, NULL or foreign to the genre of the universe
+  # are all accepted; only its size is bounded.
+  validates :pitch, length: { maximum: PITCH_MAX_LENGTH, message: ->(*) { I18n.t("parties.pitch.errors.too_long") } }
+  validate :closing_is_final, on: :update
+
+  # Parties led by +user+ that are not closed ("active" for the account deletion).
+  scope :active_led_by, ->(user) { not_closed.merge(led_by(user)) }
+  # Closed parties +user+ belongs to, in any role (the "Archives").
+  scope :archived_for, ->(user) { closed.member_of(user) }
+  # Parties +user+ belongs to that are not closed.
+  scope :in_progress_for, ->(user) { not_closed.member_of(user) }
+
+  scope :not_closed, -> { where(closed_at: nil) }
+  scope :closed, -> { where.not(closed_at: nil) }
+  scope :member_of, ->(user) { where(id: PartyMembership.where(user_id: user.id).select(:party_id)) }
+  scope :led_by, ->(user) { where(id: PartyMembership.gm.where(user_id: user.id).select(:party_id)) }
+
+  # A party is closed once and for all: it is read-only from then on.
+  def closed? = closed_at.present?
+
+  # Closes the party at the current time (UTC). Only a "ready" party that is
+  # still open is closed; the check and the write are one atomic statement, so
+  # two concurrent requests cannot both succeed. Closing revokes the TV link
+  # and disconnects the screens, and revokes the active shareable code, in the
+  # same transaction as the closing. Returns whether it closed.
+  def close
+    return false unless close_and_revoke_code
+
+
+    reload
+    TvLinkLifecycle.new(self).cut
+    true
+  end
+
+  # French display label of the generation status (config/locales/fr.yml).
+  def status_label
+    I18n.t("activerecord.attributes.party.statuses.#{status}")
+  end
+
+  # Role key ("gm" or "player") of +user+ in this party, or nil when the
+  # account is not a member.
+  def role_of(user)
+    return nil if user.nil?
+
+    party_memberships.find_by(user_id: user.id)&.role
+  end
+
+  private
+
+  # Atomic closing: the conditional UPDATE decides, the code is revoked in the
+  # same transaction only when this call is the one that closed the party.
+  def close_and_revoke_code
+    transaction do
+      closed = self.class.where(id: id, closed_at: nil, status: "ready").update_all(closed_at: Time.current) == 1
+      PartyInvitation.revoke_pending_codes(self) if closed
+      closed
+    end
+  end
+
+  # The closing date can neither be removed nor moved once set.
+  def closing_is_final
+    errors.add(:closed_at, :frozen) if closed_at_in_database.present? && closed_at_changed?
+  end
+end

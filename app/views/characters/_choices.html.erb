@@ -1,0 +1,13 @@
+<%# One step of choice: heading and count, the rule in words, then the grid of exclusive choices. %>
+<section class="character-creation__choices" aria-labelledby="character-creation-<%= field %>-title">
+  <div class="character-creation__choices-head">
+    <h2 id="character-creation-<%= field %>-title" class="character-creation__choices-title" tabindex="-1" data-character-creation-target="heading"><%= heading %></h2>
+    <span class="character-creation__count ds-tabular"><%= t(count_key, count: records.size) %></span>
+  </div>
+  <p class="character-creation__hint"><%= hint %></p>
+  <div class="character-creation__grid">
+    <% records.each do |record| %>
+      <%= render TemplateChoiceComponent.new(field: field, record: record, selected: record == selected, skill_label: skill_label) %>
+    <% end %>
+  </div>
+</section>

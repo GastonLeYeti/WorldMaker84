@@ -1,0 +1,170 @@
+import { useEffect, useRef } from "react"
+import { Circle, Group, Layer, Rect, Shape, Stage, Text } from "react-konva"
+import Konva from "konva"
+import { cssToken, prefersReducedMotion } from "../lib/cssToken"
+
+const TWEEN_SECONDS = 0.2
+
+// Fill (token) of each kind of cell drawn as a node; "empty" is only the grid.
+const CELL_FILLS = {
+  terrain: { token: "--color-vision-soft" },
+  wall: { token: "--color-ink-3" },
+  city: { token: "--color-copper" },
+  building: { token: "--color-tab-universe" },
+}
+
+// Colours and font of the canvas, all read from the design system tokens.
+function readPalette() {
+  return {
+    hairline: cssToken("--color-hairline-strong"),
+    surface: cssToken("--color-surface"),
+    page: cssToken("--color-page"),
+    ink: cssToken("--color-ink"),
+    copper: cssToken("--color-copper"),
+    vision: cssToken("--color-vision"),
+    fontUi: cssToken("--font-ui") || "sans-serif",
+    fontSize: parseInt(cssToken("--text-caption"), 10) || 12,
+    cells: Object.fromEntries(Object.entries(CELL_FILLS).map(([kind, { token }]) => [kind, cssToken(token)])),
+  }
+}
+
+// One shape drawing every line of the grid (a single node named "grid").
+function GridLines({ width, height, cell, stroke }) {
+  const sceneFunc = (context, shape) => {
+    context.beginPath()
+    for (let x = 0; x <= width; x += 1) {
+      context.moveTo(x * cell, 0)
+      context.lineTo(x * cell, height * cell)
+    }
+    for (let y = 0; y <= height; y += 1) {
+      context.moveTo(0, y * cell)
+      context.lineTo(width * cell, y * cell)
+    }
+    context.strokeShape(shape)
+  }
+  return <Shape name="grid" sceneFunc={sceneFunc} stroke={stroke} strokeWidth={1} listening={false} />
+}
+
+// Walls, cities, buildings and terrain: one node per cell of that kind.
+function CellNodes({ map, cell, palette }) {
+  const nodes = []
+  map.cells.forEach((row, y) => {
+    row.forEach((kind, x) => {
+      if (!CELL_FILLS[kind]) return
+      nodes.push(
+        <Rect
+          key={`${x}-${y}`}
+          name={`cell-${kind}`}
+          x={x * cell}
+          y={y * cell}
+          width={cell}
+          height={cell}
+          fill={palette.cells[kind]}
+          listening={false}
+        />,
+      )
+    })
+  })
+  return nodes
+}
+
+// A pawn: the Konva group is placed on its cell. The position is not a React
+// prop: it is set at mount and then moved by a tween (or a jump under
+// prefers-reduced-motion), so that React never fights the animation.
+function Pawn({ token, cell, palette, mine, movable, rows, onDrop }) {
+  const groupRef = useRef(null)
+  const placed = useRef(false)
+  const target = { x: token.x * cell + cell / 2, y: token.y * cell + cell / 2 }
+
+  useEffect(() => {
+    const node = groupRef.current
+    const arrived = Math.abs(node.x() - target.x) < 0.5 && Math.abs(node.y() - target.y) < 0.5
+    if (!placed.current || arrived || prefersReducedMotion()) {
+      node.position(target)
+    } else {
+      node.to({ ...target, duration: TWEEN_SECONDS, easing: Konva.Easings.EaseInOut })
+    }
+    placed.current = true
+  }, [target.x, target.y]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleDragEnd = (event) => {
+    if (!movable) return
+    const node = event.target
+    const column = Math.floor(node.x() / cell)
+    const row = Math.floor(node.y() / cell)
+    onDrop(token, column, row, () => node.position(target))
+  }
+
+  const radius = Math.max(cell * 0.34, 4)
+  const labelBelow = token.y < rows - 1
+  const fontSize = palette.fontSize
+  return (
+    <Group ref={groupRef} name="token" tokenId={token.id} draggable={movable} onDragEnd={handleDragEnd}>
+      <Circle radius={radius} fill={mine ? palette.vision : palette.copper} stroke={palette.page} strokeWidth={2} />
+      <Text
+        text={token.label}
+        fontFamily={palette.fontUi}
+        fontSize={fontSize}
+        fill={palette.ink}
+        stroke={palette.page}
+        strokeWidth={3}
+        fillAfterStrokeEnabled
+        width={cell * 4}
+        align="center"
+        x={-cell * 2}
+        y={labelBelow ? radius + 2 : -radius - fontSize - 2}
+        listening={false}
+      />
+    </Group>
+  )
+}
+
+// Canvas of the map: grid, cells, start points and pawns. Everything it draws
+// comes from the server projection; it computes no visibility.
+export default function MapCanvas({ map, tokens, cell, role, onDrop }) {
+  const palette = readPalette()
+  // No map served (player before publication): an empty one-pixel stage, nothing is drawn.
+  if (!map) {
+    return (
+      <Stage width={1} height={1}>
+        <Layer />
+      </Stage>
+    )
+  }
+  const width = map.width * cell
+  const height = map.height * cell
+  return (
+    <Stage width={width} height={height}>
+      <Layer>
+        <Rect width={width} height={height} fill={palette.surface} listening={false} />
+        <CellNodes map={map} cell={cell} palette={palette} />
+        <GridLines width={map.width} height={map.height} cell={cell} stroke={palette.hairline} />
+        {(map.start_points ?? []).map(([x, y]) => (
+          <Circle
+            key={`start-${x}-${y}`}
+            name="start-point"
+            x={x * cell + cell / 2}
+            y={y * cell + cell / 2}
+            radius={Math.max(cell * 0.4, 4)}
+            stroke={palette.vision}
+            strokeWidth={2}
+            dash={[4, 3]}
+            listening={false}
+          />
+        ))}
+        {tokens.map((token) => (
+          <Pawn
+            key={token.id}
+            token={token}
+            cell={cell}
+            palette={palette}
+            mine={token.mine === true}
+            movable={role === "gm" || token.mine === true}
+            rows={map.height}
+            onDrop={onDrop}
+          />
+        ))}
+      </Layer>
+    </Stage>
+  )
+}

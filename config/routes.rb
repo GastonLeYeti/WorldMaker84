@@ -1,0 +1,124 @@
+Rails.application.routes.draw do
+  # The default Devise registration routes are skipped: they include
+  # registrations#destroy (DELETE /users) and #cancel (GET /users/cancel), which
+  # delete an account without anonymisation. Only sign-up and account edition
+  # are routed; the account deletion has its own compliant action.
+  devise_for :users, skip: :registrations
+  devise_scope :user do
+    resource :registration, only: %i[new create edit update], path: "users", path_names: { new: "sign_up" },
+                            controller: "devise/registrations", as: :user_registration
+  end
+
+  # Components demonstration page: local environments only (absent in production).
+  get "design-system", to: "design_system#show" if Rails.env.local?
+
+  # Lookbook catalogue of the components: development only (the gem is in the
+  # development group and Lookbook does not mount itself).
+  mount Lookbook::Engine, at: "/lookbook" if Rails.env.development?
+
+  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+
+  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
+  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  get "up" => "rails/health#show", as: :rails_health_check
+
+  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
+  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+
+  # Technical demonstration of the React island and of the cable channel:
+  # never routed outside development and test.
+  if Rails.env.development? || Rails.env.test?
+    get "demo/island" => "demo/island#show", as: :demo_island
+  end
+
+  # Public landing for a visitor; a signed-in user is sent to the dashboard.
+  root "home#show"
+
+  # Dashboard of a signed-in user: target of the redirection after sign-in.
+  get DashboardController::PATH => "dashboard#show", as: :dashboard
+
+  # Profile of the signed-in account: singular, no account identifier in the path.
+  # DELETE /profil is the only account deletion (anonymisation, see AccountDeletion).
+  resource :profile, path: "profil", only: %i[show update destroy]
+
+  # Screen « Rejoindre une partie »: code entry and invitations received.
+  get JoinPartyScreen::SCREEN_PATH => "join_party_screens#show", as: :join_party_screen
+
+  # Invitations received by the signed-in account (the invitee is not a member yet,
+  # so these routes live outside /parties/:party_id).
+  resources :invitations, only: :index, controller: "received_invitations", as: :received_invitations do
+    member do
+      post :accept
+      post :decline
+    end
+  end
+  # Joining a party with its shareable code: the code travels in the body of a
+  # POST only, never in a path or a query string.
+  post "/parties/join", to: "party_code_joins#create", as: :join_party_by_code
+
+  # Tabs of a party: the page of a tab is declared in TabRegistry, its
+  # controller inherits PartyShellController.
+  scope "/parties/:party_id" do
+    get "partie", to: "player_party_tabs#show", as: :player_party_tab
+    get "ma-fiche", to: "my_sheets#show", as: :my_sheet_tab
+    get "carte", to: "map_tabs#show", as: :map_tab
+
+    # TV mode link, managed by the game master only.
+    resource :tv_link, only: %i[create destroy] do
+      post :regenerate
+      post :extend, action: :extend_lifetime
+    end
+
+    # Pitch of the party (free text of the game master), game master only.
+    resource :pitch, only: %i[edit update], controller: "party_pitches", as: :party_pitch
+
+    # Nominative invitation by readable identifier, game master only.
+    resources :invitations, only: :create, controller: "party_invitations", as: :party_invitations
+
+    # Shareable party code (generate/regenerate, read, revoke), game master only.
+    resource :code, only: %i[show create destroy], controller: "party_codes", as: :party_code
+
+    # Cancellation of a party still being generated, game master only.
+    post "cancel", to: "party_cancellations#create", as: :cancel_party
+
+    # Definitive closing of the party, game master only.
+    post "close", to: "party_closings#create", as: :close_party
+
+    # Explicit publication of the map to the players, game master only.
+    resources :token_positions, only: :update
+    post "map/publish", to: "map_publications#create", as: :publish_party_map
+
+    # Server-side computation of a sheet's characteristics, nothing saved.
+    post "character_preview", to: "character_previews#create", as: :character_preview
+
+    # Creation screen (steps race and job, nothing saved) and saved creation of
+    # the signed-in player's sheet (players only).
+    resources :characters, only: %i[new create]
+
+    # Reading of the signed-in account's own sheet ("Ma fiche"), JSON.
+    resource :character, only: :show
+
+    # Principal map of the party, game master only: preview of a draw (nothing
+    # saved) and saving of the kept draw or of an empty grid.
+    post "map_preview", to: "party_map_previews#create", as: :party_map_preview
+    post "map", to: "party_maps#create", as: :party_map
+    patch "map", to: "map_edits#update"
+
+    get "partie-mj", to: "gm_party_tabs#show", as: :gm_party_tab
+
+    # Own attendance answer of the signed-in member to a session of the party.
+    resources :game_sessions, only: [] do
+      resource :attendance, only: %i[show update], controller: "game_session_attendances"
+    end
+  end
+
+  # Public answer link of a session e-mail, without account nor session: the
+  # secret is the credential. GET shows a confirmation (mail scanners prefetch
+  # links), POST records the answer.
+  get "seances/reponse/:token", to: "attendance_links#show", as: :attendance_link
+  post "seances/reponse/:token", to: "attendance_links#create"
+
+  # Public TV screen: read only (GET), reached through the secret in the slug.
+  get "tv/:slug", to: "tv_screens#show", as: :tv_screen
+end

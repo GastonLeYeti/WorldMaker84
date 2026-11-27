@@ -1,0 +1,17 @@
+<% content_for :head do %>
+  <%= action_cable_meta_tag %>
+  <%= vite_client_tag %>
+  <%= vite_react_refresh_tag %>
+  <%= vite_javascript_tag "application" %>
+<% end %>
+
+<main>
+  <h1><%= t(".title") %></h1>
+  <p><%= t(".intro") %></p>
+
+  <%# Turbo and Stimulus stay functional around the island (importmap). %>
+  <p data-controller="hello"><%= t(".stimulus") %></p>
+  <%= link_to t(".turbo_link"), new_user_session_path, data: { turbo_action: "advance" } %>
+
+  <div data-island="demo" data-island-props="<%= { labels: t(".island").to_h }.to_json %>"></div>
+</main>

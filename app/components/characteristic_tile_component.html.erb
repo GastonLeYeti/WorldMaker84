@@ -1,0 +1,30 @@
+<%= content_tag(@allocation ? :form : :div, class: "characteristic-tile", data: { characteristic: key, turbo_frame: (@allocation ? "character-creation" : nil) }, action: @allocation&.url, method: (@allocation ? "get" : nil)) do %>
+  <%= @allocation.fields if @allocation %>
+  <span class="characteristic-tile__name"><%= name %></span>
+  <span class="characteristic-tile__figures">
+    <span class="characteristic-tile__total ds-tabular"><%= total %></span>
+    <span class="characteristic-tile__modifier ds-tabular">
+      <span class="ds-visually-hidden"><%= t("character_creation.modifier") %></span>
+      <%= modifier %>
+    </span>
+  </span>
+  <dl class="characteristic-tile__terms">
+    <% terms.each do |label, text| %>
+      <div class="characteristic-tile__term">
+        <dt><%= label %></dt>
+        <dd class="ds-tabular"><%= text %></dd>
+      </div>
+    <% end %>
+  </dl>
+  <% if @allocation %>
+    <div class="characteristic-tile__controls">
+      <%= render IconButtonComponent.new(label: t("character_creation.allocation.remove", name: name), icon: :minus, type: "submit",
+                                         disabled: !@allocation.can_remove, name: "points[#{key}]", value: @allocation.points - 1,
+                                         data: { focus_key: "#{key}-remove" }) %>
+      <span class="characteristic-tile__points ds-tabular" aria-hidden="true"><%= @allocation.points %></span>
+      <%= render IconButtonComponent.new(label: t("character_creation.allocation.add", name: name), icon: :plus, type: "submit",
+                                         disabled: !@allocation.can_add, name: "points[#{key}]", value: @allocation.points + 1,
+                                         data: { focus_key: "#{key}-add" }) %>
+    </div>
+  <% end %>
+<% end %>

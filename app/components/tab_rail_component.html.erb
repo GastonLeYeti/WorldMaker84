@@ -1,0 +1,28 @@
+<nav class="ds-tab-rail" aria-label="<%= t("shell.rail.label") %>" data-tab-rail data-role="<%= role %>"
+     data-combat-mode="<%= combat_mode %>" data-controller="tab-rail"
+     data-action="turbo:frame-load@document->tab-rail#follow">
+  <ul class="ds-tab-rail__list">
+    <% items.each do |item| %>
+      <% if item == :separator %>
+        <li class="ds-tab-rail__separator" data-tab-separator aria-hidden="true"></li>
+      <% else %>
+        <% href = href_for(item) %>
+        <li class="ds-tab-rail__item">
+          <% if href %>
+            <%= link_to href, class: tab_classes(item), data: { tab_key: item.key, turbo_frame: CONTENT_FRAME, turbo_action: "advance" },
+                              aria: { current: (active?(item) ? "page" : nil) } do %>
+              <%= render IconComponent.new(name: item.icon) %>
+              <span class="ds-tab-rail__label"><%= item.label %></span>
+            <% end %>
+          <% else %>
+            <%= tag.button type: "button", class: tab_classes(item), data: { tab_key: item.key },
+                           aria: { disabled: (disabled?(item) ? "true" : nil), current: (active?(item) ? "page" : nil) } do %>
+              <%= render IconComponent.new(name: item.icon) %>
+              <span class="ds-tab-rail__label"><%= item.label %></span>
+            <% end %>
+          <% end %>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+</nav>

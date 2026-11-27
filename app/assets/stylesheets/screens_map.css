@@ -1,0 +1,211 @@
+/*
+ * Carte tab: frame of the React map island and its text alternative. Tokens
+ * only: no literal colour, font or radius here.
+ */
+@layer pages {
+  .map-tab {
+    display: grid;
+    gap: var(--space-grid);
+  }
+
+  .map-tab__title {
+    margin: 0;
+  }
+
+  .map-island {
+    display: grid;
+    gap: 16px;
+  }
+
+  .map-island__frame {
+    overflow: auto;
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .map-island__empty {
+    margin: 0;
+    padding: var(--space-card);
+    color: var(--color-ink-2);
+  }
+
+  .map-island__alert {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: var(--radius-input);
+    background: var(--color-danger-soft);
+    color: var(--color-danger-text);
+    font-size: var(--text-label);
+  }
+
+  .map-island__tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-ink-2);
+    font-size: var(--text-label);
+  }
+
+  .map-island__token .ds-button,
+  .map-island__token > span {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-control);
+  }
+
+  .map-publication {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .map-publication__action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .map-publication__consequence {
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-label);
+  }
+
+  /* "Table without map" screen of the game master (generate or blank grid). */
+  .map-generation {
+    display: grid;
+    gap: var(--space-grid);
+  }
+
+  .map-generation__header {
+    display: grid;
+    gap: 8px;
+  }
+
+  .map-generation__heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-block-title);
+    font-weight: 400;
+  }
+
+  .map-generation__text {
+    max-width: 640px;
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-narrative);
+    line-height: 1.5;
+  }
+
+  .map-generation__routes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    gap: var(--space-grid);
+  }
+
+  .map-generation__section {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+    padding: var(--space-card);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+  }
+
+  .map-generation__section--primary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    box-shadow: inset 0 0 0 2px var(--color-copper);
+  }
+
+  .map-generation__settings,
+  .map-generation__draw {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+  }
+
+  .map-generation__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-block-title);
+    font-weight: 400;
+  }
+
+  .map-generation__field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .map-generation__field .ds-segmented {
+    flex-wrap: wrap;
+    justify-self: start;
+    max-width: 100%;
+  }
+
+  .map-generation__label-line {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .map-generation__custom-size {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .map-generation__range {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: var(--size-input);
+    padding: 0 16px;
+    border-radius: var(--radius-input);
+    background: var(--color-surface-2);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    color: var(--color-ink-2);
+    font-weight: 600;
+  }
+
+  .map-generation__range input {
+    flex: 1;
+    min-height: var(--size-control);
+    accent-color: var(--color-copper);
+  }
+
+  .map-generation__preview {
+    position: relative;
+    display: grid;
+    min-height: 200px;
+    overflow: auto;
+    border-radius: var(--radius-input);
+    background: var(--color-surface-2);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+  }
+
+  .map-generation__canvas {
+    display: grid;
+    min-height: 200px;
+    place-items: center;
+  }
+
+  .map-generation__preview .ds-chip {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  }
+
+  @media (max-width: 1100px) {
+    .map-generation__routes,
+    .map-generation__section--primary {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

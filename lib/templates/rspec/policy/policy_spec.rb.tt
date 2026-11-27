@@ -1,0 +1,25 @@
+require "rails_helper"
+
+# Policy spec template: copy the cases below and state, for every role of the
+# party (anonymous, stranger, player of another table, player, game master),
+# which actions are allowed. The base policy denies everything by default.
+RSpec.describe <%= class_name %>Policy do
+  subject(:policy) { described_class.new(user, record) }
+
+  let(:user) { nil }
+  let(:record) { nil }
+
+  describe "defaults" do
+    %i[index? show? create? update? destroy?].each do |action|
+      it "denies #{action} to an anonymous visitor" do
+        expect(policy.public_send(action)).to be(false)
+      end
+    end
+  end
+
+  describe "Scope" do
+    it "returns no record for an anonymous visitor" do
+      expect(described_class::Scope.new(nil, <%= class_name %>).resolve).to be_empty
+    end
+  end
+end

@@ -1,0 +1,10 @@
+{
+  "name": "Monde d'essai",
+  "slug": "monde-d-essai",
+  "genre": "Western d'essai",
+  "reference": "Univers de test du chargeur de seeds",
+  "pitch": ["Une bourgade poussiéreuse au bout de la piste."],
+  "tone": "test",
+  "status": "fixture de test",
+  "counts": { "races": 2, "jobs": 2, "weapons": 3, "creatures": 2 }
+}

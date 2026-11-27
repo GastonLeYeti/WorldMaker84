@@ -1,0 +1,64 @@
+<% content_for :title, t(".title", name: party.name) %>
+
+<main class="party-tab">
+  <header class="party-tab__header">
+    <h1 class="party-tab__title"><%= party.name %></h1>
+    <p class="party-tab__role">
+      <span class="party-tab__role-label"><%= t(".status_label") %></span>
+      <%= party_status_badge(party) %>
+    </p>
+  </header>
+
+  <%# Slots of the blocks still to ship: kept in the markup, hidden, never filled with a placeholder. %>
+  <% @sections.each do |name| %>
+    <% next if name == "sensitive_actions" && @closable %>
+    <%= tag.section hidden: true, data: { party_section: name } %>
+  <% end %>
+
+  <%# Placement: right under the generation status of the header, the pitch being the source of the generation; reserved to the game master's tab. %>
+  <%= render CardComponent.new(aria: { labelledby: "party-tab-pitch-title" }) do %>
+    <div class="party-tab__section-head">
+      <h2 id="party-tab-pitch-title" class="party-tab__section-title"><%= t(".pitch.title") %></h2>
+    </div>
+    <div class="party-tab__pitch">
+      <p class="party-tab__pitch-text"><%= t(".pitch.text") %></p>
+      <%= render ButtonComponent.new(variant: :secondary, href: edit_party_pitch_path(party)).with_content(t(".pitch.edit")) %>
+    </div>
+  <% end %>
+
+  <%= render CardComponent.new(aria: { labelledby: "party-tab-members-title" }) do %>
+    <div class="party-tab__section-head">
+      <h2 id="party-tab-members-title" class="party-tab__section-title"><%= t(".members.title") %></h2>
+      <p class="party-tab__count ds-tabular"><%= t(".members.count", count: @members.size) %></p>
+    </div>
+    <ul class="ds-list">
+      <% @members.each do |member| %>
+        <%= render ListRowComponent.new(title: member.account[:pseudo], detail: member.account[:readable_id]) do |row| %>
+          <% row.with_trailing do %>
+            <span class="party-tab__badges">
+              <% if member.own %>
+                <%= render(ChipComponent.new(tone: :vision)) { t(".members.own") } %>
+              <% end %>
+              <%= render(ChipComponent.new) { t("party_roles.#{member.role}") } %>
+            </span>
+          <% end %>
+        <% end %>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%# Placement: the sensitive actions slot of this tab, last on the page and reserved to the game master. %>
+  <% if @closable %>
+    <%= tag.section data: { party_section: "sensitive_actions" } do %>
+      <%= render CardComponent.new(aria: { labelledby: "party-tab-sensitive-title" }) do %>
+        <div class="party-tab__section-head">
+          <h2 id="party-tab-sensitive-title" class="party-tab__section-title"><%= t(".sensitive.title") %></h2>
+        </div>
+        <div class="party-tab__sensitive">
+          <p class="party-tab__sensitive-text"><%= t(".sensitive.close") %></p>
+          <%= render PartyClosingComponent.new(party: party) %>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+</main>

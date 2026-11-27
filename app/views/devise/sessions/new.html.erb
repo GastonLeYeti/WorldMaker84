@@ -1,0 +1,6 @@
+<% content_for :title, t("access_page.title.sign_in") %>
+<% content_for :flash_in_card, true %>
+
+<main class="access-page">
+  <%= render AccessPanelComponent.new(step: :sign_in, email: resource.email, notice: notice, alert: alert, autofocus: true) %>
+</main>

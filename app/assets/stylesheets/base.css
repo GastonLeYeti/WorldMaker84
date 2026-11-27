@@ -1,0 +1,89 @@
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  figure {
+    margin: 0;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family:var(--font-ui);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family:var(--font-display);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  a {
+    color: var(--color-copper-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+
+  /* Hidden but still focusable and announced (checkbox of the switch). */
+  .ds-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ds-eyebrow {
+    color: var(--color-ink-3);
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ds-display {
+    font-family:var(--font-display);
+    font-weight: 400;
+  }
+
+  .ds-narrative {
+    font-family:var(--font-narrative);
+    font-size: var(--text-narrative);
+    line-height: 1.6;
+    max-width: 62ch;
+  }
+
+  /* Any value that can change keeps its figures aligned. */
+  .ds-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

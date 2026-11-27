@@ -1,0 +1,48 @@
+<%= tag.div(class: "access-step", data: { step: "sign_up", access_card_target: "step" }, hidden: !@current) do %>
+  <%= render AccessCard::StepHeaderComponent.new(step: :sign_up, heading_level: @heading_level) %>
+
+  <%= form_with(url: user_registration_path, method: :post, class: "access-step__form",
+                data: { controller: "readable-id-preview", readable_id_preview_placeholder_value: placeholder }) do %>
+    <%= render FieldComponent.new(name: "user[pseudo]", id: "sign_up_pseudo", value: @pseudo,
+                                  label: t("access_card.fields.pseudo"), autocomplete: "nickname",
+                                  required: true, autofocus: @autofocus, error: error_on(:pseudo),
+                                  described_by: preview_id,
+                                  data: { readable_id_preview_target: "pseudo", action: "input->readable-id-preview#update" }) %>
+
+    <%= render FieldComponent.new(name: "user[email]", id: "sign_up_email", type: "email", value: @email,
+                                  label: t("access_card.fields.email"), placeholder: t("access_card.fields.email_placeholder"),
+                                  autocomplete: "email", required: true, error: error_on(:email)) %>
+
+    <%= render FieldComponent.new(name: "user[password]", id: "sign_up_password", type: "password",
+                                  label: t("access_card.fields.password"), autocomplete: "new-password",
+                                  required: true, hint: password_hint, error: error_on(:password)) do |field| %>
+      <% field.with_trailing do %>
+        <button type="button" class="access-step__reveal" hidden aria-pressed="false"
+                aria-label="<%= t("access_card.sign_in.show_password") %>"
+                data-controller="password-reveal" data-action="password-reveal#toggle">
+          <%= render IconComponent.new(name: :eye) %>
+          <%= render IconComponent.new(name: :eye_off) %>
+        </button>
+      <% end %>
+    <% end %>
+
+    <div id="<%= preview_id %>" class="access-step__identifier" data-readable-id-preview>
+      <div class="access-step__identifier-body">
+        <span class="access-step__identifier-label"><%= t("access_card.sign_up.identifier_label") %></span>
+        <span class="access-step__identifier-value ds-tabular" aria-live="polite" aria-atomic="true"
+              data-readable-id-preview-target="preview"><%= initial_preview %></span>
+        <span class="access-step__identifier-note"><%= t("access_card.sign_up.identifier_note") %></span>
+      </div>
+      <%= render ChipComponent.new(tone: :copper) do %><%= t("access_card.sign_up.preview_badge") %><% end %>
+    </div>
+
+    <div class="access-step__actions">
+      <%= render ButtonComponent.new(variant: :primary, type: "submit", hero: true) do %>
+        <%= t("access_card.sign_up.submit") %>
+        <%= render IconComponent.new(name: :arrow_right) %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <p class="access-step__note"><%= t("access_card.sign_up.note") %></p>
+<% end %>

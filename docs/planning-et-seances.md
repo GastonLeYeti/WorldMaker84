@@ -1,0 +1,158 @@
+# Planning des séances et notifications par e-mail
+
+[← Retour au sommaire](../CAHIER_DES_CHARGES.md)
+
+> Cette fonctionnalité **n'existait pas dans le cahier des charges initial** : elle est arrivée en constatant qu'une
+> maquette affichait une « prochaine session » sans qu'aucun mécanisme ne permette de la créer. Elle constitue un
+> **lot à part entière** et doit être chiffrée comme tel.
+>
+> La rédaction de ce document a été produite à partir de la demande du
+> client et des maquettes ; les arbitrages marqués **[À VALIDER]** attendent une décision.
+
+## Intention
+
+Organiser les séances d'une campagne est aujourd'hui fait hors de l'outil (messagerie de groupe, agenda partagé).
+L'objectif est de ramener cette coordination dans l'application, là où vivent déjà la table et ses membres :
+
+- le MJ propose une date sur une partie qu'il mène ;
+- chaque joueur de cette partie confirme ou non sa présence ;
+- un e-mail prévient les joueurs à la proposition, puis relance ceux qui n'ont pas répondu ;
+- chaque utilisateur dispose d'une vue unique de ses séances, **toutes tables confondues**, celles qu'il mène
+  comme celles où il joue.
+
+## Règles fonctionnelles
+
+### Proposer une séance
+
+- **[OBLIGATOIRE]** Seul le MJ d'une `Party` peut y proposer une séance. Un joueur ne peut ni en créer, ni en
+  modifier, ni en supprimer une.
+- Une séance porte : une date, une heure de début, une durée indicative, un lieu et un message libre à la table.
+- Le lieu est un choix parmi trois valeurs — **en ligne**, **chez le MJ**, **autre lieu** (avec texte libre).
+  Aucune intégration de visioconférence n'est prévue (voir [`hors-perimetre.md`](hors-perimetre.md)).
+- Une séance peut être proposée sur une partie quel que soit son statut de génération : une table « en génération »
+  peut déjà avoir une date.
+- Le MJ peut modifier, reporter ou annuler une séance qu'il a proposée ; l'annulation et le report suivent la même règle d'envoi que la proposition (catégorie « notification de séances »). Toute modification de date ou d'heure **réinitialise
+  les réponses** des joueurs et déclenche un nouvel envoi.
+- **[À VALIDER]** Séances récurrentes (« tous les deuxièmes samedis »). Non retenues dans cette spécification :
+  elles changent la modélisation (série d'occurrences, exceptions, modification d'une occurrence contre toute la
+  série). À trancher avant chiffrage — voir [`points-ouverts.md`](points-ouverts.md).
+
+### Répondre à une séance
+
+- Chaque membre joueur de la partie répond par l'une de trois valeurs : **présent**, **peut-être**, **absent**.
+  L'absence de réponse est un quatrième état distinct, jamais confondu avec « absent ».
+- Un joueur peut changer sa réponse tant que la séance n'a pas eu lieu. Après une réponse donnée depuis un lien
+  d'e-mail, le changement se fait **depuis l'application** : le jeton du lien suivi est consommé et n'enregistre
+  qu'une seule réponse.
+- Le MJ voit le détail des réponses, joueur par joueur. Les joueurs voient l'agrégat (« 3 présents sur 6 »)
+  mais **[À VALIDER]** : faut-il qu'un joueur voie qui a répondu quoi, ou seulement le décompte ? Les maquettes
+  montrent le décompte seul côté joueur, le détail nominatif côté MJ.
+- **[OBLIGATOIRE]** Le MJ répond aussi pour lui-même s'il est compté dans les présents ; par défaut il est
+  considéré présent à une séance qu'il propose.
+
+### Notifications par e-mail
+
+- Un e-mail part à chaque joueur de la partie à la proposition d'une séance, et à chaque modification de date.
+- Une relance automatique part à ceux qui n'ont pas répondu, **48 h avant** la séance. Ce délai est un réglage
+  du MJ au moment de la proposition (activé par défaut).
+- Un rappel part à tous les participants **24 h avant** la séance.
+- **[OBLIGATOIRE]** L'e-mail contient **deux** liens de réponse directe (« Je serai là » / « Je ne peux pas »)
+  qui enregistrent la réponse **sans exiger de connexion** — voir les contraintes de sécurité ci-dessous.
+  L'e-mail n'offre que ces deux réponses : la valeur **« peut-être » n'est accessible que dans l'application**.
+- **[OBLIGATOIRE]** Chaque envoi (proposition, modification de date, relance, rappel) porte un **nouveau jeton** ;
+  un jeton donné n'enregistre qu'une seule réponse. Un membre qui veut revenir sur sa réponse le fait depuis
+  l'application, ou depuis le lien d'un envoi ultérieur.
+- Chaque utilisateur règle ses notifications depuis son profil, indépendamment par catégorie :
+  **notification de séances** (séance proposée, annulée ou reportée sur une de mes tables), rappel 24 h avant,
+  réponse d'un joueur à une séance que je propose, invitation à rejoindre une partie.
+- **[OBLIGATOIRE]** La **fermeture d'une partie** envoie toujours un e-mail aux joueurs, quels que soient leurs
+  réglages : ils doivent savoir que leur MJ a clôturé la partie (voir [`parties-et-generation.md`](parties-et-generation.md)
+  § Fermeture d'une partie). Cet e-mail n'est pas désactivable.
+- **[OBLIGATOIRE]** L'adresse e-mail d'un compte n'est **jamais** communiquée aux autres membres d'une partie,
+  ni affichée dans l'interface : les membres se voient par leur pseudo et leur identifiant lisible. Les envois
+  partent d'une adresse de service de la plateforme.
+
+## Sécurité propre à cette fonctionnalité
+
+Ces règles complètent [`securite.md`](securite.md) et sont **impératives**.
+
+- **[OBLIGATOIRE]** Un lien de réponse contenu dans un e-mail porte un **jeton signé, à usage unique, à portée
+  strictement limitée** : il autorise uniquement l'enregistrement d'une réponse de présence, pour une séance et
+  un membre donnés. Il n'ouvre aucune session, ne donne accès à aucune autre ressource de la partie, et expire
+  au plus tard à l'heure de la séance.
+- **[OBLIGATOIRE]** Chaque envoi d'e-mail émet un jeton distinct ; consommer un jeton n'invalide pas les jetons
+  des envois suivants, mais un jeton déjà consommé ne permet plus d'enregistrer de réponse.
+- **[OBLIGATOIRE]** La consommation d'un jeton de réponse ne doit pas révéler l'existence d'autres parties, ni
+  l'adresse e-mail ou l'identité des autres membres.
+- **[OBLIGATOIRE]** Les envois d'e-mails sont soumis à une limitation de débit par partie et par utilisateur,
+  pour qu'un MJ ne puisse pas transformer la fonctionnalité de relance en outil de harcèlement ou d'envoi en masse.
+
+## Fuseaux horaires
+
+- **[OBLIGATOIRE]** Les dates et heures de séance sont stockées en UTC et affichées dans le fuseau horaire du
+  navigateur de chaque utilisateur. Une table dont les membres ne sont pas dans le même pays doit afficher la
+  bonne heure locale à chacun.
+- **[À VALIDER]** Faut-il afficher explicitement le fuseau de référence de la table (celui du MJ) à côté de
+  l'heure, pour lever toute ambiguïté ? Non maquetté.
+
+## Modèle de données
+
+Deux entités nouvelles, plus un réglage rattaché au compte — voir [`architecture.md`](architecture.md).
+
+| Entité | Rôle | Relations principales |
+|---|---|---|
+| `GameSession` | Une séance proposée sur une partie : début en UTC (`starts_at`), durée indicative en minutes (`duration_minutes`, strictement positive), lieu (`location` : `online` « en ligne », `at_gm_home` « chez le MJ », `other` « autre lieu »), précision du lieu (`location_details`, texte libre **obligatoire pour « autre lieu » et interdit pour les deux autres**), message libre à la table, auteur. Une séance existe quel que soit le statut de génération de la partie | `belongs_to :party` ; `belongs_to :author` (`User`, **le MJ de la partie** : validation) ; `has_many :attendances` (`GameSessionAttendance`) |
+| `GameSessionAttendance` | Réponse de présence d'un membre à une séance : `status` `present` « présent », `maybe` « peut-être » ou `absent` « absent ». **L'absence d'enregistrement vaut « sans réponse »**, quatrième état jamais confondu avec « absent » (`GameSession#response_status_of(appartenance)` renvoie `nil`) | `belongs_to :game_session, :party_membership` (le membre appartient à la partie de la séance : validation) ; une seule réponse par séance et par membre (index unique) ; supprimées avec leur séance |
+| `NotificationPreference` | Réglage d'envoi d'e-mails d'un compte pour une catégorie : `sessions` « notification de séances » (séance proposée, annulée ou reportée), `reminder_24h` « rappel 24 h avant », `player_response` « réponse d'un joueur », `invitation` « invitation » ; `enabled` | `belongs_to :user` ; un réglage par compte et par catégorie (index unique) |
+
+- **[TRANCHÉ]** Les quatre catégories de notification sont **activées par défaut** : un compte sans réglage
+  enregistré pour une catégorie la reçoit (`User#notification_enabled?`) ; c'est à l'utilisateur de désactiver
+  celles qu'il ne veut pas, chacune indépendamment des autres.
+- Les listes fermées (lieu, statut de réponse, catégorie) et la règle de la précision du lieu sont vérifiées
+  par le modèle **et** par une contrainte `CHECK` en base ; l'unicité des réponses et des réglages par un index
+  unique.
+- L'entité se nomme `GameSession` (et non `Session`, qui entre en collision avec la session HTTP de Rails),
+  dans tout le code.
+
+## Écrans concernés
+
+Voir [`parcours-et-ecrans.md`](parcours-et-ecrans.md) pour l'inventaire complet.
+
+| Écran | Rôle | Contenu |
+|---|---|---|
+| **Planning** | Connecté | Page à part, hors partie : calendrier mensuel de toutes les tables et liste des séances à venir, avec réponse directe sur celles où l'on joue et décompte sur celles que l'on mène |
+| **Proposer une séance** | MJ | Popup depuis le planning ou l'onglet Partie : table, date, heure, durée, lieu, message, réglages d'envoi, aperçu de l'e-mail |
+| **Onglet Partie (MJ)** | MJ | Carte « Séances » : prochaine séance, détail des réponses par joueur, relance, proposition |
+| **Onglet Partie (joueur)** | Joueur | Prochaine séance et boutons de réponse ; décompte des présents |
+| **Tableau de bord** | Connecté | Bandeau d'appel à l'action quand une réponse est attendue |
+| **Profil** | Connecté | Réglages de notifications par e-mail |
+
+## Impacts techniques à chiffrer
+
+Cette fonctionnalité n'est pas additive au sens de [`hors-perimetre.md`](hors-perimetre.md) : elle ajoute une
+brique d'infrastructure qui n'existe pas encore dans l'application.
+
+1. **Envoi d'e-mails transactionnels** : ActionMailer, plus un fournisseur d'envoi (service tiers) à choisir,
+   avec configuration SPF/DKIM du domaine. Aucun e-mail n'est prévu ailleurs dans le cahier des charges actuel —
+   c'est donc une première.
+2. **Ordonnancement dans le temps** : les relances à 48 h et les rappels à 24 h supposent des jobs **programmés**,
+   pas seulement mis en file. Solid Queue couvre le cas (`enqueue_at`), mais il faut gérer la reprogrammation
+   quand une séance change de date et l'annulation quand elle est supprimée.
+3. **Jetons de réponse signés** hors session authentifiée (voir plus haut).
+4. **Fuseaux horaires** dans le stockage et l'affichage.
+5. **Limitation de débit** des envois.
+
+## Critères d'acceptation du lot
+
+- Un joueur ne peut pas créer, modifier ni supprimer une séance, y compris en forgeant la requête.
+- Une séance dont la date change repasse toutes les réponses à « sans réponse » et redéclenche l'envoi.
+- Un lien de réponse d'e-mail consommé deux fois n'enregistre la réponse qu'une fois et ne donne aucun autre accès.
+- Deux envois successifs pour la même séance portent deux jetons distincts ; le jeton du dernier envoi fonctionne
+  alors même que celui du précédent a déjà été consommé.
+- Un membre ayant répondu depuis un e-mail peut changer sa réponse depuis l'application, et l'e-mail ne propose
+  que « Je serai là » et « Je ne peux pas » — la valeur « peut-être » n'est proposée que dans l'application.
+- Un lien de réponse n'ouvre aucune session : après l'avoir suivi, l'utilisateur reste non authentifié.
+- Supprimer une séance annule les rappels programmés qui lui étaient rattachés — aucun e-mail ne part après coup.
+- Un utilisateur ayant désactivé une catégorie de notification ne reçoit aucun e-mail de cette catégorie.
+- Deux membres dans des fuseaux différents voient chacun l'heure locale correcte pour la même séance.
+- L'adresse e-mail d'un membre n'apparaît nulle part dans l'interface ni dans les réponses d'API reçues par les autres membres.

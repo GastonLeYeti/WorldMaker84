@@ -1,0 +1,8 @@
+<h1><%= t("attendance_links.title") %></h1>
+<p><%= t("attendance_links.confirm.intro") %></p>
+<%= form_with url: attendance_link_path(token: @token), method: :post do %>
+  <%= render ButtonComponent.new(type: "submit") do %>
+    <%= t("attendance_links.confirm.submit", answer: t("attendance_links.answers.#{@answer}")) %>
+  <% end %>
+<% end %>
+<p><%= t("attendance_links.change_in_app") %></p>

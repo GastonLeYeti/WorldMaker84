@@ -1,0 +1,146 @@
+/*
+ * Party shell and bookmark rail (docs/design-system-worldmaker84.md, section 4).
+ * Every colour comes from a token: the tab colours through --color-tab-<name>,
+ * set as the text colour of the tab by its colour class (currentColor then
+ * draws the coloured slice and the active pill). Hairlines are
+ * inset box-shadows, never borders.
+ */
+@layer components {
+  /* Rail: icon-only tabs, right aligned, the label comes out on hover and on keyboard focus. */
+  .ds-tab-rail__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-tab-rail__item {
+    position: relative;
+  }
+
+  .ds-tab-rail__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 52px;
+    padding: 0;
+    border:none;
+    border-radius: var(--radius-input) 0 0 var(--radius-input);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-hairline), inset -3px 0 0 currentColor;
+    color: var(--color-ink-2);
+    text-decoration: none;
+    cursor: pointer;
+    transition: width var(--motion-duration) var(--motion-ease), background var(--motion-duration) var(--motion-ease);
+  }
+
+  .ds-tab-rail__tab .ds-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ds-tab-rail__tab--map { color: var(--color-tab-map); }
+  .ds-tab-rail__tab--combat { color: var(--color-tab-combat); }
+  .ds-tab-rail__tab--sheets { color: var(--color-tab-sheets); }
+  .ds-tab-rail__tab--npc { color: var(--color-tab-npc); }
+  .ds-tab-rail__tab--bible { color: var(--color-tab-bible); }
+  .ds-tab-rail__tab--dice { color: var(--color-tab-dice); }
+  .ds-tab-rail__tab--weapons { color: var(--color-tab-weapons); }
+  .ds-tab-rail__tab--universe { color: var(--color-tab-universe); }
+  .ds-tab-rail__tab--party { color: var(--color-tab-party); }
+
+  /* Active: filled pill in the colour of the tab. */
+  .ds-tab-rail__tab--active {
+    width: 84px;
+    padding-right: 6px;
+    background: currentColor;
+    box-shadow: none;
+  }
+
+  .ds-tab-rail__tab--active .ds-icon {
+    color: var(--color-page);
+  }
+
+  /* Disabled (Combat outside combat mode): visible, switched off, opens nothing. */
+  .ds-tab-rail__tab--disabled {
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    color: var(--color-ink-3);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Label: the accessible name of the tab, shown on hover and keyboard focus. */
+  .ds-tab-rail__label {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 8px);
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    color: var(--color-page);
+    font-size: var(--text-label);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity var(--motion-duration) var(--motion-ease);
+  }
+
+  .ds-tab-rail__tab:hover .ds-tab-rail__label,
+  .ds-tab-rail__tab:focus-visible .ds-tab-rail__label {
+    opacity: 1;
+  }
+
+  /* Filet between the game group and the administration group. */
+  .ds-tab-rail__separator {
+    width: 24px;
+    height: 1px;
+    margin: 6px 16px 6px 0;
+    background: var(--color-copper);
+    opacity: 0.6;
+  }
+
+  /* Shell: content on the left, rail anchored top right in its gutter. */
+  .ds-shell {
+    min-height: 100vh;
+    padding: 36px 100px 36px 40px;
+  }
+
+  .ds-shell > .ds-tab-rail {
+    position: fixed;
+    top: 36px;
+    right: 0;
+  }
+
+  .ds-shell__content {
+    display: block;
+  }
+
+  /* Tablet shell (1024 x 768 template). */
+  @media (max-width: 1100px) {
+    .ds-shell {
+      padding: 28px 84px 28px 28px;
+    }
+
+    .ds-shell > .ds-tab-rail {
+      top: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-tab-rail__tab,
+    .ds-tab-rail__label {
+      transition: none;
+    }
+  }
+}

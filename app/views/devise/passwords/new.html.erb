@@ -1,0 +1,7 @@
+<% content_for :title, t("access_page.title.forgot_password") %>
+<% content_for :flash_in_card, true %>
+
+<main class="access-page">
+  <%= render AccessPanelComponent.new(step: :forgot_password, email: resource.email, errors: resource.errors,
+                                      notice: notice, alert: alert, autofocus: true) %>
+</main>

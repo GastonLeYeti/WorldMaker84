@@ -1,0 +1,106 @@
+<% content_for :title, t(".title") %>
+<% password_submitted = params.dig(:user, :password).present? %>
+<% errors = current_user.errors %>
+
+<% content_for :flash_in_main, true %>
+<main class="profile">
+  <%= render FlashMessagesComponent.new(notice: notice, alert: alert) %>
+  <header class="profile__header">
+    <p class="ds-eyebrow"><%= t(".eyebrow") %></p>
+    <h1 class="profile__title"><%= t(".title") %></h1>
+    <p class="profile__intro"><%= t(".intro") %></p>
+  </header>
+
+  <% if errors[:base].any? %>
+    <p class="profile__alert" role="alert"><%= errors[:base].to_sentence %></p>
+  <% end %>
+
+  <%= render CardComponent.new(aria: { labelledby: "profile-identity" }, class: "profile__card") do %>
+    <h2 id="profile-identity" class="profile__card-title"><%= t(".identity") %></h2>
+
+    <%= form_with model: current_user, scope: :user, url: profile_path, method: :patch, class: "profile__form" do %>
+      <div class="profile__pseudo-row">
+        <%= render AvatarComponent.new(pseudo: current_user.pseudo, size: :lg) %>
+        <div class="profile__pseudo-field">
+          <%= render FieldComponent.new(name: "user[pseudo]", id: "user_pseudo", label: t(".pseudo"), value: current_user.pseudo,
+                                        error: errors.messages_for(:pseudo).to_sentence.presence,
+                                        required: true, autocomplete: "nickname") %>
+        </div>
+      </div>
+      <div class="profile__actions">
+        <%= render ButtonComponent.new(type: "submit").with_content(t(".save")) %>
+      </div>
+    <% end %>
+
+    <div class="profile__readable-id" data-controller="clipboard" data-clipboard-text-value="<%= current_user.readable_id %>"
+         data-clipboard-copied-value="<%= t(".copied") %>" data-clipboard-failed-value="<%= t(".copy_failed") %>">
+      <div class="profile__readable-id-row">
+        <div class="profile__readable-id-text">
+          <p id="profile-readable-id-label" class="profile__readable-id-label"><%= t(".readable_id") %></p>
+          <p id="profile-readable-id" class="profile__readable-id-value"><%= current_user.readable_id %></p>
+        </div>
+        <%= render ButtonComponent.new(variant: :secondary, "aria-label": t(".copy_label"), "aria-describedby": "profile-readable-id",
+                                       hidden: true, data: { action: "clipboard#copy", clipboard_target: "button" }) do %>
+          <%= render IconComponent.new(name: :copy) %>
+          <%= t(".copy") %>
+        <% end %>
+      </div>
+      <p class="profile__note"><%= t(".readable_id_note") %></p>
+      <p class="profile__copy-status" role="status" data-clipboard-target="status"></p>
+    </div>
+  <% end %>
+
+  <%= render CardComponent.new(aria: { labelledby: "profile-email" }, class: "profile__card") do %>
+    <h2 id="profile-email" class="profile__card-title"><%= t(".email_title") %></h2>
+    <%= form_with model: current_user, scope: :user, url: profile_path, method: :patch, class: "profile__form" do %>
+      <%= render FieldComponent.new(name: "user[email]", id: "user_email", label: t(".email"), type: "email", value: current_user.email_in_database,
+                                    error: errors.messages_for(:email).to_sentence.presence,
+                                    required: true, autocomplete: "email") %>
+      <%= render FieldComponent.new(name: "user[current_password]", id: "user_current_password", label: t(".current_password"), type: "password",
+                                    hint: t(".current_password_hint"),
+                                    error: (errors.messages_for(:current_password).to_sentence.presence unless password_submitted),
+                                    required: true, autocomplete: "current-password") %>
+      <div class="profile__actions">
+        <%= render ButtonComponent.new(type: "submit").with_content(t(".save")) %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%= render CardComponent.new(aria: { labelledby: "profile-password" }, class: "profile__card") do %>
+    <h2 id="profile-password" class="profile__card-title"><%= t(".change_password") %></h2>
+    <%= form_with model: current_user, scope: :user, url: profile_path, method: :patch, class: "profile__form" do %>
+      <%= render FieldComponent.new(name: "user[password]", id: "user_password", label: t(".new_password"), type: "password",
+                                    error: errors.messages_for(:password).to_sentence.presence,
+                                    required: true, autocomplete: "new-password") %>
+      <%= render FieldComponent.new(name: "user[password_confirmation]", id: "user_password_confirmation", label: t(".password_confirmation"), type: "password",
+                                    error: errors.messages_for(:password_confirmation).to_sentence.presence,
+                                    required: true, autocomplete: "new-password") %>
+      <%= render FieldComponent.new(name: "user[current_password]", id: "user_current_password_for_password", label: t(".current_password"), type: "password",
+                                    error: (errors.messages_for(:current_password).to_sentence.presence if password_submitted),
+                                    required: true, autocomplete: "current-password") %>
+      <div class="profile__actions">
+        <%= render ButtonComponent.new(type: "submit").with_content(t(".save")) %>
+      </div>
+    <% end %>
+  <% end %>
+  <%= render CardComponent.new(aria: { labelledby: "profile-deletion" }, class: "profile__card") do %>
+    <h2 id="profile-deletion" class="profile__card-title"><%= t(".deletion.title") %></h2>
+    <% if leads_active_party? %>
+      <%= tag.p(t(".deletion.blocked"), class: "profile__note", role: ("alert" if @deletion_refusal)) %>
+    <% else %>
+      <p class="profile__note"><%= t(".deletion.consequences") %></p>
+      <%= form_with url: profile_path, method: :delete, class: "profile__form" do %>
+        <%= render FieldComponent.new(name: "deletion_confirmation", id: "profile-deletion-confirmation", label: t(".deletion.label"),
+                                      hint: t(".deletion.hint"), described_by: ("profile-deletion-alert" if @deletion_refusal),
+                                      "aria-invalid": (true if @deletion_refusal), required: true,
+                                      autocomplete: "off", autocapitalize: "off", spellcheck: false) %>
+        <% if @deletion_refusal %>
+          <p id="profile-deletion-alert" class="profile__alert" role="alert"><%= t("profiles.destroy.refused.#{@deletion_refusal}") %></p>
+        <% end %>
+        <div class="profile__actions">
+          <%= render ButtonComponent.new(variant: :danger, type: "submit").with_content(t(".deletion.submit")) %>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+</main>
