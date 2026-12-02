@@ -25,8 +25,6 @@ export default class extends Controller {
       await this.handle(response)
     } catch {
       this.showError(this.failedValue)
-    } finally {
-      this.submitTarget.disabled = false
     }
   }
 
@@ -37,7 +35,10 @@ export default class extends Controller {
     this.showError(body.error || this.failedValue)
   }
 
+  // Only a failure re-enables the button: after a successful cancellation the
+  // page is left, and a second submission must stay impossible meanwhile.
   showError(message) {
+    this.submitTarget.disabled = false
     this.alertTarget.textContent = message
     this.submitTarget.focus()
   }
