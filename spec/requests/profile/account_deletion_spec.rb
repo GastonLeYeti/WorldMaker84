@@ -302,7 +302,7 @@ RSpec.describe "Account deletion from the Profile", type: :request do
 
       allow(Kernel).to receive(:rand).and_call_original
       allow(Kernel).to receive(:rand).with(10_000).and_return(4821, 1234)
-      newcomer = register(pseudo: "Éloïse")
+      newcomer = register(pseudo: "Gabin")
 
       expect(newcomer.readable_id).not_to eq("#GAN-4821")
       expect(newcomer.readable_id).to match(/\A#GAN-\d{4}\z/)
