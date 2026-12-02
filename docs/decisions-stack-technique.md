@@ -224,7 +224,7 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
 
 - **Contexte** : monolithe déjà acté ; projet démarrant fin 2026, maintenu par une personne.
 - **Décision** : Ruby **4.0.x** (dernière : 4.0.10) et Rails **8.1.x** (dernière : 8.1.4, 24/09/2026),
-  versions épinglées dans `.ruby-version` et `Gemfile.lock`. Montées de version mineure mensuelles par Dependabot.
+  versions épinglées dans `.ruby-version` et `Gemfile.lock`. Montées de version par Dependabot (rythme : ADR-20).
 - **Alternatives écartées** : Ruby 3.4 (branche encore maintenue, mais démarrer sur la branche précédente, c'est
   programmer une migration pendant la V1) ; séparation API + SPA (double modèle d'autorisation, double déploiement,
   contraire à l'exigence de maintenabilité solo).
@@ -534,7 +534,9 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
   entrées publiques (connexion, inscription, `/tv`, liens d'e-mail, rejoindre par code).
 - Secrets : Rails credentials par environnement ; secrets Kamal lus depuis les *secrets* GitHub Actions ; aucun
   secret dans l'image.
-- Brakeman et bundler-audit bloquants en CI ; Dependabot hebdomadaire.
+- Brakeman et bundler-audit bloquants en CI ; Dependabot hebdomadaire : pour les gems, versions mineures et
+  correctifs regroupés en une seule PR, versions majeures en une PR chacune ; pour les GitHub Actions, toutes les
+  mises à jour en une seule PR.
 - Les e-mails d'utilisateurs n'apparaissent dans **aucune** projection ni aucun JSON (test de contrat dédié).
 
 ### ADR-21 — Observabilité et exploitation
