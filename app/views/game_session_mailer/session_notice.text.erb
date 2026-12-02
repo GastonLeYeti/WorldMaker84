@@ -1,0 +1,20 @@
+<%= t("game_session_mailer.#{@kind}.title") %>
+
+<%= t("game_session_mailer.greeting", pseudo: @pseudo) %>
+
+<%= t("game_session_mailer.#{@kind}.intro") %>
+
+<%= t("game_session_mailer.start", start: l(@game_session.starts_at.utc, format: :session_start)) %>
+<%= t("game_session_mailer.duration", minutes: @game_session.duration_minutes) %>
+<%= t("game_session_mailer.location", location: game_session_location(@game_session)) %>
+<% if @game_session.message.present? %>
+<%= t("game_session_mailer.message", message: @game_session.message) %>
+<% end %>
+
+<%= t("game_session_mailer.present") %> :
+<%= @present_url %>
+
+<%= t("game_session_mailer.absent") %> :
+<%= @absent_url %>
+
+<%= t("game_session_mailer.maybe_in_app") %>
