@@ -67,7 +67,7 @@ gem "devise", "~> 5.0"
 
 gem "pundit", "~> 2.5"
 
-gem "view_component", "~> 4.15"
+gem "view_component", "~> 4.25"
 
 gem "lookbook", "~> 2.3", group: :development
 
