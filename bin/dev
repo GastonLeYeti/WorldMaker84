@@ -5,6 +5,11 @@
 # Databases and ports are specific to the worktree.
 APP_ROOT = File.expand_path("..", __dir__)
 
+# The bundle is set up before any other require: a gem (uri, digest...)
+# activated first gets whichever version RubyGems picks, and Bundler.setup
+# then fails as soon as Gemfile.lock pins another one.
+require_relative "../config/boot"
+
 require_relative "../config/worktree_identity"
 require_relative "../lib/dev_support/database_url"
 require_relative "../lib/dev_support/ports"
