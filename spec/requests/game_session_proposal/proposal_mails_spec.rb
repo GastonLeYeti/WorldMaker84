@@ -9,6 +9,10 @@ RSpec.describe "Session proposal: e-mails to the players", type: :request do
   include AccountsHelpers
   include GameSessionProposalHelpers
 
+  # The clock is frozen before any `let!` or `before` hook runs, so that every
+  # record, token and request date is checked against `now`, never the real date.
+  around { |example| travel_to(now) { example.run } }
+
   let!(:table) { build_table(players: 3) }
   let(:party) { table[0] }
   let(:gm) { table[1] }
@@ -17,13 +21,10 @@ RSpec.describe "Session proposal: e-mails to the players", type: :request do
   let(:notified) { players.first(2) }
 
   before do
-    travel_to now
     create(:notification_preference, user: muted.user, category: NotificationPreference.categories.fetch("sessions"), enabled: false)
     ActionMailer::Base.deliveries.clear
     login(gm)
   end
-
-  after { travel_back }
 
   def propose = with_forgery_protection { send_json(:post, collection_path(party), params: proposal) }
 

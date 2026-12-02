@@ -8,6 +8,10 @@ RSpec.describe "Session of a party: modification and reminder setting", type: :r
   include AccountsHelpers
   include GameSessionProposalHelpers
 
+  # The clock is frozen before any `let!` or `before` hook runs, so that every
+  # record, token and request date is checked against `now`, never the real date.
+  around { |example| travel_to(now) { example.run } }
+
   let!(:table) { build_table(players: 2) }
   let(:party) { table[0] }
   let(:gm) { table[1] }
@@ -16,14 +20,11 @@ RSpec.describe "Session of a party: modification and reminder setting", type: :r
   let!(:old_token) { issue_old_token }
 
   before do
-    travel_to now
     create(:game_session_attendance, game_session: game_session, party_membership: players[0], status: "present")
     create(:game_session_attendance, game_session: game_session, party_membership: players[1], status: "maybe")
     ActionMailer::Base.deliveries.clear
     login(gm)
   end
-
-  after { travel_back }
 
   def issue_old_token = GameSessionResponseToken.issue(game_session: game_session, party_membership: players[0], status: "present")
 

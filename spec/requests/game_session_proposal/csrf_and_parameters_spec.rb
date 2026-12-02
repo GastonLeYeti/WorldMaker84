@@ -7,6 +7,10 @@ RSpec.describe "Session of a party: CSRF and forged parameters", type: :request 
   include AccountsHelpers
   include GameSessionProposalHelpers
 
+  # The clock is frozen before any `let!` or `before` hook runs, so that every
+  # record, token and request date is checked against `now`, never the real date.
+  around { |example| travel_to(now) { example.run } }
+
   let!(:table) { build_table(players: 2) }
   let(:party) { table[0] }
   let(:gm) { table[1] }
@@ -15,12 +19,9 @@ RSpec.describe "Session of a party: CSRF and forged parameters", type: :request 
   let!(:game_session) { new_session(party, gm) }
 
   before do
-    travel_to now
     other_gm
     login(gm)
   end
-
-  after { travel_back }
 
   it "rejects a creation, a modification and a deletion without a valid token and changes nothing" do
     before_state = snapshot

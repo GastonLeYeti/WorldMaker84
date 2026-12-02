@@ -11,6 +11,10 @@ RSpec.describe "Session of a party: who may create, change and delete it", type:
   include PartyMembershipHelpers
   include GameSessionProposalHelpers
 
+  # The clock is frozen before any `let!` or `before` hook runs, so that every
+  # record, token and request date is checked against `now`, never the real date.
+  around { |example| travel_to(now) { example.run } }
+
   let(:query) { proposal[:game_session].to_query("game_session") }
 
   def session_of(party)
