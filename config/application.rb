@@ -57,7 +57,7 @@ module WorldMaker84
     config.generators.system_tests = nil
 
     # Lookbook previews of the design system components (development catalogue).
-    config.view_component.preview_paths = [ Rails.root.join("spec/components/previews").to_s ]
+    config.view_component.previews.paths = [ Rails.root.join("spec/components/previews").to_s ]
     config.view_component.previews.default_layout = "application"
     # Preview routes exist in development only (see config/environments/development.rb).
     config.view_component.previews.enabled = false
