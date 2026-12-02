@@ -18,6 +18,7 @@ class GmPartyTabsController < PartyShellController
     @members = members
     @sections = SECTIONS
     @closable = closable?
+    @cancellable = cancellable?
   end
 
   private
@@ -26,6 +27,12 @@ class GmPartyTabsController < PartyShellController
   # is not closed yet; the server still decides when the form is posted.
   def closable?
     policy(party).close? && party.ready? && !party.closed?
+  end
+
+  # The cancellation control exists only for the game master of a party still
+  # being generated; the server still decides when the form is posted.
+  def cancellable?
+    policy(party).cancel? && party.generating?
   end
 
   def require_gm_role

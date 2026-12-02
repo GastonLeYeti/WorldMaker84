@@ -611,6 +611,13 @@ fr:
       success: "La carte est publiée aux joueurs."
   parties:
     cancel:
+      button: "Annuler la partie"
+      dialog:
+        title: "Annuler cette partie ?"
+        definitive: "L'annulation est définitive : la partie disparaît pour tous ses membres et ne peut pas être récupérée."
+        keep: "Garder la partie"
+        confirm: "Annuler la partie"
+        network_error: "L'annulation n'a pas pu être envoyée : vérifiez votre connexion puis réessayez."
       success: "La partie est annulée : elle n'existe plus."
       errors:
         not_generating: "Seule une partie en cours de génération peut être annulée."
@@ -663,6 +670,7 @@ fr:
       sensitive:
         title: "Actions sensibles"
         close: "Fermer la partie archive la table pour tous ses membres, définitivement."
+        cancel: "Annuler la partie la supprime pour tous ses membres, définitivement, tant que la génération n'est pas terminée."
       members:
         title: "Membres de la table"
         count:
