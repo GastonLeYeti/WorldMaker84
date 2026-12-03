@@ -65,7 +65,7 @@ Rails.application.routes.draw do
     get "carte", to: "map_tabs#show", as: :map_tab
 
     # TV mode link, managed by the game master only.
-    resource :tv_link, only: %i[create destroy] do
+    resource :tv_link, only: %i[show create destroy] do
       post :regenerate
       post :extend, action: :extend_lifetime
     end
@@ -81,6 +81,9 @@ Rails.application.routes.draw do
 
     # Cancellation of a party still being generated, game master only.
     post "cancel", to: "party_cancellations#create", as: :cancel_party
+
+    # Definitive deletion of a failed party, game master only.
+    post "delete", to: "party_deletions#create", as: :delete_party
 
     # Definitive closing of the party, game master only.
     post "close", to: "party_closings#create", as: :close_party
@@ -107,8 +110,9 @@ Rails.application.routes.draw do
 
     get "partie-mj", to: "gm_party_tabs#show", as: :gm_party_tab
 
-    # Own attendance answer of the signed-in member to a session of the party.
-    resources :game_sessions, only: [] do
+    # Sessions of the party (proposal, change, deletion: game master only) and
+    # own attendance answer of the signed-in member.
+    resources :game_sessions, only: %i[create update destroy] do
       resource :attendance, only: %i[show update], controller: "game_session_attendances"
     end
   end

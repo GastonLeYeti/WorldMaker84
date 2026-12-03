@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_22_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -155,6 +155,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_170000) do
     t.text "message"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "follow_up_enabled", default: true, null: false
     t.index ["author_id"], name: "index_game_sessions_on_author_id"
     t.index ["party_id"], name: "index_game_sessions_on_party_id"
     t.index ["starts_at"], name: "index_game_sessions_on_starts_at"

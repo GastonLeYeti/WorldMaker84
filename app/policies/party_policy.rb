@@ -23,6 +23,10 @@ class PartyPolicy < ApplicationPolicy
   # still "generating" is a business rule answered with a message.
   def cancel? = game_master?
 
+  # Delete a failed party: game master only. That the party is "failed" is a
+  # business rule answered with a message.
+  def delete_failed? = game_master?
+
   # Open, replace, extend and cut the TV mode link: game master only.
   def manage_tv_link? = game_master?
 

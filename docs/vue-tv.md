@@ -40,7 +40,12 @@ Il n'y a ni code d'appairage ni page d'appairage : le MJ ouvre le mode TV depuis
   `POST /parties/:party_id/tv_link` (ouvrir, remplace le lien actif), `POST …/tv_link/regenerate` (régénérer),
   `POST …/tv_link/extend` (prolonger de 6 h, sans plafond ni délai minimal) et `DELETE …/tv_link` (couper). Ouvrir et
   régénérer renvoient `{ "url", "expires_at" }` : l'URL, seule occasion où le secret est lisible, n'est plus
-  récupérable ensuite. Prolonger renvoie `{ "expires_at" }`. Un joueur est refusé, un étranger reçoit un 404.
+  récupérable ensuite. Prolonger renvoie `{ "expires_at" }` et diffuse `{ "event": "tv_extended" }` à l'écran (pour
+  qu'il retire son bandeau) et `{ "event": "tv_extended", "expires_at" }` au MJ ; une prolongation refusée ne diffuse
+  rien. Un joueur est refusé, un étranger reçoit un 404.
+- Le MJ lit l'état du lien par `GET /parties/:party_id/tv_link` (JSON, MJ de la partie seulement) : `{ "active": true,
+  "expires_at": <UTC ISO 8601> }` si un lien utilisable existe, `{ "active": false }` sinon (aucun lien, lien coupé ou
+  expiré). **[OBLIGATOIRE]** La réponse ne contient jamais l'URL, le secret ni son empreinte.
 - La page publique est `GET /tv/:slug` (aucune autre méthode n'est routée). Le secret est le dernier segment du slug,
   après le dernier tiret. Le lien inconnu, expiré, coupé ou remplacé renvoie la même page 404. La page envoie
   `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow` et `Cache-Control: no-store`, et son titre est

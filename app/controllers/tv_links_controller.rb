@@ -7,6 +7,13 @@ class TvLinksController < ApplicationController
 
   before_action :authorize_management
 
+  # GET /parties/:party_id/tv_link — whether a usable link exists and until
+  # when. Never the URL, the secret or its digest (stored hashed).
+  def show
+    link = lifecycle.current
+    render json: link.nil? ? { active: false } : { active: true, expires_at: link.expires_at.utc.iso8601 }
+  end
+
   # POST /parties/:party_id/tv_link — opens the link, replacing any previous one.
   def create
     render_link(lifecycle.open)

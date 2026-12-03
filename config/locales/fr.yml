@@ -185,6 +185,10 @@ fr:
           attributes:
             author:
               not_game_master: "doit être le MJ de la partie"
+            location:
+              inclusion: "doit être « en ligne », « chez le MJ » ou « autre lieu »"
+            starts_at:
+              in_the_past: "doit être dans le futur"
         game_session_attendance:
           attributes:
             party_membership:
@@ -576,6 +580,7 @@ fr:
     mode_combat: "Combat"
   tv_screens:
     title: "Écran de jeu"
+    ending_soon: "Fin du mode TV dans 1 h"
   attendance_links:
     title: "Réponse à une séance"
     answers:
@@ -598,6 +603,28 @@ fr:
   date:
     formats:
       default: "%d/%m/%Y"
+    day_names: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
+    month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+  time:
+    formats:
+      session_start: "%A %-d %B %Y à %H:%M (UTC)"
+  game_session_mailer:
+    greeting: "Bonjour %{pseudo},"
+    proposed:
+      subject: "Nouvelle séance proposée"
+      title: "Une séance est proposée"
+      intro: "Votre MJ propose une séance. Répondez en un clic."
+    rescheduled:
+      subject: "Séance reportée : nouvelle date"
+      title: "La séance est reportée"
+      intro: "La date ou l'heure de la séance a changé. Vos réponses précédentes sont effacées : répondez de nouveau."
+    start: "Début : %{start}"
+    duration: "Durée indicative : %{minutes} minutes"
+    location: "Lieu : %{location}"
+    message: "Message du MJ : %{message}"
+    present: "Je serai là"
+    absent: "Je ne peux pas"
+    maybe_in_app: "Pour répondre « peut-être », ouvrez l'application."
   archives:
     title: "Archives"
     count:
@@ -611,9 +638,20 @@ fr:
       success: "La carte est publiée aux joueurs."
   parties:
     cancel:
+      button: "Annuler la partie"
+      dialog:
+        title: "Annuler cette partie ?"
+        definitive: "L'annulation est définitive : la partie disparaît pour tous ses membres et ne peut pas être récupérée."
+        keep: "Garder la partie"
+        confirm: "Annuler la partie"
+        network_error: "L'annulation n'a pas pu être envoyée : vérifiez votre connexion puis réessayez."
       success: "La partie est annulée : elle n'existe plus."
       errors:
         not_generating: "Seule une partie en cours de génération peut être annulée."
+    delete:
+      success: "La partie en échec est supprimée : elle n'existe plus."
+      errors:
+        not_failed: "Seule une partie en échec peut être supprimée."
     close:
       button: "Fermer la partie"
       dialog:
@@ -663,6 +701,7 @@ fr:
       sensitive:
         title: "Actions sensibles"
         close: "Fermer la partie archive la table pour tous ses membres, définitivement."
+        cancel: "Annuler la partie la supprime pour tous ses membres, définitivement, tant que la génération n'est pas terminée."
       members:
         title: "Membres de la table"
         count:
@@ -673,6 +712,24 @@ fr:
         title: "Pitch"
         text: "Votre texte de départ : l'ambiance, l'intrigue et les idées dont la bible est tirée."
         edit: "Modifier le pitch"
+      tv_mode:
+        title: "Mode TV"
+        open: "Ouvrir le mode TV"
+        copy: "Copier le lien"
+        copied: "Lien copié dans le presse-papiers."
+        open_screen: "Ouvrir l'écran TV"
+        cut: "Couper le mode TV"
+        regenerate: "Régénérer le lien"
+        active: "Le mode TV est actif."
+        expires: "Fin prévue :"
+        confirm_cut: "Couper le mode TV ? Le lien actuel cessera de fonctionner."
+        confirm_regenerate: "Régénérer le lien ? Le lien actuel cessera de fonctionner."
+        confirm: "Confirmer"
+        cancel: "Annuler"
+        error: "L'action n'a pas abouti. Réessayez."
+        ending_soon: "Le mode TV va prendre fin dans 1 h, voulez-vous le prolonger ?"
+        extend_yes: "Oui"
+        extend_no: "Non"
   party_invitations:
     success: "Invitation envoyée."
     errors:
