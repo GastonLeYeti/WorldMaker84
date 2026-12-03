@@ -16,7 +16,7 @@
 
   <%# Slots of the blocks still to ship: kept in the markup, hidden, never filled with a placeholder. %>
   <% @sections.each do |name| %>
-    <% next if name == "sensitive_actions" && @closable %>
+    <% next if name == "sensitive_actions" && (@closable || @cancellable) %>
     <% next if name == "tv_mode" %>
     <%= tag.section hidden: true, data: { party_section: name } %>
   <% end %>
@@ -61,15 +61,20 @@
   <% end %>
 
   <%# Placement: the sensitive actions slot of this tab, last on the page and reserved to the game master. %>
-  <% if @closable %>
+  <% if @closable || @cancellable %>
     <%= tag.section data: { party_section: "sensitive_actions" } do %>
       <%= render CardComponent.new(aria: { labelledby: "party-tab-sensitive-title" }) do %>
         <div class="party-tab__section-head">
           <h2 id="party-tab-sensitive-title" class="party-tab__section-title"><%= t(".sensitive.title") %></h2>
         </div>
         <div class="party-tab__sensitive">
-          <p class="party-tab__sensitive-text"><%= t(".sensitive.close") %></p>
-          <%= render PartyClosingComponent.new(party: party) %>
+          <% if @closable %>
+            <p class="party-tab__sensitive-text"><%= t(".sensitive.close") %></p>
+            <%= render PartyClosingComponent.new(party: party) %>
+          <% else %>
+            <p class="party-tab__sensitive-text"><%= t(".sensitive.cancel") %></p>
+            <%= render PartyCancellationComponent.new(party: party) %>
+          <% end %>
         </div>
       <% end %>
     <% end %>

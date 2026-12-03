@@ -21,6 +21,7 @@ class GmPartyTabsController < PartyShellController
     # The link itself is never handed to the page: the island reads its state
     # by GET /parties/:id/tv_link (the secret is stored hashed).
     @tv_mode_props = { partyId: party.id, labels: I18n.t("gm_party_tabs.show.tv_mode").to_h }
+    @cancellable = cancellable?
   end
 
   private
@@ -29,6 +30,12 @@ class GmPartyTabsController < PartyShellController
   # is not closed yet; the server still decides when the form is posted.
   def closable?
     policy(party).close? && party.ready? && !party.closed?
+  end
+
+  # The cancellation control exists only for the game master of a party still
+  # being generated; the server still decides when the form is posted.
+  def cancellable?
+    policy(party).cancel? && party.generating?
   end
 
   def require_gm_role

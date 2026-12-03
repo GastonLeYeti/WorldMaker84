@@ -66,6 +66,24 @@ RSpec.describe "Party tab of the game master", type: :request do
 
   def pitch_edit_path = "/parties/#{party.id}/pitch/edit"
 
+  # The cancellation of a party being generated (ticket "Écran : bouton
+  # « Annuler la partie »") is the only sensitive action of the default
+  # (generating) party: its trigger, its popup and their content are left out
+  # of the "no other control" checks, and the specs of that ticket cover them.
+  def cancellation_part?(node)
+    return true if node.matches?("form[action$='/cancel']") || node.ancestors("form[action$='/cancel']").any?
+    return true if node.ancestors("dialog, [role=dialog]").any? { |dialog| dialog.at_css("form[action$='/cancel']") }
+
+    [ node.text, node["aria-label"] ].compact.join(" ").match?(/annuler la partie/i)
+  end
+
+  # Visible text of the page once the cancellation section is removed.
+  def visible_text_without_cancellation
+    copy = doc
+    copy.css("[data-party-section='sensitive_actions']").each { |section| section.remove if section.at_css("form[action$='/cancel']") }
+    copy.css("body").first.text.squish
+  end
+
   # The access to the pitch edition (Trello LFQK3WKP), the only control allowed
   # on the screen besides the shell: a link to the edit page, or a GET form
   # targeting it together with its submit button.
@@ -216,18 +234,18 @@ RSpec.describe "Party tab of the game master", type: :request do
       expect(names).to include(*section_names)
       section_names.each do |name|
         section = doc.at_css("[data-party-section='#{name}']")
-        controls = section.css("a, button, input, select, textarea, form").reject { |node| pitch_access?(node) }
+        controls = section.css("a, button, input, select, textarea, form").reject { |node| pitch_access?(node) || cancellation_part?(node) }
         expect(controls).to be_empty, "the section #{name} holds a control"
       end
     end
 
     # The TV mode block is delivered by its own ticket (Trello 6o9QL8xs) and
     # covered by spec/requests/party_tab/gm_party_tab_tv_mode_spec.rb.
-    it "offers no button, link or form for sessions, invitations, closing, cancelling or deleting" do
-      expect(visible_text).not_to match(/séance|inviter|invitation|fermer|annuler|supprimer|relancer/i)
+    it "offers no button, link or form for sessions, invitations, closing or deleting (cancelling aside)" do
+      expect(visible_text_without_cancellation).not_to match(/séance|inviter|invitation|fermer|annuler|supprimer|relancer/i)
       controls = doc.css("a, button, input[type=submit], form").reject do |node|
         node.ancestors("header, nav").any? || node.ancestors("form[action*='sign_out']").any? ||
-          node.matches?("form[action*='sign_out']") || pitch_access?(node)
+          node.matches?("form[action*='sign_out']") || pitch_access?(node) || cancellation_part?(node)
       end
       expect(controls).to be_empty, "unexpected controls: #{controls.map { |node| node.to_html[0, 80] }.join(' | ')}"
     end
