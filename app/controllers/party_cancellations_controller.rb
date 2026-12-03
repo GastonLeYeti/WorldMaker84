@@ -30,7 +30,10 @@ class PartyCancellationsController < ApplicationController
 
   def render_cancelled
     respond_to do |format|
-      format.json { head :no_content }
+      format.json do
+        flash[:notice] = I18n.t("parties.cancel.success")
+        head :no_content
+      end
       format.any { redirect_to DashboardController::PATH, notice: I18n.t("parties.cancel.success") }
     end
   end
