@@ -640,6 +640,10 @@ fr:
       success: "La partie est annulée : elle n'existe plus."
       errors:
         not_generating: "Seule une partie en cours de génération peut être annulée."
+    delete:
+      success: "La partie en échec est supprimée : elle n'existe plus."
+      errors:
+        not_failed: "Seule une partie en échec peut être supprimée."
     close:
       button: "Fermer la partie"
       dialog:
