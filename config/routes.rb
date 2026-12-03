@@ -82,6 +82,9 @@ Rails.application.routes.draw do
     # Cancellation of a party still being generated, game master only.
     post "cancel", to: "party_cancellations#create", as: :cancel_party
 
+    # Definitive deletion of a failed party, game master only.
+    post "delete", to: "party_deletions#create", as: :delete_party
+
     # Definitive closing of the party, game master only.
     post "close", to: "party_closings#create", as: :close_party
 
