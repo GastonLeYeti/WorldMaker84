@@ -580,6 +580,7 @@ fr:
     mode_combat: "Combat"
   tv_screens:
     title: "Écran de jeu"
+    ending_soon: "Fin du mode TV dans 1 h"
   attendance_links:
     title: "Réponse à une séance"
     answers:

@@ -7,8 +7,11 @@
     <meta name="referrer" content="no-referrer">
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag :app %>
+    <%= vite_client_tag %>
+    <%= vite_react_refresh_tag %>
   </head>
   <body>
     <%= yield %>
+    <%= vite_javascript_tag "application" %>
   </body>
 </html>
