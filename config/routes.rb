@@ -65,7 +65,7 @@ Rails.application.routes.draw do
     get "carte", to: "map_tabs#show", as: :map_tab
 
     # TV mode link, managed by the game master only.
-    resource :tv_link, only: %i[create destroy] do
+    resource :tv_link, only: %i[show create destroy] do
       post :regenerate
       post :extend, action: :extend_lifetime
     end

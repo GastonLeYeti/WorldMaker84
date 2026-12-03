@@ -33,17 +33,26 @@ class TvLinkLifecycle
     revoked.any?
   end
 
-  # Adds the extension to the deadline of the current link and reschedules its
-  # jobs; returns the link, or nil when there is none.
-  def extend_lifetime
-    TvLink.transaction do
-      link = current_links.lock.first
-      next nil if link.nil?
+  # The usable link of the party, or nil. Read-only: the secret is never
+  # recoverable from it.
+  def current
+    current_links.first
+  end
 
-      link.update!(expires_at: link.expires_at + TvLink::EXTENSION)
-      TvLinkSchedule.plan(link)
-      link
+  # Adds the extension to the deadline of the current link and reschedules its
+  # jobs, then tells the screens and the game master; returns the link, or nil
+  # when there is none.
+  def extend_lifetime
+    link = TvLink.transaction do
+      current = current_links.lock.first
+      next nil if current.nil?
+
+      current.update!(expires_at: current.expires_at + TvLink::EXTENSION)
+      TvLinkSchedule.plan(current)
+      current
     end
+    TvLinkSchedule.announce_extension(link) unless link.nil?
+    link
   end
 
   private
