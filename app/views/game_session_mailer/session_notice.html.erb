@@ -1,0 +1,12 @@
+<%= render "devise/mailer/title", title: t("game_session_mailer.#{@kind}.title") %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.greeting", pseudo: @pseudo) %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.#{@kind}.intro") %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.start", start: l(@game_session.starts_at.utc, format: :session_start)) %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.duration", minutes: @game_session.duration_minutes) %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.location", location: game_session_location(@game_session)) %>
+<% if @game_session.message.present? %>
+  <%= render "devise/mailer/paragraph", text: t("game_session_mailer.message", message: @game_session.message) %>
+<% end %>
+<%= render "answer_button", url: @present_url, label: t("game_session_mailer.present") %>
+<%= render "answer_button", url: @absent_url, label: t("game_session_mailer.absent") %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.maybe_in_app"), muted: true %>

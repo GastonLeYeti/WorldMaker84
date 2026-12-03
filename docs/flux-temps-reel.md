@@ -107,3 +107,6 @@ Mise en œuvre du canal et des échéances :
   (`remote_connections.where(current_user: nil, tv_link: lien).disconnect`). Chaque job reçoit l'échéance pour
   laquelle il a été programmé et ne fait rien si le lien a été coupé, remplacé ou prolongé depuis : la prolongation, la
   régénération et la coupure ne suppriment pas les jobs, elles les rendent inoffensifs (ADR-13).
+- Une prolongation réussie (`POST …/tv_link/extend`) diffuse `{ "event": "tv_extended" }` sur le flux de l'écran, sans
+  échéance ni autre donnée (l'écran retire son bandeau « fin dans 1 h »), et `{ "event": "tv_extended", "expires_at":
+  <nouvelle échéance UTC ISO 8601> }` sur le flux du MJ. Refusée (joueur, CSRF absent, aucun lien), elle ne diffuse rien.
