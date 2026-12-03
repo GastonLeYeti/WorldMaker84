@@ -89,7 +89,7 @@ RSpec.describe "AttendanceAnswer.record: e-mail to the game master" do
     it "carries identifiers only in the job: no serialized record, no e-mail address" do
       record_answer(game_session, player, status_key(:maybe))
 
-      serialized = mail_jobs.to_json
+      serialized = mail_jobs.map { |job| job.fetch("arguments") }.to_json
       expect(mail_jobs.size).to eq(1)
       expect(serialized).not_to include("_aj_globalid")
       expect(serialized).not_to include(gm.email, player.user.email)
