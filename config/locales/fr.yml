@@ -185,6 +185,10 @@ fr:
           attributes:
             author:
               not_game_master: "doit être le MJ de la partie"
+            location:
+              inclusion: "doit être « en ligne », « chez le MJ » ou « autre lieu »"
+            starts_at:
+              in_the_past: "doit être dans le futur"
         game_session_attendance:
           attributes:
             party_membership:
@@ -598,6 +602,28 @@ fr:
   date:
     formats:
       default: "%d/%m/%Y"
+    day_names: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
+    month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+  time:
+    formats:
+      session_start: "%A %-d %B %Y à %H:%M (UTC)"
+  game_session_mailer:
+    greeting: "Bonjour %{pseudo},"
+    proposed:
+      subject: "Nouvelle séance proposée"
+      title: "Une séance est proposée"
+      intro: "Votre MJ propose une séance. Répondez en un clic."
+    rescheduled:
+      subject: "Séance reportée : nouvelle date"
+      title: "La séance est reportée"
+      intro: "La date ou l'heure de la séance a changé. Vos réponses précédentes sont effacées : répondez de nouveau."
+    start: "Début : %{start}"
+    duration: "Durée indicative : %{minutes} minutes"
+    location: "Lieu : %{location}"
+    message: "Message du MJ : %{message}"
+    present: "Je serai là"
+    absent: "Je ne peux pas"
+    maybe_in_app: "Pour répondre « peut-être », ouvrez l'application."
   archives:
     title: "Archives"
     count:
