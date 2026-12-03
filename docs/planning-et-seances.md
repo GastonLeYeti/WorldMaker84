@@ -65,6 +65,11 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
 - Chaque utilisateur règle ses notifications depuis son profil, indépendamment par catégorie :
   **notification de séances** (séance proposée, annulée ou reportée sur une de mes tables), rappel 24 h avant,
   réponse d'un joueur à une séance que je propose, invitation à rejoindre une partie.
+- **[TRANCHÉ]** L'e-mail « réponse d'un joueur » prévient le MJ (seul destinataire) à chaque réponse
+  effectivement enregistrée ou modifiée, depuis l'application comme depuis un lien d'e-mail ; il n'en part aucun
+  si le statut est inchangé, si la réponse est celle du MJ lui-même, ou si rien n'a été écrit. Envoyé en
+  asynchrone après validation de la réponse en base, depuis l'adresse de service et sans `Reply-To`, il indique le
+  pseudo du joueur, sa réponse, la date (en UTC) et le lieu, sans adresse e-mail, lien de réponse ni jeton.
 - **[OBLIGATOIRE]** La **fermeture d'une partie** envoie toujours un e-mail aux joueurs, quels que soient leurs
   réglages : ils doivent savoir que leur MJ a clôturé la partie (voir [`parties-et-generation.md`](parties-et-generation.md)
   § Fermeture d'une partie). Cet e-mail n'est pas désactivable.
