@@ -13,10 +13,21 @@ class AttendanceAnswer
       attendance = GameSessionAttendance.find_or_initialize_by(game_session: game_session,
                                                                party_membership: party_membership)
       attendance.update!(status: status)
+      notify_game_master(game_session, party_membership, attendance) if attendance.status_previously_changed?
       attendance.status
     end
   rescue ActiveRecord::RecordNotUnique
     # A concurrent request created the answer meanwhile: update that one.
     retry
   end
+
+  # Queues the "player answered" e-mail once the answer is really committed;
+  # nothing is queued when the transaction is rolled back.
+  def self.notify_game_master(game_session, party_membership, attendance)
+    return if party_membership.gm?
+
+    ids = { game_session_id: game_session.id, party_membership_id: party_membership.id, status: attendance.status }
+    ActiveRecord.after_all_transactions_commit { PlayerResponseMailer.with(**ids).answered.deliver_later }
+  end
+  private_class_method :notify_game_master
 end

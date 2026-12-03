@@ -625,8 +625,15 @@ fr:
     present: "Je serai là"
     absent: "Je ne peux pas"
     maybe_in_app: "Pour répondre « peut-être », ouvrez l'application."
+  player_response_mailer:
+    answered:
+      subject: "%{pseudo} a répondu à votre séance"
+      title: "Réponse d'un joueur"
+      intro: "%{pseudo} a répondu : %{status}."
+      settings: "Vous pouvez désactiver ces e-mails dans vos réglages de notifications."
   archives:
     title: "Archives"
+
     count:
       zero: "Aucune partie"
       one: "%{count} partie"

@@ -1,0 +1,8 @@
+<%= t("player_response_mailer.answered.title") %>
+
+<%= t("player_response_mailer.answered.intro", pseudo: @pseudo, status: t("activerecord.attributes.game_session_attendance.statuses.#{@status}").downcase) %>
+
+<%= t("game_session_mailer.start", start: l(@game_session.starts_at.utc, format: :session_start)) %>
+<%= t("game_session_mailer.location", location: game_session_location(@game_session)) %>
+
+<%= t("player_response_mailer.answered.settings") %>
