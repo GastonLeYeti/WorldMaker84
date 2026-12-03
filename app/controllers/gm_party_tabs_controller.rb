@@ -22,6 +22,7 @@ class GmPartyTabsController < PartyShellController
     # by GET /parties/:id/tv_link (the secret is stored hashed).
     @tv_mode_props = { partyId: party.id, labels: I18n.t("gm_party_tabs.show.tv_mode").to_h }
     @cancellable = cancellable?
+    @deletable = deletable?
   end
 
   private
@@ -36,6 +37,12 @@ class GmPartyTabsController < PartyShellController
   # being generated; the server still decides when the form is posted.
   def cancellable?
     policy(party).cancel? && party.generating?
+  end
+
+  # The deletion control exists only for the game master of a failed party; the
+  # server still decides when the form is posted.
+  def deletable?
+    policy(party).delete_failed? && party.failed?
   end
 
   def require_gm_role
