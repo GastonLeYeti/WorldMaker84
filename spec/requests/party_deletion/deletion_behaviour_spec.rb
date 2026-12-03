@@ -52,7 +52,9 @@ RSpec.describe "Deleting a failed party: what happens", type: :request do
       expect(party_exists?(party)).to be(false)
       expect(memberships_of(party)).to be_empty
       expect(tv_links_of(party)).to be_empty
-      expect(Party.column_names).not_to include("deleted_at", "archived_at", "discarded_at", "closed_at", "cancelled_at")
+      expect(Party.unscoped.where(id: party.id)).to be_empty
+      # closed_at is the closing of a ready party, not a soft-delete marker: it is not part of this list.
+      expect(Party.column_names).not_to include("deleted_at", "archived_at", "discarded_at", "cancelled_at")
     end
 
     it "leaves the accounts and the other party (with its memberships and links) strictly unchanged" do
