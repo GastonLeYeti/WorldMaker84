@@ -79,7 +79,7 @@ Voir la spécification complète dans [`planning-et-seances.md`](planning-et-sea
 | 4 | Serveur → Clients | Diffuse la nouvelle séance sur le canal de la `Party` et sur le canal personnel de chaque membre, pour que le planning et l'onglet Partie se mettent à jour sans rechargement. |
 | 5 | Joueur → Serveur | Répond présent / peut-être / absent, **depuis l'application ou depuis un lien de l'e-mail** (jeton signé à portée limitée, sans ouverture de session). |
 | 6 | Serveur | Enregistre ou met à jour la `GameSessionAttendance` du membre. Une réponse par jeton est idempotente : un lien consommé deux fois n'enregistre qu'une réponse. |
-| 7 | Serveur → Clients | Diffuse le décompte mis à jour à la table, et le détail nominatif au seul MJ. Notifie le MJ par e-mail si cette catégorie est activée chez lui. |
+| 7 | Serveur → Clients | Diffuse le décompte mis à jour à la table, et le détail nominatif (MJ et joueurs). Notifie le MJ par e-mail si cette catégorie est activée chez lui. |
 | 8 | MJ → Serveur | Modifie ou annule la séance. Un changement de date **réinitialise toutes les réponses**, reprogramme les rappels et redéclenche l'envoi ; une annulation **supprime les jobs programmés** — aucun e-mail ne doit partir après coup. |
 
 ## 7. Ouverture du mode TV

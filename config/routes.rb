@@ -53,6 +53,9 @@ Rails.application.routes.draw do
       post :decline
     end
   end
+  # Planning: sessions of every table of the signed-in account (read only, JSON).
+  get "planning/sessions" => "planning_sessions#index", as: :planning_sessions
+
   # Joining a party with its shareable code: the code travels in the body of a
   # POST only, never in a path or a query string.
   post "/parties/join", to: "party_code_joins#create", as: :join_party_by_code

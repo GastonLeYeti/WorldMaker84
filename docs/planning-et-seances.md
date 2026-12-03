@@ -44,9 +44,9 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
 - Un joueur peut changer sa réponse tant que la séance n'a pas eu lieu. Après une réponse donnée depuis un lien
   d'e-mail, le changement se fait **depuis l'application** : le jeton du lien suivi est consommé et n'enregistre
   qu'une seule réponse.
-- Le MJ voit le détail des réponses, joueur par joueur. Les joueurs voient l'agrégat (« 3 présents sur 6 »)
-  mais **[À VALIDER]** : faut-il qu'un joueur voie qui a répondu quoi, ou seulement le décompte ? Les maquettes
-  montrent le décompte seul côté joueur, le détail nominatif côté MJ.
+- **[TRANCHÉ]** Chaque membre de la table, MJ et joueurs, voit l'ensemble de qui a répondu quoi : le détail
+  nominatif (pseudo, identifiant lisible, état de réponse) et le décompte (« 3 présents sur 6 ») sont servis au MJ
+  comme aux joueurs. Jamais d'adresse e-mail.
 - **[OBLIGATOIRE]** Le MJ répond aussi pour lui-même s'il est compté dans les présents ; par défaut il est
   considéré présent à une séance qu'il propose.
 
