@@ -107,8 +107,9 @@ Rails.application.routes.draw do
 
     get "partie-mj", to: "gm_party_tabs#show", as: :gm_party_tab
 
-    # Own attendance answer of the signed-in member to a session of the party.
-    resources :game_sessions, only: [] do
+    # Sessions of the party (proposal, change, deletion: game master only) and
+    # own attendance answer of the signed-in member.
+    resources :game_sessions, only: %i[create update destroy] do
       resource :attendance, only: %i[show update], controller: "game_session_attendances"
     end
   end
