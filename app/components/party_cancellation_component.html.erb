@@ -1,0 +1,24 @@
+<div data-controller="dialog party-cancel"
+     data-party-cancel-redirect-value="<%= DashboardController::PATH %>"
+     data-party-cancel-failed-value="<%= t("parties.cancel.dialog.network_error") %>">
+  <%= render ButtonComponent.new(variant: :danger, data: { action: "dialog#open", dialog_target: "opener" }) do %>
+    <%= t("parties.cancel.button") %>
+  <% end %>
+
+  <%= render PopupComponent.new(title: t("parties.cancel.dialog.title"), title_id: title_id, data: { action: "close->dialog#restoreFocus close->party-cancel#reset" }) do %>
+    <%= form_with url: cancel_party_path(party), method: :post, data: { party_cancel_target: "form", action: "submit->party-cancel#submit" } do %>
+      <div class="ds-popup__body">
+        <p><%= t("parties.cancel.dialog.definitive") %></p>
+        <p id="<%= alert_id %>" class="ds-popup__alert" role="alert" data-party-cancel-target="alert"></p>
+        <div class="ds-popup__actions">
+          <%= render ButtonComponent.new(variant: :tertiary, data: { action: "dialog#close" }) do %>
+            <%= t("parties.cancel.dialog.keep") %>
+          <% end %>
+          <%= render ButtonComponent.new(variant: :danger, type: "submit", data: { party_cancel_target: "submit" }) do %>
+            <%= t("parties.cancel.dialog.confirm") %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>
