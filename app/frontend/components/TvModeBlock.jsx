@@ -99,6 +99,7 @@ export default function TvModeBlock({ partyId, labels, createCable }) {
   const [failure, setFailure] = useState("")
   const [busy, setBusy] = useState(false)
   const triggers = useRef({})
+  const heading = useRef(null)
 
   useEffect(() => {
     let cancelled = false
@@ -134,6 +135,8 @@ export default function TvModeBlock({ partyId, labels, createCable }) {
     const result = await mutate(method, path)
     setBusy(false)
     setConfirming(null)
+    // The control that was activated disappears: focus goes to the block heading, a stable element.
+    setTimeout(() => heading.current?.focus())
     if (result.ok) onSuccess(result.body)
     else setFailure(labels.error)
   }
@@ -177,7 +180,7 @@ export default function TvModeBlock({ partyId, labels, createCable }) {
 
   return (
     <div className="tv-mode">
-      <h2 id="tv-mode-title" className="tv-mode__title">{labels.title}</h2>
+      <h2 id="tv-mode-title" ref={heading} tabIndex={-1} className="tv-mode__title">{labels.title}</h2>
 
       <div className="tv-mode__alert" role="alert">
         {endingSoon && (
