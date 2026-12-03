@@ -649,6 +649,13 @@ fr:
       errors:
         not_generating: "Seule une partie en cours de génération peut être annulée."
     delete:
+      button: "Supprimer la partie"
+      dialog:
+        title: "Supprimer cette partie ?"
+        definitive: "La suppression est définitive : la partie disparaît pour tous ses membres et aucune archive n'est conservée."
+        keep: "Garder la partie"
+        confirm: "Supprimer la partie"
+        network_error: "La suppression n'a pas pu être envoyée : vérifiez votre connexion puis réessayez."
       success: "La partie en échec est supprimée : elle n'existe plus."
       errors:
         not_failed: "Seule une partie en échec peut être supprimée."
@@ -702,6 +709,7 @@ fr:
         title: "Actions sensibles"
         close: "Fermer la partie archive la table pour tous ses membres, définitivement."
         cancel: "Annuler la partie la supprime pour tous ses membres, définitivement, tant que la génération n'est pas terminée."
+        delete: "Supprimer la partie en échec la supprime pour tous ses membres, définitivement, sans archive."
       members:
         title: "Membres de la table"
         count:
