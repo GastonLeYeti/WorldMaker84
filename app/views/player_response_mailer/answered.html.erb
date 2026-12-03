@@ -1,0 +1,5 @@
+<%= render "devise/mailer/title", title: t("player_response_mailer.answered.title") %>
+<%= render "devise/mailer/paragraph", text: t("player_response_mailer.answered.intro", pseudo: @pseudo, status: t("activerecord.attributes.game_session_attendance.statuses.#{@status}").downcase) %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.start", start: l(@game_session.starts_at.utc, format: :session_start)) %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.location", location: game_session_location(@game_session)) %>
+<%= render "devise/mailer/paragraph", text: t("player_response_mailer.answered.settings"), muted: true %>
