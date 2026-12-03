@@ -7,7 +7,7 @@ class GmPartyTabsController < PartyShellController
 
   # Named slots reserved for the blocks of the next tickets. They are rendered
   # empty and hidden: no control, no placeholder until the ticket that delivers
-  # the block fills its slot.
+  # the block fills its slot (`tv_mode` is filled by the TV mode island).
   SECTIONS = %w[generation players tv_mode sessions sensitive_actions].freeze
 
   shell_tab :party
@@ -18,6 +18,9 @@ class GmPartyTabsController < PartyShellController
     @members = members
     @sections = SECTIONS
     @closable = closable?
+    # The link itself is never handed to the page: the island reads its state
+    # by GET /parties/:id/tv_link (the secret is stored hashed).
+    @tv_mode_props = { partyId: party.id, labels: I18n.t("gm_party_tabs.show.tv_mode").to_h }
     @cancellable = cancellable?
   end
 

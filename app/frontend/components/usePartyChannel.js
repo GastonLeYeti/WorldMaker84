@@ -22,7 +22,7 @@ function reduce(state, data) {
 // One consumer for the whole page: the socket outlives the island, so
 // switching tabs through the turbo-frame never reopens the connection.
 let sharedConsumer = null
-function defaultCable() {
+export function defaultCable() {
   sharedConsumer ??= createConsumer()
   return sharedConsumer
 }

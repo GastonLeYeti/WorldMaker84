@@ -239,8 +239,10 @@ RSpec.describe "Party tab of the game master", type: :request do
       end
     end
 
-    it "offers no button, link or form for TV mode, sessions, invitations, closing or deleting (cancelling aside)" do
-      expect(visible_text_without_cancellation).not_to match(/mode tv|séance|inviter|invitation|fermer|annuler|supprimer|relancer/i)
+    # The TV mode block is delivered by its own ticket (Trello 6o9QL8xs) and
+    # covered by spec/requests/party_tab/gm_party_tab_tv_mode_spec.rb.
+    it "offers no button, link or form for sessions, invitations, closing or deleting (cancelling aside)" do
+      expect(visible_text_without_cancellation).not_to match(/séance|inviter|invitation|fermer|annuler|supprimer|relancer/i)
       controls = doc.css("a, button, input[type=submit], form").reject do |node|
         node.ancestors("header, nav").any? || node.ancestors("form[action*='sign_out']").any? ||
           node.matches?("form[action*='sign_out']") || pitch_access?(node) || cancellation_part?(node)

@@ -1,4 +1,9 @@
 <% content_for :title, t(".title", name: party.name) %>
+<% content_for :head do %>
+  <%= action_cable_meta_tag %>
+  <%= vite_client_tag %>
+  <%= vite_react_refresh_tag %>
+<% end %>
 
 <main class="party-tab">
   <header class="party-tab__header">
@@ -12,6 +17,7 @@
   <%# Slots of the blocks still to ship: kept in the markup, hidden, never filled with a placeholder. %>
   <% @sections.each do |name| %>
     <% next if name == "sensitive_actions" && (@closable || @cancellable) %>
+    <% next if name == "tv_mode" %>
     <%= tag.section hidden: true, data: { party_section: name } %>
   <% end %>
 
@@ -47,6 +53,13 @@
     </ul>
   <% end %>
 
+  <%# Placement: the tv_mode slot, between the members of the table and the sensitive actions: table-related actions, away from the destructive zone; reserved to the game master's tab (the island hides nothing from a player, it is simply never rendered for one). %>
+  <%= tag.section data: { party_section: "tv_mode" } do %>
+    <%= render CardComponent.new(aria: { labelledby: "tv-mode-title" }) do %>
+      <div data-island="tv-mode" data-island-props="<%= @tv_mode_props.to_json %>"></div>
+    <% end %>
+  <% end %>
+
   <%# Placement: the sensitive actions slot of this tab, last on the page and reserved to the game master. %>
   <% if @closable || @cancellable %>
     <%= tag.section data: { party_section: "sensitive_actions" } do %>
@@ -66,4 +79,6 @@
       <% end %>
     <% end %>
   <% end %>
+  <%# In the body, so that Turbo also runs it when the tab is opened from the rail (frame navigation). %>
+  <%= vite_javascript_tag "application" %>
 </main>
