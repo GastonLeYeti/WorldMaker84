@@ -1,0 +1,28 @@
+/*
+ * Public page of the TV screen (strict reading, no control). Tokens only.
+ *
+ * Layout: the page fills the viewport as one column; the end-of-mode banner is
+ * the first row, in the flow (never laid over the content that other screens
+ * will put below it, such as the map). It spans the full width and centres its
+ * text, whose size comes from the largest heading token so that it can be read
+ * from the other side of a room. Nothing animates: the banner simply appears
+ * and disappears.
+ */
+@layer pages {
+  .tv-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .tv-screen__ending-soon {
+    padding: var(--space-card) var(--space-section);
+    background: var(--color-surface-2);
+    color: var(--color-copper);
+    font-size: var(--text-h1);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: inset 0 -1px 0 var(--color-copper);
+  }
+}

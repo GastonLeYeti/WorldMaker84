@@ -1,3 +1,5 @@
-<main>
-  <h1><%= t("tv_screens.title") %></h1>
+<main class="tv-page">
+  <h1 class="ds-visually-hidden"><%= t("tv_screens.title") %></h1>
+  <%# Only the party id and the texts reach the island: no name, slug nor secret. %>
+  <div data-island="tv_screen" data-island-props="<%= { partyId: @link.party_id, labels: { ending_soon: t("tv_screens.ending_soon") } }.to_json %>"></div>
 </main>
