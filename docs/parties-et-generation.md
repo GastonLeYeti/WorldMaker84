@@ -52,7 +52,7 @@
 - **Mise en œuvre serveur** : `POST /parties/:party_id/cancel` (HTTP, CSRF, `PartyPolicy#cancel?` réservé au MJ de la
   partie ; 404 pour tout autre compte). La requête est refusée (422, `parties.cancel.errors.not_generating`) si la
   partie n'est plus « en génération », même forgée. L'annulation (`PartyCancellation`) supprime en une transaction la
-  partie et tout ce qui lui est propre (appartenances, lien TV, séances) ; comptes et autres parties sont intacts. Un
+  partie et tout ce qui lui est propre (appartenances, invitations, lien TV, séances, fiches, carte et pions) ; comptes et autres parties sont intacts. Un
   job de génération encore en file ne trouve plus la partie et se termine sans effet ni notification.
 - **[TRANCHÉ]** Le MJ peut **supprimer** une partie en « échec » (échec de la génération de la bible ou d'un autre
   élément) : injouable, elle n'est pas gardée en archive.
