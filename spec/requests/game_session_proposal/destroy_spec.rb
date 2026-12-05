@@ -48,13 +48,6 @@ RSpec.describe "Session of a party: deletion", type: :request do
     expect(GameSession.exists?(foreign_session.id)).to be(true)
   end
 
-  it "sends no e-mail" do
-    ActionMailer::Base.deliveries.clear
-
-    delete_session(first_session)
-    perform_enqueued_jobs
-
-    expect(deliveries).to be_empty
-    expect(mail_jobs).to be_empty
-  end
+  # The cancellation e-mail sent on the deletion of an upcoming session is
+  # covered by spec/requests/game_session_cancellation/cancellation_mails_spec.rb.
 end
