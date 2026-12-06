@@ -17,4 +17,12 @@ class TableProjection
       { id: pawn.id, x: pawn.x, y: pawn.y, label: character.name, mine: character.user_id == viewer.id }
     end
   end
+
+  # Pitch seen by a player: the published version only, never the draft of the
+  # game master. Nil as long as the game master never published.
+  def self.pitch(party)
+    return nil unless party.pitch_published?
+
+    { text: party.published_pitch, published_at: party.pitch_published_at.utc.iso8601 }
+  end
 end
