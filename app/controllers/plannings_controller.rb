@@ -2,6 +2,8 @@
 # React island, which reads its data from GET /planning/sessions (the server
 # read of the Planning). No resource is loaded here, so nothing to authorize.
 class PlanningsController < ApplicationController
+  PATH = "/planning".freeze
+
   skip_after_action :verify_authorized
 
   # GET /planning

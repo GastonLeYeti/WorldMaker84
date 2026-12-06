@@ -165,7 +165,7 @@
   /* Event pill: filled for a table led, tinted for a table played. */
   .planning-cal__pill {
     padding: 3px 7px;
-    border-radius: 6px;
+    border-radius: var(--radius-event);
     font-size: 10px;
     font-weight: 700;
     line-height: 1.2;

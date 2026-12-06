@@ -27,7 +27,7 @@ class CommonHeaderComponent < ViewComponent::Base
 
   def entries
     [ NavEntry.new(:tables, t("common_header.nav.tables"), helpers.dashboard_path),
-      NavEntry.new(:planning, t("common_header.nav.planning"), helpers.planning_path) ]
+      NavEntry.new(:planning, t("common_header.nav.planning"), PlanningsController::PATH) ]
   end
 
   def active?(entry) = entry.key == @active
