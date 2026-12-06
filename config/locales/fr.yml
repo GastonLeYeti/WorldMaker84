@@ -618,6 +618,14 @@ fr:
       subject: "Séance reportée : nouvelle date"
       title: "La séance est reportée"
       intro: "La date ou l'heure de la séance a changé. Vos réponses précédentes sont effacées : répondez de nouveau."
+    follow_up:
+      subject: "Séance dans 48 h : votre réponse est attendue"
+      title: "Vous n'avez pas encore répondu"
+      intro: "Une séance a lieu dans 48 heures et votre MJ attend votre réponse. Répondez en un clic."
+    reminder:
+      subject: "Rappel : séance demain"
+      title: "La séance approche"
+      intro: "Une séance a lieu dans 24 heures. Confirmez votre présence en un clic."
     start: "Début : %{start}"
     duration: "Durée indicative : %{minutes} minutes"
     location: "Lieu : %{location}"
