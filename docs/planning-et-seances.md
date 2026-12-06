@@ -53,6 +53,10 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
 ### Notifications par e-mail
 
 - Un e-mail part à chaque joueur de la partie à la proposition d'une séance, et à chaque modification de date.
+- **Annulation** : quand le MJ supprime une séance à venir, un e-mail d'annulation part à chaque joueur de la
+  partie (jamais au MJ) qui n'a pas désactivé la catégorie « notification de séances ». Il indique le nom de la
+  partie, la date, l'heure et le lieu de la séance annulée, figés au moment de la suppression, et ne contient
+  **aucun lien de réponse**. Supprimer une séance dont l'heure de début est passée n'envoie rien.
 - Une relance automatique part à ceux qui n'ont pas répondu, **48 h avant** la séance. Ce délai est un réglage
   du MJ au moment de la proposition (activé par défaut).
 - Un rappel part à tous les participants **24 h avant** la séance.

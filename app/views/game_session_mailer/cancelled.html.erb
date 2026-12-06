@@ -1,0 +1,5 @@
+<%= render "devise/mailer/title", title: t("game_session_mailer.cancelled.title") %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.greeting", pseudo: @pseudo) %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.cancelled.intro", party: @party_name) %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.start", start: l(@starts_at.utc, format: :session_start)) %>
+<%= render "devise/mailer/paragraph", text: t("game_session_mailer.location", location: @location) %>
