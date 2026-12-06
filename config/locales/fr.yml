@@ -618,6 +618,10 @@ fr:
       subject: "Séance reportée : nouvelle date"
       title: "La séance est reportée"
       intro: "La date ou l'heure de la séance a changé. Vos réponses précédentes sont effacées : répondez de nouveau."
+    cancelled:
+      subject: "Séance annulée"
+      title: "La séance est annulée"
+      intro: "Votre MJ a annulé la séance de la partie %{party}."
     start: "Début : %{start}"
     duration: "Durée indicative : %{minutes} minutes"
     location: "Lieu : %{location}"
