@@ -234,6 +234,8 @@ fr:
           attributes:
             closed_at:
               frozen: "ne peut plus être modifiée : une partie fermée l'est définitivement."
+            published_pitch:
+              frozen: "ne peut plus être retirée : la publication du Pitch est définitive."
         party_invitation:
           attributes:
             invited_user:
@@ -700,6 +702,7 @@ fr:
         no_free_cell: "La carte n'est pas enregistrée : il n'y a pas assez de place pour poser le pion de chaque fiche. Libérez de la place (agrandissez la carte ou réduisez les murs) puis réessayez."
     pitch:
       success: "Le pitch est enregistré. La bible n'a pas été régénérée."
+      published: "Le pitch est publié : les joueurs de la table voient cette version."
       errors:
         too_long: "Le pitch dépasse la taille maximale autorisée : il n'a pas été enregistré, raccourcissez-le puis réessayez."
   party_roles:

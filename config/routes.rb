@@ -75,6 +75,8 @@ Rails.application.routes.draw do
 
     # Pitch of the party (free text of the game master), game master only.
     resource :pitch, only: %i[edit update], controller: "party_pitches", as: :party_pitch
+    # Publication of the pitch to the players (final: no unpublishing route).
+    post "pitch/publish", to: "party_pitch_publications#create", as: :publish_party_pitch
 
     # Nominative invitation by readable identifier, game master only.
     resources :invitations, only: :create, controller: "party_invitations", as: :party_invitations
