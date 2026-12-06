@@ -47,6 +47,11 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
 - **[TRANCHÉ]** Chaque membre de la table, MJ et joueurs, voit l'ensemble de qui a répondu quoi : le détail
   nominatif (pseudo, identifiant lisible, état de réponse) et le décompte (« 3 présents sur 6 ») sont servis au MJ
   comme aux joueurs. Jamais d'adresse e-mail.
+- **[OBLIGATOIRE]** Dès qu'une réponse est enregistrée (depuis l'application ou par lien d'e-mail), le serveur
+  diffuse à la table, et à elle seule, le décompte mis à jour et le détail nominatif (pseudo et état de chaque
+  membre, MJ en tête), calculés avec la règle de la lecture serveur du Planning. Rien n'est diffusé si rien n'a
+  été écrit (séance commencée, statut invalide, requête refusée, écriture annulée). Le canal est en diffusion
+  seule : une réponse ne s'enregistre jamais par WebSocket.
 - **[OBLIGATOIRE]** Le MJ répond aussi pour lui-même s'il est compté dans les présents ; par défaut il est
   considéré présent à une séance qu'il propose.
 
