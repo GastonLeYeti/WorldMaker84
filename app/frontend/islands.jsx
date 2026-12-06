@@ -2,11 +2,12 @@ import { createElement } from "react"
 import { createRoot } from "react-dom/client"
 import DemoIsland from "./components/DemoIsland"
 import MapIsland from "./components/MapIsland"
+import PlanningIsland from "./components/PlanningIsland"
 import TvModeBlock from "./components/TvModeBlock"
 import TvScreen from "./components/TvScreen"
 
 // Islands available to the pages, by the value of their data-island attribute.
-const REGISTRY = { demo: DemoIsland, map: MapIsland, "tv-mode": TvModeBlock, tv_screen: TvScreen }
+const REGISTRY = { demo: DemoIsland, map: MapIsland, planning: PlanningIsland, "tv-mode": TvModeBlock, tv_screen: TvScreen }
 
 // Roots currently mounted, by container element: guarantees one root per
 // container however many times mountIslands runs (script load, turbo:load).

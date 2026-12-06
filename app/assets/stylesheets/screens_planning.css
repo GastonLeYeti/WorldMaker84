@@ -1,0 +1,392 @@
+/*
+ * Planning screen (all the tables of the account): page header, monthly
+ * calendar, upcoming sessions and the e-mail notice. Tokens only: no literal
+ * colour, font or radius here. Hairlines are inset box-shadows.
+ */
+@layer pages {
+  .planning {
+    display: grid;
+    gap: var(--space-section);
+    max-width: 1312px;
+    margin: 0 auto;
+    padding: var(--space-section) 64px;
+  }
+
+  .planning__header {
+    display: grid;
+    gap: 10px;
+    max-width: 620px;
+  }
+
+  .planning__title {
+    font-size: var(--text-h1);
+    letter-spacing: -0.02em;
+  }
+
+  .planning__intro {
+    color: var(--color-ink-2);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* Calendar on the left, sessions and notice on the right; stacked on a narrow screen. */
+  .planning-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 460px;
+    gap: var(--space-grid);
+    align-items: start;
+  }
+
+  .planning-screen__side {
+    display: grid;
+    gap: 14px;
+  }
+
+  /* Calendar */
+  .planning-cal {
+    display: grid;
+    gap: 18px;
+  }
+
+  .planning-cal__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .planning-cal__title {
+    font-family: var(--font-display);
+    font-size: var(--text-block-title);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-transform: capitalize;
+  }
+
+  .planning-cal__nav {
+    display: flex;
+    gap: 4px;
+  }
+
+  .planning-cal__legend {
+    display: flex;
+    gap: 16px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+    color: var(--color-ink-2);
+    font-size: var(--text-caption);
+  }
+
+  .planning-cal__legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .planning-cal__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+  }
+
+  .planning-cal__dot--led {
+    background: var(--color-copper);
+  }
+
+  .planning-cal__dot--played {
+    background: var(--color-vision);
+  }
+
+  /* border-spacing is the 8 px gap of the grid; the negative margin keeps the outer edge flush. */
+  .planning-cal__grid {
+    width: calc(100% + 16px);
+    margin: -8px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 8px;
+  }
+
+  .planning-cal__weekday {
+    padding: 0;
+    color: var(--color-ink-3);
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  /* Calendar cell: radius 10, hairline when empty, surface 2 with an event, copper ring today. */
+  .planning-cal__cell {
+    height: 96px;
+    padding: 8px;
+    border-radius: var(--radius-cell);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    vertical-align: top;
+    overflow: hidden;
+  }
+
+  .planning-cal__cell--out {
+    box-shadow: none;
+  }
+
+  .planning-cal__cell--event {
+    background: var(--color-surface-2);
+    box-shadow: none;
+  }
+
+  .planning-cal__cell--today {
+    box-shadow: inset 0 0 0 1px var(--color-copper);
+  }
+
+  .planning-cal__day {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--color-ink-2);
+    font-size: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .planning-cal__cell--today .planning-cal__day {
+    color: var(--color-copper-text);
+    font-weight: 700;
+  }
+
+  .planning-cal__pills {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Event pill: filled for a table led, tinted for a table played. */
+  .planning-cal__pill {
+    padding: 3px 7px;
+    border-radius: var(--radius-event);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .planning-cal__pill--led {
+    background: var(--color-copper);
+    color: var(--color-on-copper);
+  }
+
+  .planning-cal__pill--played {
+    background: var(--color-vision-soft);
+    color: var(--color-vision-text);
+  }
+
+  /* Upcoming sessions */
+  .planning-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .planning-list__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-ui);
+    font-size: var(--text-body);
+    font-weight: 700;
+  }
+
+  .planning-list__count {
+    color: var(--color-ink-3);
+    font-size: var(--text-label);
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+  }
+
+  .planning-list__message {
+    color: var(--color-ink-2);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  .planning-list__items {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .planning-session {
+    display: grid;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .planning-session__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .planning-session__date {
+    display: grid;
+    flex: none;
+    justify-items: center;
+    gap: 2px;
+    width: 62px;
+    color: var(--color-ink-3);
+    font-size: var(--text-eyebrow);
+  }
+
+  .planning-session__weekday {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .planning-session__day {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .planning-session__body {
+    display: grid;
+    flex-grow: 1;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .planning-session__line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .planning-session__time {
+    color: var(--color-ink-2);
+    font-size: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .planning-session__table {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .planning-session__meta {
+    color: var(--color-ink-2);
+    font-size: var(--text-label);
+  }
+
+  .planning-session__answer .ds-segmented {
+    display: flex;
+  }
+
+  .planning-session__answer .ds-segmented__segment {
+    flex: 1 1 0;
+    padding: 0 12px;
+  }
+
+  .planning-session__counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-ink-2);
+    font-size: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .planning-session__members {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 12px 0 0;
+    box-shadow: inset 0 1px 0 var(--color-hairline);
+    list-style: none;
+  }
+
+  .planning-session__member {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: var(--text-label);
+  }
+
+  .planning-session__status {
+    color: var(--color-ink-2);
+    font-weight: 600;
+  }
+
+  .planning-session__status--vision {
+    color: var(--color-vision-text);
+  }
+
+  .planning-session__status--copper {
+    color: var(--color-copper-text);
+  }
+
+  .planning-session__status--danger {
+    color: var(--color-danger-text);
+  }
+
+  /* E-mail notice */
+  .planning-notify {
+    padding: 18px 20px;
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+  }
+
+  .planning-notify__title {
+    margin-bottom: 6px;
+    font-family: var(--font-ui);
+    font-size: var(--text-label);
+    font-weight: 700;
+  }
+
+  .planning-notify__body {
+    margin-bottom: 6px;
+    color: var(--color-ink-2);
+    font-size: var(--text-caption);
+    line-height: 1.5;
+  }
+
+  .planning-notify__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-control);
+    color: var(--color-copper);
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+
+  .planning-notify__link:focus-visible,
+  .planning-cal__nav .ds-icon-button:focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 1100px) {
+    .planning {
+      padding: var(--space-section) 24px;
+    }
+
+    .planning-screen {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
