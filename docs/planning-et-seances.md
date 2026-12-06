@@ -141,8 +141,12 @@ brique d'infrastructure qui n'existe pas encore dans l'application.
    avec configuration SPF/DKIM du domaine. Aucun e-mail n'est prévu ailleurs dans le cahier des charges actuel —
    c'est donc une première.
 2. **Ordonnancement dans le temps** : les relances à 48 h et les rappels à 24 h supposent des jobs **programmés**,
-   pas seulement mis en file. Solid Queue couvre le cas (`enqueue_at`), mais il faut gérer la reprogrammation
-   quand une séance change de date et l'annulation quand elle est supprimée.
+   pas seulement mis en file. `GameSessionReminderJob` est programmé (`wait_until`) à D − 48 h (relance, si le
+   réglage de la séance est activé) et D − 24 h (rappel) à la proposition et à chaque changement d'heure de début,
+   dans la file persistante de Solid Queue. Le job porte le début visé : une séance supprimée, déplacée ou déjà
+   commencée le rend sans effet, sans erreur. Les destinataires sont choisis à l'exécution : non-répondants
+   (catégorie « notification de séances ») pour la relance, joueurs ayant gardé la catégorie « rappel 24 h » pour le
+   rappel ; le MJ n'en reçoit aucun. Aucun job n'est programmé pour une échéance déjà passée.
 3. **Jetons de réponse signés** hors session authentifiée (voir plus haut).
 4. **Fuseaux horaires** dans le stockage et l'affichage.
 5. **Limitation de débit** des envois.
