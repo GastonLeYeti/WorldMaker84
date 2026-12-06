@@ -3,6 +3,8 @@
 # of a session removes every answer and every answer link of the previous
 # start, then queues a new e-mail to each player; any other change keeps them.
 # Deleting an upcoming session queues a cancellation e-mail to each player.
+# Follow-up and reminder jobs are queued with the start they target and do
+# nothing once the session is gone or moved.
 class GameSessionPlanning
   ATTRIBUTES = %i[starts_at duration_minutes location location_details message follow_up_enabled].freeze
 
@@ -14,6 +16,7 @@ class GameSessionPlanning
 
     game_session.save!(context: :proposal)
     notify(game_session, :proposed)
+    GameSessionReminderJob.schedule(game_session, now: now)
     game_session
   end
 
@@ -27,7 +30,10 @@ class GameSessionPlanning
       game_session.save!(context: :proposal)
       forget_answers(game_session) if moved
     end
-    notify(game_session, :rescheduled) if moved
+    return game_session unless moved
+
+    notify(game_session, :rescheduled)
+    GameSessionReminderJob.schedule(game_session, now: now)
     game_session
   end
 
