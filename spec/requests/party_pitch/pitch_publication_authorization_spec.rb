@@ -74,8 +74,7 @@ RSpec.describe "Publishing the pitch of a party: who may publish", type: :reques
     end
 
     it "redirects an anonymous visitor to the sign-in page and keeps the pitch unpublished" do
-      token = csrf_token_from("/users/sign_in")
-      post_pitch_publish(party, token: token, json: false)
+      post_pitch_publish(party, token: anonymous_csrf_token, json: false)
 
       expect(response).to redirect_to("/users/sign_in")
       expect_still_unpublished

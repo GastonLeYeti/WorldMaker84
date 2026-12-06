@@ -35,6 +35,8 @@
 #   `state`, one of "never_published", "up_to_date" (published version equal to
 #   the draft) and "draft_differs".
 module PitchPublicationHelpers
+  include ActiveSupport::Testing::TimeHelpers
+
   TABLE_PITCH_KEYS = %w[text published_at].freeze
   GM_PITCH_KEYS = %w[draft published_text published_at state].freeze
 
@@ -48,6 +50,14 @@ module PitchPublicationHelpers
     headers["ACCEPT"] = "application/json" if json
     headers["X-CSRF-Token"] = token unless token == :none
     post publish_path(party), params: params, headers: headers
+  end
+
+  # The session-wide CSRF token of an anonymous visitor, read from the meta tag
+  # of the sign-in page. The authenticity token of the sign-in form is bound to
+  # that form (per-form tokens) and is never valid on another route.
+  def anonymous_csrf_token
+    get "/users/sign_in"
+    response.body[/name="csrf-token" content="([^"]+)"/, 1]
   end
 
   # Sends +verb+ on +path+ as the signed-in account, with a valid token.
