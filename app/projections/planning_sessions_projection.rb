@@ -16,6 +16,14 @@ class PlanningSessionsProjection
     sessions.map { |game_session| new(game_session, roles.fetch(game_session.party_id)).to_h(user) }
   end
 
+  # Message pushed to the whole table when an answer is recorded: the counts
+  # and the nominative detail (pseudo and status), computed with the rule of
+  # the Planning read. Nothing else leaves: no e-mail, no account id, no
+  # readable identifier. The session is read afresh to see the new answer.
+  def self.attendance_update(game_session)
+    new(GameSession.includes(PRELOAD).find(game_session.id), nil).attendance_update
+  end
+
   def initialize(game_session, role)
     @game_session = game_session
     @role = role
@@ -26,6 +34,12 @@ class PlanningSessionsProjection
     own = entries.find { |entry| entry[:user_id] == user.id }
     session_hash.merge(role: @role, own_status: own&.fetch(:status), counts: counts(entries),
                        members: entries.map { |entry| entry.slice(:pseudo, :readable_id, :status) })
+  end
+
+  def attendance_update
+    entries = member_entries
+    { event: "attendance_updated", game_session_id: @game_session.id, counts: counts(entries),
+      members: entries.map { |entry| entry.slice(:pseudo, :status) } }
   end
 
   private
