@@ -13,6 +13,7 @@ class AttendanceAnswer
       attendance = GameSessionAttendance.find_or_initialize_by(game_session: game_session,
                                                                party_membership: party_membership)
       attendance.update!(status: status)
+      broadcast_after_commit(game_session)
       notify_game_master(game_session, party_membership, attendance) if attendance.status_previously_changed?
       attendance.status
     end
@@ -30,4 +31,13 @@ class AttendanceAnswer
     ActiveRecord.after_all_transactions_commit { PlayerResponseMailer.with(**ids).answered.deliver_later }
   end
   private_class_method :notify_game_master
+
+  # One broadcast to the table, sent only once the answer is committed: a
+  # rolled back transaction sends nothing.
+  def self.broadcast_after_commit(game_session)
+    ActiveRecord.after_all_transactions_commit do
+      PlanningChannel.broadcast_update(game_session.party_id, PlanningSessionsProjection.attendance_update(game_session))
+    end
+  end
+  private_class_method :broadcast_after_commit
 end

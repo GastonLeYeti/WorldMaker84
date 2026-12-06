@@ -79,8 +79,17 @@ Voir la spécification complète dans [`planning-et-seances.md`](planning-et-sea
 | 4 | Serveur → Clients | Diffuse la nouvelle séance sur le canal de la `Party` et sur le canal personnel de chaque membre, pour que le planning et l'onglet Partie se mettent à jour sans rechargement. |
 | 5 | Joueur → Serveur | Répond présent / peut-être / absent, **depuis l'application ou depuis un lien de l'e-mail** (jeton signé à portée limitée, sans ouverture de session). |
 | 6 | Serveur | Enregistre ou met à jour la `GameSessionAttendance` du membre. Une réponse par jeton est idempotente : un lien consommé deux fois n'enregistre qu'une réponse. |
-| 7 | Serveur → Clients | Diffuse le décompte mis à jour à la table, et le détail nominatif (MJ et joueurs). Notifie le MJ par e-mail (un envoi asynchrone par réponse enregistrée ou modifiée, jamais pour une réponse inchangée ou celle du MJ) si la catégorie « réponse d'un joueur » est activée chez lui. |
+| 7 | Serveur → Clients | Diffuse le décompte mis à jour à la table, et le détail nominatif (MJ et joueurs), une seule fois, après validation de la transaction d'enregistrement (réalisation : `PlanningChannel`, voir ci-dessous). Notifie le MJ par e-mail (un envoi asynchrone par réponse enregistrée ou modifiée, jamais pour une réponse inchangée ou celle du MJ) si la catégorie « réponse d'un joueur » est activée chez lui. |
 | 8 | MJ → Serveur | Modifie ou annule la séance. Un changement de date **réinitialise toutes les réponses**, reprogramme les rappels et redéclenche l'envoi ; une annulation **supprime les jobs programmés** — aucun e-mail ne doit partir après coup. |
+
+> **[TRANCHÉ]** Réalisation de l'étape 7 : canal dédié `PlanningChannel` (paramètre `party_id`), réservé aux
+> membres de la partie (MJ et joueurs acceptés ; rejet pour un anonyme, un écran TV, un non-membre, une invitation
+> en attente ou une autre partie), en diffusion seule, sans aucune action. Flux unique `party:<id>:planning`, commun
+> au MJ et aux joueurs : `PartyChannel` donne au joueur le seul flux `table`, qui porte la vue table de la carte.
+> La diffusion part de `AttendanceAnswer.record` une fois la transaction validée. Message, liste blanche :
+> `{ event: "attendance_updated", game_session_id, counts: { present, maybe, absent, no_response }, members: [{ pseudo, status }] }`,
+> `status` valant `present`, `maybe`, `absent` ou `null` (« sans réponse »). Aucune adresse e-mail, aucun
+> identifiant de compte ni identifiant lisible.
 
 ## 7. Ouverture du mode TV
 
