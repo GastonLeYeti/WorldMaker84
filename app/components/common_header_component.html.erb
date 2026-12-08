@@ -1,0 +1,21 @@
+<header class="ds-header">
+  <a class="ds-header__brand" href="<%= home_path %>" aria-label="<%= t("common_header.brand_label") %>">
+    <span class="ds-header__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 6.6 17.1 15H6.9Z"/></svg>
+    </span>
+    <span class="ds-header__wordmark" aria-hidden="true">WorldMaker<span class="ds-header__wordmark-accent">84</span></span>
+  </a>
+
+  <nav class="ds-header__nav" aria-label="<%= t("common_header.nav.label") %>">
+    <% entries.each do |entry| %>
+      <%= link_to entry.label, entry.path, class: entry_classes(entry), aria: { current: (active?(entry) ? "page" : nil) } %>
+    <% end %>
+  </nav>
+
+  <div class="ds-header__account">
+    <span class="ds-header__id-caption"><%= t("common_header.identifier_caption") %></span>
+    <span class="ds-header__id"><%= readable_id %></span>
+    <%= helpers.button_to t("common_header.sign_out"), sign_out_path, method: :delete,
+          class: "ds-button ds-button--secondary", form_class: "ds-header__sign-out" %>
+  </div>
+</header>

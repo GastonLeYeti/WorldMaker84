@@ -1,0 +1,34 @@
+<div data-controller="dialog party-close"
+     data-party-close-redirect-value="<%= DashboardController::PATH %>"
+     data-party-close-failed-value="<%= t("parties.close.dialog.network_error") %>">
+  <%= render ButtonComponent.new(variant: :danger, data: { action: "dialog#open", dialog_target: "opener" }) do %>
+    <%= t("parties.close.button") %>
+  <% end %>
+
+  <%= render PopupComponent.new(title: t("parties.close.dialog.title"), title_id: title_id, data: { action: "close->dialog#restoreFocus close->party-close#reset" }) do %>
+    <%= form_with url: close_party_path(party), method: :post, data: { party_close_target: "form", action: "submit->party-close#submit" } do %>
+      <div class="ds-popup__body">
+        <p><%= t("parties.close.dialog.definitive") %></p>
+        <ul class="ds-popup__list">
+          <% CONSEQUENCES.each do |key| %>
+            <li><%= t("parties.close.dialog.consequences.#{key}") %></li>
+          <% end %>
+        </ul>
+        <%= render FieldComponent.new(name: "name_confirmation", id: field_id,
+                                      label: t("parties.close.dialog.label", name: party.name),
+                                      autocomplete: "off", autocapitalize: "off", spellcheck: false,
+                                      data: { party_close_target: "input" },
+                                      described_by: alert_id) %>
+        <p id="<%= alert_id %>" class="ds-popup__alert" role="alert" data-party-close-target="alert"></p>
+        <div class="ds-popup__actions">
+          <%= render ButtonComponent.new(variant: :tertiary, data: { action: "dialog#close" }) do %>
+            <%= t("parties.close.dialog.cancel") %>
+          <% end %>
+          <%= render ButtonComponent.new(variant: :danger, type: "submit", data: { party_close_target: "submit" }) do %>
+            <%= t("parties.close.dialog.confirm") %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

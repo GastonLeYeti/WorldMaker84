@@ -1,0 +1,50 @@
+#!/usr/bin/env ruby
+require "fileutils"
+
+APP_ROOT = File.expand_path("..", __dir__)
+
+def system!(*args)
+  system(*args, exception: true)
+end
+
+FileUtils.chdir APP_ROOT do
+  # Sets up or updates the development environment of this worktree. It is
+  # idempotent: run it at any time for the same outcome. It does not start the
+  # application: run bin/dev afterwards.
+
+  puts "== Installing dependencies =="
+  system("bundle check") || system!("bundle install")
+
+  puts "\n== Installing JavaScript dependencies (Node version of .node-version) =="
+  system!("npm ci")
+
+  # db:prepare creates, loads and seeds a database only when it does not exist
+  # yet, and otherwise just runs pending migrations. Each worktree has its own
+  # development and test databases (config/worktree_identity.rb).
+  development_env = { "RAILS_ENV" => "development" }
+  # A query is needed: merely asking for the connection does not fail when the
+  # database is missing.
+  probe = %(bin/rails runner 'ActiveRecord::Base.connection.select_value("SELECT 1")')
+  database_existed = system(development_env, probe, out: File::NULL, err: File::NULL)
+
+  puts "\n== Preparing development databases =="
+  system!(development_env, "bin/rails db:prepare")
+  system!(development_env, "bin/rails db:reset") if ARGV.include?("--reset")
+
+  # The development seeds run exactly once per execution, so they must be
+  # idempotent. db:prepare already loaded them when it created the database, and
+  # db:reset reloads them as well; otherwise they are loaded explicitly here.
+  # The test database never receives them.
+  if database_existed && !ARGV.include?("--reset")
+    puts "\n== Loading development seeds =="
+    system!(development_env, "bin/rails db:seed")
+  end
+
+  puts "\n== Preparing test database =="
+  system!({ "RAILS_ENV" => "test" }, "bin/rails db:prepare")
+
+  puts "\n== Removing old logs and tempfiles =="
+  system! "bin/rails log:clear tmp:clear"
+
+  puts "\n== Done: run bin/doctor to check the environment, then bin/dev to start the application =="
+end

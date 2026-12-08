@@ -1,0 +1,35 @@
+# Deletes, for good, every record that belongs to a party, children first: the
+# foreign keys to parties are ON DELETE RESTRICT. Accounts, other parties and
+# the reusable universe are never touched. Meant to run inside the caller's
+# transaction, just before the party row itself is removed.
+class PartyOwnedRecords
+  def self.delete_for(party)
+    new(party).delete_all
+  end
+
+  def initialize(party)
+    @party = party
+  end
+
+  def delete_all
+    delete_session_records
+    delete_map_records
+    [ Character, PartyInvitation, TvLink, PartyMembership ].each { |model| model.where(party_id: @party.id).delete_all }
+  end
+
+  private
+
+  def delete_session_records
+    sessions = GameSession.where(party_id: @party.id)
+    GameSessionAttendance.where(game_session_id: sessions.select(:id)).delete_all
+    GameSessionResponseToken.where(game_session_id: sessions.select(:id)).delete_all
+    sessions.delete_all
+  end
+
+  # Token positions reference both the map and the characters of the party.
+  def delete_map_records
+    maps = MapState.where(party_id: @party.id)
+    TokenPosition.where(map_state_id: maps.select(:id)).delete_all
+    maps.delete_all
+  end
+end

@@ -1,0 +1,121 @@
+# Flux d'échanges et synchronisation temps réel
+
+[← Retour au sommaire](../CAHIER_DES_CHARGES.md)
+
+Cette section décrit, séquence par séquence, les échanges attendus pour les interactions critiques de l'application. Les noms d'événements et de canaux (ex. `move_token`, `PartyChannel`) sont indicatifs et donnés pour lever toute ambiguïté fonctionnelle ; le prestataire peut proposer une convention de nommage différente à condition de respecter les séquences et les règles d'autorisation décrites.
+
+## 1. Connexion à une session de partie
+
+| # | Émetteur → Récepteur | Contenu / effet |
+|---|---|---|
+| 1 | Client (MJ, Joueur ou écran TV) → Serveur | Après authentification (session HTTP existante pour MJ/Joueur, ou lien secret du mode TV pour un écran sans compte — voir flux 7), le client ouvre un abonnement WebSocket au canal de la `Party` concernée. |
+| 2 | Serveur | Vérifie que l'utilisateur est le MJ ou un membre (`PartyMembership`) de cette `Party` avant d'accepter l'abonnement. Un écran TV est authentifié par le lien secret propre à la `Party`, sans association à un compte utilisateur. Toute tentative non autorisée est rejetée à ce niveau, pas seulement au niveau des vues. |
+| 3 | Serveur → Client | Émet l'état initial de la session, filtré selon le rôle : vision complète pour le MJ, vue filtrée par le brouillard de guerre pour un joueur, vue cumulée sans fiche personnage pour l'écran TV. |
+
+Canal `PartyChannel` (paramètre `party_id`), en réception seule, sans aucune action : le rôle est lu dans `PartyMembership` ; le MJ écoute `party:<id>:gm`, un joueur accepté `party:<id>:table` uniquement ; toute autre personne (anonyme, non-membre, membre d'une autre partie, invitation en attente, partie inconnue) est rejetée à l'abonnement. L'état initial `{ event: "initial_state", map, tokens }` est transmis au seul abonné via `GmProjection.map_state` (MJ) ou `TableProjection.map_state` (joueur), deux projections à liste blanche (`width`, `height`, `cells` pour le joueur ; plus `start_points` pour le MJ) ; `map` vaut `null` tant que la partie n'a pas de carte, et, pour un joueur, tant que la carte n'est pas publiée (le MJ reçoit sa carte en permanence). Quand la carte est servie, `tokens` liste les pions de la carte (`GmProjection.tokens` : `id`, `x`, `y`, `label` ; `TableProjection.tokens` : les mêmes plus `mine`, vrai pour le pion de la fiche du compte abonné) ; `label` est le nom du personnage de la fiche (`Character#name`, jamais le pseudo du compte), positions brutes sans brouillard, jamais d'e-mail, d'identifiant de compte ni de donnée de fiche. Quand la carte n'est pas servie, l'état est exactement `{ event: "initial_state", map: null }` : aucune clé `tokens`, pas même une liste vide. `TokenPositionPolicy#show?` est refusé à un joueur tant que la carte n'est pas publiée. La publication est une mutation HTTP (`POST /parties/:party_id/map/publish`, MJ seul, CSRF) : elle diffuse une seule fois `{ event: "map_published", map }` (`TableProjection.map_state`) sur `party:<id>:table` ; publier une carte déjà publiée ne diffuse rien. L'édition de la carte (`PATCH /parties/:party_id/map`, MJ seul, CSRF) diffuse `{ event: "map_updated", map }` sur `party:<id>:gm` (`GmProjection.map_state`) et, seulement si la carte est publiée, sur `party:<id>:table` (`TableProjection.map_state`, sans point de départ) ; un lot refusé ne diffuse rien. Le point de départ de la carte n'est visible que du MJ : jamais dans la projection table ni dans l'état initial d'un joueur **[TRANCHÉ]**. Le brouillard s'y ajoute par un ticket dédié.
+
+## 2. Déplacement d'un pion et recalcul du brouillard de guerre
+
+| # | Émetteur → Récepteur | Contenu / effet |
+|---|---|---|
+| 1 | Client → Serveur | Émet un événement de déplacement contenant l'identifiant du pion et la case cible. |
+| 2 | Serveur | Valide la demande : le pion appartient-il à cette `Party` ? L'utilisateur a-t-il le droit de le déplacer (le MJ peut déplacer tout pion, un joueur uniquement le sien) ? La case cible est-elle atteignable (distance de déplacement restante, absence d'obstacle bloquant) ? |
+| 3 | Serveur | Si validé : met à jour la position en base, recalcule le champ de vision depuis la nouvelle position (algorithme de type *shadowcasting* sur la grille, tenant compte des murs/obstacles et du rayon de vision du personnage : base 4 cases, +2 avec une compétence « Vision », + bonus ou malus de vision des objets équipés, jamais sous 1 case, plus l'ajustement manuel du MJ — voir [`carte-et-brouillard-de-guerre.md`](carte-et-brouillard-de-guerre.md)), et met à jour l'état partagé des cases déjà explorées de la `Party`. |
+| 4 | Serveur → Clients | Diffuse un état différent par destinataire : position brute pour le MJ, vue filtrée par le brouillard recalculé pour chaque joueur, vue cumulée pour l'écran TV. Rejette et notifie l'émetteur si la demande n'est pas valide, sans modifier l'état partagé. |
+
+Réalisation actuelle (avant brouillard) : la demande est la mutation HTTP `PATCH /parties/:party_id/token_positions/:id` (corps `{x, y}`) ; la case refusée (hors grille, mur, autre pion) renvoie un 422 `{errors}` ; un joueur dont la carte n'est pas publiée reçoit un 404. Le succès diffuse `{ event: "token_moved", token_id, x, y }` sur `party:<id>:gm` et, si la carte est publiée, sur `party:<id>:table` ; avant la publication (déplacement du MJ), seul le flux MJ reçoit le message.
+
+## 3. Lancer de dés
+
+| # | Émetteur → Récepteur | Contenu / effet |
+|---|---|---|
+| 1 | Client → Serveur | Émet une demande de lancer : composition (types et nombre de dés), modificateurs (bonus/malus, avantage/désavantage), et indication du mode — lancer virtuel ou saisie d'un résultat physique. |
+| 2 | Serveur | Lancer virtuel : génère les résultats aléatoires et calcule la somme avec les modificateurs. Lancer physique : enregistre directement le résultat saisi par l'utilisateur, sans recalcul, mais avec les mêmes modificateurs appliqués si pertinent. |
+| 3 | Serveur | Persiste l'entrée dans l'historique de la partie (auteur, composition, résultat, mode, horodatage). |
+| 4 | Serveur → Clients | Diffuse le résultat à l'ensemble des participants connectés au canal de la `Party`, pour déclencher une animation synchronisée chez tous les clients (lancer virtuel) ou un simple ajout à l'historique visible (lancer physique). |
+
+## 4. Création et génération asynchrone d'une partie
+
+| # | Émetteur → Récepteur | Contenu / effet |
+|---|---|---|
+| 1 | MJ → Serveur | Validation de la dernière étape du parcours de création — la partie n'existe qu'à ce moment (univers, liste d'invités préparée, taille, X par section, **Pitch** — champ texte libre du MJ fourni en entrée à la génération de la bible, voir [`parties-et-generation.md`](parties-et-generation.md)). |
+| 2 | Serveur | Crée immédiatement l'enregistrement de la `Party` avec un statut « en génération » et répond sans attendre la suite du traitement. |
+| 3 | Serveur (job asynchrone) | Un job est mis en file : appel au service de génération IA pour produire la bible narrative (10 à 20 pages) à partir du Pitch, puis génération de la carte, des PNJ (générés à part par l'IA, 10 / 30 / 50 selon la taille choisie) et peuplement : pour chaque section (armes, créatures…), un nombre X d'éléments propre à la section, tirés du référentiel de l'`Universe` avec une pondération par la rareté et copiées dans la partie (voir [`parties-et-generation.md`](parties-et-generation.md), « Taille de partie et peuplement »). |
+| 4 | Serveur → MJ | À l'issue du job (succès ou échec), le statut de la `Party` est mis à jour et un événement est diffusé sur le canal personnel du MJ pour notification en temps réel, sans qu'il ait besoin de rafraîchir la page. En cas d'échec, le MJ doit pouvoir relancer la génération. Le job ne modifie que les parties encore « en génération » (une partie annulée ou déjà réglée est ignorée sans erreur ni diffusion). L'événement est `{ event: "generation_ready" \| "generation_failed", party_id }` sur `PartyGenerationChannel`, flux personnel du MJ en réception seule. |
+
+> **[TRANCHÉ]** L'écran d'atterrissage après l'étape 2 est l'**onglet Partie** de la nouvelle table,
+> au statut « en génération », et non la carte : c'est là que la progression par lot (bible, carte, PNJ, armes,
+> créatures) est visible et que la relance est offerte. Voir [`parcours-et-ecrans.md`](parcours-et-ecrans.md).
+> Le job diffuse une progression intermédiaire, lot par lot, et pas seulement un état final.
+
+> **[À VALIDER — choix technique prestataire]** Pour un univers composé (multivers) ou issu d'un univers officiel, la copie du
+> référentiel dans l'univers propre au MJ a lieu **à l'étape 2**, avant la mise en file du job : le peuplement de
+> l'étape 3 lit l'univers copié, jamais le seed officiel.
+
+## 5. Invitation et rattachement d'un joueur
+
+| # | Émetteur → Récepteur | Contenu / effet |
+|---|---|---|
+| 1 | MJ → Serveur | Envoie une invitation, soit en saisissant l'identifiant lisible d'un utilisateur, soit en générant un lien ou code de partie partageable. |
+| 2 | Serveur | Crée un enregistrement d'invitation. Si l'invitation cible un identifiant précis, un événement de notification est diffusé en temps réel sur le canal personnel de l'utilisateur invité. |
+| 3 | Joueur → Serveur | Accepte l'invitation (depuis la notification ou en consommant le lien). |
+| 4 | Serveur | Crée l'association `PartyMembership` (rôle joueur) et débloque l'accès à la `Party` pour ce compte, puis initie la création de sa fiche de personnage dans le cadre du référentiel de l'`Universe` de la partie. |
+
+> **[TRANCHÉ]** L'étape 4 redirige vers un **écran de création de fiche en quatre
+> étapes** — race, métier, répartition des 6 points, compétence bonus dans le pool commun (voir
+> [`fiche-personnage.md`](fiche-personnage.md)) — et non vers la table. Tant que la fiche n'est pas créée, la table
+> apparaît au tableau de bord du joueur avec l'état « invitation acceptée, fiche à créer ». La validation finale de
+> la fiche est contrôlée côté serveur (total de 6 points, compétence bonus appartenant au pool).
+
+## 6. Proposition d'une séance et réponses de présence
+
+Voir la spécification complète dans [`planning-et-seances.md`](planning-et-seances.md).
+
+| # | Émetteur → Récepteur | Contenu / effet |
+|---|---|---|
+| 1 | MJ → Serveur | Soumet une séance : date et heure, durée, lieu, message, et les réglages d'envoi (prévenir par e-mail, relancer les non-répondants). |
+| 2 | Serveur | Vérifie que l'émetteur est bien le MJ de cette `Party` — un membre joueur est rejeté. Crée la `GameSession`, sans aucune réponse de présence : l'absence d'enregistrement vaut « sans réponse ». |
+| 3 | Serveur (jobs) | Met en file l'envoi immédiat aux membres qui n'ont pas désactivé cette catégorie, et **programme** deux jobs futurs : relance des non-répondants 48 h avant, rappel de tous les participants 24 h avant. |
+| 4 | Serveur → Clients | Diffuse la nouvelle séance sur le canal de la `Party` et sur le canal personnel de chaque membre, pour que le planning et l'onglet Partie se mettent à jour sans rechargement. |
+| 5 | Joueur → Serveur | Répond présent / peut-être / absent, **depuis l'application ou depuis un lien de l'e-mail** (jeton signé à portée limitée, sans ouverture de session). |
+| 6 | Serveur | Enregistre ou met à jour la `GameSessionAttendance` du membre. Une réponse par jeton est idempotente : un lien consommé deux fois n'enregistre qu'une réponse. |
+| 7 | Serveur → Clients | Diffuse le décompte mis à jour à la table, et le détail nominatif (MJ et joueurs), une seule fois, après validation de la transaction d'enregistrement (réalisation : `PlanningChannel`, voir ci-dessous). Notifie le MJ par e-mail si cette catégorie est activée chez lui. |
+| 8 | MJ → Serveur | Modifie ou annule la séance. Un changement de date **réinitialise toutes les réponses**, reprogramme les rappels et redéclenche l'envoi ; une annulation **supprime les jobs programmés** — aucun e-mail ne doit partir après coup. |
+
+> **[TRANCHÉ]** Réalisation de l'étape 7 : canal dédié `PlanningChannel` (paramètre `party_id`), réservé aux
+> membres de la partie (MJ et joueurs acceptés ; rejet pour un anonyme, un écran TV, un non-membre, une invitation
+> en attente ou une autre partie), en diffusion seule, sans aucune action. Flux unique `party:<id>:planning`, commun
+> au MJ et aux joueurs : `PartyChannel` donne au joueur le seul flux `table`, qui porte la vue table de la carte.
+> La diffusion part de `AttendanceAnswer.record` une fois la transaction validée. Message, liste blanche :
+> `{ event: "attendance_updated", game_session_id, counts: { present, maybe, absent, no_response }, members: [{ pseudo, status }] }`,
+> `status` valant `present`, `maybe`, `absent` ou `null` (« sans réponse »). Aucune adresse e-mail, aucun
+> identifiant de compte ni identifiant lisible.
+
+## 7. Ouverture du mode TV
+
+Ce flux était supposé par le flux 1 sans être décrit. Voir [`vue-tv.md`](vue-tv.md).
+
+| # | Émetteur → Récepteur | Contenu / effet |
+|---|---|---|
+| 1 | MJ → Serveur | Ouvre le mode TV de sa `Party` depuis l'onglet Partie (mutation HTTP, CSRF, autorisation). |
+| 2 | Serveur | Génère le lien secret propre à la `Party` (12 h), remplace l'éventuel lien précédent et le retourne au MJ. Le MJ peut le couper, le régénérer ou le prolonger de 6 h. |
+| 3 | Écran TV → Serveur | Ouvre le lien, sans compte. Un lien inconnu, expiré ou révoqué renvoie la même page « introuvable ». |
+| 4 | Écran TV → Serveur | Ouvre l'abonnement au canal de la `Party` en réception seule (reprise au flux 1, étape 2). |
+| 5 | Serveur → MJ | Diffuse l'état « TV connectée » sur le canal, pour affichage dans le HUD du MJ ; à 11 h, signale au MJ que le mode TV se termine dans 1 h. |
+
+Mise en œuvre du canal et des échéances :
+
+- `TvChannel` (paramètre d'abonnement `party_id`) est en réception seule, sans méthode d'action. L'écran s'abonne au
+  flux `tv:party:<id>:screen`, le MJ de la partie à `tv:party:<id>:game_master` ; un joueur, un étranger ou un lien
+  inutilisable sont rejetés. Les deux flux ne se mélangent jamais.
+- La connexion (`ApplicationCable::Connection`) est identifiée par `current_user` (session Devise) ou par `tv_link` :
+  un écran présente son secret dans le paramètre de requête `tv_secret` (jamais dans un en-tête ni un cookie). Un secret
+  inconnu, expiré ou d'un lien coupé est refusé.
+- À l'échéance moins 1 h, un job diffuse `{ "event": "tv_ending_soon" }` aux deux flux ; seul le message du MJ porte
+  `"extendable": true`. À l'échéance, un job révoque le lien et ferme les abonnements de l'écran
+  (`remote_connections.where(current_user: nil, tv_link: lien).disconnect`). Chaque job reçoit l'échéance pour
+  laquelle il a été programmé et ne fait rien si le lien a été coupé, remplacé ou prolongé depuis : la prolongation, la
+  régénération et la coupure ne suppriment pas les jobs, elles les rendent inoffensifs (ADR-13).
+- Une prolongation réussie (`POST …/tv_link/extend`) diffuse `{ "event": "tv_extended" }` sur le flux de l'écran, sans
+  échéance ni autre donnée (l'écran retire son bandeau « fin dans 1 h »), et `{ "event": "tv_extended", "expires_at":
+  <nouvelle échéance UTC ISO 8601> }` sur le flux du MJ. Refusée (joueur, CSRF absent, aucun lien), elle ne diffuse rien.

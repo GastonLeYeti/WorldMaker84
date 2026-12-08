@@ -1,0 +1,34 @@
+<%= tag.aside(class: "sheet-preview", "aria-labelledby": TITLE_ID) do %>
+  <h2 id="<%= TITLE_ID %>" class="sheet-preview__title ds-eyebrow"><%= t("character_creation.preview.title") %></h2>
+
+  <dl class="sheet-preview__choices">
+    <div class="sheet-preview__choice">
+      <dt><%= t("character_creation.preview.race") %></dt>
+      <dd class="<%= class_names("sheet-preview__missing": @race.nil?) %>"><%= race_name %></dd>
+    </div>
+    <div class="sheet-preview__choice">
+      <dt><%= t("character_creation.preview.job") %></dt>
+      <dd class="<%= class_names("sheet-preview__missing": @job.nil?) %>"><%= job_name %></dd>
+    </div>
+  </dl>
+
+  <div class="sheet-preview__tiles">
+    <% sheet.characteristics.each do |key, values| %>
+      <%= render CharacteristicTileComponent.new(key: key, values: values) %>
+    <% end %>
+  </div>
+
+  <% if skills.any? %>
+    <section class="sheet-preview__skills" aria-labelledby="sheet-preview-skills-title">
+      <h3 id="sheet-preview-skills-title" class="sheet-preview__skills-title"><%= t("character_creation.preview.skills") %></h3>
+      <dl>
+        <% skills.each do |origin, name| %>
+          <div class="sheet-preview__skill">
+            <dt><%= origin %></dt>
+            <dd><%= name %></dd>
+          </div>
+        <% end %>
+      </dl>
+    </section>
+  <% end %>
+<% end %>

@@ -1,0 +1,10 @@
+<%# Shell of a party: the rail stays outside the turbo-frame, so a click on a tab replaces the content of the tab only. %>
+<% content_for :content do %>
+  <div class="ds-shell">
+    <%= render TabRailComponent.new(role: current_party_role, party: party, active: shell_active_tab, combat_mode: combat_mode?) %>
+    <turbo-frame id="<%= TabRailComponent::CONTENT_FRAME %>" class="ds-shell__content">
+      <%= yield %>
+    </turbo-frame>
+  </div>
+<% end %>
+<%= render template: "layouts/application" %>

@@ -1,0 +1,33 @@
+# Pool global des compétences de WorldMaker84.
+#
+# Ce fichier liste les libellés des compétences, partagées par tous les univers.
+# Un libellé par ligne, sous la clé « skills », au format « - Libellé ».
+#
+# Pour l'ajout d'une compétence : ajoute une ligne « - Nouveau libellé » (de préférence
+# dans l'ordre alphabétique), sans doublon (la casse n'est pas prise en compte).
+# Pour corriger un libellé : modifie-le ici ; le chargement ne renomme jamais une
+# compétence déjà en base, la correction d'une compétence existante se fait donc à part.
+# Le chargement ne supprime jamais rien : retirer une ligne ne retire pas la compétence.
+#
+# Application : bin/rails db:seed (peut être relancé sans risque, il ne crée que les absentes).
+skills:
+  - Acrobaties
+  - Arcanes
+  - Artisanat
+  - Athlétisme
+  - Discrétion
+  - Dressage
+  - Escamotage
+  - Histoire
+  - Intimidation
+  - Investigation
+  - Médecine
+  - Nature
+  - Navigation
+  - Perception
+  - Perspicacité
+  - Persuasion
+  - Survie
+  - Technologie
+  - Tromperie
+  - Vision

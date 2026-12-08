@@ -1,0 +1,15 @@
+<nav class="creation-stepper" aria-label="<%= t("character_creation.stepper_label") %>">
+  <ol class="creation-stepper__list">
+    <% steps.each do |step| %>
+      <li class="creation-stepper__item">
+        <% if step.state == :current %>
+          <%= tag.span(step_content(step), class: "creation-stepper__step", "aria-current": "step") %>
+        <% elsif step.href %>
+          <%= link_to step_content(step), step.href, class: "creation-stepper__step creation-stepper__step--link" %>
+        <% else %>
+          <%= tag.span(step_content(step), class: "creation-stepper__step creation-stepper__step--upcoming") %>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+</nav>

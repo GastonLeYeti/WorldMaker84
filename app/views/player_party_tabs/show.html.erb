@@ -1,0 +1,34 @@
+<% content_for :title, t(".title", name: party.name) %>
+
+<main class="party-tab">
+  <header class="party-tab__header">
+    <h1 class="party-tab__title"><%= party.name %></h1>
+    <p class="party-tab__role">
+      <span class="party-tab__role-label"><%= t(".role_label") %></span>
+      <%= render(ChipComponent.new(tone: :copper)) { t("party_roles.#{current_party_role}") } %>
+    </p>
+  </header>
+
+  <%# Slots of the tickets still to ship (next session and attendance answer, planning epic): rendered only once their content exists. %>
+
+  <%= render CardComponent.new(aria: { labelledby: "party-tab-members-title" }) do %>
+    <div class="party-tab__section-head">
+      <h2 id="party-tab-members-title" class="party-tab__section-title"><%= t(".members.title") %></h2>
+      <p class="party-tab__count ds-tabular"><%= t(".members.count", count: @members.size) %></p>
+    </div>
+    <ul class="ds-list">
+      <% @members.each do |member| %>
+        <%= render ListRowComponent.new(title: member.account[:pseudo], detail: member.account[:readable_id]) do |row| %>
+          <% row.with_trailing do %>
+            <span class="party-tab__badges">
+              <% if member.own %>
+                <%= render(ChipComponent.new(tone: :vision)) { t(".members.own") } %>
+              <% end %>
+              <%= render(ChipComponent.new) { t("party_roles.#{member.role}") } %>
+            </span>
+          <% end %>
+        <% end %>
+      <% end %>
+    </ul>
+  <% end %>
+</main>

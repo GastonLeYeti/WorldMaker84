@@ -1,0 +1,586 @@
+/*
+ * Sheet creation screen (steps race and job): a parchment panel holding the
+ * stepper, the choices and the "Aperçu de la fiche" panel, then the footer.
+ * Parchment tokens only: no literal colour, font or radius here. Hairlines are
+ * inset box-shadows, never borders.
+ */
+@layer components {
+  /* Stepper: a named navigation, the current step announced by aria-current. */
+  .creation-stepper__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .creation-stepper__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .creation-stepper__item + .creation-stepper__item::before {
+    width: 24px;
+    height: 1px;
+    background: var(--color-parchment-hairline);
+    content: "";
+  }
+
+  .creation-stepper__step {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--size-control);
+    padding: 0 8px;
+    border-radius: var(--radius-pill);
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-label);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .creation-stepper__step[aria-current="step"] {
+    color: var(--color-parchment-ink);
+    font-weight: 700;
+  }
+
+  .creation-stepper__step--link:hover .creation-stepper__label {
+    color: var(--color-parchment-ink);
+  }
+
+  .creation-stepper__pill {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 0 0 1px var(--color-parchment-ink-2);
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .creation-stepper__pill--current {
+    background: var(--color-parchment-copper);
+    box-shadow: none;
+    color: var(--color-parchment-surface);
+  }
+
+  .creation-stepper__pill--done {
+    background: var(--color-bonus-fill);
+    box-shadow: none;
+    color: var(--color-bonus-text);
+  }
+
+  .creation-stepper__pill .ds-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Choice card of a race / job: a native button whose state is aria-pressed. */
+  .template-choice {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    width: 100%;
+    min-height: 148px;
+    padding: 16px;
+    border: none;
+    border-radius: var(--radius-card);
+    background: var(--color-parchment-surface);
+    box-shadow: inset 0 0 0 1px var(--color-parchment-hairline);
+    color: var(--color-parchment-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: box-shadow var(--motion-duration) var(--motion-ease);
+  }
+
+  .template-choice:hover {
+    box-shadow: inset 0 0 0 1px var(--color-parchment-ink-2);
+  }
+
+  .template-choice--selected,
+  .template-choice--selected:hover {
+    box-shadow: inset 0 0 0 2px var(--color-parchment-copper);
+  }
+
+  .template-choice__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 24px;
+  }
+
+  .template-choice__name {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  .template-choice__check {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background: var(--color-parchment-copper);
+    color: var(--color-parchment-surface);
+  }
+
+  .template-choice__check .ds-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .template-choice__modifiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .template-choice__skill {
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-label);
+    line-height: 1.4;
+  }
+
+  .template-choice__skill strong {
+    color: var(--color-parchment-ink);
+    font-family: var(--font-narrative);
+    font-weight: 500;
+  }
+
+  .template-choice .ds-origin-badge {
+    justify-self: start;
+    background: var(--color-bonus-fill);
+    color: var(--color-parchment-ink-2);
+  }
+
+  /* Choice of the bonus skill: a native button, a skill already acquired is disabled and struck through. */
+  .skill-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    width: 100%;
+    min-height: var(--size-control);
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-input);
+    background: var(--color-parchment-surface);
+    box-shadow: inset 0 0 0 1px var(--color-parchment-hairline);
+    color: var(--color-parchment-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: box-shadow var(--motion-duration) var(--motion-ease);
+  }
+
+  .skill-choice:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px var(--color-parchment-ink-2);
+  }
+
+  .skill-choice--chosen,
+  .skill-choice--chosen:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 2px var(--color-parchment-copper);
+  }
+
+  .skill-choice__name {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-narrative);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .skill-choice__check {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background: var(--color-parchment-copper);
+    color: var(--color-parchment-surface);
+  }
+
+  .skill-choice__check .ds-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .skill-choice--acquired {
+    color: var(--color-parchment-ink-2);
+    cursor: not-allowed;
+  }
+
+  .skill-choice--acquired .skill-choice__name {
+    text-decoration: line-through;
+  }
+
+  .skill-choice__reason {
+    flex-basis: 100%;
+    font-size: var(--text-caption);
+  }
+
+  /* Decomposed characteristic tile (preview). */
+  .characteristic-tile {
+    display: grid;
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: var(--radius-input);
+    box-shadow: inset 0 0 0 1px var(--color-parchment-hairline);
+  }
+
+  .characteristic-tile__name {
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+
+  .characteristic-tile__figures {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .characteristic-tile__total {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .characteristic-tile__modifier {
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-caption);
+    font-weight: 700;
+  }
+
+  .characteristic-tile__terms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 8px;
+    margin: 0;
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-eyebrow);
+  }
+
+  .characteristic-tile__term {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .characteristic-tile__term dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  /* Step 3: the tile of the preview, with its « − » / « + » controls and the points spread. */
+  .characteristic-tile__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .characteristic-tile__points {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .characteristic-tile__controls .ds-icon-button {
+    color: var(--color-parchment-ink);
+    box-shadow: inset 0 0 0 1px var(--color-parchment-ink-2);
+  }
+
+  .characteristic-tile__controls .ds-icon-button:hover:not(:disabled) {
+    background: var(--color-bonus-fill);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .template-choice {
+      transition: none;
+    }
+  }
+}
+
+@layer pages {
+  .character-creation {
+    display: grid;
+    gap: 20px;
+    max-width: 1248px;
+    margin: var(--space-section) auto;
+    padding: 28px 40px 0;
+    border-radius: var(--radius-card);
+    background: var(--color-parchment);
+    color: var(--color-parchment-ink);
+  }
+
+  .character-creation :focus-visible {
+    outline-color: var(--color-parchment-copper);
+  }
+
+  .character-creation .ds-button--primary {
+    background: var(--color-parchment-copper);
+    color: var(--color-parchment-surface);
+  }
+
+  .character-creation .ds-button--secondary {
+    box-shadow: inset 0 0 0 1px var(--color-parchment-ink-2);
+    color: var(--color-parchment-ink);
+  }
+
+  .character-creation .ds-button[class~="ds-button--secondary"]:hover:not(:disabled) {
+    background: var(--color-parchment-hairline);
+  }
+
+  .character-creation .ds-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .character-creation turbo-frame {
+    display: grid;
+    gap: 16px;
+  }
+
+  .character-creation__header {
+    display: grid;
+    gap: 10px;
+  }
+
+  .character-creation__context {
+    margin: 0;
+    color: var(--color-parchment-ink-2);
+  }
+
+  .character-creation__title {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .character-creation__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 288px;
+    align-items: start;
+    gap: var(--space-grid);
+  }
+
+  .character-creation__step,
+  .character-creation__choices {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .character-creation__choices-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .character-creation__choices-title {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-body);
+    font-weight: 700;
+  }
+
+  .character-creation__count {
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-caption);
+  }
+
+  .character-creation__hint {
+    margin: 0;
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-label);
+    line-height: 1.5;
+  }
+
+  .character-creation__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* "Aperçu de la fiche": stays visible at every step. */
+  .sheet-preview {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+    border-radius: var(--radius-card);
+    background: var(--color-parchment-surface);
+    box-shadow: inset 0 0 0 1px var(--color-parchment-hairline);
+  }
+
+  .sheet-preview__title {
+    margin: 0;
+    color: var(--color-parchment-ink-2);
+  }
+
+  .sheet-preview dl,
+  .sheet-preview dd {
+    margin: 0;
+  }
+
+  .sheet-preview__choices {
+    display: grid;
+    gap: 4px;
+  }
+
+  .sheet-preview__choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 28px;
+  }
+
+  .sheet-preview__choice dt {
+    flex: none;
+    width: 48px;
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-caption);
+  }
+
+  .sheet-preview__choice dd {
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .sheet-preview__missing {
+    color: var(--color-parchment-ink-2);
+  }
+
+  .sheet-preview__tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sheet-preview__skills {
+    display: grid;
+    gap: 4px;
+  }
+
+  .sheet-preview__skills-title {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-label);
+    font-weight: 700;
+  }
+
+  .sheet-preview__skill {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 0;
+    box-shadow: inset 0 -1px 0 var(--color-parchment-hairline);
+  }
+
+  .sheet-preview__skill dt {
+    flex: none;
+    width: 56px;
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+
+  .sheet-preview__skill dd {
+    min-width: 0;
+    font-family: var(--font-narrative);
+    overflow-wrap: anywhere;
+  }
+
+  .character-creation__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    min-height: 72px;
+    padding: 12px 0;
+    box-shadow: inset 0 1px 0 var(--color-parchment-hairline);
+  }
+
+  .character-creation__progress {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    font-size: var(--text-label);
+  }
+
+  .character-creation__step-count {
+    font-weight: 600;
+  }
+
+  .character-creation__step-name,
+  .character-creation__note {
+    color: var(--color-parchment-ink-2);
+  }
+
+  .character-creation__alert {
+    padding: 12px 16px;
+    border-radius: var(--radius-input);
+    background: var(--color-parchment-surface);
+    box-shadow: inset 0 0 0 2px var(--color-danger);
+    color: var(--color-parchment-ink);
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+
+  .character-creation__alert p {
+    margin: 0;
+  }
+
+  .character-creation__create {
+    display: contents;
+  }
+
+  .character-creation__note {
+    margin: 0;
+    font-size: var(--text-label);
+  }
+
+  .character-creation__actions {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+  }
+
+  @media (max-width: 900px) {
+    .character-creation {
+      padding: 20px 20px 0;
+    }
+
+    .character-creation__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .character-creation__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

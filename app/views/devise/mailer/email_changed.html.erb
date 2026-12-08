@@ -1,0 +1,5 @@
+<%= render "devise/mailer/title", title: t(".title") %>
+<%= render "devise/mailer/paragraph", text: t(".greeting", pseudo: @resource.pseudo) %>
+<%= render "devise/mailer/paragraph", text: t(".notice", email: @resource.email) %>
+<%= render "devise/mailer/paragraph", text: t(".not_you"), muted: true %>
+<%= render "devise/mailer/action", url: new_password_url(@resource), label: t(".reset_password") %>

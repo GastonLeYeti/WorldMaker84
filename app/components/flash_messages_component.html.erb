@@ -1,0 +1,14 @@
+<div class="flash-messages">
+  <% if @notice.present? %>
+    <div class="flash flash-notice" role="status">
+      <%= render IconComponent.new(name: :check) %>
+      <p><%= @notice %></p>
+    </div>
+  <% end %>
+  <% if @alert.present? %>
+    <div class="flash flash-alert" role="alert">
+      <%= render IconComponent.new(name: :alert) %>
+      <p><%= @alert %></p>
+    </div>
+  <% end %>
+</div>

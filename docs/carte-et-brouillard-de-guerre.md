@@ -1,0 +1,91 @@
+# Carte, pions et brouillard de guerre
+
+[← Retour au sommaire](../CAHIER_DES_CHARGES.md)
+
+## Grille et pions
+
+La carte repose sur une **grille carrée** (retenue pour sa simplicité d'implémentation par rapport à une grille hexagonale ou une carte en coordonnées libres). Chaque personnage joueur et PNJ est représenté par un pion déplaçable sur cette grille, avec synchronisation en temps réel des déplacements entre tous les participants connectés — voir le déroulé complet dans [`flux-temps-reel.md`](flux-temps-reel.md), flux 2.
+
+**[TRANCHÉ]** L'**étiquette** d'un pion de joueur est le **nom du personnage** de la fiche (30 caractères au plus, voir [`fiche-personnage.md`](fiche-personnage.md)), jamais le pseudo ni l'adresse e-mail du compte.
+
+**[TRANCHÉ]** Déplacement d'un pion : mutation HTTP `PATCH /parties/:party_id/token_positions/:id` (corps `{x, y}`, CSRF, Pundit). Le MJ déplace tout pion de sa table, y compris avant la publication de la carte ; un joueur déplace uniquement le pion de son personnage, et **seulement une fois la carte publiée** : avant la publication, sa demande reçoit un 404 sans motif ni donnée de carte, et rien n'est diffusé. La case doit être dans la grille, ni un mur, ni occupée par un autre pion (422 avec motif) ; aucune limite de distance à ce stade.
+
+**[TRANCHÉ]** Une case ne porte qu'un seul pion : l'unicité est garantie en base par un index unique sur `(map_state_id, x, y)`. Une collision, même concurrente, renvoie un **422** — jamais un 500 ni un 409 — pour le déplacement, la pose initiale des pions, l'enregistrement de la carte et l'éditeur. Une coordonnée mal formée (zéro en tête comme « 08 », ou valeur non entière) renvoie aussi un 422.
+
+**[TRANCHÉ]** La grille va de **1 × 1 à 100 × 100** cases (largeur et hauteur, bornes incluses).
+
+**[TRANCHÉ]** À la génération ou à la création d'une grille vierge, le MJ choisit parmi trois tailles prédéfinies, **30 × 20, 40 × 30 et 60 × 40**, ou une taille **personnalisée** dont il saisit la largeur et la hauteur (de 1 à 100 chacune) ; le serveur applique les bornes, l'écran ne fait que les afficher et reporte le message de l'erreur près du champ en cause.
+
+**[TRANCHÉ]** Les fiches sans pion reçoivent leur pion dès que la carte a un point de départ, indépendamment de la publication : à l'enregistrement de la carte si le point de départ existe déjà, sinon à la pose du point de départ dans l'éditeur. Le pion est posé sur le point de départ ou, s'il est occupé, sur la case libre la plus proche. Une fiche déjà dotée d'un pion n'est ni déplacée ni dupliquée.
+
+**[TRANCHÉ]** Si une fiche sans pion ne peut pas être placée (point de départ occupé et aucune case praticable libre), l'enregistrement de la carte est refusé avec un message demandant au MJ de libérer de la place ; rien n'est écrit, ni carte ni pion. Cette règle ne s'applique pas à la création d'une fiche : une fiche créée sans case libre reste sans pion.
+
+## Création et édition de la carte
+
+La génération initiale d'une partie produit une carte, mais une table peut aussi en être dépourvue, et une carte
+doit pouvoir être retouchée. Le parcours retenu, en trois temps, est détaillé dans
+[`parties-et-generation.md`](parties-et-generation.md) :
+
+1. **Générer ou partir d'une grille vide** — dimensions, ambiance, nombre de villes (**2 au maximum**), densité d'obstacles, avec aperçu du tirage et possibilité de retirer.
+   Une carte contient au plus largeur × hauteur villes (une par case) : au-delà, l'aperçu et l'enregistrement sont refusés en 422, avec `field_errors["cities"]` et un message distinct de « 0 à 2 » ; le nombre de villes n'est jamais réduit en silence. **[TRANCHÉ]**
+
+**[TRANCHÉ]** Les ambiances de génération sont, dans cet ordre : **Forêt** (`forest`), **Souterrain** (`underground`), **Côte** (`coast`), **Cité** (`city`) et **Ruines** (`ruins`). D'autres ambiances pourront être ajoutées plus tard ; les clés techniques ci-dessus sont la référence côté serveur.
+2. **Retoucher dans l'éditeur** — terrains, murs, villes et bâtiments, point de départ, gomme, annuler / rétablir, et bascule de l'historique de brouillard.
+3. **Publier aux joueurs** — **[TRANCHÉ]** action explicite du MJ : tant qu'il ne l'a pas faite, la carte porte le statut « non publié » et reste invisible des joueurs (et de la vue TV). Techniquement : la colonne `map_states.published_at` (UTC) est vide à la création ; l'action est `POST /parties/:party_id/map/publish` (MJ seul, 404 pour tout autre) ; elle est idempotente et ne se défait pas.
+
+Côté serveur, l'éditeur est `PATCH /parties/:party_id/map` (MJ seul, 404 pour tout autre, CSRF, partie fermée refusée en 403) : un lot `changes: [{x, y, kind}]` (`kind` parmi `empty` — la gomme —, `terrain`, `wall`, `city`, `building`) et / ou `start_point: [x, y]`. Le lot est **tout ou rien** : une case hors grille, un type inconnu, un lot de plus de 10 000 changements (le nombre de cases de la plus grande grille), plus de 2 villes, un point de départ hors grille ou sur un mur, une largeur ou une hauteur hors de 1 à 100 donnent un 422 `{errors}` en français, sans rien écrire ni diffuser. Poser le point de départ donne leur pion aux fiches qui n'en ont pas (service de placement de l'enregistrement de la carte), dans la même transaction ; s'il ne reste aucune case libre, la pose est refusée (422), le point de départ et les pions restent inchangés. **[TRANCHÉ]**
+
+L'aperçu (`POST /parties/:party_id/map_preview`) et l'enregistrement (`POST /parties/:party_id/map`) d'une carte répondent à un réglage invalide par un 422 `{errors, field_errors}` : `errors` est la liste à plat des messages en français ; `field_errors` est un objet dont les clés (`width`, `height`, `ambiance`, `cities`, `density`, `seed`) sont les paramètres fautifs et les valeurs les listes de leurs messages. Une erreur qui ne vise aucun champ (mode inconnu, carte déjà enregistrée en 409, plus de place pour les pions) n'apparaît que dans `errors`. **[TRANCHÉ]**
+
+Dans l'éditeur, le MJ voit la carte **sans aucun brouillard** : l'édition suppose la vision totale.
+
+## Brouillard de guerre
+
+**[OBLIGATOIRE]** Le brouillard de guerre est calculé **exclusivement côté serveur** (jamais côté client seul, pour éviter qu'un joueur puisse accéder à des informations qu'il ne devrait pas voir en inspectant le trafic réseau), selon un rayon de vision autour de chaque pion (voir « Rayon de vision » ci-dessous), bloqué par les murs et obstacles définis sur la carte.
+
+Chaque case de la carte a l'un des trois états suivants :
+
+1. **Jamais vue** : brouillard total.
+2. **Déjà vue mais hors du champ de vision actuel** : case grisée, le contenu connu reste affiché mais pas son état présent.
+3. **Actuellement visible** : pleine visibilité.
+
+Cet historique des cases explorées est **partagé au niveau de la partie** et non propre à chaque joueur : une case découverte par un joueur reste grisée pour l'ensemble du groupe. Le MJ peut activer ou désactiver ce mécanisme d'historique pour sa partie ; désactivé, le brouillard redevient binaire (visible ou non, sans mémoire des zones explorées).
+
+Le MJ ne subit aucun brouillard : il dispose d'une vision complète de la carte en permanence.
+
+## Rayon de vision
+
+**[TRANCHÉ]** Le rayon de vision d'un personnage, en cases, est calculé par le serveur :
+
+- **rayon de base : 4 cases** ;
+- **+2 cases, une seule fois**, si le personnage possède une compétence « Vision », quelle qu'en soit l'origine
+  (raciale, de métier ou bonus) — deux compétences « Vision » ne donnent pas +4 ;
+- **+ la somme des bonus de vision de tous les objets équipés** : chaque objet de l'arsenal porte un bonus de vision
+  réglé par le MJ, positif ou négatif (un malus est permis) — voir [`armes-et-inventaire.md`](armes-et-inventaire.md) ;
+- le résultat **ne descend jamais sous 1 case**.
+
+Aucune caractéristique ne module le rayon de vision.
+
+**[OBLIGATOIRE]** Le rayon de vision d'un personnage doit pouvoir être **ajusté manuellement par le MJ**, en plus du calcul automatique ci-dessus — un override du MJ au cas par cas (besoin narratif ponctuel, équipement temporaire, sort de vision, etc.), qui vient s'ajouter au calcul automatique sans le remplacer structurellement.
+
+## État « actuellement visible » : une vue unifiée
+
+**[TRANCHÉ]** L'état « actuellement visible » (voir ci-dessus) n'est **pas personnalisé par joueur**. C'est une **union** : la vision de tous les personnages joueurs connectés à un instant T est fusionnée en un seul état partagé. Si un joueur voit une case à l'autre bout de la carte alors qu'un autre est ailleurs, cette case est « actuellement visible » pour tout le monde, pas seulement pour le personnage qui la voit effectivement.
+
+Conséquence pratique : chaque écran joueur et l'écran TV appliquent **exactement la même logique de calcul** de brouillard — il n'y a pas de règle d'affichage spécifique à la vue TV (voir [`vue-tv.md`](vue-tv.md)), elle hérite directement de cette vue unifiée.
+
+**[TRANCHÉ]** La liste des **PNJ rencontrés** suit la même règle collective : c'est **une liste commune à toute la
+table**. Un PNJ révélé par la vision unifiée entre dans la liste de tous les joueurs, pas seulement de celui dont le
+personnage l'a effectivement vu.
+
+## Vue MJ, Joueur et TV
+
+| Élément | MJ | Joueur | Vue TV |
+|---|---|---|---|
+| Carte (positions, brouillard) | Vision complète, sans brouillard | Brouillard 3 états, historique partagé de la Party | Identique à la vue joueurs (brouillard cumulé) |
+| Fiches personnage | Accès à toutes les fiches de la partie | Accès à sa propre fiche | Non affichées |
+| Bible narrative de l'univers | Accès complet | Lecture seule ; **chapitres révélables un à un par le MJ** | Non affichée |
+| Référentiel d'univers | Édition complète | Lecture seule (création de fiche) | Non affiché |
+| Historique des lancers de dés | Visible pour toute la partie | Visible pour toute la partie | **Bandeau d'historique groupé, en grands caractères** |
+
+Voir [`vue-tv.md`](vue-tv.md) pour le détail de l'affichage collectif.

@@ -1,0 +1,40 @@
+<div class="auth-visual" data-auth-visual aria-hidden="true">
+  <div class="auth-visual__map">
+    <svg class="auth-visual__svg" viewBox="0 0 760 588" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <pattern id="auth-visual-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M48 0H0V48" class="auth-visual__grid-line" fill="none" />
+        </pattern>
+      </defs>
+      <rect width="760" height="588" class="auth-visual__ground" />
+      <rect width="336" height="588" class="auth-visual__hall" />
+      <rect y="384" width="240" height="204" class="auth-visual__water" />
+      <rect x="144" y="192" width="480" height="48" class="auth-visual__path" />
+      <rect x="480" y="240" width="48" height="240" class="auth-visual__path" />
+      <rect x="576" width="184" height="240" class="auth-visual__garden" />
+      <rect width="760" height="588" fill="url(#auth-visual-grid)" />
+      <rect x="192" y="240" width="5" height="192" class="auth-visual__wall" />
+      <rect x="192" y="432" width="288" height="5" class="auth-visual__wall" />
+      <rect x="528" y="288" width="232" height="300" class="auth-visual__fog" />
+      <circle cx="300" cy="324" r="96" class="auth-visual__vision" />
+      <% AuthVisualComponent::PAWNS.each do |pawn| %>
+        <circle cx="<%= pawn[:x] %>" cy="<%= pawn[:y] %>" r="20" class="auth-visual__pawn auth-visual__pawn--<%= pawn[:tone] %>" />
+        <text x="<%= pawn[:x] %>" y="<%= pawn[:y] %>" class="auth-visual__pawn-initial"><%= pawn[:initial] %></text>
+      <% end %>
+    </svg>
+    <div class="auth-visual__hud auth-visual__hud--table">
+      <span class="auth-visual__table-name"><%= t("auth_visual.table_name") %></span>
+      <span class="auth-visual__hud-divider"></span>
+      <span class="auth-visual__online"><%= t("auth_visual.online") %></span>
+    </div>
+    <div class="auth-visual__hud auth-visual__hud--mode">
+      <span class="auth-visual__mode auth-visual__mode--active"><%= t("auth_visual.mode_exploration") %></span>
+      <span class="auth-visual__mode"><%= t("auth_visual.mode_combat") %></span>
+    </div>
+  </div>
+  <div class="auth-visual__tagline">
+    <span class="ds-eyebrow"><%= t("auth_visual.eyebrow") %></span>
+    <span class="auth-visual__headline"><%= headline %></span>
+    <span class="auth-visual__sub"><%= sub %></span>
+  </div>
+</div>

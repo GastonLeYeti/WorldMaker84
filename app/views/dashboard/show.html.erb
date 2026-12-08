@@ -1,0 +1,50 @@
+<% content_for :header_active, :tables %>
+<% content_for :title, t(".title") %>
+
+<% content_for :flash_in_main, true %>
+<main class="dashboard">
+  <%= render FlashMessagesComponent.new(notice: notice, alert: alert) %>
+  <header class="dashboard__header">
+    <div class="dashboard__heading">
+      <p class="ds-eyebrow"><%= t(".eyebrow") %></p>
+      <h1 class="dashboard__title"><%= t(".title") %></h1>
+      <p class="dashboard__intro"><%= t(".intro") %></p>
+    </div>
+    <%# The Create screen is not delivered yet: inert button, never a dead link. %>
+    <div class="dashboard__actions">
+      <%= render ButtonComponent.new(variant: :secondary, href: join_party_screen_path).with_content(t(".join")) %>
+      <%= render ButtonComponent.new(variant: :primary, disabled: true) do %>
+        <%= render IconComponent.new(name: :plus) %>
+        <%= t(".create") %>
+      <% end %>
+    </div>
+  </header>
+
+  <%# Invitation accepted, sheet to create: the state is written in words, with its way in. %>
+  <% if @sheet_todo.any? %>
+    <section class="dashboard__todo" aria-labelledby="dashboard-todo-title">
+      <h2 id="dashboard-todo-title" class="dashboard__list-title"><%= t(".sheet_todo.title") %></h2>
+      <ul class="ds-list">
+        <% @sheet_todo.each do |party| %>
+          <%= render ListRowComponent.new(title: party.name) do |row| %>
+            <% row.with_trailing do %>
+              <span class="dashboard__todo-actions">
+                <%= render(StatusBadgeComponent.new(tone: :copper)) { t(".sheet_todo.state") } %>
+                <%= render ButtonComponent.new(variant: :secondary, href: new_character_path(party)).with_content(t(".sheet_todo.action")) %>
+              </span>
+            <% end %>
+          <% end %>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <div class="dashboard__lists">
+    <%= render "dashboard/list", key: :led, parties: @led, role: :gm,
+                                 meta: ->(party) { t("dashboard.card.players", count: @player_counts.fetch(party.id, 0)) } %>
+    <%= render "dashboard/list", key: :played, parties: @played, role: :player,
+                                 meta: ->(party) { @game_masters[party.id]&.then { |gm| t("dashboard.card.game_master", **gm) } } %>
+  </div>
+
+  <%= render ArchivesComponent.new(parties: @archives, roles: @roles) %>
+</main>

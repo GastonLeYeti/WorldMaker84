@@ -1,0 +1,630 @@
+/*
+ * Design system base components (docs/design-system-worldmaker84.md, section 4).
+ * Hairlines are inset box-shadows, never borders. No cast shadow here: the
+ * only one of the application belongs to popups.
+ */
+@layer components {
+  /* Buttons */
+  .ds-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--size-control);
+    padding: 0 24px;
+    border:none;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-body);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .ds-button--hero {
+    min-height: var(--size-control-hero);
+  }
+
+  .ds-button--primary {
+    background: var(--color-copper);
+    color: var(--color-on-copper);
+    font-weight: 700;
+  }
+
+  .ds-button--primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  .ds-button--secondary {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .ds-button--secondary:hover:not(:disabled) {
+    background: var(--color-surface-2);
+  }
+
+  .ds-button--tertiary {
+    background: transparent;
+    color: var(--color-ink-2);
+  }
+
+  .ds-button--tertiary:hover:not(:disabled) {
+    color: var(--color-ink);
+  }
+
+  .ds-button--danger {
+    background: var(--color-danger-soft);
+    color: var(--color-danger-text);
+  }
+
+  .ds-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ds-icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: var(--size-control);
+    height: var(--size-control);
+    padding: 0;
+    border:none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-hairline-strong);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .ds-icon-button:hover:not(:disabled) {
+    background: var(--color-surface-2);
+  }
+
+  .ds-icon-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ds-icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  /* Card / panel */
+  .ds-card {
+    padding: var(--space-card);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+  }
+
+  .ds-card--selected {
+    box-shadow: inset 0 0 0 2px var(--color-copper);
+  }
+
+  /* Input with its label above */
+  .ds-field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .ds-field__label {
+    color: var(--color-ink-2);
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+
+  .ds-field__input {
+    width: 100%;
+    height: var(--size-input);
+    padding: 0 16px;
+    border:none;
+    border-radius: var(--radius-input);
+    background: var(--color-surface-2);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    color: var(--color-ink);
+  }
+
+  .ds-field__input::placeholder {
+    color: var(--color-ink-3);
+  }
+
+  .ds-field__input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ds-field__hint {
+    color: var(--color-ink-2);
+    font-size: var(--text-caption);
+  }
+
+  .ds-field__error {
+    color: var(--color-danger-text);
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+
+  .ds-field__input[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 1px var(--color-danger);
+  }
+
+  /* Label line with a control on its right, and input with a control inside */
+  .ds-field__label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .ds-field__control {
+    position: relative;
+    display: flex;
+  }
+
+  .ds-field__input--trailing {
+    padding-right: 56px;
+  }
+
+  /* Multi-line field (long free text, Creation3 pitch): resizable vertically */
+  .ds-field__input--multiline {
+    height: auto;
+    min-height: calc(var(--size-input) * 4);
+    padding: 14px 16px;
+    font-size: var(--text-body);
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  /* Segmented control: the active segment is white on dark, contrast over colour.
+     The pill is a separate indicator that slides under the segments; without
+     JavaScript (no data-segmented-ready) the active segment draws its own pill. */
+  .ds-segmented {
+    position: relative;
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border:none;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+  }
+
+  .ds-segmented__indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: var(--segmented-width, 0);
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    opacity: 0;
+    transform: translateX(var(--segmented-x, 0));
+    pointer-events: none;
+  }
+
+  .ds-segmented[data-segmented-ready] .ds-segmented__indicator {
+    opacity: 1;
+  }
+
+  .ds-segmented--disabled .ds-segmented__indicator {
+    opacity: 0.5;
+  }
+
+  .ds-segmented[data-segmented-animate] .ds-segmented__indicator {
+    transition: transform var(--motion-duration) var(--motion-ease), width var(--motion-duration) var(--motion-ease);
+  }
+
+  .ds-segmented__segment {
+    position: relative;
+    z-index: 1;
+    min-width: var(--size-control);
+    min-height: var(--size-control);
+    padding: 0 20px;
+    border:none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-ink-2);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ds-segmented[data-segmented-animate] .ds-segmented__segment {
+    transition: color var(--motion-duration) var(--motion-ease);
+  }
+
+  .ds-segmented__segment[aria-pressed="true"] {
+    color: var(--color-page);
+  }
+
+  .ds-segmented:not([data-segmented-ready]) .ds-segmented__segment[aria-pressed="true"] {
+    background: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-segmented[data-segmented-animate] .ds-segmented__indicator,
+    .ds-segmented[data-segmented-animate] .ds-segmented__segment {
+      transition: none;
+    }
+  }
+
+  .ds-segmented__segment:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Switch: a real checkbox, visually hidden, drives its label */
+  .ds-switch {
+    position: relative;
+  }
+
+  .ds-switch__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--size-control);
+    cursor: pointer;
+  }
+
+  .ds-switch__track {
+    position: relative;
+    flex: none;
+    width: 38px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    box-shadow: inset 0 0 0 1px var(--color-hairline-strong);
+  }
+
+  .ds-switch__track::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink-2);
+    transition: transform 120ms ease;
+  }
+
+  .ds-switch__input:checked + .ds-switch__label .ds-switch__track {
+    background: var(--color-copper);
+    box-shadow: none;
+  }
+
+  .ds-switch__input:checked + .ds-switch__label .ds-switch__track::after {
+    background: var(--color-on-copper);
+    transform: translateX(16px);
+  }
+
+  .ds-switch__input:focus-visible + .ds-switch__label .ds-switch__track {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+
+  .ds-switch__input:disabled + .ds-switch__label {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Chip */
+  .ds-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    color: var(--color-ink);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ds-chip--copper {
+    background: var(--color-copper-soft);
+    box-shadow: none;
+    color: var(--color-copper-text);
+  }
+
+  .ds-chip--vision {
+    background: var(--color-vision-soft);
+    box-shadow: none;
+    color: var(--color-vision-text);
+  }
+
+  .ds-chip--danger {
+    background: var(--color-danger-soft);
+    box-shadow: none;
+    color: var(--color-danger-text);
+  }
+
+  /* Modifier chips on parchment: bonus and malus tokens, the sign stays written in the text. */
+  .ds-chip--bonus {
+    background: var(--color-bonus-fill);
+    box-shadow: none;
+    color: var(--color-bonus-text);
+  }
+
+  .ds-chip--malus {
+    background: var(--color-malus-fill);
+    box-shadow: none;
+    color: var(--color-malus-text);
+  }
+
+  /* Origin badge (multiverse): 24 px chip, globe pictogram and universe name, no colour per universe. */
+  .ds-origin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    height: 24px;
+    padding: 0 10px 0 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    color: var(--color-ink-2);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ds-origin-badge .ds-icon {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Generated avatar: initials on a round tinted background. Decorative, never interactive. */
+  .ds-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 18px;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .ds-avatar--lg {
+    width: 72px;
+    height: 72px;
+    font-size: 34px;
+  }
+
+  .ds-avatar--copper {
+    background: var(--color-copper-soft);
+    box-shadow: none;
+    color: var(--color-copper-text);
+  }
+
+  .ds-avatar--vision {
+    background: var(--color-vision-soft);
+    box-shadow: none;
+    color: var(--color-vision-text);
+  }
+
+  /* Status badge: a dot and a word, the word carries the meaning */
+  .ds-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-ink-3);
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+
+  .ds-status-badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+  }
+
+  .ds-status-badge--copper {
+    color: var(--color-copper-text);
+  }
+
+  .ds-status-badge--vision {
+    color: var(--color-vision-text);
+  }
+
+  .ds-status-badge--danger {
+    color: var(--color-danger-text);
+  }
+
+  /* List row */
+  .ds-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 6px 0;
+    box-shadow: inset 0 -1px 0 var(--color-hairline);
+  }
+
+  .ds-list-row__title {
+    font-weight: 600;
+  }
+
+  .ds-list-row__detail {
+    color: var(--color-ink-2);
+    font-size: var(--text-label);
+  }
+
+  /* Popup: native modal <dialog>. The backdrop is the page colour, veiled. */
+  .ds-popup {
+    width: min(520px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: var(--space-card);
+    overflow: auto;
+    border: none;
+    border-radius: var(--radius-popup);
+    background: var(--color-popup);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-hairline), var(--shadow-popup);
+  }
+
+  .ds-popup::backdrop {
+    background: color-mix(in srgb, var(--color-page) 72%, transparent);
+  }
+
+  .ds-popup[open] {
+    animation: ds-popup-in var(--motion-duration) var(--motion-ease);
+  }
+
+  @keyframes ds-popup-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .ds-popup__title {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: var(--text-block-title);
+    font-weight: 400;
+  }
+
+  .ds-popup__body {
+    display: grid;
+    gap: 16px;
+    color: var(--color-ink-2);
+    font-size: var(--text-body);
+  }
+
+  .ds-popup__body p,
+  .ds-popup__body ul {
+    margin: 0;
+  }
+
+  .ds-popup__list {
+    padding-left: 20px;
+  }
+
+  .ds-popup__list li + li {
+    margin-top: 4px;
+  }
+
+  .ds-popup__alert {
+    margin: 0;
+    color: var(--color-danger-text);
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+
+  .ds-popup__alert:empty {
+    display: none;
+  }
+
+  .ds-popup__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-popup[open] {
+      animation: none;
+    }
+  }
+
+  /* Default fluidity: state changes ease with the motion tokens */
+  .ds-button,
+  .ds-icon-button,
+  .ds-field__input,
+  .ds-card {
+    transition: background-color var(--motion-duration) var(--motion-ease),
+      box-shadow var(--motion-duration) var(--motion-ease),
+      color var(--motion-duration) var(--motion-ease),
+      filter var(--motion-duration) var(--motion-ease);
+  }
+
+  .ds-switch__track,
+  .ds-switch__track::after {
+    transition-duration: var(--motion-duration);
+    transition-timing-function: var(--motion-ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-button,
+    .ds-icon-button,
+    .ds-field__input,
+    .ds-card,
+    .ds-switch__track,
+    .ds-switch__track::after {
+      transition: none;
+    }
+  }
+
+  /* Flash messages of the common layout (FlashMessagesComponent) */
+  .flash-messages {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    max-width: 1248px;
+    margin: 0 auto;
+  }
+
+  .flash {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: var(--radius-input);
+    background: var(--color-surface-2);
+    color: var(--color-ink);
+    font-size: var(--text-label);
+    line-height: 1.5;
+  }
+
+  .flash .ds-icon {
+    flex: none;
+    margin-top: 1px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .flash p {
+    margin: 0;
+  }
+
+  .flash-notice {
+    background: var(--color-copper-soft);
+  }
+
+  .flash-notice .ds-icon {
+    color: var(--color-copper-text);
+  }
+
+  .flash-alert {
+    background: var(--color-danger-soft);
+  }
+
+  .flash-alert .ds-icon {
+    color: var(--color-danger-text);
+  }
+}

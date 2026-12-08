@@ -1,0 +1,93 @@
+#!/usr/bin/env ruby
+# Starts the whole development application of this worktree with one command:
+# Puma serves the Rails application and Action Cable, and runs the Solid Queue
+# supervisor as a plugin; the Vite dev server builds the React island.
+# Databases and ports are specific to the worktree.
+APP_ROOT = File.expand_path("..", __dir__)
+
+# The bundle is set up before any other require: a gem (uri, digest...)
+# activated first gets whichever version RubyGems picks, and Bundler.setup
+# then fails as soon as Gemfile.lock pins another one.
+require_relative "../config/boot"
+
+require_relative "../config/worktree_identity"
+require_relative "../lib/dev_support/database_url"
+require_relative "../lib/dev_support/ports"
+
+# Stops bin/dev with +message+ on stderr and a non-zero exit code.
+def abort_with(message)
+  warn "bin/dev: #{message}"
+  exit 1
+end
+
+# Checks DATABASE_URL and PORT before anything boots, and returns the port
+# requested by PORT (nil when unset). A bad value stops bin/dev with an
+# explicit message that never shows the URL.
+def check_inputs
+  DevSupport::DatabaseUrl.verify!(ENV["DATABASE_URL"])
+  DevSupport::Ports.parse(ENV["PORT"])
+rescue DevSupport::DatabaseUrl::Invalid, DevSupport::Ports::Invalid => error
+  abort_with(error.message)
+end
+
+# Port given by PORT, otherwise the worktree default or the next free one.
+def select_port(requested)
+  DevSupport::Ports.http_port(requested, WorktreeIdentity.default_port) ||
+    abort_with("no free port from #{WorktreeIdentity.default_port}; set PORT")
+end
+
+# Port of the Vite dev server: VITE_RUBY_PORT when set, otherwise the worktree
+# default or the next free one, never the HTTP port.
+def select_vite_port(http_port)
+  requested = begin
+    DevSupport::Ports.parse(ENV["VITE_RUBY_PORT"])
+  rescue DevSupport::Ports::Invalid
+    abort_with("VITE_RUBY_PORT must be a whole number between #{DevSupport::Ports::VALID_PORTS.min} and #{DevSupport::Ports::VALID_PORTS.max}")
+  end
+  return requested if requested
+
+  DevSupport::Ports.first_free_from(WorktreeIdentity.default_vite_port, except: http_port) ||
+    abort_with("no free port from #{WorktreeIdentity.default_vite_port} for Vite; set VITE_RUBY_PORT")
+end
+
+# Starts +commands+ side by side and stops them all as soon as one ends or
+# the script is interrupted; exits with the code of the first one that ended.
+def run_together(commands)
+  pids = commands.map { |command| Process.spawn(*command) }
+  %w[INT TERM].each { |signal| trap(signal) { pids.each { |pid| terminate(pid) } } }
+  _pid, status = Process.wait2
+  pids.each { |pid| terminate(pid) }
+  Process.waitall
+  exit(status.exitstatus || 1)
+end
+
+# Asks the process +pid+ to stop; a process already gone is not an error.
+def terminate(pid)
+  Process.kill("TERM", pid)
+rescue Errno::ESRCH
+  nil
+end
+
+requested = check_inputs
+
+require_relative "../config/environment"
+require_relative "../lib/dev_support/postgresql_probe"
+
+db_config = ActiveRecord::Base.connection_db_config
+probe = DevSupport::PostgresqlProbe.new(db_config.configuration_hash).call
+abort_with("#{probe.message}. Start PostgreSQL or fix DATABASE_URL, then run bin/doctor.") unless probe.reachable
+
+port = select_port(requested)
+vite_port = select_vite_port(port)
+puts "== WorldMaker84 (worktree #{WorktreeIdentity.slug}) =="
+puts "URL:      http://localhost:#{port}"
+puts "Vite:     http://localhost:#{vite_port}"
+puts "Database: #{db_config.database}"
+puts "Jobs:     Solid Queue in Puma (database #{ActiveRecord::Base.configurations.configs_for(env_name: Rails.env, name: 'queue')&.database || db_config.database})"
+$stdout.flush
+
+ENV["PORT"] = port.to_s
+ENV["VITE_RUBY_PORT"] = vite_port.to_s
+ENV["SOLID_QUEUE_IN_PUMA"] = "1"
+Dir.chdir(APP_ROOT)
+run_together([ [ "./bin/rails", "server", "-p", port.to_s, *ARGV ], [ "./bin/vite", "dev" ] ])

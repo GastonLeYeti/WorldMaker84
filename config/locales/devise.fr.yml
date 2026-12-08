@@ -1,0 +1,63 @@
+fr:
+  devise:
+    failure:
+      already_authenticated: "Vous êtes déjà connecté(e)."
+      inactive: "Votre compte n'est pas encore activé."
+      invalid: "%{authentication_keys} ou mot de passe invalide."
+      locked: "%{authentication_keys} ou mot de passe invalide."
+      last_attempt: "%{authentication_keys} ou mot de passe invalide."
+      not_found_in_database: "%{authentication_keys} ou mot de passe invalide."
+      timeout: "Votre session a expiré. Veuillez vous reconnecter pour continuer."
+      unauthenticated: "Vous devez vous connecter ou vous inscrire pour continuer."
+      unconfirmed: "Vous devez confirmer votre adresse e-mail pour continuer."
+    passwords:
+      no_token: "Cette page n'est accessible qu'à partir du lien d'un e-mail de réinitialisation. Si vous venez d'un tel e-mail, vérifiez que vous avez utilisé l'adresse complète."
+      send_instructions: "Vous allez recevoir dans quelques minutes un e-mail vous expliquant comment réinitialiser votre mot de passe."
+      send_paranoid_instructions: "Si votre adresse e-mail existe, vous allez recevoir dans quelques minutes un lien de réinitialisation du mot de passe."
+      updated: "Votre mot de passe a été modifié. Vous êtes maintenant connecté(e)."
+      updated_not_active: "Votre mot de passe a été modifié."
+      new:
+        title: "Mot de passe oublié ?"
+        submit: "Envoyer les instructions de réinitialisation"
+      edit:
+        title: "Changer votre mot de passe"
+        new_password: "Nouveau mot de passe"
+        confirm_new_password: "Confirmer le nouveau mot de passe"
+        minimum_password_length:
+          one: "(1 caractère minimum)"
+          other: "(%{count} caractères minimum)"
+        submit: "Changer mon mot de passe"
+    registrations:
+      destroyed: "Votre compte a été supprimé. À bientôt !"
+      signed_up: "Bienvenue ! Votre inscription est réussie."
+      signed_up_but_inactive: "Votre inscription est réussie, mais votre compte n'est pas encore activé."
+      signed_up_but_locked: "Votre inscription est réussie, mais votre compte est verrouillé."
+      updated: "Votre compte a été mis à jour."
+      updated_but_not_signed_in: "Votre compte a été mis à jour ; comme votre mot de passe a changé, veuillez vous reconnecter."
+      new:
+        title: "Inscription"
+        minimum_password_length:
+          one: "(1 caractère minimum)"
+          other: "(%{count} caractères minimum)"
+        submit: "S'inscrire"
+      edit:
+        title: "Modifier mon compte"
+        leave_blank_if_unchanged: "laissez vide pour ne pas le changer"
+        current_password_hint: "nécessaire pour confirmer vos modifications"
+        minimum_password_length:
+          one: "1 caractère minimum"
+          other: "%{count} caractères minimum"
+        submit: "Mettre à jour"
+        back: "Retour"
+    sessions:
+      signed_in: "Vous êtes connecté(e)."
+      signed_out: "Vous êtes déconnecté(e)."
+      already_signed_out: "Vous êtes déconnecté(e)."
+      new:
+        title: "Connexion"
+        submit: "Se connecter"
+    shared:
+      links:
+        sign_in: "Se connecter"
+        sign_up: "S'inscrire"
+        forgot_password: "Mot de passe oublié ?"

@@ -1,0 +1,31 @@
+{
+  "name": "world-maker84",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run",
+    "lint": "eslint app/frontend vite.config.js eslint.config.js"
+  },
+  "dependencies": {
+    "@rails/actioncable": "^8.1.400",
+    "konva": "^10.7.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-konva": "^19.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
+    "jsdom": "^26.1.0",
+    "vite": "^6.4.5",
+    "vite-plugin-ruby": "^5.2.5",
+    "vitest": "^4.1.12",
+    "vitest-canvas-mock": "^1.2.0"
+  }
+}

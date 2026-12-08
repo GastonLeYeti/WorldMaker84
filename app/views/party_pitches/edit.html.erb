@@ -1,0 +1,32 @@
+<% content_for :title, t(".title", name: party.name) %>
+<%# The form is submitted inside the content frame of the shell, which Turbo keeps alone: the flash messages are rendered here, in the frame, not by the application layout. %>
+<% content_for :flash_in_card, true %>
+
+<main class="party-tab">
+  <header class="party-tab__header">
+    <%= link_to gm_party_tab_path(party), class: "party-tab__back" do %>
+      <%= render IconComponent.new(name: :arrow_left) %>
+      <%= t(".back") %>
+    <% end %>
+    <p class="ds-eyebrow"><%= party.name %></p>
+    <h1 class="party-tab__title"><%= t(".heading") %></h1>
+    <p class="party-tab__intro"><%= t(".intro") %></p>
+  </header>
+
+  <% if alert.present? %>
+    <p class="party-pitch__alert" role="alert"><%= alert %></p>
+  <% end %>
+
+  <%# As on the Création 3 board, the field is introduced by its own label only: the page heading already names it. %>
+  <%= render CardComponent.new(tag_name: :div) do %>
+    <%= form_with model: party, scope: :party, url: party_pitch_path(party), method: :patch, class: "party-pitch__form" do %>
+      <%= render FieldComponent.new(name: "party[pitch]", id: "party_pitch", label: t(".label"), value: party.pitch,
+                                    multiline: true, rows: 12, error: @error,
+                                    hint: t(".hint", max: number_with_delimiter(Party::PITCH_MAX_LENGTH, delimiter: " "))) %>
+      <div class="party-pitch__actions">
+        <%= render ButtonComponent.new(type: "submit").with_content(t(".save")) %>
+        <p class="party-pitch__status" role="status"><%= notice %></p>
+      </div>
+    <% end %>
+  <% end %>
+</main>

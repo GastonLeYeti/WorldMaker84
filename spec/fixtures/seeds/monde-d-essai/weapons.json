@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Couteau de poche",
+    "reference": null,
+    "kind": "melee",
+    "range_type": null,
+    "damage": "1d4+1",
+    "range": 1,
+    "rarity": "commun",
+    "allowed_races": "all",
+    "allowed_jobs": "all",
+    "description": "Petite lame pliante."
+  },
+  {
+    "name": "Revolver de poche",
+    "reference": null,
+    "kind": "ranged",
+    "range_type": "targeted",
+    "damage": "1d6",
+    "range": 8,
+    "rarity": "peu commun",
+    "allowed_races": ["Humain"],
+    "allowed_jobs": ["Pistolero"],
+    "description": "Petit revolver à cinq coups."
+  },
+  {
+    "name": "Bâton de dynamite",
+    "reference": null,
+    "kind": "explosive",
+    "range_type": "area",
+    "damage": "2d6+2",
+    "range": 4,
+    "rarity": "épique",
+    "allowed_races": "all",
+    "allowed_jobs": ["Mineur"],
+    "description": "Mèche courte, effet long."
+  }
+]

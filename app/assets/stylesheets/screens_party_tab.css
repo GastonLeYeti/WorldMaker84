@@ -1,0 +1,327 @@
+/*
+ * Party tab of a player (and of the tabs that follow the same frame). Tokens
+ * only: no literal colour, font or radius here.
+ */
+@layer pages {
+  .party-tab {
+    display: grid;
+    gap: var(--space-section);
+    max-width: 760px;
+  }
+
+  .party-tab__header {
+    display: grid;
+    gap: 8px;
+  }
+
+  .party-tab__title {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .party-tab__role {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-label);
+  }
+
+  .party-tab__section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .party-tab__section-title {
+    margin: 0;
+    font-size: var(--text-block-title);
+  }
+
+  .party-tab__count {
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-label);
+  }
+
+  .party-tab__badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .party-tab .ds-list-row__title {
+    overflow-wrap: anywhere;
+  }
+
+  .party-tab__sensitive {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .party-tab__sensitive-text,
+  .party-tab__pitch-text {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-body);
+  }
+
+  /* Access to the pitch edition in the game master's tab: text and link side by side. */
+  .party-tab__pitch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* Way back to the game master's tab from a page of this tab (44 px target). */
+  .party-tab__back {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-self: start;
+    min-height: var(--size-control);
+    color: var(--color-ink-2);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .party-tab__back:hover {
+    color: var(--color-ink);
+  }
+
+  /* Pitch page of the game master: one long free text and its save button. */
+  .party-tab__intro {
+    max-width: 60ch;
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-body);
+  }
+
+  .party-pitch__form {
+    display: grid;
+    gap: 20px;
+    margin-top: 8px;
+  }
+
+  .party-pitch__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Confirmation of the save, announced in the frame of the shell. */
+  .party-pitch__status {
+    margin: 0;
+    color: var(--color-vision-text);
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+
+  .party-pitch__status:empty {
+    display: none;
+  }
+
+  .party-pitch__alert {
+    margin: 0;
+    color: var(--color-danger-text);
+    font-weight: 600;
+  }
+}
+
+/* "Ma fiche" tab of a player: a parchment sheet in the dark shell. Tokens only. */
+@layer pages {
+  .my-sheet {
+    display: grid;
+    gap: 24px;
+    max-width: 760px;
+    padding: var(--space-card);
+    border-radius: var(--radius-card);
+    background: var(--color-parchment);
+    color: var(--color-parchment-ink);
+  }
+
+  .my-sheet__header {
+    display: grid;
+    gap: 8px;
+    padding-bottom: 20px;
+    box-shadow: inset 0 -1px 0 var(--color-parchment-hairline);
+  }
+
+  .my-sheet__eyebrow {
+    margin: 0;
+    color: var(--color-parchment-ink-2);
+    overflow-wrap: anywhere;
+  }
+
+  .my-sheet__title {
+    margin: 0;
+    color: var(--color-parchment-ink);
+  }
+
+  .my-sheet__identity {
+    margin: 0;
+    color: var(--color-parchment-ink-2);
+  }
+
+  .my-sheet__hit-points {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius-input);
+    background: var(--color-parchment-surface);
+    box-shadow: inset 0 0 0 1px var(--color-parchment-hairline);
+  }
+
+  .my-sheet__hit-points-label {
+    margin: 0;
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+
+  .my-sheet__hit-points-value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  .my-sheet__block {
+    display: grid;
+    gap: 12px;
+  }
+
+  .my-sheet__block-title {
+    margin: 0;
+    font-size: var(--text-body);
+    font-weight: 700;
+  }
+
+  .my-sheet__tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+  }
+
+  .my-sheet .characteristic-tile {
+    background: var(--color-parchment-surface);
+  }
+
+  .my-sheet__skills {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .my-sheet__skill {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    box-shadow: inset 0 -1px 0 var(--color-parchment-hairline);
+  }
+
+  .my-sheet__skill-origin {
+    flex: none;
+    width: 72px;
+    color: var(--color-parchment-ink-2);
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+
+  .my-sheet__skill-name {
+    min-width: 0;
+    font-family: var(--font-narrative);
+    font-size: var(--text-narrative);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* "Mode TV" block of the game master's Partie tab (React island). Tokens only. */
+@layer pages {
+  .tv-mode {
+    display: grid;
+    gap: 16px;
+  }
+
+  .tv-mode__title {
+    margin: 0;
+    font-size: var(--text-block-title);
+  }
+
+  .tv-mode__url {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: var(--radius-input);
+    background: var(--color-surface-2);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    font-size: var(--text-label);
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+
+  .tv-mode__active,
+  .tv-mode__deadline,
+  .tv-mode__confirm-text,
+  .tv-mode__ending-text {
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-body);
+  }
+
+  .tv-mode__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tv-mode__confirm,
+  .tv-mode__ending {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--radius-input);
+    box-shadow: inset 0 0 0 1px var(--color-hairline);
+  }
+
+  .tv-mode__ending-text {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .tv-mode__alert:empty,
+  .tv-mode__notice:empty,
+  .tv-mode__error:empty {
+    display: none;
+  }
+
+  .tv-mode__notice,
+  .tv-mode__error {
+    margin: 0;
+    font-size: var(--text-label);
+    font-weight: 600;
+  }
+
+  .tv-mode__notice {
+    color: var(--color-vision-text);
+  }
+
+  .tv-mode__error {
+    color: var(--color-danger-text);
+  }
+}

@@ -1,0 +1,10 @@
+/*
+ * Cascade layers, declared once and in order (ADR-08). Every other stylesheet
+ * of this directory is served by Propshaft and puts its rules in one of them.
+ *   reset      browser normalisation
+ *   tokens     the design system custom properties (tokens.css, the only place
+ *              where a colour is written)
+ *   components design system components (ds-*)
+ *   pages      page-level layout
+ */
+@layer reset, tokens, components, pages;

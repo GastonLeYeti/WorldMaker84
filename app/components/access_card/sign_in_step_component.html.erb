@@ -1,0 +1,38 @@
+<%= tag.div(class: "access-step", data: { step: "sign_in", access_card_target: "step" }, hidden: !@current) do %>
+  <%= render AccessCard::StepHeaderComponent.new(step: :sign_in, heading_level: @heading_level) %>
+
+  <%= form_with(url: user_session_path, method: :post, class: "access-step__form") do %>
+    <%= render FieldComponent.new(name: "user[email]", id: "user_email", type: "email", value: @email,
+                                  label: t("access_card.fields.email"), placeholder: t("access_card.fields.email_placeholder"),
+                                  autocomplete: "email", required: true, autofocus: @autofocus) %>
+
+    <%= render FieldComponent.new(name: "user[password]", id: "user_password", type: "password",
+                                  label: t("access_card.fields.password"), autocomplete: "current-password",
+                                  required: true) do |field| %>
+      <% field.with_label_aside do %>
+        <%= link_to t("access_card.sign_in.forgot_password"), new_user_password_path, class: "access-step__link",
+                    data: { action: "access-card#showStep", access_card_step_param: "forgot_password" } %>
+      <% end %>
+      <% field.with_trailing do %>
+        <button type="button" class="access-step__reveal" hidden aria-pressed="false"
+                aria-label="<%= t("access_card.sign_in.show_password") %>"
+                data-controller="password-reveal" data-action="password-reveal#toggle">
+          <%= render IconComponent.new(name: :eye) %>
+          <%= render IconComponent.new(name: :eye_off) %>
+        </button>
+      <% end %>
+    <% end %>
+
+    <%= render SwitchComponent.new(name: "user[remember_me]", id: "user_remember_me", checked: false,
+                                   label: t("access_card.sign_in.remember_me")) %>
+
+    <div class="access-step__actions">
+      <%= render ButtonComponent.new(variant: :primary, type: "submit", hero: true) do %>
+        <%= t("access_card.sign_in.submit") %>
+        <%= render IconComponent.new(name: :arrow_right) %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <p class="access-step__note"><%= t("access_card.sign_in.note") %></p>
+<% end %>

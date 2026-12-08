@@ -1,0 +1,18 @@
+<%# Step 4: one skill of the pool common to every universe. The server decides which ones are already acquired. %>
+<%= form_with url: new_character_path(party), method: :get, class: "character-creation__step", data: { turbo_frame: "character-creation" } do %>
+  <%= hidden_field_tag :step, 4, id: nil %>
+  <%= carried_fields %>
+
+  <section class="character-creation__choices" aria-labelledby="character-creation-bonus-title">
+    <div class="character-creation__choices-head">
+      <h2 id="character-creation-bonus-title" class="character-creation__choices-title" tabindex="-1" data-character-creation-target="heading"><%= t("characters.new.bonus_skill.heading") %></h2>
+      <span class="character-creation__count ds-tabular"><%= t("characters.new.bonus_skill.count", count: @skills.size) %></span>
+    </div>
+    <p class="character-creation__hint"><%= t("characters.new.bonus_skill.hint") %></p>
+    <div class="character-creation__grid character-creation__grid--skills">
+      <% @skills.each do |skill| %>
+        <%= render SkillChoiceComponent.new(skill: skill, selected: skill == @bonus_skill, acquired: acquired_origin(skill)) %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

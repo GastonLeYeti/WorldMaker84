@@ -1,0 +1,66 @@
+<% content_for :title, t(".title") %>
+<% content_for :flash_in_card, true %>
+
+<div class="landing">
+  <header class="landing__header">
+    <p class="landing__wordmark">
+      <svg class="landing__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <polygon class="landing__mark-hex" points="12,0 24,6.5 24,17.5 12,24 0,17.5 0,6.5" />
+        <path class="landing__mark-peak" d="M12 6.6 17.1 15H6.9Z" />
+      </svg>
+      <span class="landing__wordmark-name"><%= t(".wordmark") %></span><span class="landing__wordmark-accent"><%= t(".wordmark_accent") %></span>
+    </p>
+    <nav class="landing__nav" aria-label="<%= t(".nav_label") %>">
+      <a href="#fonctionnement"><%= t(".nav_how") %></a>
+      <a href="#roles"><%= t(".nav_roles") %></a>
+      <a href="#acces"><%= t(".nav_access") %></a>
+    </nav>
+  </header>
+
+  <main class="landing__main">
+    <section class="landing__hero" aria-labelledby="landing-title">
+      <div class="landing__pitch">
+        <span class="ds-eyebrow"><%= t(".eyebrow") %></span>
+        <h1 id="landing-title" class="landing__title ds-display"><%= t(".headline") %></h1>
+        <p class="landing__lead ds-narrative"><%= t(".lead") %></p>
+      </div>
+
+      <section id="fonctionnement" class="landing__steps" aria-labelledby="landing-steps-title">
+        <h2 id="landing-steps-title" class="ds-visually-hidden"><%= t(".steps_title") %></h2>
+        <ol class="landing__step-list">
+          <% %i[create join play].each do |step| %>
+            <li class="landing__step">
+              <span class="landing__step-number ds-display ds-tabular"><%= t(".steps.#{step}.number") %></span>
+              <span class="landing__step-body">
+                <span class="landing__step-title"><%= t(".steps.#{step}.title") %></span>
+                <span class="landing__step-text"><%= t(".steps.#{step}.text") %></span>
+              </span>
+            </li>
+          <% end %>
+        </ol>
+      </section>
+    </section>
+
+    <section id="acces" class="landing__access" aria-label="<%= t(".access_label") %>">
+      <%= render AccessPanelComponent.new(step: :sign_in, notice: notice, alert: alert, heading_level: 2, sign_in_href: root_path) %>
+    </section>
+
+    <section id="roles" class="landing__facts" aria-labelledby="landing-facts-title">
+      <h2 id="landing-facts-title" class="ds-visually-hidden"><%= t(".facts_title") %></h2>
+      <ul class="landing__fact-list">
+        <% %i[players realtime tv].each do |fact| %>
+          <li>
+            <%= render CardComponent.new(tag_name: :div, class: "landing__fact") do %>
+              <span class="landing__fact-big ds-display"><%= t(".facts.#{fact}.big") %></span>
+              <span class="landing__fact-text"><%= t(".facts.#{fact}.text") %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="landing__footer">
+    <p><%= t(".footer") %></p>
+  </footer>
+</div>

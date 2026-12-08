@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Pistolero",
+    "reference": null,
+    "modifiers": { "dexterity": 3, "constitution": -1 },
+    "hit_die": "d8",
+    "skill": "Dégaine : agit en premier dans un duel.",
+    "description": "Tireur rapide."
+  },
+  {
+    "name": "Mineur",
+    "reference": null,
+    "modifiers": { "strength": 2, "constitution": 1, "charisma": -1 },
+    "hit_die": "d10",
+    "skill": "Filon : repère une veine de cuivre.",
+    "description": "Gratteur de roche."
+  }
+]

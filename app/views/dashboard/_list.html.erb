@@ -1,0 +1,16 @@
+<%# One list of the dashboard: « Vous menez » (key :led) or « Vous jouez » (key :played). %>
+<section class="dashboard__list" aria-labelledby="dashboard-<%= key %>-title">
+  <div class="dashboard__list-head">
+    <h2 id="dashboard-<%= key %>-title" class="dashboard__list-title"><%= t("dashboard.show.#{key}.title") %></h2>
+    <span class="dashboard__list-count ds-tabular"><%= parties.size %></span>
+  </div>
+  <% if parties.empty? %>
+    <p class="dashboard__empty"><%= t("dashboard.show.#{key}.empty") %></p>
+  <% else %>
+    <ul class="dashboard__cards">
+      <% parties.each do |party| %>
+        <li><%= render PartyCardComponent.new(party: party, role: role, meta: meta.call(party)) %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

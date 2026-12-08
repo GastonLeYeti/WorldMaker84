@@ -1,0 +1,19 @@
+<%= render CardComponent.new(aria: { labelledby: "archives-title" }) do %>
+  <div class="archives__head">
+    <h2 id="archives-title" class="archives__title"><%= t("archives.title") %></h2>
+    <p class="archives__count ds-tabular"><%= t("archives.count", count: parties.size) %></p>
+  </div>
+  <% if parties.empty? %>
+    <p class="archives__empty"><%= t("archives.empty") %></p>
+  <% else %>
+    <ul class="ds-list">
+      <% parties.each do |party| %>
+        <%= render ListRowComponent.new(title: party.name, detail: closed_on(party)) do |row| %>
+          <% row.with_trailing do %>
+            <%= render(ChipComponent.new) { role_label(party) } %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>
