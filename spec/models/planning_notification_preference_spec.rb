@@ -8,10 +8,10 @@ RSpec.describe "Planning: notification preferences" do
   let(:account_a) { create(:user) }
   let(:account_b) { create(:user) }
 
-  describe "the four categories" do
-    it "are exactly: session notifications, 24 h reminder, player response, invitation" do
-      expect(category_keys.size).to eq(4)
-      %i[sessions reminder response invitation].each do |name|
+  describe "the five categories" do
+    it "are exactly: session notifications, 24 h reminder, player response, invitation, follow-up" do
+      expect(category_keys.size).to eq(5)
+      %i[sessions reminder response invitation follow_up].each do |name|
         expect(category_key(name)).not_to be_nil, "no category for #{name}"
       end
     end
@@ -66,11 +66,11 @@ RSpec.describe "Planning: notification preferences" do
       category_keys.each { |key| NotificationPreference.create!(user: account_a, category: key, enabled: false) }
 
       expect(NotificationPreference.where(user: account_b).pluck(:enabled)).to all(be(true))
-      expect(NotificationPreference.where(user: account_b).count).to eq(4)
+      expect(NotificationPreference.where(user: account_b).count).to eq(category_keys.size)
     end
   end
 
-  describe "defaults: all four categories are enabled for a new account" do
+  describe "defaults: all five categories are enabled for a new account" do
     it "reads true for each category with no stored setting" do
       account = create(:user)
 
@@ -78,7 +78,7 @@ RSpec.describe "Planning: notification preferences" do
       category_keys.each { |key| expect(account.notification_enabled?(key)).to be(true), "#{key} not enabled by default" }
     end
 
-    it "disables one category without touching the three others" do
+    it "disables one category without touching the four others" do
       account = create(:user)
 
       NotificationPreference.create!(user: account, category: category_key(:reminder), enabled: false)
