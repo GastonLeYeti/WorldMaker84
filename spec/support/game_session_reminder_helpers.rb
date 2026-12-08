@@ -8,11 +8,17 @@
 #   time (`set(wait_until: ...)` or equivalent), so that Solid Queue persists
 #   them in the database. Their arguments survive a JSON round trip.
 # - the follow-up is delivered 48 h before the start to the players who have
-#   not answered at delivery time, when `follow_up_enabled` is set on the
-#   session; the reminder 24 h before the start to the players whose
-#   "reminder_24h" category is not turned off. Recipients are chosen when the
-#   job runs. Whether the game master receives a reminder is not specified:
-#   the specs never look at the game master's reminders.
+#   not answered at delivery time and whose "follow_up" notification category
+#   is not turned off, when `follow_up_enabled` is set on the session; the
+#   reminder 24 h before the start to every participant, game master included,
+#   whose "reminder_24h" category is not turned off. Recipients are chosen when
+#   the job runs. The categories are independent: "sessions" and
+#   "reminder_24h" have no effect on the follow-up, "follow_up" none on the
+#   reminder. The "follow_up" category key is the one stored by
+#   NotificationPreference (added by the notification category ticket).
+# - turning `follow_up_enabled` on after the proposal, without moving the
+#   start, schedules the follow-up once; making the setting read-only after
+#   the proposal (change refused with an error) is accepted instead.
 # - both e-mails are delivered with `deliver_later`, from the service address,
 #   with the two answer links `/seances/reponse/<token>` ("Je serai là",
 #   "Je ne peux pas") issued by GameSessionResponseToken.issue.
@@ -90,8 +96,10 @@ module GameSessionReminderHelpers
     anchor && anchor["href"][LINK_PATTERN, 1]
   end
 
-  def turn_off(member, category)
-    create(:notification_preference, user: member.user, category: NotificationPreference.categories.fetch(category),
+  # Turns the notification +category+ off for +account+ (a User or a PartyMembership).
+  def turn_off(account, category)
+    user = account.is_a?(User) ? account : account.user
+    create(:notification_preference, user: user, category: NotificationPreference.categories.fetch(category),
                                      enabled: false)
   end
 

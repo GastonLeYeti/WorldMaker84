@@ -115,6 +115,83 @@ RSpec.describe "Scheduled follow-up and reminder e-mails of a session", type: :j
     end
   end
 
+  describe "criterion: the game master receives the reminder according to his own « rappel 24 h » setting" do
+    let(:other_table) { build_table(players: 1) }
+    let(:m2) { other_table[1] }
+    let!(:stranger) { create(:user) }
+
+    it "sends none to M (category turned off), exactly one to M2 for his session, none of S to a foreign account" do
+      turn_off(gm, "reminder_24h")
+      propose_and_flush
+      propose(other_table[0], m2)
+      run_jobs_until(Time.current)
+      run_jobs_until(reminder_time - GameSessionReminderHelpers::MARGIN)
+
+      reminders = run_jobs_until(reminder_time + GameSessionReminderHelpers::MARGIN)
+      expect(reminders.select { |mail| mail.to == [ gm.email ] }).to be_empty
+      expect(reminders.select { |mail| mail.to == [ m2.email ] }.size).to eq(1)
+      expect(recipients(reminders)).not_to include(stranger.email)
+      expect(recipients(reminders)).to match_array(emails_of(players) + [ m2.email ] + emails_of(other_table[2]))
+    end
+
+    it "sends exactly one reminder to the game master who kept the category" do
+      propose_and_flush
+
+      reminders = run_jobs_until(reminder_time + GameSessionReminderHelpers::MARGIN)
+      expect(reminders.select { |mail| mail.to == [ gm.email ] }.size).to eq(1)
+      expect(recipients(run_jobs_until(session_start + 1.day))).not_to include(gm.email)
+    end
+  end
+
+  describe "criterion: the follow-up follows the « relance » notification category of each player" do
+    it "reaches J2 (category on) and not J1 (category turned off), neither having answered" do
+      turn_off(j1, "follow_up")
+      propose_and_flush
+      run_jobs_until(follow_up_time - GameSessionReminderHelpers::MARGIN)
+
+      follow_ups = run_jobs_until(follow_up_time + GameSessionReminderHelpers::MARGIN)
+      expect(mails_to(follow_ups, j2).size).to eq(1)
+      expect(mails_to(follow_ups, j1)).to be_empty
+    end
+  end
+
+  describe "criterion: the « relance », « notification de séances » and « rappel 24 h » categories are independent" do
+    it "sends the follow-up to J1 only and the reminder to J2 only" do
+      turn_off(j1, "sessions")
+      turn_off(j1, "reminder_24h")
+      turn_off(j2, "follow_up")
+      propose_and_flush
+
+      follow_ups = run_jobs_until(follow_up_time + GameSessionReminderHelpers::MARGIN)
+      expect(mails_to(follow_ups, j1).size).to eq(1)
+      expect(mails_to(follow_ups, j2)).to be_empty
+
+      reminders = run_jobs_until(reminder_time + GameSessionReminderHelpers::MARGIN)
+      expect(mails_to(reminders, j2).size).to eq(1)
+      expect(mails_to(reminders, j1)).to be_empty
+    end
+  end
+
+  describe "criterion: turning the follow-up on after the proposal, without moving the date, sends it once" do
+    it "sends the follow-up once to each player without an answer, or refuses the change and sends none" do
+      game_session = propose_and_flush(follow_up_enabled: false)
+      run_jobs_until(now + 1.day)
+      changed = GameSessionPlanning.change(game_session: game_session, attributes: { follow_up_enabled: true })
+      run_jobs_until(Time.current)
+      GameSessionPlanning.change(game_session: game_session.reload, attributes: { message: "Pensez aux dés" })
+      run_jobs_until(Time.current)
+      run_jobs_until(follow_up_time - GameSessionReminderHelpers::MARGIN)
+
+      follow_ups = run_jobs_until(follow_up_time + GameSessionReminderHelpers::MARGIN)
+      if game_session.reload.follow_up_enabled
+        players.each { |member| expect(mails_to(follow_ups, member).size).to eq(1) }
+      else
+        expect(changed.errors).not_to be_empty
+        expect(recipients(follow_ups) & emails_of(players)).to be_empty
+      end
+    end
+  end
+
   describe "criterion: a change of date reschedules the jobs, without duplicate" do
     it "sends nothing at the old deadlines and each e-mail once at the new ones (D' later)" do
       game_session = propose_and_flush
