@@ -1,0 +1,8 @@
+<%= t("game_session_mailer.cancelled.title") %>
+
+<%= t("game_session_mailer.greeting", pseudo: @pseudo) %>
+
+<%= t("game_session_mailer.cancelled.intro", party: @party_name) %>
+
+<%= t("game_session_mailer.start", start: l(@starts_at.utc, format: :session_start)) %>
+<%= t("game_session_mailer.location", location: @location) %>

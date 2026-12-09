@@ -58,6 +58,10 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
 ### Notifications par e-mail
 
 - Un e-mail part à chaque joueur de la partie à la proposition d'une séance, et à chaque modification de date.
+- **Annulation** : quand le MJ supprime une séance à venir, un e-mail d'annulation part à chaque joueur de la
+  partie (jamais au MJ) qui n'a pas désactivé la catégorie « notification de séances ». Il indique le nom de la
+  partie, la date, l'heure et le lieu de la séance annulée, figés au moment de la suppression, et ne contient
+  **aucun lien de réponse**. Supprimer une séance dont l'heure de début est passée n'envoie rien.
 - Une relance automatique part à ceux qui n'ont pas répondu, **48 h avant** la séance. Ce délai est un réglage
   du MJ au moment de la proposition (activé par défaut).
 - Un rappel part à tous les participants **24 h avant** la séance.
@@ -70,6 +74,11 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
 - Chaque utilisateur règle ses notifications depuis son profil, indépendamment par catégorie :
   **notification de séances** (séance proposée, annulée ou reportée sur une de mes tables), rappel 24 h avant,
   réponse d'un joueur à une séance que je propose, invitation à rejoindre une partie.
+- **[TRANCHÉ]** L'e-mail « réponse d'un joueur » prévient le MJ (seul destinataire) à chaque réponse
+  effectivement enregistrée ou modifiée, depuis l'application comme depuis un lien d'e-mail ; il n'en part aucun
+  si le statut est inchangé, si la réponse est celle du MJ lui-même, ou si rien n'a été écrit. Envoyé en
+  asynchrone après validation de la réponse en base, depuis l'adresse de service et sans `Reply-To`, il indique le
+  pseudo du joueur, sa réponse, la date (en UTC) et le lieu, sans adresse e-mail, lien de réponse ni jeton.
 - **[OBLIGATOIRE]** La **fermeture d'une partie** envoie toujours un e-mail aux joueurs, quels que soient leurs
   réglages : ils doivent savoir que leur MJ a clôturé la partie (voir [`parties-et-generation.md`](parties-et-generation.md)
   § Fermeture d'une partie). Cet e-mail n'est pas désactivable.

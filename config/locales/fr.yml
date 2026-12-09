@@ -655,6 +655,10 @@ fr:
       subject: "Séance reportée : nouvelle date"
       title: "La séance est reportée"
       intro: "La date ou l'heure de la séance a changé. Vos réponses précédentes sont effacées : répondez de nouveau."
+    cancelled:
+      subject: "Séance annulée"
+      title: "La séance est annulée"
+      intro: "Votre MJ a annulé la séance de la partie %{party}."
     start: "Début : %{start}"
     duration: "Durée indicative : %{minutes} minutes"
     location: "Lieu : %{location}"
@@ -662,8 +666,15 @@ fr:
     present: "Je serai là"
     absent: "Je ne peux pas"
     maybe_in_app: "Pour répondre « peut-être », ouvrez l'application."
+  player_response_mailer:
+    answered:
+      subject: "%{pseudo} a répondu à votre séance"
+      title: "Réponse d'un joueur"
+      intro: "%{pseudo} a répondu : %{status}."
+      settings: "Vous pouvez désactiver ces e-mails dans vos réglages de notifications."
   archives:
     title: "Archives"
+
     count:
       zero: "Aucune partie"
       one: "%{count} partie"
