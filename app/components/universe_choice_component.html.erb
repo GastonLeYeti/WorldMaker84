@@ -1,0 +1,12 @@
+<%= tag.button(**button_options) do %>
+  <span class="universe-choice__sigil" aria-hidden="true"><%= monogram %></span>
+  <span class="universe-choice__body">
+    <span class="universe-choice__name"><%= name %></span>
+    <% if detail %>
+      <span class="universe-choice__detail ds-tabular"><%= detail %></span>
+    <% end %>
+  </span>
+  <% if selected? %>
+    <span class="universe-choice__check"><%= render IconComponent.new(name: :check) %></span>
+  <% end %>
+<% end %>

@@ -684,7 +684,59 @@ fr:
   maps:
     publish:
       success: "La carte est publiée aux joueurs."
+  party_creation:
+    stepper_label: "Étapes de création de la partie"
+    steps:
+      universe: "Univers"
+      players: "Joueurs"
+      calibration: "Calibrage"
   parties:
+    new:
+      title: "Nouvelle partie"
+      eyebrow: "Nouvelle partie"
+      step_of: "Étape %{current} sur %{total}"
+      cancel: "Annuler"
+      back: "Retour"
+      continue: "Continuer"
+      continue_needs_universe: "Choisissez un univers pour continuer."
+      continue_unavailable: "Cette étape n'est pas encore disponible."
+      pending: "Cette étape n'est pas encore disponible."
+      copy_note: "%{name} : son référentiel sera copié dans un univers propre à cette table. Le modèle officiel n'est jamais modifié."
+      steps:
+        step_1:
+          title: "Dans quel univers ?"
+          intro: "L'univers fournit les races, les métiers et l'armurerie que les fiches utiliseront."
+        step_2:
+          title: "Joueurs"
+          intro: "Préparez la liste des joueurs invités à cette table."
+        step_3:
+          title: "Calibrage"
+          intro: "Réglez la taille de la partie et le contenu à générer."
+      counts:
+        races:
+          one: "%{count} race"
+          other: "%{count} races"
+        jobs:
+          one: "%{count} métier"
+          other: "%{count} métiers"
+        armories:
+          one: "%{count} arme"
+          other: "%{count} armes"
+      own:
+        title: "Vos univers"
+        empty: "Vous n'avez pas encore d'univers à vous."
+      official:
+        title: "Univers officiels"
+        hint: "prêts à jouer, référentiel complet"
+      other:
+        title: "Partir d'autre chose"
+      blank:
+        name: "Univers vierge"
+        monogram: "0"
+        detail: "Le moteur d20 et les six caractéristiques, rien d'autre."
+      compose:
+        name: "Composer un univers"
+        reason: "Bientôt disponible : piochez races, métiers et armes dans plusieurs univers officiels, élément par élément."
     cancel:
       button: "Annuler la partie"
       dialog:
