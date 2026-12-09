@@ -56,6 +56,9 @@ Rails.application.routes.draw do
   # Planning: sessions of every table of the signed-in account (read only, JSON).
   get "planning/sessions" => "planning_sessions#index", as: :planning_sessions
 
+  # Screen of the creation of a party: GET only, nothing is saved by its steps.
+  resources :parties, only: :new
+
   # Joining a party with its shareable code: the code travels in the body of a
   # POST only, never in a path or a query string.
   post "/parties/join", to: "party_code_joins#create", as: :join_party_by_code
