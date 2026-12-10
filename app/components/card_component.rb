@@ -1,4 +1,4 @@
-# Card / panel. The selected state is an inset copper ring, never a shadow.
+# Card / panel. The selected state is an inset accent ring, never a shadow.
 # `class` and `data` given by the caller are added to the card's own, never
 # replace them.
 class CardComponent < ViewComponent::Base

@@ -22,8 +22,8 @@ function readPalette() {
     page: cssToken("--c-plane"),
     ink: cssToken("--c-ink"),
     shadow: cssToken("--p-shadow"),
-    copper: cssToken("--c-accent"),
-    vision: cssToken("--c-success"),
+    accent: cssToken("--c-accent"),
+    success: cssToken("--c-success"),
     fontUi: cssToken("--f") || "sans-serif",
     fontSize: parseInt(cssToken("--t1"), 10) || 13,
     cells: Object.fromEntries(Object.entries(CELL_FILLS).map(([kind, { token }]) => [kind, cssToken(token)])),
@@ -102,7 +102,7 @@ function Pawn({ token, cell, palette, mine, movable, rows, onDrop }) {
   const fontSize = palette.fontSize
   return (
     <Group ref={groupRef} name="token" tokenId={token.id} draggable={movable} onDragEnd={handleDragEnd}>
-      <Circle radius={radius} fill={palette.ink} stroke={mine ? palette.copper : palette.page} strokeWidth={mine ? 3 : 2} shadowColor={palette.shadow} shadowBlur={4} shadowOffsetY={3} shadowOpacity={0.5} />
+      <Circle radius={radius} fill={palette.ink} stroke={mine ? palette.accent : palette.page} strokeWidth={mine ? 3 : 2} shadowColor={palette.shadow} shadowBlur={4} shadowOffsetY={3} shadowOpacity={0.5} />
       <Text
         text={String(token.label ?? "").slice(0, 1).toUpperCase()}
         fontFamily={palette.fontUi}
@@ -162,7 +162,7 @@ export default function MapCanvas({ map, tokens, cell, role, onDrop }) {
             x={x * cell + cell / 2}
             y={y * cell + cell / 2}
             radius={Math.max(cell * 0.4, 4)}
-            stroke={palette.vision}
+            stroke={palette.success}
             strokeWidth={2}
             dash={[4, 3]}
             listening={false}

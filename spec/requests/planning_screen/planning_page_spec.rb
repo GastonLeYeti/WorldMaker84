@@ -31,7 +31,7 @@ require "json"
 # app/assets/stylesheets/screens_planning.css.
 #
 # Not automatable here: axe-core audit (no browser in the suite), visual
-# conformity of the calendar cell (radius 10, surface 2, copper ring, filled /
+# conformity of the calendar cell (radius 10, surface 2, accent ring, filled /
 # tinted pill), contrast and 44 px targets: screenshots and audit in the PR.
 RSpec.describe "Planning page (React island)", type: :request do
   include PlanningReadHelpers

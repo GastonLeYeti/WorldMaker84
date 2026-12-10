@@ -1,6 +1,6 @@
 /*
  * Screen of the creation of a party (step « Univers » and stepper): dark
- * surfaces, copper selection ring. Tokens only: no literal colour, font or
+ * surfaces, accent selection ring. Tokens only: no literal colour, font or
  * radius here. Hairlines are inset box-shadows, never borders.
  */
 @layer components {

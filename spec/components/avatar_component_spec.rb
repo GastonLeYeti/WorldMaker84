@@ -28,7 +28,7 @@ RSpec.describe AvatarComponent, type: :component do
   it "uses design system tones only" do
     classes = %w[Gaston Mira Zoé Bob Léa Ana].map { |pseudo| avatar(pseudo)["class"] }
 
-    expect(classes.join(" ").scan(/ds-avatar--(\w+)/).flatten.uniq - %w[md lg neutral copper vision]).to be_empty
+    expect(classes.join(" ").scan(/ds-avatar--(\w+)/).flatten.uniq - %w[md lg neutral accent success]).to be_empty
   end
 
   it "rejects an unknown size" do

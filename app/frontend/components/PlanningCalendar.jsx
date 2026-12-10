@@ -33,7 +33,7 @@ function SessionPill({ session, labels }) {
 }
 
 // A cell of the calendar (design system calendar cell): surface 2 when it
-// carries a session, copper ring for today.
+// carries a session, accent ring for today.
 function DayCell({ cell, sessions, isToday, labels }) {
   if (!cell.inMonth) return <td className="planning-cal__cell planning-cal__cell--out" />
   const classes = ["planning-cal__cell", sessions.length > 0 && "planning-cal__cell--event", isToday && "planning-cal__cell--today"]

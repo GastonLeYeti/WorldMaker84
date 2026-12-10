@@ -117,7 +117,7 @@
     text-transform: uppercase;
   }
 
-  /* Calendar cell: radius 10, hairline when empty, surface 2 with an event, copper ring today. */
+  /* Calendar cell: radius 10, hairline when empty, surface 2 with an event, accent ring today. */
   .planning-cal__cell {
     height: 96px;
     padding: 8px;
@@ -332,11 +332,11 @@
     font-weight: 600;
   }
 
-  .planning-session__status--vision {
+  .planning-session__status--success {
     color: var(--c-success);
   }
 
-  .planning-session__status--copper {
+  .planning-session__status--accent {
     color: var(--c-accent);
   }
 

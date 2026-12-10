@@ -43,7 +43,7 @@
           <% row.with_trailing do %>
             <span class="party-tab__badges">
               <% if member.own %>
-                <%= render(ChipComponent.new(tone: :vision)) { t(".members.own") } %>
+                <%= render(ChipComponent.new(tone: :success)) { t(".members.own") } %>
               <% end %>
               <%= render(ChipComponent.new) { t("party_roles.#{member.role}") } %>
             </span>

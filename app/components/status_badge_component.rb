@@ -1,7 +1,7 @@
 # Status badge: an 8 px dot and a 12 px label. The word carries the meaning,
 # the colour only reinforces it.
 class StatusBadgeComponent < ViewComponent::Base
-  TONES = %i[muted copper vision danger].freeze
+  TONES = %i[muted accent success danger].freeze
 
   def initialize(tone: :muted)
     raise ArgumentError, "unknown tone #{tone.inspect}" unless TONES.include?(tone)

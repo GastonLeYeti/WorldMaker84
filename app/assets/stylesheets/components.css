@@ -355,13 +355,13 @@
     white-space: nowrap;
   }
 
-  .ds-chip--copper {
+  .ds-chip--accent {
     background: color-mix(in srgb, var(--c-accent) 14%, transparent);
     box-shadow: none;
     color: var(--c-accent);
   }
 
-  .ds-chip--vision {
+  .ds-chip--success {
     background: color-mix(in srgb, var(--c-success) 14%, transparent);
     box-shadow: none;
     color: var(--c-success);
@@ -434,13 +434,13 @@
     font-size: 34px;
   }
 
-  .ds-avatar--copper {
+  .ds-avatar--accent {
     background: color-mix(in srgb, var(--c-accent) 14%, transparent);
     box-shadow: none;
     color: var(--c-accent);
   }
 
-  .ds-avatar--vision {
+  .ds-avatar--success {
     background: color-mix(in srgb, var(--c-success) 14%, transparent);
     box-shadow: none;
     color: var(--c-success);
@@ -464,11 +464,11 @@
     background: currentColor;
   }
 
-  .ds-status-badge--copper {
+  .ds-status-badge--accent {
     color: var(--c-accent);
   }
 
-  .ds-status-badge--vision {
+  .ds-status-badge--success {
     color: var(--c-success);
   }
 

@@ -5,7 +5,7 @@ import { sendAttendance } from "../lib/planningRequests"
 import Segmented from "./Segmented"
 
 const ANSWERS = ["present", "maybe", "absent"]
-const STATUS_TONES = { present: "vision", maybe: "copper", absent: "danger" }
+const STATUS_TONES = { present: "success", maybe: "accent", absent: "danger" }
 
 // Where and how long, from the server's location key and duration.
 function meta(session, labels) {
@@ -90,7 +90,7 @@ function SessionCard({ session, answer, labels, onAnswered, announce }) {
         </div>
         <div className="planning-session__body">
           <div className="planning-session__line">
-            <span className={`ds-chip${isGm ? " ds-chip--copper" : ""}`}>{isGm ? labels.role_gm : labels.role_player}</span>{" "}
+            <span className={`ds-chip${isGm ? " ds-chip--accent" : ""}`}>{isGm ? labels.role_gm : labels.role_player}</span>{" "}
             <time className="planning-session__time" dateTime={session.starts_at}>{formatTime(session.starts_at)}</time>{" "}
           </div>
           <h3 className="planning-session__table">{session.party.name}</h3>
