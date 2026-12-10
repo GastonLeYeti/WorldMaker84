@@ -3,29 +3,35 @@ import { requestMove } from "../lib/moveToken"
 import MapCanvas from "./MapCanvas"
 import MapGeneration from "./MapGeneration"
 import MapPublication from "./MapPublication"
+import { MapContextPanel, MapLegendPanel, MapSelectionPanel } from "./MapHud"
 import MapTokenList from "./MapTokenList"
 import { usePartyChannel } from "./usePartyChannel"
 
 const FALLBACK_WIDTH = 960
 const MIN_CELL = 8
 const MAX_CELL = 48
+const MAX_DISPLAY_CELL = 96
+const ZOOM_STEPS = [0.5, 0.75, 1, 1.5, 2]
 
-// Side of a cell so that the grid fits the available width.
-function cellSizeFor(mapWidth, availableWidth) {
-  return Math.min(MAX_CELL, Math.max(MIN_CELL, Math.floor(availableWidth / mapWidth)))
+// Side of a cell so that the grid fits the available width (and the height,
+// when the table is a fixed stage: availableHeight > 0).
+function cellSizeFor(map, availableWidth, availableHeight) {
+  const byWidth = Math.floor(availableWidth / map.width)
+  const fit = availableHeight > 0 ? Math.min(byWidth, Math.floor(availableHeight / map.height)) : byWidth
+  return Math.min(MAX_CELL, Math.max(MIN_CELL, fit))
 }
 
-// Width of the element, kept up to date when the window is resized.
-function useAvailableWidth(ref) {
-  const [width, setWidth] = useState(FALLBACK_WIDTH)
+// Width and height of the element, kept up to date when the window is resized.
+function useAvailableSize(ref) {
+  const [size, setSize] = useState({ width: FALLBACK_WIDTH, height: 0 })
   useEffect(() => {
     const element = ref.current
     if (!element || typeof ResizeObserver === "undefined") return undefined
-    const observer = new ResizeObserver(() => element.clientWidth > 0 && setWidth(element.clientWidth))
+    const observer = new ResizeObserver(() => element.clientWidth > 0 && setSize({ width: element.clientWidth, height: element.clientHeight }))
     observer.observe(element)
     return () => observer.disconnect()
   }, [ref])
-  return width
+  return size
 }
 
 // Map island: draws the map and the pawns the server sends through the
@@ -35,8 +41,9 @@ function useAvailableWidth(ref) {
 export default function MapIsland({ partyId, role, labels, createCable, mapPublished }) {
   const { map, tokens, ready, applyMove, refresh } = usePartyChannel(partyId, role, createCable)
   const [refusal, setRefusal] = useState("")
+  const [zoomIndex, setZoomIndex] = useState(ZOOM_STEPS.indexOf(1))
   const frame = useRef(null)
-  const availableWidth = useAvailableWidth(frame)
+  const available = useAvailableSize(frame)
 
   // Asks for a move; resolves true when the server accepted it.
   const move = useCallback(
@@ -81,20 +88,57 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
     )
   }
 
+  const zoom = ZOOM_STEPS[zoomIndex]
+  const hud = Boolean(labels.hud)
+  const fitted = map ? cellSizeFor(map, available.width, hud ? available.height : 0) : 0
+  const cell = Math.min(MAX_DISPLAY_CELL, Math.round(fitted * zoom))
+  const canvas = (
+    <div ref={frame} className="map-island__frame">
+      <MapCanvas map={map} tokens={tokens} cell={cell} role={role} onDrop={drop} />
+      {!map && labels.empty && <p className="map-island__empty">{labels.empty}</p>}
+    </div>
+  )
+  const alert = refusal && (
+    <p role="alert" className="map-island__alert">
+      {refusal}
+    </p>
+  )
+
+  // The table: the map is the scene, the panels are planes of glass held above it.
+  if (hud) {
+    return (
+      <section className="map-island map-island--hud" aria-label={labels.region}>
+        <div className="map-hud">
+          {canvas}
+          {map && <MapContextPanel partyId={partyId} role={role} mapPublished={mapPublished} labels={labels} />}
+          {map && (
+            <MapSelectionPanel count={tokens.length} labels={labels}>
+              <MapTokenList tokens={tokens} role={role} labels={labels} onMove={move} />
+            </MapSelectionPanel>
+          )}
+          {map && labels.legend && (
+            <MapLegendPanel
+              labels={labels}
+              zoom={zoom}
+              canZoomIn={zoomIndex < ZOOM_STEPS.length - 1}
+              canZoomOut={zoomIndex > 0}
+              onZoomIn={() => setZoomIndex((index) => Math.min(index + 1, ZOOM_STEPS.length - 1))}
+              onZoomOut={() => setZoomIndex((index) => Math.max(index - 1, 0))}
+            />
+          )}
+        </div>
+        {alert}
+      </section>
+    )
+  }
+
   return (
     <section className="map-island" aria-label={labels.region}>
       {role === "gm" && map && labels.publication && (
         <MapPublication partyId={partyId} initiallyPublished={mapPublished} labels={labels.publication} />
       )}
-      <div ref={frame} className="map-island__frame">
-        <MapCanvas map={map} tokens={tokens} cell={map ? cellSizeFor(map.width, availableWidth) : 0} role={role} onDrop={drop} />
-        {!map && labels.empty && <p className="map-island__empty">{labels.empty}</p>}
-      </div>
-      {refusal && (
-        <p role="alert" className="map-island__alert">
-          {refusal}
-        </p>
-      )}
+      {canvas}
+      {alert}
       {map && <MapTokenList tokens={tokens} role={role} labels={labels} onMove={move} />}
     </section>
   )
