@@ -6,6 +6,10 @@ require "yaml"
 # and computing WCAG 2.x contrast ratios.
 module DesignTokensHelpers
   COLOR_PATTERN = /#[0-9a-fA-F]{6}\b|rgba?\([^)]*\)/
+  # Scene and primary ink of the dark theme (the document default).
+  PAGE_BACKGROUND = "#0E1117".freeze
+  INK = "#F3F5F8".freeze
+
   # Primitives of the two themes (docs/design-system-worldmaker84.md, section 2).
   THEMES = {
     "light" => { scene: "#E3E7EE", plane: "#FAFBFC", ink: "#11141A", ink_soft: "#4F5767", accent: "#A0106F" },

@@ -27,7 +27,7 @@ module MapGenerationScreenTexts
   # Texts of the plank CarteGeneration.dc.html, passed as they are (straight
   # or typographic apostrophe both accepted).
   PLANK_LABELS = {
-    "heading" => "Cette table n’a pas encore de carte",
+    "heading" => "Cette partie n’a pas encore de carte",
     "intro" => "Générez-en une à partir de quelques réglages, ou partez d’une grille vide. Dans les deux cas " \
                "vous la retouchez dans l’éditeur avant de la publier aux joueurs.",
     "generate_title" => "Générer une carte",

@@ -35,29 +35,20 @@
     gap: var(--s5);
   }
 
-  /* Rail demonstration: each rail in its own right-aligned column, labels have room on the left. */
+  /* Tabs demonstration: each set of tabs on its own glass plane. */
   .ds-demo__rails {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--s7);
+    display: grid;
+    gap: var(--s5);
   }
 
   .ds-demo__rail {
     display: grid;
-    justify-items: end;
-    gap: 16px;
-    min-width: 240px;
+    gap: var(--s3);
     margin: 0;
-    padding: 24px 0 24px 24px;
+    padding: var(--s4);
     border-radius: var(--r2);
-    background: var(--c-plane);
-    box-shadow: inset 0 0 0 1px var(--c-line);
+    background: var(--e2-fill);
+    box-shadow: inset 0 0 0 1px var(--c-line), var(--e2-shadow);
     color: var(--c-ink-soft);
-  }
-
-  .ds-demo__rail figcaption {
-    padding-right: 16px;
-    text-align: right;
   }
 }

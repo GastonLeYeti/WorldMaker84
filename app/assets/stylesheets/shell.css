@@ -46,6 +46,35 @@
     gap: var(--s3);
   }
 
+  .ds-party-bar__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  .ds-party-bar__status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: var(--r3);
+    background: currentColor;
+  }
+
+  .ds-party-bar__status--ready {
+    color: var(--c-success);
+  }
+
+  .ds-party-bar__status--generating {
+    color: var(--c-accent);
+  }
+
+  .ds-party-bar__status--failed {
+    color: var(--c-danger);
+  }
+
   .ds-party-bar__tools {
     display: flex;
     gap: var(--s2);

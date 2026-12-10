@@ -6,7 +6,9 @@
   <span class="ds-party-bar__separator" aria-hidden="true"></span>
   <div class="ds-party-bar__ident">
     <span class="ds-party-bar__name"><%= party.name %></span>
-    <span class="ds-party-bar__sub"><%= helpers.party_status_badge(party) %></span>
+    <% if role == "gm" %>
+      <span class="ds-party-bar__sub"><span class="ds-party-bar__status ds-party-bar__status--<%= party.status %>"><%= party.status_label %></span></span>
+    <% end %>
   </div>
   <span class="ds-party-bar__separator" aria-hidden="true"></span>
   <%= render TabRailComponent.new(role: role, party: party, active: active, combat_mode: combat_mode) %>

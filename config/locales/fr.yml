@@ -514,7 +514,7 @@ fr:
     show:
       title: "Planning"
       eyebrow: "Toutes vos parties"
-      intro: "Les séances des tables où vous jouez ou que vous menez. Les joueurs confirment leur présence."
+      intro: "Les séances des parties où vous jouez ou que vous menez. Les joueurs confirment leur présence."
       labels:
         previous_month: "Mois précédent"
         next_month: "Mois suivant"
@@ -544,7 +544,7 @@ fr:
         location_other: "Autre lieu"
         duration: "%{minutes} min prévues"
         notify_title: "Vous êtes prévenu par e-mail"
-        notify_body: "À chaque séance proposée, et en rappel 24 h avant. Les réponses des joueurs arrivent aussi par e-mail sur les tables que vous menez."
+        notify_body: "À chaque séance proposée, et en rappel 24 h avant. Les réponses des joueurs arrivent aussi par e-mail sur les parties que vous menez."
         notify_link: "Régler les notifications"
   access_page:
     title:
@@ -565,7 +565,7 @@ fr:
     sign_in:
       eyebrow: "Connexion"
       title: "Bon retour."
-      intro: "Vos tables vous attendent, que vous y soyez MJ ou joueur."
+      intro: "Vos parties vous attendent, que vous y soyez MJ ou joueur."
       forgot_password: "Mot de passe oublié"
       show_password: "Afficher le mot de passe"
       remember_me: "Rester connecté sur cet appareil"
