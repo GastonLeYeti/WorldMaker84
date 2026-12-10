@@ -92,8 +92,7 @@ la valeur qui change. Il ne signifie jamais un état (succès, alerte, erreur), 
 ## 3. Typographie
 
 Parkinsans, auto-hébergée (licence SIL OFL, `app/assets/fonts/LICENSE-parkinsans.txt`), un seul fichier variable
-(400 à 700, sous-ensemble latin). Elle remplace les trois polices précédentes, devenues inutiles (une seule famille
-suffit à la hiérarchie, qui passe par la taille et la graisse). Chiffres tabulaires partout (`tabular-nums`).
+(400 à 700, sous-ensemble latin). Une seule famille suffit à la hiérarchie, qui passe par la taille et la graisse. Chiffres tabulaires partout (`tabular-nums`).
 
 ## 4. Composants
 

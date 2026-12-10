@@ -5,6 +5,8 @@
 # Every party comes from the PartyPolicy scope (memberships of current_user);
 # the role that sorts a party into a list is read from PartyMembership only.
 # A party played without a sheet yet links to the sheet creation screen.
+# The next session still to come (read through the GameSession scope, open
+# parties only) and the parties whose generation failed head the page.
 # Only the name, status, closing date, a player count and the public projection
 # of the game master reach the view.
 class DashboardController < ApplicationController
