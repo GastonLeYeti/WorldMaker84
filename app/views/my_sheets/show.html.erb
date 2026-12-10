@@ -1,35 +1,57 @@
 <% content_for :title, t(".page_title", name: party.name) %>
 
 <main class="my-sheet">
-  <header class="my-sheet__header">
-    <p class="my-sheet__eyebrow ds-eyebrow"><%= party.name %></p>
-    <h1 class="my-sheet__title"><%= t(".title") %></h1>
-    <p class="my-sheet__identity"><%= t(".identity", race: @sheet[:race][:name], job: @sheet[:job][:name]) %></p>
-  </header>
+  <%# Identity column: who, hit points and vitals. %>
+  <div class="my-sheet__side ds-card">
+    <header class="my-sheet__header">
+      <p class="my-sheet__eyebrow ds-eyebrow"><%= party.name %></p>
+      <h1 class="my-sheet__title"><%= t(".title") %></h1>
+      <p class="my-sheet__identity"><%= t(".identity", race: @sheet[:race][:name], job: @sheet[:job][:name]) %></p>
+    </header>
 
-  <section class="my-sheet__hit-points" data-sheet-value="max_hit_points" aria-labelledby="my-sheet-hit-points-title">
-    <h2 id="my-sheet-hit-points-title" class="my-sheet__hit-points-label"><%= t(".hit_points") %></h2>
-    <p class="my-sheet__hit-points-value ds-tabular"><%= @sheet[:max_hit_points] %></p>
-  </section>
+    <section class="my-sheet__hit-points" data-sheet-value="max_hit_points" aria-labelledby="my-sheet-hit-points-title">
+      <h2 id="my-sheet-hit-points-title" class="my-sheet__hit-points-label"><%= t(".hit_points") %></h2>
+      <p class="my-sheet__hit-points-value ds-tabular"><%= @sheet[:max_hit_points] %></p>
+    </section>
 
-  <section class="my-sheet__block" aria-labelledby="my-sheet-characteristics-title">
-    <h2 id="my-sheet-characteristics-title" class="my-sheet__block-title"><%= t(".characteristics") %></h2>
-    <div class="my-sheet__tiles">
-      <% @sheet[:characteristics].each do |key, values| %>
-        <%= render CharacteristicTileComponent.new(key: key, values: values) %>
+    <dl class="my-sheet__vitals" aria-label="<%= t(".vitals") %>">
+      <div class="my-sheet__vital">
+        <dt><%= t(".hit_die") %></dt>
+        <dd class="ds-tabular"><%= @sheet[:job][:hit_die] %></dd>
+      </div>
+    </dl>
+
+    <section class="my-sheet__block" aria-labelledby="my-sheet-skills-title">
+      <h2 id="my-sheet-skills-title" class="my-sheet__block-title"><%= t(".skills") %></h2>
+      <ul class="my-sheet__skills">
+        <% @sheet[:skills].each do |skill| %>
+          <li class="my-sheet__skill" data-skill-origin="<%= skill[:origin] %>">
+            <span class="my-sheet__skill-origin"><%= t("character_creation.preview.origins.#{skill[:origin]}") %></span>
+            <span class="my-sheet__skill-name"><%= skill[:name] %></span>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  </div>
+
+  <div class="my-sheet__body">
+    <section class="my-sheet__block ds-card" aria-labelledby="my-sheet-characteristics-title">
+      <h2 id="my-sheet-characteristics-title" class="my-sheet__block-title"><%= t(".characteristics") %></h2>
+      <div class="my-sheet__tiles">
+        <% @sheet[:characteristics].each do |key, values| %>
+          <%= render CharacteristicTileComponent.new(key: key, values: values) %>
+        <% end %>
+      </div>
+    </section>
+
+    <%# Equipped and bag: the inventory is not served yet, the reason is written, never an empty list that looks real. %>
+    <div class="my-sheet__gear">
+      <% %w[equipped bag].each do |part| %>
+        <section class="my-sheet__block ds-card" aria-labelledby="my-sheet-<%= part %>-title">
+          <h2 id="my-sheet-<%= part %>-title" class="my-sheet__block-title"><%= t(".#{part}.title") %></h2>
+          <p class="my-sheet__unavailable"><%= t(".gear_unavailable") %></p>
+        </section>
       <% end %>
     </div>
-  </section>
-
-  <section class="my-sheet__block" aria-labelledby="my-sheet-skills-title">
-    <h2 id="my-sheet-skills-title" class="my-sheet__block-title"><%= t(".skills") %></h2>
-    <ul class="my-sheet__skills">
-      <% @sheet[:skills].each do |skill| %>
-        <li class="my-sheet__skill" data-skill-origin="<%= skill[:origin] %>">
-          <span class="my-sheet__skill-origin"><%= t("character_creation.preview.origins.#{skill[:origin]}") %></span>
-          <span class="my-sheet__skill-name"><%= skill[:name] %></span>
-        </li>
-      <% end %>
-    </ul>
-  </section>
+  </div>
 </main>

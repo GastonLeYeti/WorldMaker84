@@ -478,8 +478,15 @@ fr:
       title: "Ma fiche"
       identity: "%{race} · %{job}"
       hit_points: "Points de vie"
+      vitals: "Constantes"
+      hit_die: "Dé de vie"
       characteristics: "Caractéristiques"
       skills: "Compétences"
+      equipped:
+        title: "Équipé"
+      bag:
+        title: "Sac"
+      gear_unavailable: "Indisponible : l'inventaire n'est pas encore livré, aucun objet n'est suivi pour le moment."
   profiles:
     throttled: "Trop de tentatives. Patientez quelques minutes avant de réessayer."
     show:
