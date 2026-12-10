@@ -508,7 +508,7 @@ fr:
     sign_out: "Se déconnecter"
     nav:
       label: "Navigation principale"
-      tables: "Mes tables"
+      tables: "Parties"
       planning: "Planning"
   plannings:
     show:
@@ -947,9 +947,12 @@ fr:
           blank_intro: "Une grille vide aux dimensions choisies. Vous dessinez terrain, murs, villes et point de départ vous-même dans l’éditeur."
           open_editor: "Ouvrir l’éditeur"
           request_failed: "La demande n’a pas abouti. Réessayez dans un instant."
+  party_bar:
+    back: "Parties"
+    table_screen: "Écran de table"
   shell:
     rail:
-      label: "Onglets de la partie"
+      label: "Navigation de partie"
     tabs:
       map: "Carte"
       combat: "Combat"

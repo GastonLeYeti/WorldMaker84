@@ -1,141 +1,147 @@
 /*
- * Design system v2 tokens (docs/design-system-worldmaker84.md, section 2 and 3).
- * Single source of truth: every colour of the application is defined here,
- * once, and read everywhere else through var(). The React island reads the
- * same custom properties.
+ * Design system "Newhope" tokens (docs/design-system-worldmaker84.md, section 2).
+ * Two levels, defined once:
+ *   1. primitives (--g0..--g10 graphite, --p-* hues, --m-* map materials, --l-* map light):
+ *      the only values that change from one theme to the other;
+ *   2. roles (--c-*): the fourteen colours the components read, nothing else.
+ * Every colour of the application is written here and nowhere else; the React
+ * island reads the same custom properties.
+ *
+ * Themes: the colour scheme follows prefers-color-scheme, and [data-theme="light|dark"]
+ * on <html> forces one (future profile setting). Each primitive is declared once
+ * with light-dark(light value, dark value): the colour scheme of the document picks.
  */
 @layer tokens {
   :root {
-    /* Surfaces */
-    --color-page: #0E0D0C;
-    --color-surface: #151413;
-    --color-surface-2: #1D1B19;
-    --color-hairline: rgba(244,239,231,0.10);
-    --color-hairline-strong: rgba(244,239,231,0.18);
+    color-scheme: light dark;
 
-    /* Ink. Ink 3 is the contrast floor: >= 4.5:1 on page, surface and surface 2. */
-    --color-ink: #F4EFE7;
-    --color-ink-2: rgba(244,239,231,0.66);
-    --color-ink-3: rgba(244,239,231,0.52);
+    /* Graphite: 11 steps ordered by distance from the scene (g0 = scene, g10 = ink). */
+    --g0: light-dark(#E3E7EE, #0E1117);
+    --g1: light-dark(#FAFBFC, #171B23);
+    --g2: light-dark(#F0F2F6, #1E232D);
+    --g3: light-dark(#DDE1E8, #283040);
+    --g4: light-dark(#C6CCD6, #363E4E);
+    --g5: light-dark(#A2AAB7, #4B5466);
+    --g6: light-dark(#737C8C, #717B8E);
+    --g7: light-dark(#4F5767, #A3ACBB);
+    --g8: light-dark(#3B4250, #BCC3CF);
+    --g9: light-dark(#252A34, #DCE0E7);
+    --g10: light-dark(#11141A, #F3F5F8);
 
-    /* Copper accent */
-    --color-copper: #E0A83A;
-    --color-on-copper: #17120A;
-    --color-copper-soft: rgba(224,168,58,0.14);
-    --color-copper-text: #F0BE52;
+    /* Hues */
+    --p-accent: light-dark(#A0106F, #F46CCB);
+    --p-on-accent: light-dark(#FFFFFF, #1C0618);
+    --p-ok: light-dark(#0A6B49, #4CD69E);
+    --p-warn: light-dark(#7A4C00, #F4BA4E);
+    --p-bad: light-dark(#AE2F0C, #FF8A63);
+    --p-moon: light-dark(#2D5591, #9DB4E2);
 
-    /* Vision / success */
-    --color-vision: #56D8B2;
-    --color-vision-text: #7FDFC0;
-    --color-vision-soft: rgba(86,216,178,0.14);
+    /* Light and glass: shadow colour, rim light of the glass edge */
+    --p-shadow: light-dark(rgb(28 34 58 / 0.55), rgb(0 0 0 / 1));
+    --p-rim: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.16));
 
-    /* Danger */
-    --color-danger: #F2705E;
-    --color-danger-text: #FF9E8F;
-    --color-danger-soft: rgba(242,112,94,0.14);
+    /* Light of the map: at night nothing lights the ground but the torches. */
+    --l-ambient: light-dark(rgb(195 205 224 / 1), rgb(126 147 198 / 0.52));
+    --l-torch-core: light-dark(#FFFFFF, #FFF4E4);
+    --l-torch-edge: light-dark(#FFFFFF, #B07E52);
+    --l-void: light-dark(#2A2F39, #050608);
+    --l-grid: light-dark(rgb(20 16 10 / 0.16), rgb(20 16 10 / 0.2));
 
-    /* Parchment (character sheet, bible, e-mail, sheet creation) */
-    --color-parchment: #F2EAD9;
-    --color-parchment-surface: #FBF6EC;
-    --color-parchment-ink: #2B2318;
-    --color-parchment-ink-2: #6B5B45;
-    --color-parchment-hairline: rgba(43,35,24,0.12);
-    --color-parchment-copper: #8A5A12;
-    --color-bonus-fill: rgba(138,90,18,0.12);
-    --color-bonus-text: #82540F;
-    --color-malus-fill: rgba(154,59,42,0.10);
-    --color-malus-text: #9A3B2A;
+    /* Materials of the map: identical in both themes, only the light changes. */
+    --m-grass: #6A8A4C;
+    --m-blade: #87A660;
+    --m-under: #465F37;
+    --m-water: #3A6A84;
+    --m-ripple: #B9D7E4;
+    --m-shore: #C9BD98;
+    --m-road: #A89A80;
+    --m-wood: #7C6249;
+    --m-dirt: #8E7A60;
+    --m-stone-hi: #A3A098;
+    --m-stone-lo: #5B5853;
+    --m-rock-hi: #CFCBC2;
+    --m-rock-lo: #6B675F;
+    --m-ash: #4A4642;
 
-    /* Popup: the one surface that carries a (cast) shadow */
-    --color-popup: #17140F;
+    /* Roles: 14 colours. Components read these, never a primitive. */
+    --c-scene: var(--g0);
+    --c-plane: var(--g1);
+    --c-well: color-mix(in srgb, var(--g0) 72%, transparent);
+    --c-line: var(--g4);
+    --c-ink: var(--g10);
+    --c-ink-soft: var(--g7);
+    --c-accent: var(--p-accent);
+    --c-on-accent: var(--p-on-accent);
+    --c-secret: var(--p-moon);
+    --c-success: var(--p-ok);
+    --c-warning: var(--p-warn);
+    --c-danger: var(--p-bad);
+    --c-shadow: color-mix(in srgb, var(--p-shadow) 42%, transparent);
+    --c-rim: var(--p-rim);
 
-    /* Tab colours (a value shared with another token reuses its variable) */
-    --color-tab-map: #4FC2A8;
-    --color-tab-combat: var(--color-danger);
-    --color-tab-sheets: #E58A5E;
-    --color-tab-npc: #A98BE8;
-    --color-tab-bible: #A7BE55;
-    --color-tab-dice: var(--color-copper);
-    --color-tab-weapons: #D4A15A;
-    --color-tab-universe: #6FAEE0;
-    --color-tab-party: #8FA6A0;
+    /* Depth: four planes (e0 = the scene itself). Glass fill, blur and cast shadow. */
+    --e1-fill: color-mix(in srgb, var(--g1) 85%, transparent);
+    --e2-fill: color-mix(in srgb, var(--g1) 88%, transparent);
+    --e3-fill: color-mix(in srgb, var(--g1) 94%, transparent);
+    --e1-blur: 14px;
+    --e2-blur: 28px;
+    --e3-blur: 44px;
+    --e1-shadow: 0 1px 2px color-mix(in srgb, var(--p-shadow) 30%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--p-shadow) 45%, transparent);
+    --e2-shadow: 0 2px 4px color-mix(in srgb, var(--p-shadow) 28%, transparent), 0 22px 44px -14px color-mix(in srgb, var(--p-shadow) 62%, transparent);
+    --e3-shadow: 0 4px 10px color-mix(in srgb, var(--p-shadow) 30%, transparent), 0 48px 90px -24px color-mix(in srgb, var(--p-shadow) 85%, transparent);
 
-    /* Typography */
-    --font-display: "Instrument Serif", Georgia, serif;
-    --font-ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-narrative: "Spectral", Georgia, serif;
+    /* Typography: one family, 6 steps */
+    --f: "Parkinsans", "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+    --t1: 13px;
+    --t2: 15px;
+    --t3: 18px;
+    --t4: 24px;
+    --t5: 36px;
+    --t6: 64px;
 
-    --text-hero: 88px;
-    --text-h1: 44px;
-    --text-block-title: 24px;
-    --text-narrative: 16px;
-    --text-body: 14px;
-    --text-label: 13px;
-    --text-caption: 12px;
-    --text-eyebrow: 11px;
+    /* Spacing: 8 steps */
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 12px;
+    --s4: 16px;
+    --s5: 24px;
+    --s6: 32px;
+    --s7: 48px;
+    --s8: 64px;
 
-    /* Shape and sizes */
-    --radius-card: 16px;
-    --radius-input: 12px;
-    --radius-pill: 999px;
-    --radius-popup: 20px;
-    --radius-cell: 10px;
-    --radius-event: 6px;
-    --shadow-popup: 0 24px 48px -24px rgba(0,0,0,0.8);
+    /* Radii: 3 */
+    --r1: 8px;
+    --r2: 16px;
+    --r3: 999px;
+
+    /* Touch target of every interactive element */
     --size-control: 44px;
-    --size-control-hero: 52px;
-    --size-input: 48px;
-    --space-card: 24px;
-    --space-grid: 24px;
-    --space-section: 40px;
 
-    /* Motion: one duration and one curve, zeroed by prefers-reduced-motion in components.css */
-    --motion-duration: 200ms;
-    --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    /* Motion: two durations, one curve (zeroed by prefers-reduced-motion in base.css) */
+    --d1: 160ms;
+    --d2: 420ms;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
   }
 }
 
 /*
- * Self-hosted fonts (SIL Open Font License, licences next to the files in
- * app/assets/fonts). Latin subset, which covers French. No request leaves the
- * application to display text.
+ * Self-hosted font (SIL Open Font License, licence next to the file in
+ * app/assets/fonts). One variable file, Latin subset, which covers French and
+ * every weight used (400 to 700). No request leaves the application to
+ * display text.
  */
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Parkinsans";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 800;
   font-display: swap;
-  src: url("instrument-serif-latin-400-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("manrope-latin-400-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("manrope-latin-600-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("manrope-latin-700-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Spectral";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("spectral-latin-400-normal.woff2") format("woff2");
+  src: url("parkinsans-latin-variable.woff2") format("woff2");
 }

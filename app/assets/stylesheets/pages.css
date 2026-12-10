@@ -5,11 +5,11 @@
     margin: 0 auto;
     padding: 40px 64px;
     display: grid;
-    gap: var(--space-section);
+    gap: var(--s7);
   }
 
   .ds-demo__title {
-    font-size: var(--text-h1);
+    font-size: var(--t5);
   }
 
   .ds-demo__section {
@@ -18,7 +18,7 @@
   }
 
   .ds-demo__section-title {
-    font-size: var(--text-block-title);
+    font-size: var(--t4);
   }
 
   .ds-demo__row {
@@ -32,7 +32,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     align-items: start;
-    gap: var(--space-grid);
+    gap: var(--s5);
   }
 
   /* Rail demonstration: each rail in its own right-aligned column, labels have room on the left. */
@@ -40,7 +40,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: var(--space-section);
+    gap: var(--s7);
   }
 
   .ds-demo__rail {
@@ -50,10 +50,10 @@
     min-width: 240px;
     margin: 0;
     padding: 24px 0 24px 24px;
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: inset 0 0 0 1px var(--color-hairline);
-    color: var(--color-ink-2);
+    border-radius: var(--r2);
+    background: var(--c-plane);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    color: var(--c-ink-soft);
   }
 
   .ds-demo__rail figcaption {

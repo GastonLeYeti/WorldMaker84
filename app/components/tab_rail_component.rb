@@ -1,6 +1,6 @@
-# Bookmark rail of the party shell: one icon tab per entry of TabRegistry for
-# the contextual role, the active tab as a filled pill, the label shown on
-# hover and on keyboard focus (it is also the accessible name).
+# Tabs of the party bar: one tab per entry of TabRegistry for the contextual
+# role, icon and visible label, the active tab raised as a plane of glass. The
+# label is the accessible name of the tab.
 #
 # - `delivered_only: true` (real parties) keeps the tabs whose page exists, so
 #   that no tab leads nowhere; `false` (demonstration) keeps them all.
@@ -46,8 +46,7 @@ class TabRailComponent < ViewComponent::Base
   end
 
   def tab_classes(tab)
-    class_names("ds-tab-rail__tab", "ds-tab-rail__tab--#{tab.color}",
-                "ds-tab-rail__tab--active": active?(tab), "ds-tab-rail__tab--disabled": disabled?(tab))
+    class_names("ds-tab-rail__tab", "ds-tab-rail__tab--active": active?(tab), "ds-tab-rail__tab--disabled": disabled?(tab))
   end
 
   private

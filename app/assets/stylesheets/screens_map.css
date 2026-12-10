@@ -5,7 +5,7 @@
 @layer pages {
   .map-tab {
     display: grid;
-    gap: var(--space-grid);
+    gap: var(--s5);
   }
 
   .map-tab__title {
@@ -19,24 +19,24 @@
 
   .map-island__frame {
     overflow: auto;
-    box-shadow: inset 0 0 0 1px var(--color-hairline);
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    border-radius: var(--r2);
+    background: var(--c-plane);
   }
 
   .map-island__empty {
     margin: 0;
-    padding: var(--space-card);
-    color: var(--color-ink-2);
+    padding: var(--s5);
+    color: var(--c-ink-soft);
   }
 
   .map-island__alert {
     margin: 0;
     padding: 12px 16px;
-    border-radius: var(--radius-input);
-    background: var(--color-danger-soft);
-    color: var(--color-danger-text);
-    font-size: var(--text-label);
+    border-radius: var(--r1);
+    background: color-mix(in srgb, var(--c-danger) 14%, transparent);
+    color: var(--c-danger);
+    font-size: var(--t1);
   }
 
   .map-island__tokens {
@@ -46,8 +46,8 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    color: var(--color-ink-2);
-    font-size: var(--text-label);
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
   }
 
   .map-island__token .ds-button,
@@ -73,14 +73,14 @@
 
   .map-publication__consequence {
     margin: 0;
-    color: var(--color-ink-2);
-    font-size: var(--text-label);
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
   }
 
   /* "Table without map" screen of the game master (generate or blank grid). */
   .map-generation {
     display: grid;
-    gap: var(--space-grid);
+    gap: var(--s5);
   }
 
   .map-generation__header {
@@ -90,38 +90,38 @@
 
   .map-generation__heading {
     margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-block-title);
+    font-family: var(--f);
+    font-size: var(--t4);
     font-weight: 400;
   }
 
   .map-generation__text {
     max-width: 640px;
     margin: 0;
-    color: var(--color-ink-2);
-    font-size: var(--text-narrative);
+    color: var(--c-ink-soft);
+    font-size: var(--t2);
     line-height: 1.5;
   }
 
   .map-generation__routes {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
-    gap: var(--space-grid);
+    gap: var(--s5);
   }
 
   .map-generation__section {
     display: grid;
     align-content: start;
     gap: 20px;
-    padding: var(--space-card);
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    padding: var(--s5);
+    border-radius: var(--r2);
+    background: var(--c-plane);
+    box-shadow: inset 0 0 0 1px var(--c-line);
   }
 
   .map-generation__section--primary {
     grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-    box-shadow: inset 0 0 0 2px var(--color-copper);
+    box-shadow: inset 0 0 0 2px var(--c-accent);
   }
 
   .map-generation__settings,
@@ -133,8 +133,8 @@
 
   .map-generation__title {
     margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-block-title);
+    font-family: var(--f);
+    font-size: var(--t4);
     font-weight: 400;
   }
 
@@ -165,19 +165,19 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    min-height: var(--size-input);
+    min-height: var(--size-control);
     padding: 0 16px;
-    border-radius: var(--radius-input);
-    background: var(--color-surface-2);
-    box-shadow: inset 0 0 0 1px var(--color-hairline);
-    color: var(--color-ink-2);
+    border-radius: var(--r1);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    color: var(--c-ink-soft);
     font-weight: 600;
   }
 
   .map-generation__range input {
     flex: 1;
     min-height: var(--size-control);
-    accent-color: var(--color-copper);
+    accent-color: var(--c-accent);
   }
 
   .map-generation__preview {
@@ -185,9 +185,9 @@
     display: grid;
     min-height: 200px;
     overflow: auto;
-    border-radius: var(--radius-input);
-    background: var(--color-surface-2);
-    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    border-radius: var(--r1);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
   }
 
   .map-generation__canvas {

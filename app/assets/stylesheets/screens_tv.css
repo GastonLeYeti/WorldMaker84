@@ -16,13 +16,13 @@
   }
 
   .tv-screen__ending-soon {
-    padding: var(--space-card) var(--space-section);
-    background: var(--color-surface-2);
-    color: var(--color-copper);
-    font-size: var(--text-h1);
+    padding: var(--s5) var(--s7);
+    background: var(--c-well);
+    color: var(--c-accent);
+    font-size: var(--t5);
     font-weight: 600;
     line-height: 1.2;
     text-align: center;
-    box-shadow: inset 0 -1px 0 var(--color-copper);
+    box-shadow: inset 0 -1px 0 var(--c-accent);
   }
 }

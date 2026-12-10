@@ -8,22 +8,22 @@ const TWEEN_SECONDS = 0.2
 // Fill (token) of each kind of cell drawn as a node; "empty" is only the grid.
 const CELL_FILLS = {
   terrain: { token: "--color-vision-soft" },
-  wall: { token: "--color-ink-3" },
-  city: { token: "--color-copper" },
+  wall: { token: "--c-ink-soft" },
+  city: { token: "--c-accent" },
   building: { token: "--color-tab-universe" },
 }
 
 // Colours and font of the canvas, all read from the design system tokens.
 function readPalette() {
   return {
-    hairline: cssToken("--color-hairline-strong"),
-    surface: cssToken("--color-surface"),
-    page: cssToken("--color-page"),
-    ink: cssToken("--color-ink"),
-    copper: cssToken("--color-copper"),
-    vision: cssToken("--color-vision"),
-    fontUi: cssToken("--font-ui") || "sans-serif",
-    fontSize: parseInt(cssToken("--text-caption"), 10) || 12,
+    hairline: cssToken("--c-line"),
+    surface: cssToken("--c-plane"),
+    page: cssToken("--c-scene"),
+    ink: cssToken("--c-ink"),
+    copper: cssToken("--c-accent"),
+    vision: cssToken("--c-success"),
+    fontUi: cssToken("--f") || "sans-serif",
+    fontSize: parseInt(cssToken("--t1"), 10) || 12,
     cells: Object.fromEntries(Object.entries(CELL_FILLS).map(([kind, { token }]) => [kind, cssToken(token)])),
   }
 }
