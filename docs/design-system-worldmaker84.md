@@ -106,13 +106,17 @@ suffit à la hiérarchie, qui passe par la taille et la graisse). Chiffres tabul
 - **Champ** : 44 px, fond creux, contour `--c-ink-soft` (3:1), ombre interne, `<label>` 13 px au-dessus ; focus = anneau accent. Champ multiligne : `FieldComponent` avec `multiline: true` (classe `ds-field__input--multiline`).
 - **Segmented** : piste en creux, la pastille est un plan surélevé qui glisse (`transform`, `--d2`) ; sans animation au premier rendu ni sous `prefers-reduced-motion` ; les boutons restent des `aria-pressed`.
 - **Interrupteur** : piste 38 × 22 (accent si actif), `<label for>` + `<input type="checkbox">` masqué.
-- **Chip, badge de statut, avatar** : teinte d'état à 14 %, texte dans la teinte ; le mot porte le sens, la couleur le renforce. Le **secret** est un badge en pointillé bleu lune.
+- **Chip, badge de statut, avatar** : tons nommés par rôle (`accent`, `success`, `danger`), teinte d'état à 14 %, texte dans la teinte ; le mot porte le sens, la couleur le renforce. Le **secret** est un badge en pointillé bleu lune.
 - **Onglets** : l'onglet courant se lit en hauteur (plan surélevé), pas en couleur ; libellés toujours visibles.
 - **Pions** : forme et initiale, jamais la seule couleur (disque = joueur, losange = PNJ, hexagone = hostile, pointillé = hors ligne).
 - **Popup** : `<dialog>` modal natif en plan e3, focus piégé, Échap la ferme, le focus revient au déclencheur.
 - **Message flash** : information = teinte accent, alerte = teinte danger, `role="status"` / `role="alert"`.
 - **Ligne de liste** : 56 px, séparateur `inset 0 -1px 0`. Les filets sont des `box-shadow` inset, jamais des `border`.
-- **Carte de partie** (`PartyCardComponent`) : plan e2 en lien vers l'onglet Partie selon le rôle, hauteur fixe, sigle décoratif (initiale du dernier mot du nom, article élidé ignoré).
+- **Carte de partie** (`PartyCardComponent`) : plan e2 en lien vers l'onglet Partie selon le rôle, hauteur fixe, vignette de monde en tête (`VignetteComponent`) portant l'initiale décorative du dernier mot du nom (article élidé ignoré), nom, ligne serveur, statut en mots.
+- **Scène et voile** (`ds-scene`, `ds-veil`, `scene.css`) : le monde vu du dessus, fait des seuls matériaux de carte (`--m-*`) et de la lumière de carte (`--l-*`), posé derrière toutes les pages connectées sous un voile qui laisse les plans de verre se lire (voile à 88 % : texte secondaire nu ≥ 4,5:1 dans les deux thèmes). Six mondes (`ds-world--0` à `5`) partagés par la scène et les vignettes ; la création de partie met le monde choisi en scène avec un voile mince, tout son texte étant sur des plans.
+- **Vignette** (`VignetteComponent`, `ds-vignette`) : aperçu décoratif et masqué aux technologies d'assistance d'un monde (graine = identifiant de la partie ou de l'univers), en attendant une vraie miniature de carte servie par le serveur.
+- **Choix d'univers** (`UniverseChoiceComponent`) : bouton natif `aria-pressed`, vignette au-dessus (tuile) ou à côté (large), anneau accent et pastille de coche quand il est choisi ; l'univers vierge est en pointillé.
+- **HUD de la table** (`MapHud.jsx`) : la carte plein cadre est la scène ; trois plans de verre la survolent. En bas à gauche, mode de jeu (Exploration choisi, Combat désactivé avec sa raison écrite), vision (état neutre tant que le serveur n'envoie pas le brouillard) et publication (MJ) ; à droite, les pions ; en bas à droite, légende des cases et zoom d'affichage (réglage local du navigateur, aucune donnée).
 - **Panneau d'accès** (`AccessPanelComponent`) : visuel décoratif de carte à gauche, carte d'accès à droite (onglets Se connecter / Créer un compte).
 - **Aperçu d'e-mail** et **fiche** : posés sur des plans, aucun papier distinct.
 
@@ -126,10 +130,10 @@ statut en seconde ligne, onglets selon le rôle (groupe « Jouer », puis « Pr�
 
 | Contexte | Gabarit | Gouttière |
 |---|---|---|
-| Pages hors partie (accès, tableau de bord, création, planning, profil) | 1440 × 900, colonne max 1120 | `--s4` à `--s7` |
+| Pages hors partie (accès, tableau de bord, création, planning, profil) | 1440 × 900, colonne max 1120 ; tableau de bord et création : 1320 en deux colonnes (contenu · colonne latérale de 360 px) | `--s4` à `--s7` |
 | Page de partie | barre de partie e1 puis contenu, colonne max 1280 | `--s4` |
 | Tablette (plus petit gabarit) | 1024 × 768 | `--s4` |
-| Écran de table (TV) | 1280 × 720, aucun contrôle | centré |
+| Écran de table (TV) | 1280 × 720, aucun contrôle, texte ≥ 24 px, lisible à 3 m | centré |
 
 En-tête de page : eyebrow, titre, sous-titre à gauche, actions à droite. Grilles `gap: var(--s5)`. Les pages hors partie
 partagent un en-tête commun (plan e1) : marque, navigation (Parties · Planning), identifiant, déconnexion.
