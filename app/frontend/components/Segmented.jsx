@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from "react"
 // A single decorative pill slides under the active button; its geometry is
 // written through the CSSOM (the CSP forbids style attributes), mirroring
 // app/javascript/controllers/segmented_controller.js so components.css serves both.
-export default function Segmented({ labelledBy, describedBy, options, value, onChange, invalid = false, className = "" }) {
+export default function Segmented({ labelledBy, describedBy, options, value, onChange, disabledValues = [], invalid = false, className = "" }) {
   const groupRef = useRef(null)
   const userChoice = useRef(false)
 
@@ -55,6 +55,7 @@ export default function Segmented({ labelledBy, describedBy, options, value, onC
           type="button"
           className="ds-segmented__segment"
           aria-pressed={optionValue === value ? "true" : "false"}
+          disabled={disabledValues.includes(optionValue)}
           onClick={() => choose(optionValue)}
         >
           {text}

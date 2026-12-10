@@ -1,153 +1,147 @@
-# Design system WorldMaker84 — v2 « sombre épuré »
+# Design system WorldMaker84 — « Newhope »
 
-> Document de référence des maquettes (canvas Design « WorldMaker84 — Maquettes », **37 planches**).
-> Ce document et les maquettes qu'il décrit ont été produits
-> à partir du cahier des charges du projet. Les arbitrages de conception y sont signalés comme tels, synchronisés
-> avec la spécification fonctionnelle (pool de compétences en lecture seule, doublons multivers sans suffixe,
-> données de maquette recalculées).
+> Document de référence de l'interface. Les planches du dossier de maquettes décrivent les écrans ; en cas de
+> divergence, ce document et [`parcours-et-ecrans.md`](parcours-et-ecrans.md) font foi.
 >
 > Compléments : [`parcours-et-ecrans.md`](parcours-et-ecrans.md) pour l'inventaire des écrans et la navigation,
 > [`planning-et-seances.md`](planning-et-seances.md) pour la fonctionnalité de séances.
 
 ## 1. Direction
 
-La v1 empilait verre dépoli, grain, halos, dégradés et ombres portées : lisible, mais daté et bruyant.
-La v2 garde l'identité (fond sombre, cuivre, Instrument Serif) et retire l'ornement. Règle générale :
-**surfaces plates, hairlines 1 px en `inset`, boutons pleins en pilule, une seule ombre dans toute l'application
-(les popups), beaucoup d'air, hiérarchie portée par la taille et le poids du texte, pas par des effets.**
+**Profondeur.** Un plan est d'autant plus proche du joueur qu'il flotte plus haut au-dessus de la scène : la scène
+(la carte, le fond de page) ne bouge jamais, les plans de verre se posent devant elle et projettent une ombre
+d'autant plus longue qu'ils sont élevés. Une lumière unique vient d'en haut à gauche et accroche l'arête de chaque plan.
 
-Seule exception : la carte de jeu (terrains en aplats, grille, cercles de vision, halos de torche) garde ses
-dégradés radiaux — c'est le jeu, pas le chrome. Les panneaux HUD posés dessus sont opaques, jamais translucides.
+Principes :
+
+- **Une scène, des plans.** Le niveau 0 (e0) est la scène. Les niveaux e1 (barre de partie, légende, zoom),
+  e2 (panneaux, cartes) et e3 (dés, fenêtres modales) sont des plans de verre : fond translucide, flou de ce qui est
+  derrière, liseré lumineux sur l'arête haute et gauche, ombre portée.
+- **Deux thèmes complets**, clair et sombre. Le thème suit `prefers-color-scheme` ; `data-theme="light"` ou
+  `data-theme="dark"` sur `<html>` en force un (réglage futur du profil).
+- **Une seule couleur d'accent** (magenta), et le **secret** en bleu lune, toujours en pointillé.
+- **Une seule famille de caractères** (Parkinsans), des chiffres alignés partout.
+- **Le client affiche, le serveur décide** : aucun composant ne recalcule une règle de jeu.
+- **Le téléphone n'est pas une cible** : le plus petit gabarit est la tablette 1024 × 768.
 
 ## 2. Tokens
 
-| Rôle | Valeur |
-|---|---|
-| Fond page | `#0E0D0C` |
-| Surface (cartes, panneaux, HUD) | `#151413` |
-| Surface 2 (inputs, pastilles, pistes) | `#1D1B19` |
-| Hairline | `rgba(244,239,231,0.10)` — toujours `box-shadow: inset 0 0 0 1px …`, jamais `border` |
-| Hairline forte | `rgba(244,239,231,0.18)` (bouton secondaire) |
-| Encre | `#F4EFE7` · Encre 2 `rgba(244,239,231,0.66)` · Encre 3 `rgba(244,239,231,0.52)` (plancher de contraste : ≥ 4,5:1 sur fond page, surface et surface 2) |
-| Accent cuivre | `#E0A83A` · texte sur cuivre `#17120A` · fond doux `rgba(224,168,58,0.14)` · texte cuivre `#F0BE52` |
-| Vision / succès | `#56D8B2` · texte `#7FDFC0` · fond doux `rgba(86,216,178,0.14)` |
-| Danger | `#F2705E` · texte `#FF9E8F` · fond `rgba(242,112,94,0.14)` |
-| Popup | fond `#17140F` (jeton `--color-popup`) ; ombre `--shadow-popup`, seule ombre de l'application ; rayon `--radius-popup` (20) |
-| Parchemin (fiche, bible, e-mail, création de fiche) | fond `#F2EAD9` · surface `#FBF6EC` · encre `#2B2318` · encre 2 `#6B5B45` · hairline `rgba(43,35,24,0.12)` · cuivre foncé `#8A5A12` |
-| Parchemin — bonus / malus | bonus : fond `rgba(138,90,18,0.12)`, texte `#82540F` · malus : fond `rgba(154,59,42,0.10)`, texte `#9A3B2A` (contraste ≥ 4,5:1 vérifié sur `#F2EAD9` et sur `#FBF6EC`) |
+Deux niveaux, déclarés une seule fois dans `app/assets/stylesheets/tokens.css` (le seul fichier où une couleur est
+écrite). Chaque primitive est écrite `light-dark(clair, sombre)` : le schéma de couleur du document choisit.
 
-Mouvement : une durée `--motion-duration` (200 ms) et une courbe `--motion-ease` (`cubic-bezier(0.4, 0, 0.2, 1)`)
-pour toute transition d'état. Sous `prefers-reduced-motion: reduce`, les transitions sont supprimées : l'état change
-instantanément.
+### Niveau 1 : primitives
 
-Couleurs d'onglets (inchangées v1) : carte `#4FC2A8`, combat `#F2705E`, fiches `#E58A5E`, pnj `#A98BE8`,
-bible `#A7BE55`, dés `#E0A83A`, armes `#D4A15A`, univers `#6FAEE0`, partie `#8FA6A0`.
+Graphite, onze pas rangés par distance à la scène (g0 = la scène, g10 = l'encre) :
+
+| Pas | Clair | Sombre |
+|---|---|---|
+| g0 scène | `#E3E7EE` | `#0E1117` |
+| g1 | `#FAFBFC` | `#171B23` |
+| g2 | `#F0F2F6` | `#1E232D` |
+| g3 | `#DDE1E8` | `#283040` |
+| g4 | `#C6CCD6` | `#363E4E` |
+| g5 | `#A2AAB7` | `#4B5466` |
+| g6 | `#737C8C` | `#717B8E` |
+| g7 | `#4F5767` | `#A3ACBB` |
+| g8 | `#3B4250` | `#BCC3CF` |
+| g9 | `#252A34` | `#DCE0E7` |
+| g10 encre | `#11141A` | `#F3F5F8` |
+
+Teintes : accent `#A0106F` (clair) / `#F46CCB` (sombre), texte sur accent `#FFFFFF` / `#1C0618`, succès `#0A6B49` / `#4CD69E`,
+alerte `#7A4C00` / `#F4BA4E`, danger `#AE2F0C` / `#FF8A63`, lune (secret) `#2D5591` / `#9DB4E2`.
+Lumière et verre : ombre `rgb(28 34 58 / 0.55)` / `rgb(0 0 0 / 1)`, liseré `rgb(255 255 255 / 0.95)` / `rgb(255 255 255 / 0.16)`.
+
+Lumière de la carte (la nuit, rien n'éclaire le sol hormis les torches) : ambiance `rgb(195 205 224 / 1)` / `rgb(126 147 198 / 0.52)`,
+cœur de torche `#FFFFFF` / `#FFF4E4`, bord de torche `#FFFFFF` / `#B07E52`, vide `#2A2F39` / `#050608`, grille `rgb(20 16 10 / 0.16)` / `rgb(20 16 10 / 0.2)`.
+
+Matières de la carte, identiques dans les deux thèmes (seule la lumière change) : herbe `#6A8A4C`, brin `#87A660`, sous-bois `#465F37`,
+eau `#3A6A84`, ondulation `#B9D7E4`, rive `#C9BD98`, route `#A89A80`, bois `#7C6249`, terre `#8E7A60`, pierre claire `#A3A098`,
+pierre sombre `#5B5853`, roche claire `#CFCBC2`, roche sombre `#6B675F`, cendre `#4A4642`.
+
+### Niveau 2 : rôles
+
+Quatorze rôles ; les composants ne lisent que ceux-ci.
+
+| Rôle | Primitive | Usage |
+|---|---|---|
+| `--c-scene` | g0 | fond de page, la scène |
+| `--c-plane` | g1 | surface d'un plan, texte posé sur l'encre |
+| `--c-well` | g0 à 72 % | creux (champ, piste, segmented) |
+| `--c-line` | g4 | filet, séparateur |
+| `--c-ink` | g10 | texte principal |
+| `--c-ink-soft` | g7 | texte secondaire, plancher de contraste : ≥ 4,5:1 sur la scène et sur chaque plan, dans les deux thèmes |
+| `--c-accent` / `--c-on-accent` | accent | action principale, sélection, focus |
+| `--c-secret` | lune | ce que seul le MJ voit, **toujours en pointillé** |
+| `--c-success` / `--c-warning` / `--c-danger` | teintes | états, séparés de l'accent |
+| `--c-shadow` | ombre | ombre portée |
+| `--c-rim` | liseré | arête éclairée d'un plan |
+
+**Grammaire de l'accent.** Il signifie « ici, l'action » : le bouton principal, l'élément sélectionné, le focus,
+la valeur qui change. Il ne signifie jamais un état (succès, alerte, erreur), ni une catégorie, ni le secret.
+
+### Élévation, typographie, espace, forme, mouvement
+
+- **Plans** : `e1` (flou 14, fond à 85 %), `e2` (flou 28, 88 %), `e3` (flou 44, 94 %), avec `--e1-shadow` à `--e3-shadow`. Sans
+  `backdrop-filter`, le fond devient opaque et rien d'autre ne change.
+- **Typographie** : `--t1` 13, `--t2` 15, `--t3` 18, `--t4` 24, `--t5` 36, `--t6` 64 px.
+- **Espacement** : `--s1` à `--s8` = 4, 8, 12, 16, 24, 32, 48, 64 px.
+- **Rayons** : `--r1` 8, `--r2` 16, `--r3` pilule.
+- **Cible tactile** : `--size-control` 44 px.
+- **Mouvement** : deux durées, `--d1` 160 ms et `--d2` 420 ms, une courbe `--ease` ; tout est supprimé sous `prefers-reduced-motion`.
 
 ## 3. Typographie
 
-- **Instrument Serif** (display, 400) : hero landing 88 px, h1 page 40–48 px, titres de bloc 22–24 px, chiffres clés.
-- **Manrope** (UI) : corps 14/1.5, libellé 13, légende 12, eyebrow 11 px `700 / 0.14em / uppercase / encre 3`.
-- **Spectral** (narratif) : bible, descriptions de PNJ, noms de compétences sur une fiche, 15–18 px / 1.6, mesure ≈ 62 caractères.
-- Chiffres : `font-variant-numeric: tabular-nums` partout où une valeur peut changer. Malus écrits avec le signe moins typographique « − » (U+2212).
+Parkinsans, auto-hébergée (licence SIL OFL, `app/assets/fonts/LICENSE-parkinsans.txt`), un seul fichier variable
+(400 à 700, sous-ensemble latin). Une seule famille suffit à la hiérarchie, qui passe par la taille et la graisse. Chiffres tabulaires partout (`tabular-nums`).
 
 ## 4. Composants
 
 ### Socle
 
-- **Bouton primaire** : 44 px (52 en hero), `border-radius: 999px`, fond `#E0A83A`, texte `#17120A`, 700.
-- **Secondaire** : fond transparent, `inset 0 0 0 1px rgba(244,239,231,0.18)`, texte encre, 600.
-- **Tertiaire** : texte encre 2, sans contour. **Danger** : fond `rgba(242,112,94,0.14)`, texte `#FF9E8F`.
-- **Icône seule** : 44 × 44, pilule, `aria-label` obligatoire.
-- **Carte / panneau** : `#151413`, rayon 16, hairline inset, padding 24, aucune ombre. Sélection : `inset 0 0 0 2px #E0A83A`.
-- **Input** : 48 px, rayon 12, fond `#1D1B19`, hairline, `<label>` 13 px au-dessus.
-- **Champ multiligne** (texte libre long, comme le Pitch) : `FieldComponent` avec `multiline: true`, qui rend un `<textarea>` (classe `ds-field__input--multiline`) ; mêmes rayon, fond, hairline et `<label>` que l'Input, hauteur minimale de 4 hauteurs d'Input, padding 14 × 16 px, interligne 1,55 ; redimensionnable verticalement.
-- **Segmented** : piste `#1D1B19` en pilule, segment actif **blanc `#F4EFE7` sur texte `#0E0D0C`** (le contraste plutôt que la couleur). La pastille du segment actif est un indicateur distinct (`aria-hidden`) qui
-  glisse d'un segment à l'autre (`transform` et largeur, durée et courbe de mouvement) ; sans animation au premier
-  rendu ni au redimensionnement, ni sous `prefers-reduced-motion`. Les boutons restent des `aria-pressed`.
-- **Interrupteur** : piste 38 × 22 en pilule (cuivre si actif, surface 2 + hairline sinon), pastille 18 px ; `<label for>` + `<input type="checkbox">` visuellement masqué.
-- **Chip** 28 px pilule ; **badge de statut** = point 8 px + libellé 12 px 600 (cuivre / vision / danger / encre 3).
-- **Ligne de liste** : 44–56 px, séparateur `inset 0 -1px 0`, pas de fond ; **barre de progression** : piste `#1D1B19`, remplissage cuivre plein.
-- **Carte de table** (`PartyCardComponent`, tableau de bord) : carte/panneau en lien vers l'onglet Partie de la table selon le rôle, **hauteur fixe 148 px** quel que soit l'état ; sigle décoratif 72 px (initiale du dernier mot du nom, lue après un article élidé (« d'Ombrelieu » donne O), en Instrument Serif, surface 2, `aria-hidden`, sans couleur par table), nom 24 px tronqué, ligne de détail 13 px calculée par le serveur (nombre de joueurs, ou MJ par sa projection publique), emplacement d'état réservé de 28 px en bas (motif d'échec écrit en clair), badge de statut en haut à droite et chevron décoratif en bas. Survol : surface 2.
-- **Popup** : `#17140F`, rayon 20, hairline, `box-shadow: 0 24px 48px -24px rgba(0,0,0,0.8)` — la seule ombre autorisée. Implémentée par `PopupComponent` en `<dialog>` modal natif : focus piégé, Échap la ferme, le focus revient sur le bouton qui l'a ouverte, nom accessible par son titre ; apparition fondue (désactivée sous `prefers-reduced-motion`) ; un clic à l'extérieur ne la ferme pas (un texte saisi ne se perd pas par accident).
-- **Cellule de calendrier** : rayon 10, surface 2 quand elle porte un événement, hairline légère sinon, anneau cuivre pour aujourd'hui ; pastille d'événement 10 px de haut, pleine pour les tables menées, teintée pour celles où l'on joue.
-- **Aperçu d'e-mail** : rendu sur les tokens parchemin, pour qu'on voie tout de suite que c'est un message sortant et non un écran de l'application.
-- **Suppression bloquée** : dans la colonne d'actions (250 px), bouton modifier + bouton cadenas **désactivé** (`#151413`, hairline, encre 3) avec la note « Utilisée par N fiches — suppression impossible » en texte à côté et en nom accessible ; sans fiche, bouton supprimer en danger. Réutilisé à l'identique pour races, métiers et objets (plus pour les compétences le pool est en lecture seule).
-- **Rail d'onglets** (`TabRail.dc.html`, composant partagé) : onglet actif = pastille pleine 84 × 52 dans la couleur de l'onglet,
-  texte `#0E0D0C` ; inactif = 56 × 52 surface + tranche colorée `inset -3px 0 0` ; désactivé = éteint ; replié = tranche de 20 px.
-  Le libellé sort au survol **et au focus clavier** (c'est le nom accessible, pas une infobulle).
-- **Panneau d'accès** (`AccessPanelComponent`) : `AuthVisual` (carte de jeu stylisée construite avec les seuls tokens, décorative, `aria-hidden`, sans donnée de compte) à gauche, **carte d'accès** (`AccessCardComponent`) à droite. La carte a une liste d'onglets déclarée (`AccessCardComponent::TABS`, rôles `tablist` / `tab` / `tabpanel`, pastille glissante comme le Segmented) ; l'onglet « Se connecter » porte trois étapes (connexion, mot de passe oublié, nouveau mot de passe), l'étape courante étant la seule sans l'attribut `hidden`. Les messages du serveur s'affichent dans la carte, sous les onglets, au même endroit pour toutes les étapes. L'étape « nouveau mot de passe » n'a pas de planche : deux champs, aide « n caractères minimum », erreur sous le champ concerné et reliée par `aria-describedby`. Sous 900 px, le visuel disparaît.
-- **Avatar généré** (`AvatarComponent`) : pastille ronde (`--radius-pill`) de 40 px (`md`) ou 72 px (`lg`, page Profil, à gauche du champ pseudo), initiales en Instrument Serif ; décoratif (`aria-hidden`, le pseudo est toujours affiché à côté), jamais focalisable ni interactif, sans bouton de changement. Il dérive du seul pseudo (aucun fichier, e-mail ni service tiers). Initiales : première lettre des deux premiers mots du pseudo (séparateurs espace, `_`, `-`, `.`), ou deux premières lettres d'un mot unique, en majuscules, accents conservés ; « ? » si rien n'est exploitable. Teinte : l'une de trois (neutre surface 2 + hairline / cuivre doux + `#F0BE52` / vision doux + `#7FDFC0`), choisie par un CRC32 du pseudo en minuscules, donc stable. Contrastes texte/fond calculés : neutre 15,0:1, cuivre 8,4:1, vision 8,8:1 (minimum exigé 4,5:1).
-- **Message flash** (`FlashMessagesComponent`, gabarit commun) : bandeau de 14 × 16 px de padding, rayon 12, pictogramme 18 px ; information = fond cuivre doux, pictogramme `#F0BE52`, `role="status"` ; alerte = fond danger doux, pictogramme `#FF9E8F`, `role="alert"` ; texte encre 13 px (contraste ≥ 4,5:1). Une page qui porte son propre `<main>` (tableau de bord, profil) le rend dedans, en tête ; les autres pages le reçoivent du gabarit, au-dessus du contenu. La carte d'accès affiche ses messages elle-même. « Vous êtes déjà connecté(e). » (Devise) est une information, pas une alerte.
-- **Mouvement** : toute transition utilise `--motion-duration` et `--motion-ease` (états des boutons, champs, cartes, interrupteur, onglets, changement d'étape avec hauteur de carte qui s'ajuste) et est supprimée sous `prefers-reduced-motion`.
+- **Bouton** : 44 px, rayon `--r1`. Primaire = accent plein ; secondaire = contour `--c-ink-soft` ; discret = texte doux ;
+  danger = contour danger. Désactivé = contour pointillé et texte doux (jamais l'opacité seule).
+- **Icône seule** : 44 × 44, `aria-label` obligatoire.
+- **Plan / carte** (`ds-card`, `ds-plane`) : verre e2 par défaut, `ds-e1` / `ds-e3` pour changer de hauteur. Sélection : anneau accent de 2 px.
+- **Champ** : 44 px, fond creux, contour `--c-ink-soft` (3:1), ombre interne, `<label>` 13 px au-dessus ; focus = anneau accent. Champ multiligne : `FieldComponent` avec `multiline: true` (classe `ds-field__input--multiline`).
+- **Segmented** : piste en creux, la pastille est un plan surélevé qui glisse (`transform`, `--d2`) ; sans animation au premier rendu ni sous `prefers-reduced-motion` ; les boutons restent des `aria-pressed`.
+- **Interrupteur** : piste 38 × 22 (accent si actif), `<label for>` + `<input type="checkbox">` masqué.
+- **Chip, badge de statut, avatar** : tons nommés par rôle (`accent`, `success`, `danger`), teinte d'état à 14 %, texte dans la teinte ; le mot porte le sens, la couleur le renforce. Le **secret** est un badge en pointillé bleu lune.
+- **Onglets** : l'onglet courant se lit en hauteur (plan surélevé), pas en couleur ; libellés toujours visibles.
+- **Pions** : forme et initiale, jamais la seule couleur (disque = joueur, losange = PNJ, hexagone = hostile, pointillé = hors ligne).
+- **Popup** : `<dialog>` modal natif en plan e3, focus piégé, Échap la ferme, le focus revient au déclencheur.
+- **Message flash** : information = teinte accent, alerte = teinte danger, `role="status"` / `role="alert"`.
+- **Ligne de liste** : 56 px, séparateur `inset 0 -1px 0`. Les filets sont des `box-shadow` inset, jamais des `border`.
+- **Carte de partie** (`PartyCardComponent`) : plan e2 en lien vers l'onglet Partie selon le rôle, hauteur fixe, vignette de monde en tête (`VignetteComponent`) portant l'initiale décorative du dernier mot du nom (article élidé ignoré), nom, ligne serveur, statut en mots.
+- **Scène et voile** (`ds-scene`, `ds-veil`, `scene.css`) : le monde vu du dessus, fait des seuls matériaux de carte (`--m-*`) et de la lumière de carte (`--l-*`), posé derrière toutes les pages connectées sous un voile qui laisse les plans de verre se lire (voile à 88 % : texte secondaire nu ≥ 4,5:1 dans les deux thèmes). Six mondes (`ds-world--0` à `5`) partagés par la scène et les vignettes ; la création de partie met le monde choisi en scène avec un voile mince, tout son texte étant sur des plans.
+- **Vignette** (`VignetteComponent`, `ds-vignette`) : aperçu décoratif et masqué aux technologies d'assistance d'un monde (graine = identifiant de la partie ou de l'univers), en attendant une vraie miniature de carte servie par le serveur.
+- **Choix d'univers** (`UniverseChoiceComponent`) : bouton natif `aria-pressed`, vignette au-dessus (tuile) ou à côté (large), anneau accent et pastille de coche quand il est choisi ; l'univers vierge est en pointillé.
+- **HUD de la table** (`MapHud.jsx`) : la carte plein cadre est la scène ; trois plans de verre la survolent. En bas à gauche, mode de jeu (Exploration choisi, Combat désactivé avec sa raison écrite), vision (état neutre tant que le serveur n'envoie pas le brouillard) et publication (MJ) ; à droite, les pions ; en bas à droite, légende des cases et zoom d'affichage (réglage local du navigateur, aucune donnée).
+- **Panneau d'accès** (`AccessPanelComponent`) : visuel décoratif de carte à gauche, carte d'accès à droite (onglets Se connecter / Créer un compte).
+- **Aperçu d'e-mail** et **fiche** : posés sur des plans, aucun papier distinct.
 
-### Composants du modèle de personnage et des restrictions
+### Barre de partie
 
-- **Chip de modificateur** : chip pilule, 12 px 700, abréviation de caractéristique + valeur signée (« FOR +1 », « CHA −1 »).
-  Sur fond sombre, bonus = fond cuivre doux + texte `#F0BE52`, malus = fond danger doux + texte `#FF9E8F`.
-  Sur parchemin, tokens « bonus / malus » du §2. Un modificateur nul ne s'affiche pas en chip.
-- **Stepper de modificateur** : libellé de la caractéristique, bouton − (44 px), valeur au centre, bouton + (44 px).
-  Valeur positive en cuivre, négative en danger, nulle en encre 3 et écrite « 0 ». `aria-label` explicite sur chaque
-  bouton (« Diminuer le modificateur de Force de Humain »). Six steppers distincts, jamais un champ unique. Variante
-  compacte (étape Peupler) : abréviation FOR… CHA en libellé, deux colonnes de trois.
-- **Tuile de caractéristique décomposée** (création de fiche, parchemin) : nom, **total en grand** (Instrument Serif),
-  modificateur dérivé, puis la décomposition **Base · Race · Métier · Points** — les termes nuls restent visibles en
-  encre 2, pour que la construction se lise sans calcul mental. Boutons −/+ de 44 px sur la part « Points ».
-- **Étiquette d'origine de compétence** : eyebrow 11 px uppercase (« Raciale · Humaine », « Métier · Rôdeuse »,
-  « Bonus · pool commun ») au-dessus du nom de la compétence en Spectral. Sur une fiche, trois cartes côte à côte ;
-  dans un panneau MJ, trois lignes origine à gauche, nom à droite.
-- **Grille de choix exclusif avec motif d'indisponibilité** (pool de 20 compétences) : boutons 44 px, sélection unique.
-  Un choix indisponible est `disabled`, barré, et porte son motif en clair (« déjà acquise — raciale »).
-- **Badge de restriction** (liste d'objets) : « Libre » en encre 3 sans fond quand rien n'est restreint ; sinon chip
-  28 px en cuivre doux, petite icône cadenas, libellé compact (« Rôdeur », « Elfe, Demi-elfe », « 4 métiers »,
-  « Races · Métiers »), ellipse si nécessaire. **La règle complète est le nom accessible** (`aria-label` + `title`) :
-  « Équipable par un personnage appartenant aux races Elfe, Demi-elfe, ou aux métiers Rôdeur. » (règle en OU)
-- **Chips cochables avec interrupteur « Tous »** (édition de restriction) : un interrupteur « Toutes les races » /
-  « Tous les métiers » en tête de groupe ; dessous, une chip `<button aria-pressed>` par valeur (cochée = cuivre doux
-  + coche, non cochée = hairline). Quand « Tous » est actif, les chips sont désactivées et une ligne le dit. Une phrase
-  de synthèse sous les groupes reformule la règle en direct, suivie d'un rappel : « toutes / tous » vaut absence de
-  contrainte de ce côté et n'ouvre pas l'objet à soi seule.
-- **Badge d'origine** (composition multivers) : chip 24 px, surface 2, contenant un **monogramme** d'univers
-  (10 px 700 sur fond `#0E0D0C` : FM, FW, CY, PA, PI, HG, SO, UF) suivi du nom court. **Pas de couleur par univers.**
-- **Carte de doublon** : surface 2, rayon 12 ; en tête le nom, la catégorie et un verdict en chip —
-  **« Fusionnés »** (vision doux) ou **« Conservés côte à côte »** (cuivre doux). Puis un bloc par entrée créée avec
-  **« Nom : … »** — le nom d'origine, jamais suffixé —, le détail qui la caractérise et ses badges
-  d'origine ; une phrase explique la décision.
-
-### Composants en lecture seule
-
-- **Badge « lecture seule »** : pilule 44 px en surface `#151413` + hairline, icône cadenas et libellé encre 2
-  (« Pool commun · lecture seule »), placé là où se trouveraient les actions d'ajout. Ce n'est pas un bouton : il
-  annonce l'absence d'action au lieu de la cacher.
-- **Encart « déjà disponible »** : panneau surface + hairline, coche en vision, titre 13 px 700 et une phrase ; il
-  remplace une catégorie qui n'a plus à être créée (compétences dans l'étape Peupler).
-- **Objet non équipable** (sac, parchemin) : la ligne garde le nom et le détail ; l'action « Équiper » disparaît et
-  une ligne de motif 11 px 600 en malus parchemin `#9A3B2A` la remplace (« Non équipable : réservée aux métiers
-  Clerc, Paladin »).
+`PartyBarComponent`, plan e1 persistant en haut de chaque page d'une partie : retour vers « Parties », nom de la partie avec son
+statut en seconde ligne, onglets selon le rôle (groupe « Jouer », puis « Préparer » pour le MJ, séparés par un filet), et à droite
+« Écran de table » (MJ). Le Combat est un mode de la Carte et les Dés une action globale, pas des onglets de plus.
 
 ## 5. Mise en page
 
-| Contexte | Gabarit | Padding |
+| Contexte | Gabarit | Gouttière |
 |---|---|---|
-| Hors shell (landing, accès, dashboard, création, planning) | 1440 × 1024 | `40px 64px`, colonne max 1120 |
-| Shell MJ | 1440 × 900 | `36px 100px 36px 40px` (gouttière de rail à droite) |
-| Shell joueur (tablette), création de fiche | 1024 × 768 | `28px 84px 28px 28px` en shell ; `32px 48px` hors shell |
-| TV | 1280 × 720 | centré, aucun contrôle |
+| Pages hors partie (accès, tableau de bord, création, planning, profil) | 1440 × 900, colonne max 1120 ; tableau de bord et création : 1320 en deux colonnes (contenu · colonne latérale de 360 px) | `--s4` à `--s7` |
+| Page de partie | barre de partie e1 puis contenu, colonne max 1280 | `--s4` |
+| Tablette (plus petit gabarit) | 1024 × 768 | `--s4` |
+| Écran de table (TV) | 1280 × 720, aucun contrôle, texte ≥ 24 px, lisible à 3 m | centré |
 
-En-tête de page : eyebrow + h1 + sous-titre à gauche, actions alignées en bas à droite. Grilles `gap: 24px`,
-sections `gap: 40px`, intérieur de carte `gap: 16px`. Alignement à gauche par défaut.
-Les pages hors shell partagent un en-tête commun : wordmark, navigation (Mes tables · Planning), identifiant, avatar.
-Écran à trois colonnes (composition multivers) : 248 px · flexible · 404 px, `gap: 24px`.
+En-tête de page : eyebrow, titre, sous-titre à gauche, actions à droite. Grilles `gap: var(--s5)`. Les pages hors partie
+partagent un en-tête commun (plan e1) : marque, navigation (Parties · Planning), identifiant, déconnexion.
 
-## 6. Le parcours maquetté
+## 6. Navigation
 
-0. **Espace personnel** — Landing → Connexion / Inscription → Mot de passe oublié → Profil → **Planning** → **Proposer une séance** (+ composant AuthVisual).
-1. **Le MJ crée sa table** — Dashboard → Création 1 (vos univers · officiels · vierge · **composer**) → [1 bis : composer un univers multivers] → 2 (joueurs) → [3 bis : peupler si univers vierge] → 3 (calibrage, avec Pitch) → **onglet Partie en génération**.
-2. **Le joueur rejoint** — Rejoindre (code ou invitation) → **Création de la fiche en 4 étapes** (race · métier · caractéristiques · compétence bonus) → Ma fiche → Partie / Bible / PNJ rencontrés.
-3. **La carte** — Générer ou grille vide → Éditeur → publier → Exploration ⇄ Combat ; vue joueur.
-4. **Les outils du MJ** — Fiches consolidées, PNJ, Armes (**restrictions**), Univers (**races et métiers en édition, pool en lecture seule**).
-5. **Transverse** — popup Dés (en situation + états), appairage TV, vue TV, anatomie du rail.
-
-Le détail écran par écran est dans [`parcours-et-ecrans.md`](parcours-et-ecrans.md).
+Univers → Partie → Séance. Barre de partie persistante avec retour vers « Parties » ; onglets à libellés visibles ;
+Combat comme mode de la Carte ; Dés comme action globale ; vocabulaire « Partie » et « Séance ». Détail dans
+[`parcours-et-ecrans.md`](parcours-et-ecrans.md).
 
 ## 7. Arbitrages de conception
 
@@ -240,10 +234,10 @@ cibles ≥ 44 px, contraste ≥ 4.5:1. Icônes : SVG stroke inline, jamais d'emo
 ## 10. Accessibilité
 
 Éléments interactifs réels (`button`, `a`, `input` + `label`), nom accessible sur toute icône seule, cibles ≥ 44 px,
-contraste de texte ≥ 4,5:1, focus visible, icônes en SVG stroke inline.
+contraste de texte ≥ 4,5:1 et d'élément d'état ≥ 3:1 dans les deux thèmes, focus visible (anneau accent de 2 px),
+icônes en SVG stroke inline, `prefers-reduced-motion` respecté.
 
 **[TRANCHÉ]** Une correction d'accessibilité (valeur de token sous le contraste requis, composant non accessible…)
 est décidée de manière autonome par la personne qui la constate : elle ne bloque jamais un ticket et n'est pas soumise
 à la cliente. La correction est appliquée et justifiée dans la PR (ratio mesuré, par exemple) et met à jour ce
-document. Contrastes de référence des textes en encre sur les trois fonds sombres (page, surface, surface 2) :
-Encre 2 de 7,2 à 7,7:1, Encre 3 de 4,95 à 5,11:1.
+document.

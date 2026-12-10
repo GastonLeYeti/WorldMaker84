@@ -5,11 +5,214 @@
 @layer pages {
   .map-tab {
     display: grid;
-    gap: var(--space-grid);
+    gap: var(--s5);
   }
 
   .map-tab__title {
     margin: 0;
+  }
+
+  /* The table is full width: the map is the scene of the page. */
+  .ds-shell__content:has(.map-island--hud) {
+    max-width: none;
+    padding-top: var(--s3);
+  }
+
+  .map-tab:has(.map-island--hud) {
+    gap: var(--s2);
+  }
+
+  .map-tab:has(.map-island--hud) .map-tab__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* HUD of the table: panels of glass over the map. */
+  .map-hud {
+    position: relative;
+    min-height: 560px;
+    height: calc(100vh - 140px);
+    border-radius: var(--r2);
+    overflow: hidden;
+    background: var(--l-void);
+    box-shadow: inset 0 0 0 1px var(--c-line), var(--e2-shadow);
+  }
+
+  .map-hud .map-island__frame {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: safe center;
+    justify-content: safe center;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .map-hud__panel {
+    position: absolute;
+    display: grid;
+    gap: var(--s4);
+    padding: var(--s4);
+    max-width: calc(100% - var(--s5) * 2);
+  }
+
+  .map-hud__context {
+    left: var(--s4);
+    bottom: var(--s4);
+    width: 340px;
+  }
+
+  .map-hud__selection {
+    top: var(--s4);
+    right: var(--s4);
+    width: 300px;
+    max-height: calc(100% - 200px);
+    overflow: auto;
+    align-content: start;
+  }
+
+  .map-hud__legend {
+    right: var(--s4);
+    bottom: var(--s4);
+    width: 220px;
+  }
+
+  .map-hud__title {
+    margin: 0;
+    font-size: var(--t2);
+    font-weight: 600;
+  }
+
+  .map-hud__heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s2);
+  }
+
+  .map-hud__count {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .map-hud__block {
+    display: grid;
+    justify-items: start;
+    gap: var(--s2);
+  }
+
+  .map-hud__label {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  .map-hud__note {
+    margin: 0;
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    line-height: 1.45;
+  }
+
+  .map-hud .map-island__tokens {
+    display: grid;
+    gap: var(--s1);
+  }
+
+  .map-hud .map-island__token .ds-button {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .map-hud .map-publication {
+    gap: var(--s3);
+  }
+
+  .map-hud__swatches {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t1);
+  }
+
+  .map-hud__swatches li {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+
+  .map-hud__swatch {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: calc(var(--r1) / 2);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 22%, transparent);
+  }
+
+  .map-hud__swatch--terrain {
+    background: var(--m-under);
+  }
+
+  .map-hud__swatch--wall {
+    background: var(--m-stone-lo);
+  }
+
+  .map-hud__swatch--city {
+    background: var(--m-wood);
+  }
+
+  .map-hud__swatch--building {
+    background: var(--m-road);
+  }
+
+  .map-hud__swatch--start {
+    border-radius: var(--r3);
+    outline: 2px dashed var(--c-success);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
+  .map-hud__zoom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+  }
+
+  .map-hud__zoom-level {
+    min-width: 4ch;
+    text-align: center;
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  @media (max-width: 1000px) {
+    .map-hud {
+      height: auto;
+      min-height: 0;
+      display: grid;
+      gap: var(--s3);
+      padding-bottom: var(--s3);
+    }
+
+    .map-hud .map-island__frame {
+      position: relative;
+      min-height: 320px;
+    }
+
+    .map-hud__panel {
+      position: static;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      margin: 0 var(--s3);
+    }
   }
 
   .map-island {
@@ -19,24 +222,24 @@
 
   .map-island__frame {
     overflow: auto;
-    box-shadow: inset 0 0 0 1px var(--color-hairline);
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
+    border-radius: var(--r2);
+    background: var(--l-void);
+    box-shadow: inset 0 0 0 1px var(--c-line), var(--e2-shadow);
   }
 
   .map-island__empty {
     margin: 0;
-    padding: var(--space-card);
-    color: var(--color-ink-2);
+    padding: var(--s5);
+    color: var(--c-ink-soft);
   }
 
   .map-island__alert {
     margin: 0;
     padding: 12px 16px;
-    border-radius: var(--radius-input);
-    background: var(--color-danger-soft);
-    color: var(--color-danger-text);
-    font-size: var(--text-label);
+    border-radius: var(--r1);
+    background: color-mix(in srgb, var(--c-danger) 14%, transparent);
+    color: var(--c-danger);
+    font-size: var(--t1);
   }
 
   .map-island__tokens {
@@ -46,8 +249,8 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    color: var(--color-ink-2);
-    font-size: var(--text-label);
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
   }
 
   .map-island__token .ds-button,
@@ -73,14 +276,14 @@
 
   .map-publication__consequence {
     margin: 0;
-    color: var(--color-ink-2);
-    font-size: var(--text-label);
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
   }
 
   /* "Table without map" screen of the game master (generate or blank grid). */
   .map-generation {
     display: grid;
-    gap: var(--space-grid);
+    gap: var(--s5);
   }
 
   .map-generation__header {
@@ -90,38 +293,38 @@
 
   .map-generation__heading {
     margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-block-title);
+    font-family: var(--f);
+    font-size: var(--t4);
     font-weight: 400;
   }
 
   .map-generation__text {
     max-width: 640px;
     margin: 0;
-    color: var(--color-ink-2);
-    font-size: var(--text-narrative);
+    color: var(--c-ink-soft);
+    font-size: var(--t2);
     line-height: 1.5;
   }
 
   .map-generation__routes {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
-    gap: var(--space-grid);
+    gap: var(--s5);
   }
 
   .map-generation__section {
     display: grid;
     align-content: start;
     gap: 20px;
-    padding: var(--space-card);
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    padding: var(--s5);
+    border-radius: var(--r2);
+    background: var(--c-plane);
+    box-shadow: inset 0 0 0 1px var(--c-line);
   }
 
   .map-generation__section--primary {
     grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-    box-shadow: inset 0 0 0 2px var(--color-copper);
+    box-shadow: inset 0 0 0 2px var(--c-accent);
   }
 
   .map-generation__settings,
@@ -133,8 +336,8 @@
 
   .map-generation__title {
     margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-block-title);
+    font-family: var(--f);
+    font-size: var(--t4);
     font-weight: 400;
   }
 
@@ -165,19 +368,19 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    min-height: var(--size-input);
+    min-height: var(--size-control);
     padding: 0 16px;
-    border-radius: var(--radius-input);
-    background: var(--color-surface-2);
-    box-shadow: inset 0 0 0 1px var(--color-hairline);
-    color: var(--color-ink-2);
+    border-radius: var(--r1);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    color: var(--c-ink-soft);
     font-weight: 600;
   }
 
   .map-generation__range input {
     flex: 1;
     min-height: var(--size-control);
-    accent-color: var(--color-copper);
+    accent-color: var(--c-accent);
   }
 
   .map-generation__preview {
@@ -185,9 +388,9 @@
     display: grid;
     min-height: 200px;
     overflow: auto;
-    border-radius: var(--radius-input);
-    background: var(--color-surface-2);
-    box-shadow: inset 0 0 0 1px var(--color-hairline);
+    border-radius: var(--r1);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
   }
 
   .map-generation__canvas {

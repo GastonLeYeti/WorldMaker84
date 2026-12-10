@@ -153,15 +153,15 @@ export default class extends Controller {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches
   }
 
-  // --motion-duration, read from the tokens ("200ms" or "0.2s").
+  // --d1, read from the tokens ("200ms" or "0.2s").
   get duration() {
-    const raw = getComputedStyle(this.element).getPropertyValue("--motion-duration").trim()
+    const raw = getComputedStyle(this.element).getPropertyValue("--d1").trim()
     const value = parseFloat(raw)
     if (Number.isNaN(value)) return 200
     return raw.endsWith("ms") ? value : value * 1000
   }
 
   get easing() {
-    return getComputedStyle(this.element).getPropertyValue("--motion-ease").trim() || "ease"
+    return getComputedStyle(this.element).getPropertyValue("--ease").trim() || "ease"
   }
 }

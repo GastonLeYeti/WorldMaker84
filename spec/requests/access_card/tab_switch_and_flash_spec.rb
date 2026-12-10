@@ -194,13 +194,28 @@ RSpec.describe "Access card: tab switching and flash messages", :access_card_dom
     end
   end
 
-  # Value of a custom property chain, e.g. "var(--color-ink)" -> "#F4EFE7".
+  # Value of a custom property chain, e.g. "var(--c-ink)" -> "#F3F5F8" (dark
+  # theme). light-dark(light, dark) resolves to its dark side and
+  # color-mix(in srgb, X n%, transparent) to X with the alpha n/100.
   def resolve_token(value, depth = 0)
-    match = value.to_s.strip.match(/\Avar\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)\z/)
-    return value.to_s.strip unless match && depth < 10
+    value = value.to_s.strip
+    return value if depth >= 10
 
-    found = custom_properties.find { |_, name, _| name == match[1] }
-    resolve_token(found ? found[2] : match[2], depth + 1)
+    if (match = value.match(/\Avar\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)\z/))
+      found = custom_properties.find { |_, name, _| name == match[1] }
+      return resolve_token(found ? found[2] : match[2], depth + 1) if found || match[2]
+
+      raw = Rails.root.glob("app/assets/stylesheets/tokens.css").first.read[/#{Regexp.escape(match[1])}:\s*([^;]+);/, 1]
+      return resolve_token(raw, depth + 1)
+    end
+    if (match = value.match(/\Alight-dark\(\s*(.+?)\s*,\s*((?:#[0-9a-fA-F]{6}|rgba?\([^)]*\)))\s*\)\z/))
+      return resolve_token(match[2], depth + 1)
+    end
+    if (match = value.match(/\Acolor-mix\(in srgb,\s*(.+?)\s+(\d+)%,\s*transparent\)\z/))
+      red, green, blue, = rgba_components(resolve_token(match[1], depth + 1))
+      return "rgba(#{red},#{green},#{blue},#{match[2].to_f / 100})"
+    end
+    value
   end
 
   def opaque(color)
@@ -258,7 +273,7 @@ RSpec.describe "Access card: tab switching and flash messages", :access_card_dom
       expect(node.ancestors.map { |ancestor| ancestor["role"] }.unshift(node["role"])).to include("status")
     end
 
-    it "renders it inside the <main> element of « Vos tables », not above the layout" do
+    it "renders it inside the <main> element of « Vos parties », not above the layout" do
       node = flash_node(message)
 
       expect(node).not_to be_nil

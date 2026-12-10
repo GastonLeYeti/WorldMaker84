@@ -2,7 +2,7 @@ require "rails_helper"
 
 # Acceptance (ticket "Écran : tableau de bord (listes « Vous menez » et « Vous
 # jouez », boutons Créer / Rejoindre une partie)"). Mock-up: Main.dc.html
-# (« Vos tables »). Landmarks asked of the developer: header of
+# (« Vos parties »). Landmarks asked of the developer: header of
 # spec/support/dashboard_helpers.rb.
 RSpec.describe "Dashboard screen", type: :request do
   include AccountsHelpers
@@ -267,7 +267,7 @@ RSpec.describe "Dashboard screen", type: :request do
       open_dashboard
     end
 
-    [ "Tableau de bord", "Vos tables", "Vous menez", "Vous jouez", "Créer une partie", "Rejoindre une partie" ].each do |label|
+    [ "Tableau de bord", "Vos parties", "Vous menez", "Vous jouez", "Créer une partie", "Rejoindre une partie" ].each do |label|
       it "shows the label « #{label} » of the mock-up, defined in config/locales/fr.yml" do
         expect(main_node.text.squish).to include(label)
         expect(fr_values).to include(label)

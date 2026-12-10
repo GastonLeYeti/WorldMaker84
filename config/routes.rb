@@ -53,8 +53,13 @@ Rails.application.routes.draw do
       post :decline
     end
   end
-  # Planning: sessions of every table of the signed-in account (read only, JSON).
+  # Planning page (React island) and its server read: sessions of every table of
+  # the signed-in account (read only, JSON).
+  get PlanningsController::PATH => "plannings#show", as: :planning
   get "planning/sessions" => "planning_sessions#index", as: :planning_sessions
+
+  # Screen of the creation of a party: GET only, nothing is saved by its steps.
+  resources :parties, only: :new
 
   # Joining a party with its shareable code: the code travels in the body of a
   # POST only, never in a path or a query string.

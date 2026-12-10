@@ -1,0 +1,17 @@
+<% content_for :title, t(".title") %>
+<% content_for :header_active, :planning %>
+<% content_for :head do %>
+  <%= vite_client_tag %>
+  <%= vite_react_refresh_tag %>
+<% end %>
+
+<main class="planning">
+  <header class="planning__header">
+    <p class="ds-eyebrow"><%= t(".eyebrow") %></p>
+    <h1 class="planning__title"><%= t(".title") %></h1>
+    <p class="planning__intro"><%= t(".intro") %></p>
+  </header>
+
+  <div data-island="planning" data-island-props="<%= { labels: @labels, profilePath: profile_path }.to_json %>"></div>
+  <%= vite_javascript_tag "application" %>
+</main>

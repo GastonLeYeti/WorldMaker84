@@ -10,19 +10,69 @@
  */
 @layer pages {
   .tv-page {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: var(--s5);
+    padding: var(--s6);
+    font-size: var(--t4);
+  }
+
+  /* Party bar of the screen: the brand and the name of the screen, large and still. */
+  .tv-page__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s5);
+    padding: var(--s4) var(--s6);
+  }
+
+  .tv-page__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s4);
+    font-size: var(--t4);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .tv-page__mark {
+    width: 40px;
+    height: 40px;
+    background: var(--c-accent);
+    clip-path: polygon(50% 0%, 100% 27%, 100% 73%, 50% 100%, 0% 73%, 0% 27%);
+  }
+
+  .tv-page__title {
+    font-size: var(--t5);
+    font-weight: 600;
+  }
+
+  /* The table: waits for what the server will send. Nothing is invented here. */
+  .tv-page__stage {
+    display: grid;
+    place-items: center;
+    min-height: 50vh;
+    padding: var(--s7);
+  }
+
+  .tv-page__waiting {
+    color: var(--c-ink-soft);
+    font-size: var(--t5);
+    text-align: center;
   }
 
   .tv-screen__ending-soon {
-    padding: var(--space-card) var(--space-section);
-    background: var(--color-surface-2);
-    color: var(--color-copper);
-    font-size: var(--text-h1);
+    padding: var(--s5) var(--s7);
+    background: var(--c-well);
+    color: var(--c-accent);
+    font-size: var(--t5);
     font-weight: 600;
     line-height: 1.2;
     text-align: center;
-    box-shadow: inset 0 -1px 0 var(--color-copper);
+    border-radius: var(--r2);
+    box-shadow: inset 0 0 0 1px var(--c-accent);
   }
 }

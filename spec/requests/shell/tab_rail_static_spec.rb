@@ -22,12 +22,12 @@ RSpec.describe "TabRail: design system and locale usage", type: :request do
     expect(rail_sources.select { |file| file.read.match?(/#[0-9a-fA-F]{6}\b|\brgba?\(|\sstyle=|font-family/) }.map(&:to_s)).to be_empty
   end
 
-  it "has no literal colour outside the token declarations in the stylesheets of the rail, and reads the tab colours through var(--color-tab-…)" do
+  it "has no literal colour outside the token declarations in the stylesheets of the rail, and reads its colours through the role tokens var(--c-…)" do
     expect(rail_stylesheets).not_to be_empty
     rail_stylesheets.reject { |file| file.read.include?(":root") }.each do |file|
       expect(file.read).not_to match(/#[0-9a-fA-F]{6}\b|\brgba?\(/)
     end
-    expect(rail_stylesheets.map(&:read).join).to match(/var\(--color-tab-/)
+    expect(rail_stylesheets.map(&:read).join).to match(/var\(--c-/)
   end
 
   it "has no interface label written in the code: the labels of the tabs live in config/locales/fr.yml" do

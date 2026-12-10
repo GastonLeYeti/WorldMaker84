@@ -6,10 +6,15 @@ require "yaml"
 # and computing WCAG 2.x contrast ratios.
 module DesignTokensHelpers
   COLOR_PATTERN = /#[0-9a-fA-F]{6}\b|rgba?\([^)]*\)/
-  PAGE_BACKGROUND = "#0E0D0C".freeze
-  SURFACE = "#151413".freeze
-  SURFACE_2 = "#1D1B19".freeze
-  INK = "#F4EFE7".freeze
+  # Scene and primary ink of the dark theme (the document default).
+  PAGE_BACKGROUND = "#0E1117".freeze
+  INK = "#F3F5F8".freeze
+
+  # Primitives of the two themes (docs/design-system-worldmaker84.md, section 2).
+  THEMES = {
+    "light" => { scene: "#E3E7EE", plane: "#FAFBFC", ink: "#11141A", ink_soft: "#4F5767", accent: "#A0106F" },
+    "dark" => { scene: "#0E1117", plane: "#171B23", ink: "#F3F5F8", ink_soft: "#A3ACBB", accent: "#F46CCB" }
+  }.freeze
 
   def design_system_text
     Rails.root.join("docs/design-system-worldmaker84.md").read
@@ -35,8 +40,24 @@ module DesignTokensHelpers
     end
   end
 
+  # Literal colours written in custom properties, as [file, name, colour]. A
+  # primitive is either one colour or light-dark(light, dark): both are listed.
   def color_custom_properties
-    custom_properties.select { |_, _, value| value.match?(/\A(#[0-9a-fA-F]{6}|rgba?\([^)]*\))\z/) }
+    one = /#[0-9a-fA-F]{6}|rgba?\([^)]*\)/
+    custom_properties.flat_map do |file, name, value|
+      next [] unless value.match?(/\A(#{one}|light-dark\(\s*(#{one})\s*,\s*(#{one})\s*\))\z/)
+
+      value.scan(one).map { |color| [ file, name, color ] }
+    end
+  end
+
+  # Custom property names declared twice in the same rule.
+  def duplicated_custom_properties
+    stylesheet_files.flat_map do |file|
+      file.read.gsub(%r{/\*.*?\*/}m, "").scan(/\{([^{}]*)\}/).flat_map do |(body)|
+        body.scan(/(--[\w-]+)\s*:/).flatten.tally.select { |_, count| count > 1 }.keys
+      end
+    end
   end
 
   # Canonical form of a colour: "r,g,b,a" with numeric components.

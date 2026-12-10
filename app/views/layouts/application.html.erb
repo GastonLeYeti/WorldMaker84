@@ -24,6 +24,12 @@
   </head>
 
   <body>
+    <%# Signed in: the world lies under a veil, the planes of the page are held above it. A page may choose its world and the thickness of the veil. %>
+    <% if user_signed_in? %>
+      <div class="ds-scene <%= yield :scene_class %>" aria-hidden="true"></div>
+      <div class="ds-veil <%= yield :veil_class %>" aria-hidden="true"></div>
+    <% end %>
+
     <%# Pages outside a party share the common header; a party (nested layout) has its rail instead. %>
     <% if user_signed_in? && !content_for?(:content) %>
       <%= render CommonHeaderComponent.new(user: current_user, active: content_for(:header_active)) %>

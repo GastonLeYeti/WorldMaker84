@@ -355,9 +355,9 @@ fr:
         reset_password: "Réinitialiser mon mot de passe"
   dashboard:
     show:
-      title: "Vos tables"
+      title: "Vos parties"
       eyebrow: "Tableau de bord"
-      intro: "Le rôle dépend de la table, pas du compte."
+      intro: "Le rôle dépend de la partie, pas du compte."
       create: "Créer une partie"
       join: "Rejoindre une partie"
       led:
@@ -370,6 +370,20 @@ fr:
       played:
         title: "Vous jouez"
         empty: "Vous ne jouez dans aucune partie pour le moment. Rejoignez une partie avec l'invitation ou le code de son MJ."
+    next_session:
+      eyebrow: "Prochaine séance"
+      open: "Ouvrir la partie"
+      role:
+        gm: "Vous êtes MJ."
+        player: "Vous êtes joueur."
+    todo:
+      title: "À faire"
+      empty: "Rien en attente."
+      sheet: "Vous avez rejoint %{party}. Il vous manque un personnage."
+      failed:
+        title: "Génération en échec"
+        text: "%{party} n'a pas pu générer sa carte."
+        action: "Voir le détail"
     card:
       players:
         zero: "Aucun joueur"
@@ -466,8 +480,15 @@ fr:
       title: "Ma fiche"
       identity: "%{race} · %{job}"
       hit_points: "Points de vie"
+      vitals: "Constantes"
+      hit_die: "Dé de vie"
       characteristics: "Caractéristiques"
       skills: "Compétences"
+      equipped:
+        title: "Équipé"
+      bag:
+        title: "Sac"
+      gear_unavailable: "Indisponible : l'inventaire n'est pas encore livré, aucun objet n'est suivi pour le moment."
   profiles:
     throttled: "Trop de tentatives. Patientez quelques minutes avant de réessayer."
     show:
@@ -505,12 +526,49 @@ fr:
         not_confirmed: "Confirmation incorrecte : saisissez exactement « supprimer ». Votre compte n'a pas été supprimé."
         leads_active_party: "Suppression refusée : fermez d'abord la ou les parties que vous menez."
   common_header:
-    brand_label: "World Maker84, retour à vos tables"
+    brand_label: "WorldMaker84, retour à vos parties"
     identifier_caption: "Votre identifiant"
     sign_out: "Se déconnecter"
     nav:
       label: "Navigation principale"
-      tables: "Mes tables"
+      tables: "Parties"
+      planning: "Planning"
+  plannings:
+    show:
+      title: "Planning"
+      eyebrow: "Toutes vos parties"
+      intro: "Les séances des parties où vous jouez ou que vous menez. Les joueurs confirment leur présence."
+      labels:
+        previous_month: "Mois précédent"
+        next_month: "Mois suivant"
+        calendar: "Calendrier du mois"
+        role_gm: "Vous menez"
+        role_player: "Vous jouez"
+        upcoming_title: "Séances à venir"
+        empty: "Aucune séance à venir. Les séances proposées par vos MJ apparaîtront ici."
+        load_error: "Le planning n'a pas pu être chargé. Rechargez la page."
+        answer_error: "La réponse n'a pas pu être enregistrée."
+        answers_group: "Votre réponse"
+        answer_present: "Je serai là"
+        answer_maybe: "Peut-être"
+        answer_absent: "Absent"
+        answer_saved: "Réponse enregistrée"
+        members_title: "Réponses de la table"
+        status_present: "Présent"
+        status_maybe: "Peut-être"
+        status_absent: "Absent"
+        status_no_response: "Sans réponse"
+        count_present: "Présents : %{count}"
+        count_maybe: "Peut-être : %{count}"
+        count_absent: "Absents : %{count}"
+        count_no_response: "Sans réponse : %{count}"
+        location_online: "En ligne"
+        location_at_gm_home: "Chez le MJ"
+        location_other: "Autre lieu"
+        duration: "%{minutes} min prévues"
+        notify_title: "Vous êtes prévenu par e-mail"
+        notify_body: "À chaque séance proposée, et en rappel 24 h avant. Les réponses des joueurs arrivent aussi par e-mail sur les parties que vous menez."
+        notify_link: "Régler les notifications"
   access_page:
     title:
       sign_in: "Connexion"
@@ -530,12 +588,12 @@ fr:
     sign_in:
       eyebrow: "Connexion"
       title: "Bon retour."
-      intro: "Vos tables vous attendent, que vous y soyez MJ ou joueur."
+      intro: "Vos parties vous attendent, que vous y soyez MJ ou joueur."
       forgot_password: "Mot de passe oublié"
       show_password: "Afficher le mot de passe"
       remember_me: "Rester connecté sur cet appareil"
       submit: "Se connecter"
-      note: "Un seul compte pour toutes vos tables : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
+      note: "Un seul compte pour toutes vos parties : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
     sign_up:
       eyebrow: "Inscription"
       title: "Créer un compte"
@@ -545,7 +603,7 @@ fr:
       preview_badge: "Aperçu"
       preview_placeholder: "#???-????"
       submit: "Créer mon compte"
-      note: "Un seul compte pour toutes vos tables : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
+      note: "Un seul compte pour toutes vos parties : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
     forgot_password:
       eyebrow: "Mot de passe oublié"
       title: "Un lien, un nouveau mot de passe."
@@ -582,6 +640,8 @@ fr:
     mode_combat: "Combat"
   tv_screens:
     title: "Écran de jeu"
+    stage: "Table de jeu"
+    waiting: "La table s'affichera ici."
     ending_soon: "Fin du mode TV dans 1 h"
   attendance_links:
     title: "Réponse à une séance"
@@ -620,6 +680,10 @@ fr:
       subject: "Séance reportée : nouvelle date"
       title: "La séance est reportée"
       intro: "La date ou l'heure de la séance a changé. Vos réponses précédentes sont effacées : répondez de nouveau."
+    cancelled:
+      subject: "Séance annulée"
+      title: "La séance est annulée"
+      intro: "Votre MJ a annulé la séance de la partie %{party}."
     start: "Début : %{start}"
     duration: "Durée indicative : %{minutes} minutes"
     location: "Lieu : %{location}"
@@ -627,8 +691,15 @@ fr:
     present: "Je serai là"
     absent: "Je ne peux pas"
     maybe_in_app: "Pour répondre « peut-être », ouvrez l'application."
+  player_response_mailer:
+    answered:
+      subject: "%{pseudo} a répondu à votre séance"
+      title: "Réponse d'un joueur"
+      intro: "%{pseudo} a répondu : %{status}."
+      settings: "Vous pouvez désactiver ces e-mails dans vos réglages de notifications."
   archives:
     title: "Archives"
+
     count:
       zero: "Aucune partie"
       one: "%{count} partie"
@@ -638,7 +709,69 @@ fr:
   maps:
     publish:
       success: "La carte est publiée aux joueurs."
+  party_creation:
+    stepper_label: "Étapes de création de la partie"
+    steps:
+      universe: "Univers"
+      players: "Joueurs"
+      calibration: "Calibrage"
   parties:
+    new:
+      title: "Nouvelle partie"
+      eyebrow: "Nouvelle partie"
+      step_of: "Étape %{current} sur %{total}"
+      cancel: "Annuler"
+      back: "Retour"
+      continue: "Continuer"
+      continue_needs_universe: "Choisissez un univers pour continuer."
+      continue_unavailable: "Cette étape n'est pas encore disponible."
+      pending: "Cette étape n'est pas encore disponible."
+      copy_note: "%{name} : son référentiel sera copié dans un univers propre à cette table. Le modèle officiel n'est jamais modifié."
+      steps:
+        step_1:
+          title: "Dans quel univers ?"
+          intro: "L'univers fournit les races, les métiers et l'armurerie que les fiches utiliseront."
+        step_2:
+          title: "Joueurs"
+          intro: "Préparez la liste des joueurs invités à cette table."
+        step_3:
+          title: "Calibrage"
+          intro: "Réglez la taille de la partie et le contenu à générer."
+      counts:
+        races:
+          one: "%{count} race"
+          other: "%{count} races"
+        jobs:
+          one: "%{count} métier"
+          other: "%{count} métiers"
+        armories:
+          one: "%{count} arme"
+          other: "%{count} armes"
+      own:
+        title: "Vos univers"
+        empty: "Vous n'avez pas encore d'univers à vous."
+      official:
+        title: "Univers officiels"
+        hint: "prêts à jouer, référentiel complet"
+      other:
+        title: "Partir d'autre chose"
+      blank:
+        name: "Univers vierge"
+        monogram: "0"
+        detail: "Le moteur d20 et les six caractéristiques, rien d'autre."
+      recap:
+        label: "Univers sélectionné"
+        kicker: "Sélection"
+        none: "Choisissez un univers : ce qu'il apporte s'affiche ici."
+        races: "Races"
+        content: "Métiers, arsenal, créatures"
+        content_copied: "Copiés dans la partie"
+        content_blank: "À créer dans la partie"
+        engine: "Moteur"
+        engine_value: "d20, six caractéristiques"
+      compose:
+        name: "Composer un univers"
+        reason: "Bientôt disponible : piochez races, métiers et armes dans plusieurs univers officiels, élément par élément."
     cancel:
       button: "Annuler la partie"
       dialog:
@@ -714,7 +847,7 @@ fr:
         cancel: "Annuler la partie la supprime pour tous ses membres, définitivement, tant que la génération n'est pas terminée."
         delete: "Supprimer la partie en échec la supprime pour tous ses membres, définitivement, sans archive."
       members:
-        title: "Membres de la table"
+        title: "Membres de la partie"
         count:
           one: "%{count} membre"
           other: "%{count} membres"
@@ -763,12 +896,12 @@ fr:
       title: "Rejoindre une partie"
       eyebrow: "Parcours joueur"
       intro: "Saisissez le code de la table, ou répondez à une invitation reçue."
-      back: "Vos tables"
+      back: "Vos parties"
       code:
         title: "J'ai un code"
         label: "Code de table"
         hint: "Le MJ vous a transmis ce code."
-        submit: "Rejoindre la table"
+        submit: "Rejoindre la partie"
       invitations:
         title: "Invitations reçues"
         empty: "Aucune invitation en attente."
@@ -791,7 +924,7 @@ fr:
       title: "Partie : %{name}"
       role_label: "Votre rôle"
       members:
-        title: "Membres de la table"
+        title: "Membres de la partie"
         count:
           one: "%{count} membre"
           other: "%{count} membres"
@@ -813,6 +946,21 @@ fr:
           unpublished: "Non publiée"
           published: "Publiée"
           failed: "La publication a échoué. Réessayez."
+        hud:
+          context_title: "Table"
+          mode: "Mode de jeu"
+          exploration: "Exploration"
+          combat: "Combat"
+          combat_unavailable: "Le combat n'est pas encore disponible."
+          vision: "Vision"
+          vision_unavailable: "Le brouillard de guerre n'est pas encore calculé par le serveur."
+          actions: "Actions"
+          selection_title: "Pions"
+          selection_empty: "Aucun pion sur la carte."
+          zoom: "Zoom de la carte"
+          zoom_in: "Agrandir la carte"
+          zoom_out: "Réduire la carte"
+          zoom_level: "%{percent} %"
         legend:
           title: "Légende"
           terrain: "Terrain"
@@ -823,7 +971,7 @@ fr:
           own_token: "Mon pion"
           token: "Pion"
         generation:
-          heading: "Cette table n’a pas encore de carte"
+          heading: "Cette partie n’a pas encore de carte"
           intro: "Générez-en une à partir de quelques réglages, ou partez d’une grille vide. Dans les deux cas vous la retouchez dans l’éditeur avant de la publier aux joueurs."
           generate_title: "Générer une carte"
           size: "Dimensions de la grille"
@@ -850,9 +998,12 @@ fr:
           blank_intro: "Une grille vide aux dimensions choisies. Vous dessinez terrain, murs, villes et point de départ vous-même dans l’éditeur."
           open_editor: "Ouvrir l’éditeur"
           request_failed: "La demande n’a pas abouti. Réessayez dans un instant."
+  party_bar:
+    back: "Parties"
+    table_screen: "Écran de table"
   shell:
     rail:
-      label: "Onglets de la partie"
+      label: "Navigation de partie"
     tabs:
       map: "Carte"
       combat: "Combat"
@@ -909,7 +1060,7 @@ fr:
         neutral: "Humain"
         bonus: "FOR +1"
         malus: "CHA −1"
-        vision: "Fusionnés"
+        success: "Fusionnés"
         status_ready: "Prête"
         status_generating: "En génération"
         status_failed: "Échec"

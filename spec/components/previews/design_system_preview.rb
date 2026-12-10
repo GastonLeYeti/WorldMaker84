@@ -61,12 +61,12 @@ class DesignSystemPreview < ViewComponent::Preview
 
   # @label Chip
   def chip
-    render ChipComponent.new(tone: :copper).with_content(t("chips.bonus"))
+    render ChipComponent.new(tone: :accent).with_content(t("chips.bonus"))
   end
 
   # @label Badge de statut
   def status_badge
-    render StatusBadgeComponent.new(tone: :vision).with_content(t("chips.status_ready"))
+    render StatusBadgeComponent.new(tone: :success).with_content(t("chips.status_ready"))
   end
 
   private

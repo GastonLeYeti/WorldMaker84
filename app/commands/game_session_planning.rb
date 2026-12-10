@@ -2,7 +2,7 @@
 # Callers authorize the game master first. Changing the start (date or hour)
 # of a session removes every answer and every answer link of the previous
 # start, then queues a new e-mail to each player; any other change keeps them.
-# Deleting a session sends nothing.
+# Deleting an upcoming session queues a cancellation e-mail to each player.
 class GameSessionPlanning
   ATTRIBUTES = %i[starts_at duration_minutes location location_details message follow_up_enabled].freeze
 
@@ -31,9 +31,34 @@ class GameSessionPlanning
     game_session
   end
 
-  def self.remove(game_session:)
+  # The e-mail content is frozen before the deletion: the queued jobs never
+  # read the session, which is gone by then. A session already started sends
+  # nothing.
+  def self.remove(game_session:, now: Time.current)
+    details = cancellation_details(game_session) unless game_session.started?(now)
     game_session.destroy!
+    notify_cancellation(game_session.party, details) if details
   end
+
+  def self.cancellation_details(game_session)
+    {
+      party_name: game_session.party.name,
+      starts_at: game_session.starts_at.utc.iso8601,
+      location: GameSessionMailer.location_label(game_session)
+    }
+  end
+  private_class_method :cancellation_details
+
+  # Same recipients rule as `notify`; no answer link is issued.
+  def self.notify_cancellation(party, details)
+    party.party_memberships.player.includes(:user).find_each do |membership|
+      user = membership.user
+      next if user.deleted? || !user.notification_enabled?(:sessions)
+
+      GameSessionMailer.with(party_membership_id: membership.id, **details).cancelled.deliver_later
+    end
+  end
+  private_class_method :notify_cancellation
 
   def self.valid_for_planning?(game_session, now, check_start: true)
     game_session.valid?(:proposal)

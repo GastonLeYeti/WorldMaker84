@@ -1,0 +1,12 @@
+<%= tag.button(**button_options) do %>
+  <%= render VignetteComponent.new(seed: @value, initial: monogram, class: "universe-choice__sigil") %>
+  <span class="universe-choice__body">
+    <span class="universe-choice__name"><%= name %></span>
+    <% if detail %>
+      <span class="universe-choice__detail ds-tabular"><%= detail %></span>
+    <% end %>
+  </span>
+  <% if selected? %>
+    <span class="universe-choice__check"><%= render IconComponent.new(name: :check) %></span>
+  <% end %>
+<% end %>
