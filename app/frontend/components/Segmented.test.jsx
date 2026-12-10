@@ -452,7 +452,7 @@ describe("criterion 5: Étant donné une page où le script de mesure n'a pas en
 
     expect(valueOf(base.body, "opacity")).toBe("0")
     expect(valueOf(shown.body, "opacity")).toBe("1")
-    expect(valueOf(fallback.body, "background")).toMatch(/^var\(--c-/)
+    expect(valueOf(fallback.body, "background")).toMatch(/^(var\(--c-|color-mix\(in srgb, var\(--c-)/)
   })
 
   it("works without ResizeObserver (jsdom has none) and still places the pill on mount", () => {
