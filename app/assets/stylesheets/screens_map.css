@@ -19,9 +19,9 @@
 
   .map-island__frame {
     overflow: auto;
-    box-shadow: inset 0 0 0 1px var(--c-line);
     border-radius: var(--r2);
-    background: var(--c-plane);
+    background: var(--l-void);
+    box-shadow: inset 0 0 0 1px var(--c-line), var(--e2-shadow);
   }
 
   .map-island__empty {

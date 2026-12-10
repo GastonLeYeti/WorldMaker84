@@ -18,5 +18,5 @@ class PartyBarComponent < ViewComponent::Base
   def back_path = helpers.dashboard_path
 
   # Only the game master pairs the table screen.
-  def table_screen_path = (role == "gm" ? helpers.party_tv_link_path(party) : nil)
+  def table_screen_path = (role == "gm" ? helpers.tv_link_path(party_id: party.id) : nil)
 end

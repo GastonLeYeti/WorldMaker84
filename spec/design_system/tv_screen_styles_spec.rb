@@ -8,7 +8,7 @@ require "rails_helper"
 # the class `tv-screen__ending-soon` (see TvScreen.test.jsx); a rule of a
 # stylesheet of app/assets/stylesheets whose selector names that class in full
 # (`.tv-screen__ending-soon`, not composed with `&`) sets
-# its `font-size` to `var(--text-h1)` or `var(--text-hero)` (a clamp() between
+# its `font-size` to `var(--t5)` or `var(--t6)` (a clamp() between
 # those two tokens is accepted). Literal colours and style= attributes are
 # already forbidden everywhere by css_tokens_spec.rb.
 RSpec.describe "TV screen styles", type: :design_system do
@@ -25,9 +25,9 @@ RSpec.describe "TV screen styles", type: :design_system do
     banner_rules.flat_map { |_, body| body.scan(/font-size\s*:\s*([^;]+)/).flatten.map(&:strip) }
   end
 
-  it "sizes the banner text with the --text-h1 or --text-hero token" do
+  it "sizes the banner text with the --t5 or --t6 token" do
     expect(font_sizes).not_to be_empty
-    expect(font_sizes).to all(match(/var\(--text-(h1|hero)\)/))
+    expect(font_sizes).to all(match(/var\(--t(5|6)\)/))
   end
 
   it "writes no literal size (px, rem, em, pt) for the banner text" do

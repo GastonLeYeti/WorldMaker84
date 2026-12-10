@@ -6,24 +6,26 @@ import { cssToken, prefersReducedMotion } from "../lib/cssToken"
 const TWEEN_SECONDS = 0.2
 
 // Fill (token) of each kind of cell drawn as a node; "empty" is only the grid.
+// Materials of the map: the ground reads as grass, stone, water and roofs.
 const CELL_FILLS = {
-  terrain: { token: "--color-vision-soft" },
-  wall: { token: "--c-ink-soft" },
-  city: { token: "--c-accent" },
-  building: { token: "--color-tab-universe" },
+  terrain: { token: "--m-under" },
+  wall: { token: "--m-stone-lo" },
+  city: { token: "--m-wood" },
+  building: { token: "--m-road" },
 }
 
 // Colours and font of the canvas, all read from the design system tokens.
 function readPalette() {
   return {
-    hairline: cssToken("--c-line"),
-    surface: cssToken("--c-plane"),
-    page: cssToken("--c-scene"),
+    hairline: cssToken("--l-grid"),
+    surface: cssToken("--m-grass"),
+    page: cssToken("--c-plane"),
     ink: cssToken("--c-ink"),
+    shadow: cssToken("--p-shadow"),
     copper: cssToken("--c-accent"),
     vision: cssToken("--c-success"),
     fontUi: cssToken("--f") || "sans-serif",
-    fontSize: parseInt(cssToken("--t1"), 10) || 12,
+    fontSize: parseInt(cssToken("--t1"), 10) || 13,
     cells: Object.fromEntries(Object.entries(CELL_FILLS).map(([kind, { token }]) => [kind, cssToken(token)])),
   }
 }
@@ -100,7 +102,21 @@ function Pawn({ token, cell, palette, mine, movable, rows, onDrop }) {
   const fontSize = palette.fontSize
   return (
     <Group ref={groupRef} name="token" tokenId={token.id} draggable={movable} onDragEnd={handleDragEnd}>
-      <Circle radius={radius} fill={mine ? palette.vision : palette.copper} stroke={palette.page} strokeWidth={2} />
+      <Circle radius={radius} fill={palette.ink} stroke={mine ? palette.copper : palette.page} strokeWidth={mine ? 3 : 2} shadowColor={palette.shadow} shadowBlur={4} shadowOffsetY={3} shadowOpacity={0.5} />
+      <Text
+        text={String(token.label ?? "").slice(0, 1).toUpperCase()}
+        fontFamily={palette.fontUi}
+        fontStyle="bold"
+        fontSize={Math.max(radius, 8)}
+        fill={palette.page}
+        width={radius * 2}
+        height={radius * 2}
+        x={-radius}
+        y={-radius}
+        align="center"
+        verticalAlign="middle"
+        listening={false}
+      />
       <Text
         text={token.label}
         fontFamily={palette.fontUi}

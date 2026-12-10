@@ -311,8 +311,8 @@ describe("criterion 2: Étant donné un sélecteur avec une option active / Quan
     const rules = segmentedRules().filter((rule) => !rule.reducedMotion && rule.selector.includes("ds-segmented__indicator"))
     const transitions = rules.map((rule) => valueOf(rule.body, "transition")).filter(Boolean)
 
-    expect(transitions.join(" ")).toMatch(/transform\s+var\(--motion-duration\)\s+var\(--motion-ease\)/)
-    expect(transitions.join(" ")).toMatch(/width\s+var\(--motion-duration\)\s+var\(--motion-ease\)/)
+    expect(transitions.join(" ")).toMatch(/transform\s+var\(--d2\)\s+var\(--ease\)/)
+    expect(transitions.join(" ")).toMatch(/width\s+var\(--d2\)\s+var\(--ease\)/)
     expect(rules.some((rule) => /var\(--segmented-x/.test(valueOf(rule.body, "transform") || ""))).toBe(true)
     expect(rules.some((rule) => /var\(--segmented-width/.test(valueOf(rule.body, "width") || ""))).toBe(true)
   })
@@ -452,7 +452,7 @@ describe("criterion 5: Étant donné une page où le script de mesure n'a pas en
 
     expect(valueOf(base.body, "opacity")).toBe("0")
     expect(valueOf(shown.body, "opacity")).toBe("1")
-    expect(valueOf(fallback.body, "background")).toMatch(/^var\(--color-/)
+    expect(valueOf(fallback.body, "background")).toMatch(/var\(--c-/)
   })
 
   it("works without ResizeObserver (jsdom has none) and still places the pill on mount", () => {

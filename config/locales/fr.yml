@@ -353,9 +353,9 @@ fr:
         reset_password: "Réinitialiser mon mot de passe"
   dashboard:
     show:
-      title: "Vos tables"
+      title: "Vos parties"
       eyebrow: "Tableau de bord"
-      intro: "Le rôle dépend de la table, pas du compte."
+      intro: "Le rôle dépend de la partie, pas du compte."
       create: "Créer une partie"
       join: "Rejoindre une partie"
       led:
@@ -503,7 +503,7 @@ fr:
         not_confirmed: "Confirmation incorrecte : saisissez exactement « supprimer ». Votre compte n'a pas été supprimé."
         leads_active_party: "Suppression refusée : fermez d'abord la ou les parties que vous menez."
   common_header:
-    brand_label: "World Maker84, retour à vos tables"
+    brand_label: "World Maker84, retour à vos parties"
     identifier_caption: "Votre identifiant"
     sign_out: "Se déconnecter"
     nav:
@@ -513,7 +513,7 @@ fr:
   plannings:
     show:
       title: "Planning"
-      eyebrow: "Toutes vos tables"
+      eyebrow: "Toutes vos parties"
       intro: "Les séances des tables où vous jouez ou que vous menez. Les joueurs confirment leur présence."
       labels:
         previous_month: "Mois précédent"
@@ -570,7 +570,7 @@ fr:
       show_password: "Afficher le mot de passe"
       remember_me: "Rester connecté sur cet appareil"
       submit: "Se connecter"
-      note: "Un seul compte pour toutes vos tables : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
+      note: "Un seul compte pour toutes vos parties : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
     sign_up:
       eyebrow: "Inscription"
       title: "Créer un compte"
@@ -580,7 +580,7 @@ fr:
       preview_badge: "Aperçu"
       preview_placeholder: "#???-????"
       submit: "Créer mon compte"
-      note: "Un seul compte pour toutes vos tables : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
+      note: "Un seul compte pour toutes vos parties : le rôle de MJ ou de joueur dépend de la partie, pas du compte."
     forgot_password:
       eyebrow: "Mot de passe oublié"
       title: "Un lien, un nouveau mot de passe."
@@ -811,7 +811,7 @@ fr:
         cancel: "Annuler la partie la supprime pour tous ses membres, définitivement, tant que la génération n'est pas terminée."
         delete: "Supprimer la partie en échec la supprime pour tous ses membres, définitivement, sans archive."
       members:
-        title: "Membres de la table"
+        title: "Membres de la partie"
         count:
           one: "%{count} membre"
           other: "%{count} membres"
@@ -860,12 +860,12 @@ fr:
       title: "Rejoindre une partie"
       eyebrow: "Parcours joueur"
       intro: "Saisissez le code de la table, ou répondez à une invitation reçue."
-      back: "Vos tables"
+      back: "Vos parties"
       code:
         title: "J'ai un code"
         label: "Code de table"
         hint: "Le MJ vous a transmis ce code."
-        submit: "Rejoindre la table"
+        submit: "Rejoindre la partie"
       invitations:
         title: "Invitations reçues"
         empty: "Aucune invitation en attente."
@@ -888,7 +888,7 @@ fr:
       title: "Partie : %{name}"
       role_label: "Votre rôle"
       members:
-        title: "Membres de la table"
+        title: "Membres de la partie"
         count:
           one: "%{count} membre"
           other: "%{count} membres"
@@ -920,7 +920,7 @@ fr:
           own_token: "Mon pion"
           token: "Pion"
         generation:
-          heading: "Cette table n’a pas encore de carte"
+          heading: "Cette partie n’a pas encore de carte"
           intro: "Générez-en une à partir de quelques réglages, ou partez d’une grille vide. Dans les deux cas vous la retouchez dans l’éditeur avant de la publier aux joueurs."
           generate_title: "Générer une carte"
           size: "Dimensions de la grille"

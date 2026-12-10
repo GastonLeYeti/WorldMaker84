@@ -42,8 +42,12 @@ RSpec.describe "Design system CSS tokens", type: :design_system do
     expect(undocumented.map { |_, name, value| "#{name}: #{value}" }).to be_empty
   end
 
-  it "declares each custom property name only once" do
-    names = custom_properties.map { |_, name, _| name }
+  it "declares each custom property name only once per rule (a primitive is one light-dark() declaration)" do
+    expect(duplicated_custom_properties).to be_empty
+  end
+
+  it "declares each colour token once in the whole token file" do
+    names = custom_properties.select { |file, _, value| token_files.include?(file) && value.match?(/\A(#|rgb|light-dark)/) }.map { |_, name, _| name }
 
     expect(names.tally.select { |_, count| count > 1 }.keys).to be_empty
   end
@@ -75,13 +79,25 @@ RSpec.describe "Design system CSS tokens", type: :design_system do
     expect(stylesheet_files.map(&:read).join).to include("tabular-nums")
   end
 
-  %w[Instrument\ Serif Manrope Spectral].each do |family|
-    it "declares and loads the #{family} font" do
-      css = stylesheet_files.map(&:read).join
-      layouts = Rails.root.glob("app/views/layouts/*").map(&:read).join
+  it "declares and loads the Parkinsans font, self-hosted, with its licence" do
+    css = stylesheet_files.map(&:read).join
 
-      expect(css).to include(family)
-      expect(css + layouts).to match(/@font-face|fonts\.(googleapis|bunny)\.net|fontsource/)
-    end
+    expect(css).to include("Parkinsans")
+    expect(css).to include("@font-face")
+    expect(css).not_to match(/fonts\.(googleapis|bunny)\.net/)
+    expect(Rails.root.join("app/assets/fonts/LICENSE-parkinsans.txt")).to exist
+  end
+
+  it "keeps no font family other than Parkinsans" do
+    css = stylesheet_files.map(&:read).join
+
+    expect(css).not_to match(/Instrument Serif|Manrope|Spectral/)
+  end
+
+  it "defines both themes: light and dark values for every graphite step" do
+    css = Rails.root.join("app/assets/stylesheets/tokens.css").read
+
+    (0..10).each { |step| expect(css).to match(/--g#{step}:\s*light-dark\(/) }
+    expect(css).to include('[data-theme="light"]', '[data-theme="dark"]')
   end
 end
