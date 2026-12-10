@@ -1,5 +1,17 @@
+<%# Strict reading, readable from three metres: no control, no link. The world lies under the veil, the table is shown on a plane above it. %>
+<div class="ds-scene" aria-hidden="true"></div>
+<div class="ds-veil" aria-hidden="true"></div>
 <main class="tv-page">
-  <h1 class="ds-visually-hidden"><%= t("tv_screens.title") %></h1>
+  <header class="tv-page__bar ds-card ds-e1">
+    <span class="tv-page__brand">
+      <span class="tv-page__mark" aria-hidden="true"></span>
+      <span aria-hidden="true">WorldMaker84</span>
+    </span>
+    <h1 class="tv-page__title"><%= t("tv_screens.title") %></h1>
+  </header>
   <%# Only the party id and the texts reach the island: no name, slug nor secret. %>
   <div data-island="tv_screen" data-island-props="<%= { partyId: @link.party_id, labels: { ending_soon: t("tv_screens.ending_soon") } }.to_json %>"></div>
+  <section class="tv-page__stage ds-card" aria-label="<%= t("tv_screens.stage") %>">
+    <p class="tv-page__waiting"><%= t("tv_screens.waiting") %></p>
+  </section>
 </main>
