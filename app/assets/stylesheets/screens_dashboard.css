@@ -230,7 +230,7 @@
     flex: none;
     height: 104px;
     color: var(--c-ink);
-    text-shadow: 0 0 14px var(--c-plane), 0 0 4px var(--c-plane);
+    text-shadow: 0 0 3px var(--c-plane), 0 0 6px var(--c-plane), 0 0 10px var(--c-plane), 0 0 16px var(--c-plane);
     font-family: var(--f);
     font-size: 36px;
     font-weight: 700;

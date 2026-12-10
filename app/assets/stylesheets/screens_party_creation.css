@@ -63,7 +63,7 @@
     font-size: var(--t4);
     font-weight: 700;
     line-height: 1;
-    text-shadow: 0 0 14px var(--c-plane), 0 0 4px var(--c-plane);
+    text-shadow: 0 0 3px var(--c-plane), 0 0 6px var(--c-plane), 0 0 10px var(--c-plane), 0 0 16px var(--c-plane);
   }
 
   .universe-choice--compact .universe-choice__sigil {
