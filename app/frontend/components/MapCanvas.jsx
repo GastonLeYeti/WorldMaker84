@@ -6,24 +6,26 @@ import { cssToken, prefersReducedMotion } from "../lib/cssToken"
 const TWEEN_SECONDS = 0.2
 
 // Fill (token) of each kind of cell drawn as a node; "empty" is only the grid.
+// Materials of the map: the ground reads as grass, stone, water and roofs.
 const CELL_FILLS = {
-  terrain: { token: "--color-vision-soft" },
-  wall: { token: "--color-ink-3" },
-  city: { token: "--color-copper" },
-  building: { token: "--color-tab-universe" },
+  terrain: { token: "--m-under" },
+  wall: { token: "--m-stone-lo" },
+  city: { token: "--m-wood" },
+  building: { token: "--m-road" },
 }
 
 // Colours and font of the canvas, all read from the design system tokens.
 function readPalette() {
   return {
-    hairline: cssToken("--color-hairline-strong"),
-    surface: cssToken("--color-surface"),
-    page: cssToken("--color-page"),
-    ink: cssToken("--color-ink"),
-    copper: cssToken("--color-copper"),
-    vision: cssToken("--color-vision"),
-    fontUi: cssToken("--font-ui") || "sans-serif",
-    fontSize: parseInt(cssToken("--text-caption"), 10) || 12,
+    hairline: cssToken("--l-grid"),
+    surface: cssToken("--m-grass"),
+    page: cssToken("--c-plane"),
+    ink: cssToken("--c-ink"),
+    shadow: cssToken("--p-shadow"),
+    accent: cssToken("--c-accent"),
+    success: cssToken("--c-success"),
+    fontUi: cssToken("--f") || "sans-serif",
+    fontSize: parseInt(cssToken("--t1"), 10) || 13,
     cells: Object.fromEntries(Object.entries(CELL_FILLS).map(([kind, { token }]) => [kind, cssToken(token)])),
   }
 }
@@ -100,7 +102,21 @@ function Pawn({ token, cell, palette, mine, movable, rows, onDrop }) {
   const fontSize = palette.fontSize
   return (
     <Group ref={groupRef} name="token" tokenId={token.id} draggable={movable} onDragEnd={handleDragEnd}>
-      <Circle radius={radius} fill={mine ? palette.vision : palette.copper} stroke={palette.page} strokeWidth={2} />
+      <Circle radius={radius} fill={palette.ink} stroke={mine ? palette.accent : palette.page} strokeWidth={mine ? 3 : 2} shadowColor={palette.shadow} shadowBlur={4} shadowOffsetY={3} shadowOpacity={0.5} />
+      <Text
+        text={String(token.label ?? "").slice(0, 1).toUpperCase()}
+        fontFamily={palette.fontUi}
+        fontStyle="bold"
+        fontSize={Math.max(radius, 8)}
+        fill={palette.page}
+        width={radius * 2}
+        height={radius * 2}
+        x={-radius}
+        y={-radius}
+        align="center"
+        verticalAlign="middle"
+        listening={false}
+      />
       <Text
         text={token.label}
         fontFamily={palette.fontUi}
@@ -146,7 +162,7 @@ export default function MapCanvas({ map, tokens, cell, role, onDrop }) {
             x={x * cell + cell / 2}
             y={y * cell + cell / 2}
             radius={Math.max(cell * 0.4, 4)}
-            stroke={palette.vision}
+            stroke={palette.success}
             strokeWidth={2}
             dash={[4, 3]}
             listening={false}

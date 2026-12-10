@@ -5,7 +5,7 @@
     <h1 class="party-tab__title"><%= party.name %></h1>
     <p class="party-tab__role">
       <span class="party-tab__role-label"><%= t(".role_label") %></span>
-      <%= render(ChipComponent.new(tone: :copper)) { t("party_roles.#{current_party_role}") } %>
+      <%= render(ChipComponent.new(tone: :accent)) { t("party_roles.#{current_party_role}") } %>
     </p>
   </header>
 
@@ -22,7 +22,7 @@
           <% row.with_trailing do %>
             <span class="party-tab__badges">
               <% if member.own %>
-                <%= render(ChipComponent.new(tone: :vision)) { t(".members.own") } %>
+                <%= render(ChipComponent.new(tone: :success)) { t(".members.own") } %>
               <% end %>
               <%= render(ChipComponent.new) { t("party_roles.#{member.role}") } %>
             </span>

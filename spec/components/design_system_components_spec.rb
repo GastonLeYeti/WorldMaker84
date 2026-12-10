@@ -82,7 +82,7 @@ RSpec.describe "Design system base components", type: :component do
   describe "chips and status badges" do
     it "carry their meaning in text" do
       chip = render_inline(ChipComponent.new(tone: :danger).with_content("CHA −1")).at_css(".ds-chip--danger")
-      badge = render_inline(StatusBadgeComponent.new(tone: :vision).with_content("Prête")).at_css(".ds-status-badge--vision")
+      badge = render_inline(StatusBadgeComponent.new(tone: :success).with_content("Prête")).at_css(".ds-status-badge--success")
 
       expect(chip.text).to eq("CHA −1")
       expect(badge.text).to eq("Prête")

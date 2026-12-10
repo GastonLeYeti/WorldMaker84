@@ -67,13 +67,13 @@
     <h2 id="demo-chips" class="ds-demo__section-title"><%= t(".chips.title") %></h2>
     <div class="ds-demo__row">
       <%= render(ChipComponent.new.with_content(t(".chips.neutral"))) %>
-      <%= render(ChipComponent.new(tone: :copper).with_content(t(".chips.bonus"))) %>
+      <%= render(ChipComponent.new(tone: :accent).with_content(t(".chips.bonus"))) %>
       <%= render(ChipComponent.new(tone: :danger).with_content(t(".chips.malus"))) %>
-      <%= render(ChipComponent.new(tone: :vision).with_content(t(".chips.vision"))) %>
+      <%= render(ChipComponent.new(tone: :success).with_content(t(".chips.success"))) %>
     </div>
     <div class="ds-demo__row">
-      <%= render(StatusBadgeComponent.new(tone: :vision).with_content(t(".chips.status_ready"))) %>
-      <%= render(StatusBadgeComponent.new(tone: :copper).with_content(t(".chips.status_generating"))) %>
+      <%= render(StatusBadgeComponent.new(tone: :success).with_content(t(".chips.status_ready"))) %>
+      <%= render(StatusBadgeComponent.new(tone: :accent).with_content(t(".chips.status_generating"))) %>
       <%= render(StatusBadgeComponent.new(tone: :danger).with_content(t(".chips.status_failed"))) %>
       <%= render(StatusBadgeComponent.new.with_content(t(".chips.status_idle"))) %>
     </div>

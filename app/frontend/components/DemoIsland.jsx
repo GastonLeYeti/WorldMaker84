@@ -20,8 +20,8 @@ export default function DemoIsland({ labels, createCable }) {
     <section aria-label={labels.canvas_label}>
       <Stage width={STAGE_SIZE.width} height={STAGE_SIZE.height}>
         <Layer>
-          <Rect x={10} y={10} width={STAGE_SIZE.width - 20} height={STAGE_SIZE.height - 20} fill={cssToken("--color-surface-2")} />
-          <Text x={24} y={24} text={message ?? "..."} fill={cssToken("--color-ink")} fontSize={18} />
+          <Rect x={10} y={10} width={STAGE_SIZE.width - 20} height={STAGE_SIZE.height - 20} fill={cssToken("--c-well")} />
+          <Text x={24} y={24} text={message ?? "..."} fill={cssToken("--c-ink")} fontSize={18} />
         </Layer>
       </Stage>
       <p role="status">{labels.status[status]}</p>

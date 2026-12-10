@@ -6,7 +6,7 @@
 # `meta` is the line under the name, already computed by the server (player
 # count, game master); the card computes nothing.
 class PartyCardComponent < ViewComponent::Base
-  STATUS_TONES = { "generating" => :copper, "ready" => :vision, "failed" => :danger }.freeze
+  STATUS_TONES = { "generating" => :accent, "ready" => :success, "failed" => :danger }.freeze
   INITIAL_WORD_SEPARATOR = /[\s'’]+/
 
   def initialize(party:, role:, meta: nil)

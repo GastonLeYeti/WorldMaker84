@@ -35,7 +35,7 @@ export default function MapPublication({ partyId, initiallyPublished, labels }) 
   return (
     <div className="map-publication">
       <div role="status">
-        <span ref={badge} tabIndex={-1} className={`ds-status-badge${published ? " ds-status-badge--vision" : " ds-status-badge--copper"}`}>
+        <span ref={badge} tabIndex={-1} className={`ds-status-badge${published ? " ds-status-badge--success" : " ds-status-badge--accent"}`}>
           {text}
         </span>
       </div>

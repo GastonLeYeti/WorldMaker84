@@ -12,7 +12,7 @@ require "zlib"
 # - Tint: one of TONES, picked from a stable checksum of the pseudo.
 class AvatarComponent < ViewComponent::Base
   SIZES = %i[md lg].freeze
-  TONES = %i[neutral copper vision].freeze
+  TONES = %i[neutral accent success].freeze
   WORD_SEPARATOR = /[\s_.\-]+/
   FALLBACK = "?".freeze
 

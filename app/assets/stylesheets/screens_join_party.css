@@ -7,10 +7,10 @@
   .join-party {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-section);
+    gap: var(--s7);
     max-width: 1248px;
     margin: 0 auto;
-    padding: var(--space-section) 64px;
+    padding: var(--s7) 64px;
   }
 
   .join-party__header {
@@ -28,20 +28,20 @@
   }
 
   .join-party__title {
-    font-size: var(--text-h1);
+    font-size: var(--t5);
     letter-spacing: -0.02em;
   }
 
   .join-party__intro {
     max-width: 560px;
-    color: var(--color-ink-2);
+    color: var(--c-ink-soft);
     font-size: 15px;
   }
 
   .join-party__entries {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-grid);
+    gap: var(--s5);
     align-items: start;
   }
 
@@ -52,8 +52,8 @@
   }
 
   .join-party__section-title {
-    font-family: var(--font-ui);
-    font-size: var(--text-block-title);
+    font-family: var(--f);
+    font-size: var(--t4);
   }
 
   .join-party__form {
@@ -62,7 +62,7 @@
   }
 
   .join-party__empty {
-    color: var(--color-ink-2);
+    color: var(--c-ink-soft);
   }
 
   .join-party__answer {
@@ -80,15 +80,15 @@
 
   .join-party__refusal {
     max-width: 320px;
-    color: var(--color-danger-text);
-    font-size: var(--text-caption);
+    color: var(--c-danger);
+    font-size: var(--t1);
     font-weight: 600;
     text-align: right;
   }
 
   @media (max-width: 900px) {
     .join-party {
-      padding: var(--space-section) 24px;
+      padding: var(--s7) 24px;
     }
 
     .join-party__entries {

@@ -63,11 +63,9 @@ RSpec.describe "TabRail", type: :request do
       expect(TabRegistry.tabs_for(:player).map { |tab| tab.key.to_s }).to eq(ShellHelpers::PLAYER_KEYS)
     end
 
-    it "gives each entry a colour that exists as a --color-tab-<name> token" do
-      tokens = Rails.root.glob("app/assets/stylesheets/**/*.css").map(&:read).join("\n")
-
+    it "gives each entry an icon that exists in the icon set (tabs are told apart by height, not by colour)" do
       (TabRegistry.tabs_for(:gm) + TabRegistry.tabs_for(:player)).each do |tab|
-        expect(tokens).to include("--color-tab-#{tab.color}:")
+        expect(IconComponent::PATHS).to have_key(tab.icon)
       end
     end
 

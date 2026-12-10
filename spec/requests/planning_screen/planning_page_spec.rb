@@ -31,7 +31,7 @@ require "json"
 # app/assets/stylesheets/screens_planning.css.
 #
 # Not automatable here: axe-core audit (no browser in the suite), visual
-# conformity of the calendar cell (radius 10, surface 2, copper ring, filled /
+# conformity of the calendar cell (radius 10, surface 2, accent ring, filled /
 # tinted pill), contrast and 44 px targets: screenshots and audit in the PR.
 RSpec.describe "Planning page (React island)", type: :request do
   include PlanningReadHelpers
@@ -54,13 +54,13 @@ RSpec.describe "Planning page (React island)", type: :request do
     "answer_present" => "Je serai là", "answer_maybe" => "Peut-être", "answer_absent" => "Absent"
   }.freeze
 
-  PLANNING_MOCKUP_TEXTS = [ "Toutes vos tables", "Planning", "Séances à venir", "Vous êtes prévenu par e-mail",
+  PLANNING_MOCKUP_TEXTS = [ "Toutes vos parties", "Planning", "Séances à venir", "Vous êtes prévenu par e-mail",
                    "Régler les notifications" ].freeze
 
   # Words of the screen that must never be written in the island sources.
   PLANNING_HARDCODED_WORDS = [ "Vous menez", "Vous jouez", "Je serai là", "Peut-être", "Absent", "Présent",
                       "Sans réponse", "sans réponse", "Séances à venir", "Mois suivant", "Mois précédent",
-                      "octobre", "novembre", "Toutes vos tables" ].freeze
+                      "octobre", "novembre", "Toutes vos parties" ].freeze
   PLANNING_COLOR_LITERAL = /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/
 
   let(:now) { Time.utc(2026, 11, 1, 10, 0) }

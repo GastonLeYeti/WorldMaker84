@@ -1,68 +1,73 @@
 <% content_for :title, t(".title") %>
 
+<%# The chosen world becomes the scene behind the glass: the choice is seen before it is read. %>
+<% content_for :scene_class, "ds-world--#{VignetteComponent.world_of(@choice.is_a?(Universe) ? @choice.id : 0)}" %>
+<% content_for :veil_class, "ds-veil--thin" %>
 <main class="party-creation">
-  <header class="party-creation__header">
-    <p class="ds-eyebrow"><%= t(".eyebrow") %></p>
-    <h1 class="party-creation__title"><%= t(".steps.step_#{@step}.title") %></h1>
-    <p class="party-creation__intro"><%= t(".steps.step_#{@step}.intro") %></p>
-  </header>
+  <div class="party-creation__layout">
+    <div class="ds-card party-creation__panel">
+      <header class="party-creation__header">
+        <p class="ds-eyebrow"><%= t(".eyebrow") %></p>
+        <h1 class="party-creation__title"><%= t(".steps.step_#{@step}.title") %></h1>
+        <p class="party-creation__intro"><%= t(".steps.step_#{@step}.intro") %></p>
+      </header>
 
-  <% if @step == 1 %>
-    <%# The choices are the buttons of a GET form: choosing re-requests the page with the choice in the query. %>
-    <%= form_with url: new_party_path, method: :get, class: "party-creation__form" do %>
-      <section class="party-creation__section" aria-labelledby="party-creation-own-title">
-        <h2 id="party-creation-own-title" class="party-creation__section-title"><%= t(".own.title") %></h2>
-        <% if @own.any? %>
-          <div class="party-creation__grid party-creation__grid--wide">
-            <% @own.each do |universe| %>
-              <%= render UniverseChoiceComponent.new(value: universe.id, name: universe.name, selected: @choice == universe,
-                                                     monogram: universe_monogram(universe.name),
-                                                     detail: universe_counts(@counts.fetch(universe.id))) %>
+      <% if @step == 1 %>
+        <%# The choices are the buttons of a GET form: choosing re-requests the page with the choice in the query. %>
+        <%= form_with url: new_party_path, method: :get, class: "party-creation__form" do %>
+          <section class="party-creation__section" aria-labelledby="party-creation-official-title">
+            <div class="party-creation__section-head">
+              <h2 id="party-creation-official-title" class="party-creation__section-title"><%= t(".official.title") %></h2>
+              <span class="party-creation__hint"><%= t(".official.hint") %></span>
+            </div>
+            <div class="party-creation__grid party-creation__grid--tiles">
+              <% @official.each do |universe| %>
+                <%= render UniverseChoiceComponent.new(value: universe.id, name: universe.name, selected: @choice == universe, compact: true,
+                                                       monogram: universe_monogram(universe.name),
+                                                       detail: t(".counts.races", count: @official_race_counts.fetch(universe.id, 0))) %>
+              <% end %>
+            </div>
+          </section>
+
+          <section class="party-creation__section" aria-labelledby="party-creation-own-title">
+            <h2 id="party-creation-own-title" class="party-creation__section-title"><%= t(".own.title") %></h2>
+            <% if @own.any? %>
+              <div class="party-creation__grid party-creation__grid--wide">
+                <% @own.each do |universe| %>
+                  <%= render UniverseChoiceComponent.new(value: universe.id, name: universe.name, selected: @choice == universe,
+                                                         monogram: universe_monogram(universe.name),
+                                                         detail: universe_counts(@counts.fetch(universe.id))) %>
+                <% end %>
+              </div>
+            <% else %>
+              <p class="party-creation__empty"><%= t(".own.empty") %></p>
             <% end %>
-          </div>
-        <% else %>
-          <p class="party-creation__empty"><%= t(".own.empty") %></p>
+          </section>
+
+          <section class="party-creation__section" aria-labelledby="party-creation-other-title">
+            <h2 id="party-creation-other-title" class="party-creation__section-title"><%= t(".other.title") %></h2>
+            <div class="party-creation__grid party-creation__grid--wide">
+              <%= render UniverseChoiceComponent.new(value: PartiesController::BLANK, name: t(".blank.name"), selected: @choice == PartiesController::BLANK,
+                                                     monogram: t(".blank.monogram"), detail: t(".blank.detail")) %>
+              <div class="party-creation__compose">
+                <%# Not delivered yet: shown disabled, its reason written next to it (never the colour alone). %>
+                <%= render ButtonComponent.new(variant: :secondary, disabled: true, "aria-describedby": "party-creation-compose-reason") do %>
+                  <%= t(".compose.name") %>
+                <% end %>
+                <p id="party-creation-compose-reason" class="party-creation__hint"><%= t(".compose.reason") %></p>
+              </div>
+            </div>
+          </section>
         <% end %>
-      </section>
+      <% else %>
+        <p class="party-creation__empty"><%= t(".pending") %></p>
+      <% end %>
+    </div>
 
-      <section class="party-creation__section" aria-labelledby="party-creation-official-title">
-        <div class="party-creation__section-head">
-          <h2 id="party-creation-official-title" class="party-creation__section-title"><%= t(".official.title") %></h2>
-          <span class="party-creation__hint"><%= t(".official.hint") %></span>
-        </div>
-        <div class="party-creation__grid party-creation__grid--tiles">
-          <% @official.each do |universe| %>
-            <%= render UniverseChoiceComponent.new(value: universe.id, name: universe.name, selected: @choice == universe, compact: true,
-                                                   monogram: universe_monogram(universe.name),
-                                                   detail: t(".counts.races", count: @official_race_counts.fetch(universe.id, 0))) %>
-          <% end %>
-        </div>
-      </section>
+    <%= render "parties/universe_recap" %>
+  </div>
 
-      <section class="party-creation__section" aria-labelledby="party-creation-other-title">
-        <h2 id="party-creation-other-title" class="party-creation__section-title"><%= t(".other.title") %></h2>
-        <div class="party-creation__grid party-creation__grid--wide">
-          <%= render UniverseChoiceComponent.new(value: PartiesController::BLANK, name: t(".blank.name"), selected: @choice == PartiesController::BLANK,
-                                                 monogram: t(".blank.monogram"), detail: t(".blank.detail")) %>
-          <div class="party-creation__compose">
-            <%# Not delivered yet: shown disabled, its reason written next to it (never the colour alone). %>
-            <%= render ButtonComponent.new(variant: :secondary, disabled: true, "aria-describedby": "party-creation-compose-reason") do %>
-              <%= t(".compose.name") %>
-            <% end %>
-            <p id="party-creation-compose-reason" class="party-creation__hint"><%= t(".compose.reason") %></p>
-          </div>
-        </div>
-      </section>
-    <% end %>
-
-    <% if @choice.is_a?(Universe) && @choice.official? %>
-      <p class="party-creation__note"><%= t(".copy_note", name: @choice.name) %></p>
-    <% end %>
-  <% else %>
-    <p class="party-creation__empty"><%= t(".pending") %></p>
-  <% end %>
-
-  <footer class="party-creation__footer">
+  <footer class="ds-card ds-e1 party-creation__footer">
     <p class="party-creation__progress ds-tabular"><%= t(".step_of", current: @step, total: PartiesController::STEPS.size) %></p>
     <%= render CreationStepperComponent.new(current: @step, links: creation_stepper_links, flow: :party) %>
     <% if creation_continue_note %>

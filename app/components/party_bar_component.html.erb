@@ -1,0 +1,23 @@
+<header class="ds-party-bar ds-plane ds-e1" data-party-bar>
+  <%= link_to back_path, class: "ds-button ds-button--tertiary ds-party-bar__back" do %>
+    <%= render IconComponent.new(name: :arrow_left) %>
+    <%= t("party_bar.back") %>
+  <% end %>
+  <span class="ds-party-bar__separator" aria-hidden="true"></span>
+  <div class="ds-party-bar__ident">
+    <span class="ds-party-bar__name"><%= party.name %></span>
+    <% if role == "gm" %>
+      <span class="ds-party-bar__sub"><span class="ds-party-bar__status ds-party-bar__status--<%= party.status %>"><%= party.status_label %></span></span>
+    <% end %>
+  </div>
+  <span class="ds-party-bar__separator" aria-hidden="true"></span>
+  <%= render TabRailComponent.new(role: role, party: party, active: active, combat_mode: combat_mode) %>
+  <% if table_screen_path %>
+    <div class="ds-party-bar__tools">
+      <%= link_to table_screen_path, class: "ds-button ds-button--secondary" do %>
+        <%= render IconComponent.new(name: :tv) %>
+        <%= t("party_bar.table_screen") %>
+      <% end %>
+    </div>
+  <% end %>
+</header>
