@@ -47,7 +47,7 @@
   .ds-scene {
     position: fixed;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
     background:
       linear-gradient(var(--l-grid) 1px, transparent 1px) 0 0 / 56px 56px,
@@ -64,7 +64,7 @@
   .ds-veil {
     position: fixed;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
     background: color-mix(in srgb, var(--c-scene) 80%, transparent);
     -webkit-backdrop-filter: blur(3px);

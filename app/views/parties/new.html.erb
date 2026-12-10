@@ -1,9 +1,8 @@
 <% content_for :title, t(".title") %>
 
 <%# The chosen world becomes the scene behind the glass: the choice is seen before it is read. %>
-<% scene_seed = @choice.is_a?(Universe) ? @choice.id : 0 %>
-<div class="ds-scene ds-world--<%= VignetteComponent.world_of(scene_seed) %>" aria-hidden="true"></div>
-<div class="ds-veil ds-veil--thin" aria-hidden="true"></div>
+<% content_for :scene_class, "ds-world--#{VignetteComponent.world_of(@choice.is_a?(Universe) ? @choice.id : 0)}" %>
+<% content_for :veil_class, "ds-veil--thin" %>
 <main class="party-creation">
   <div class="party-creation__layout">
     <div class="ds-card party-creation__panel">

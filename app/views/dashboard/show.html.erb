@@ -2,9 +2,6 @@
 <% content_for :title, t(".title") %>
 
 <% content_for :flash_in_main, true %>
-<%# The map of the world lies under a veil: the glass planes of the page read above it. %>
-<div class="ds-scene" aria-hidden="true"></div>
-<div class="ds-veil" aria-hidden="true"></div>
 <main class="dashboard">
   <%= render FlashMessagesComponent.new(notice: notice, alert: alert) %>
   <header class="dashboard__header">

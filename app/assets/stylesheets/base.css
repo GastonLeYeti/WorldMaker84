@@ -30,8 +30,8 @@
     scrollbar-color: var(--c-ink-soft) transparent;
   }
 
+  /* The body is transparent: the scene (scene.css) sits behind it, on the page background. */
   body {
-    background: var(--c-scene);
     color: var(--c-ink);
     font-family: var(--f);
     font-size: var(--t2);
