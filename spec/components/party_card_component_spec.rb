@@ -12,7 +12,7 @@ RSpec.describe PartyCardComponent, type: :component do
     expect(render_inline(described_class.new(party: party, role: "player")).at_css("a.ds-card.party-card")["href"]).to eq("/parties/7/partie")
   end
 
-  { "generating" => "copper", "ready" => "vision", "failed" => "danger" }.each do |status, tone|
+  { "generating" => "accent", "ready" => "success", "failed" => "danger" }.each do |status, tone|
     it "writes the #{status} status in words in a #{tone} status badge" do
       badge = render_inline(described_class.new(party: party(status: status), role: :gm)).at_css(".ds-status-badge")
 

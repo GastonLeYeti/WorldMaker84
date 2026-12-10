@@ -1,0 +1,29 @@
+<%# Pending actions of the account, on the side: sheets to create, generations that failed. %>
+<% count = sheet_todo.size + failed.size %>
+<aside class="ds-card dashboard__todo" aria-labelledby="dashboard-todo-title">
+  <div class="dashboard__todo-head">
+    <h2 id="dashboard-todo-title" class="dashboard__list-title"><%= t("dashboard.todo.title") %></h2>
+    <span class="dashboard__list-count ds-tabular"><%= count %></span>
+  </div>
+  <% if count.zero? %>
+    <p class="dashboard__empty"><%= t("dashboard.todo.empty") %></p>
+  <% else %>
+    <ul class="dashboard__tasks">
+      <% sheet_todo.each do |party| %>
+        <li class="dashboard__task">
+          <span class="dashboard__task-kind"><%= render IconComponent.new(name: :sheets) %><%= t("dashboard.show.sheet_todo.title") %></span>
+          <p class="dashboard__task-text"><%= t("dashboard.todo.sheet", party: party.name) %></p>
+          <%= render(StatusBadgeComponent.new(tone: :accent)) { t("dashboard.show.sheet_todo.state") } %>
+          <%= render ButtonComponent.new(variant: :secondary, href: new_character_path(party)).with_content(t("dashboard.show.sheet_todo.action")) %>
+        </li>
+      <% end %>
+      <% failed.each do |party| %>
+        <li class="dashboard__task dashboard__task--failed">
+          <span class="dashboard__task-kind"><%= render IconComponent.new(name: :alert) %><%= t("dashboard.todo.failed.title") %></span>
+          <p class="dashboard__task-text"><%= t("dashboard.todo.failed.text", party: party.name) %></p>
+          <%= render ButtonComponent.new(variant: :secondary, href: TabRegistry.find(:party, :gm).path_for(party)).with_content(t("dashboard.todo.failed.action")) %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</aside>

@@ -368,6 +368,20 @@ fr:
       played:
         title: "Vous jouez"
         empty: "Vous ne jouez dans aucune partie pour le moment. Rejoignez une partie avec l'invitation ou le code de son MJ."
+    next_session:
+      eyebrow: "Prochaine séance"
+      open: "Ouvrir la partie"
+      role:
+        gm: "Vous êtes MJ."
+        player: "Vous êtes joueur."
+    todo:
+      title: "À faire"
+      empty: "Rien en attente."
+      sheet: "Vous avez rejoint %{party}. Il vous manque un personnage."
+      failed:
+        title: "Génération en échec"
+        text: "%{party} n'a pas pu générer sa carte."
+        action: "Voir le détail"
     card:
       players:
         zero: "Aucun joueur"
@@ -503,7 +517,7 @@ fr:
         not_confirmed: "Confirmation incorrecte : saisissez exactement « supprimer ». Votre compte n'a pas été supprimé."
         leads_active_party: "Suppression refusée : fermez d'abord la ou les parties que vous menez."
   common_header:
-    brand_label: "World Maker84, retour à vos parties"
+    brand_label: "WorldMaker84, retour à vos parties"
     identifier_caption: "Votre identifiant"
     sign_out: "Se déconnecter"
     nav:
@@ -1009,7 +1023,7 @@ fr:
         neutral: "Humain"
         bonus: "FOR +1"
         malus: "CHA −1"
-        vision: "Fusionnés"
+        success: "Fusionnés"
         status_ready: "Prête"
         status_generating: "En génération"
         status_failed: "Échec"

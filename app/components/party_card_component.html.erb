@@ -1,5 +1,5 @@
 <%= render CardComponent.new(tag_name: :a, href: href, class: "party-card") do %>
-  <span class="party-card__sigil" aria-hidden="true"><%= initial %></span>
+  <%= render VignetteComponent.new(seed: party.id, initial: initial, class: "party-card__sigil") %>
   <span class="party-card__body">
     <span class="party-card__name"><%= party.name %></span>
     <% if meta %>
@@ -10,9 +10,9 @@
         <%= t("dashboard.card.failed_note") %>
       <% end %>
     </span>
-  </span>
-  <span class="party-card__aside">
-    <%= render(StatusBadgeComponent.new(tone: status_tone)) { party.status_label } %>
-    <%= render IconComponent.new(name: :chevron_right) %>
+    <span class="party-card__foot">
+      <%= render(StatusBadgeComponent.new(tone: status_tone)) { party.status_label } %>
+      <%= render IconComponent.new(name: :chevron_right) %>
+    </span>
   </span>
 <% end %>

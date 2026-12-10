@@ -19,9 +19,18 @@ class DashboardController < ApplicationController
     @player_counts = player_counts(@led)
     @game_masters = game_masters(@played)
     @sheet_todo = sheetless(@played)
+    @failed = @led.select(&:failed?)
+    @next_session = next_session(@led + @played)
   end
 
   private
+
+  # The next session still to come among the open parties of the user (earliest
+  # start), read through the GameSession scope; nil when there is none.
+  def next_session(parties)
+    policy_scope(GameSession).where(party_id: parties.map(&:id)).where("starts_at > ?", Time.current)
+                             .order(:starts_at, :id).includes(:party).first
+  end
 
   # Role key of current_user in each party of +parties+, by party id.
   def roles_in(parties)

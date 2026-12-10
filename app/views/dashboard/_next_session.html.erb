@@ -1,0 +1,20 @@
+<%# The next session, ahead of everything else: the party, its start (UTC, like the e-mails) and the way in. %>
+<% party = game_session.party %>
+<section class="ds-card dashboard__tonight" aria-labelledby="dashboard-tonight-title">
+  <%= render VignetteComponent.new(seed: party.id, class: "dashboard__tonight-vignette") %>
+  <div class="dashboard__tonight-body">
+    <p class="ds-eyebrow"><%= t("dashboard.next_session.eyebrow") %></p>
+    <h2 id="dashboard-tonight-title" class="dashboard__tonight-title"><%= party.name %></h2>
+    <p class="dashboard__tonight-when ds-tabular">
+      <%= render IconComponent.new(name: :calendar) %>
+      <time datetime="<%= game_session.starts_at.utc.iso8601 %>"><%= l(game_session.starts_at.utc, format: :session_start) %></time>
+    </p>
+    <p class="dashboard__tonight-role"><%= t("dashboard.next_session.role.#{role}") %></p>
+    <div class="dashboard__tonight-actions">
+      <%= render ButtonComponent.new(variant: :primary, href: TabRegistry.find(:party, role).path_for(party)) do %>
+        <%= render IconComponent.new(name: :map) %>
+        <%= t("dashboard.next_session.open") %>
+      <% end %>
+    </div>
+  </div>
+</section>

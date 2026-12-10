@@ -1,0 +1,84 @@
+/*
+ * The scene: the world itself, seen from above, behind the glass planes
+ * (docs/design-system-worldmaker84.md, "La scène"). Built only from the map
+ * materials (--m-*) and the light of the map (--l-*) of tokens.css, so that it
+ * follows the theme. The scene is decorative and aria-hidden; the veil that
+ * covers it keeps the text of the planes readable.
+ */
+@layer components {
+  .ds-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--l-grid) 1px, transparent 1px) 0 0 / 56px 56px,
+      linear-gradient(90deg, var(--l-grid) 1px, transparent 1px) 0 0 / 56px 56px,
+      radial-gradient(ellipse 22% 26% at 14% 78%, var(--m-water) 0 70%, var(--m-shore) 72% 80%, transparent 82%),
+      radial-gradient(ellipse 30% 9% at 58% 44%, var(--m-road) 0 80%, transparent 82%),
+      radial-gradient(ellipse 12% 16% at 82% 22%, var(--m-stone-hi) 0 55%, var(--m-stone-lo) 58% 70%, transparent 72%),
+      radial-gradient(ellipse 18% 20% at 70% 84%, var(--m-dirt) 0 70%, transparent 72%),
+      radial-gradient(ellipse 40% 50% at 30% 20%, var(--m-blade) 0 60%, transparent 100%),
+      var(--m-grass);
+  }
+
+  /* The veil dims the scene: planes and text sit above a calm ground. */
+  .ds-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--c-scene) 80%, transparent);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  /* Thumbnail of a world: a few materials on a grid, six compositions. */
+  .ds-vignette {
+    --vig-a: var(--m-grass);
+    --vig-b: var(--m-water);
+    --vig-c: var(--m-road);
+    position: relative;
+    display: block;
+    min-height: 64px;
+    border-radius: calc(var(--r2) - 6px);
+    overflow: hidden;
+    background:
+      linear-gradient(var(--l-grid) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, var(--l-grid) 1px, transparent 1px) 0 0 / 22px 22px,
+      radial-gradient(ellipse 34% 40% at 24% 68%, var(--vig-b) 0 78%, transparent 82%),
+      radial-gradient(ellipse 36% 12% at 70% 34%, var(--vig-c) 0 80%, transparent 84%),
+      var(--vig-a);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 10%, transparent);
+  }
+
+  .ds-vignette--1 {
+    --vig-a: var(--m-stone-lo);
+    --vig-b: var(--m-dirt);
+    --vig-c: var(--m-stone-hi);
+  }
+
+  .ds-vignette--2 {
+    --vig-a: var(--m-shore);
+    --vig-b: var(--m-water);
+    --vig-c: var(--m-wood);
+  }
+
+  .ds-vignette--3 {
+    --vig-a: var(--m-ash);
+    --vig-b: var(--m-road);
+    --vig-c: var(--m-stone-lo);
+  }
+
+  .ds-vignette--4 {
+    --vig-a: var(--m-wood);
+    --vig-b: var(--m-dirt);
+    --vig-c: var(--m-under);
+  }
+
+  .ds-vignette--5 {
+    --vig-a: var(--m-water);
+    --vig-b: var(--m-shore);
+    --vig-c: var(--m-ripple);
+  }
+}
