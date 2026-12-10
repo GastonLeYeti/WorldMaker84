@@ -19,23 +19,26 @@ L'application se divise en deux zones :
 
 - **Hors partie** — landing publique, accès au compte, tableau de bord, planning, profil, création de partie.
   Navigation classique en pleine page, en-tête commun.
-- **Dans une partie (« le shell »)** — une fois une table ouverte, l'interface est un shell persistant dont les
-  onglets sont un **rail de marque-pages** vertical, ancré en haut à droite, en icônes seules. Le libellé
-  apparaît au survol **et au focus clavier** : c'est le nom accessible de l'onglet, pas une infobulle décorative.
+- **Dans une partie (« le shell »)** — une fois une partie ouverte, l'interface est un shell persistant dont la
+  **barre de partie** reste en haut de chaque page : retour vers « Parties », nom de la partie avec son statut en
+  seconde ligne, onglets à **libellés visibles** (nom accessible de l'onglet), et à droite « Écran de table ».
+  Le téléphone n'est pas une cible : le plus petit gabarit est la tablette 1024 × 768.
+
+L'information s'organise en Univers → Partie → Séance. Le vocabulaire est « Partie » (jamais « table » pour
+désigner la partie) et « Séance ». Le **Combat** est un mode de la Carte, et les **Dés** une action globale de la barre
+de partie : ni l'un ni l'autre n'est un onglet de plus à terme.
 
 **[OBLIGATOIRE]** Le contenu des onglets dépend du rôle contextuel sur la partie courante, jamais du compte :
 
 | Rôle | Onglets |
 |---|---|
-| MJ | Carte, Combat, Fiches, Dés — puis PNJ, Armes, Univers, Partie |
+| MJ | groupe « Jouer » : Carte, Combat, Fiches, Dés ; groupe « Préparer » : PNJ, Armes, Univers, Partie |
 | Joueur | Carte, Ma fiche, PNJ rencontrés, Bible, Dés, Partie |
 | Écran TV | Aucun onglet : la vue TV est hors shell, sans contrôle |
 
-L'onglet **Combat** est **désactivé et visible**, jamais masqué, hors mode combat : la bascule
-exploration / combat se fait depuis l'onglet Carte, et masquer l'onglet ferait croire à une perte de
-fonctionnalité. **[À VALIDER]** Sur la carte en plein écran, le rail se replie à une tranche de 20 px ;
-l'alternative est de réserver une gouttière fixe dans le cadrage de la carte — voir
-[`points-ouverts.md`](points-ouverts.md).
+Un onglet dont la page n'existe pas encore n'est pas affiché dans une vraie partie. L'onglet **Combat** reste
+**désactivé et visible** pour le MJ hors mode combat dans la page de démonstration du design system : la bascule
+exploration / combat se fait depuis la Carte.
 
 ## Inventaire des écrans
 
