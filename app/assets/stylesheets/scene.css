@@ -6,6 +6,44 @@
  * covers it keeps the text of the planes readable.
  */
 @layer components {
+  /* Six worlds: three materials each, shared by the scene and the thumbnails. */
+  .ds-scene,
+  .ds-vignette {
+    --vig-a: var(--m-grass);
+    --vig-b: var(--m-water);
+    --vig-c: var(--m-road);
+  }
+
+  .ds-world--1 {
+    --vig-a: var(--m-stone-lo);
+    --vig-b: var(--m-dirt);
+    --vig-c: var(--m-stone-hi);
+  }
+
+  .ds-world--2 {
+    --vig-a: var(--m-shore);
+    --vig-b: var(--m-water);
+    --vig-c: var(--m-wood);
+  }
+
+  .ds-world--3 {
+    --vig-a: var(--m-ash);
+    --vig-b: var(--m-road);
+    --vig-c: var(--m-stone-lo);
+  }
+
+  .ds-world--4 {
+    --vig-a: var(--m-wood);
+    --vig-b: var(--m-dirt);
+    --vig-c: var(--m-under);
+  }
+
+  .ds-world--5 {
+    --vig-a: var(--m-water);
+    --vig-b: var(--m-shore);
+    --vig-c: var(--m-ripple);
+  }
+
   .ds-scene {
     position: fixed;
     inset: 0;
@@ -14,12 +52,12 @@
     background:
       linear-gradient(var(--l-grid) 1px, transparent 1px) 0 0 / 56px 56px,
       linear-gradient(90deg, var(--l-grid) 1px, transparent 1px) 0 0 / 56px 56px,
-      radial-gradient(ellipse 22% 26% at 14% 78%, var(--m-water) 0 70%, var(--m-shore) 72% 80%, transparent 82%),
-      radial-gradient(ellipse 30% 9% at 58% 44%, var(--m-road) 0 80%, transparent 82%),
+      radial-gradient(ellipse 22% 26% at 14% 78%, var(--vig-b) 0 70%, var(--m-shore) 72% 80%, transparent 82%),
+      radial-gradient(ellipse 30% 9% at 58% 44%, var(--vig-c) 0 80%, transparent 82%),
       radial-gradient(ellipse 12% 16% at 82% 22%, var(--m-stone-hi) 0 55%, var(--m-stone-lo) 58% 70%, transparent 72%),
       radial-gradient(ellipse 18% 20% at 70% 84%, var(--m-dirt) 0 70%, transparent 72%),
       radial-gradient(ellipse 40% 50% at 30% 20%, var(--m-blade) 0 60%, transparent 100%),
-      var(--m-grass);
+      var(--vig-a);
   }
 
   /* The veil dims the scene: planes and text sit above a calm ground. */
@@ -33,11 +71,15 @@
     backdrop-filter: blur(3px);
   }
 
+  /* A thinner veil lets the world show: the choice of a universe. */
+  .ds-veil--thin {
+    background: color-mix(in srgb, var(--c-scene) 55%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   /* Thumbnail of a world: a few materials on a grid, six compositions. */
   .ds-vignette {
-    --vig-a: var(--m-grass);
-    --vig-b: var(--m-water);
-    --vig-c: var(--m-road);
     position: relative;
     display: block;
     min-height: 64px;
@@ -50,35 +92,5 @@
       radial-gradient(ellipse 36% 12% at 70% 34%, var(--vig-c) 0 80%, transparent 84%),
       var(--vig-a);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 10%, transparent);
-  }
-
-  .ds-vignette--1 {
-    --vig-a: var(--m-stone-lo);
-    --vig-b: var(--m-dirt);
-    --vig-c: var(--m-stone-hi);
-  }
-
-  .ds-vignette--2 {
-    --vig-a: var(--m-shore);
-    --vig-b: var(--m-water);
-    --vig-c: var(--m-wood);
-  }
-
-  .ds-vignette--3 {
-    --vig-a: var(--m-ash);
-    --vig-b: var(--m-road);
-    --vig-c: var(--m-stone-lo);
-  }
-
-  .ds-vignette--4 {
-    --vig-a: var(--m-wood);
-    --vig-b: var(--m-dirt);
-    --vig-c: var(--m-under);
-  }
-
-  .ds-vignette--5 {
-    --vig-a: var(--m-water);
-    --vig-b: var(--m-shore);
-    --vig-c: var(--m-ripple);
   }
 }

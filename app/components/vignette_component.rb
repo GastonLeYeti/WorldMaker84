@@ -14,9 +14,12 @@ class VignetteComponent < ViewComponent::Base
     super()
   end
 
-  def variant = @seed % VARIANTS
+  # World (0 to 5) of a seed: the same everywhere, so a party keeps its face.
+  def self.world_of(seed) = seed.to_i % VARIANTS
+
+  def variant = self.class.world_of(@seed)
 
   def call
-    tag.span(@initial, class: class_names("ds-vignette", "ds-vignette--#{variant}", @extra_class), aria: { hidden: true }, **@html_options)
+    tag.span(@initial, class: class_names("ds-vignette", "ds-world--#{variant}", @extra_class), aria: { hidden: true }, **@html_options)
   end
 end

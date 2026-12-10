@@ -748,6 +748,16 @@ fr:
         name: "Univers vierge"
         monogram: "0"
         detail: "Le moteur d20 et les six caractéristiques, rien d'autre."
+      recap:
+        label: "Univers sélectionné"
+        kicker: "Sélection"
+        none: "Choisissez un univers : ce qu'il apporte s'affiche ici."
+        races: "Races"
+        content: "Métiers, arsenal, créatures"
+        content_copied: "Copiés dans la partie"
+        content_blank: "À créer dans la partie"
+        engine: "Moteur"
+        engine_value: "d20, six caractéristiques"
       compose:
         name: "Composer un univers"
         reason: "Bientôt disponible : piochez races, métiers et armes dans plusieurs univers officiels, élément par élément."

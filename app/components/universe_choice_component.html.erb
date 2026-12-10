@@ -1,5 +1,5 @@
 <%= tag.button(**button_options) do %>
-  <span class="universe-choice__sigil" aria-hidden="true"><%= monogram %></span>
+  <%= render VignetteComponent.new(seed: @value, initial: monogram, class: "universe-choice__sigil") %>
   <span class="universe-choice__body">
     <span class="universe-choice__name"><%= name %></span>
     <% if detail %>

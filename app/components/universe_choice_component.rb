@@ -22,6 +22,6 @@ class UniverseChoiceComponent < ViewComponent::Base
 
   def button_options
     { type: "submit", name: "universe_id", value: @value, "aria-pressed": @selected.to_s,
-      class: class_names("universe-choice", "universe-choice--compact": @compact) }
+      class: class_names("universe-choice", "universe-choice--compact": @compact, "universe-choice--blank": @value.to_s == "blank") }
   end
 end

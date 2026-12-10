@@ -1,0 +1,28 @@
+<%# Summary of the selected universe, beside the choices. Only what the server already counted. %>
+<% blank = @choice == PartiesController::BLANK %>
+<aside class="ds-card party-creation__recap" aria-label="<%= t("parties.new.recap.label") %>" aria-live="polite">
+  <p class="party-creation__recap-kicker"><%= t("parties.new.recap.kicker") %></p>
+  <% if @choice.nil? %>
+    <p class="party-creation__empty"><%= t("parties.new.recap.none") %></p>
+  <% else %>
+    <% name = blank ? t("parties.new.blank.name") : @choice.name %>
+    <h2 class="party-creation__recap-name"><%= name %></h2>
+    <dl class="party-creation__recap-list">
+      <% if blank %>
+        <dt><%= t("parties.new.recap.content") %></dt>
+        <dd><%= t("parties.new.recap.content_blank") %></dd>
+      <% else %>
+        <% races = @choice.official? ? @official_race_counts.fetch(@choice.id, 0) : @counts.fetch(@choice.id)[:races] %>
+        <dt><%= t("parties.new.recap.races") %></dt>
+        <dd class="ds-tabular"><%= races %></dd>
+        <dt><%= t("parties.new.recap.content") %></dt>
+        <dd><%= t("parties.new.recap.content_copied") %></dd>
+      <% end %>
+      <dt><%= t("parties.new.recap.engine") %></dt>
+      <dd><%= t("parties.new.recap.engine_value") %></dd>
+    </dl>
+    <% if @choice.is_a?(Universe) && @choice.official? %>
+      <p class="party-creation__note"><%= t("parties.new.copy_note", name: @choice.name) %></p>
+    <% end %>
+  <% end %>
+</aside>
