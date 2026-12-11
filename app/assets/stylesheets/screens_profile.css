@@ -52,6 +52,11 @@
     gap: 20px;
   }
 
+  /* The theme choice keeps the width of its three segments inside the grid form. */
+  .profile__form .ds-segmented {
+    justify-self: start;
+  }
+
   /* Generated avatar beside the pseudo field (no change control: the pseudo drives it). */
   .profile__pseudo-row {
     display: flex;

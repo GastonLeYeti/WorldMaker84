@@ -1,13 +1,16 @@
 # Segmented control: one selected segment, announced with aria-pressed. The
 # `segmented` Stimulus controller moves the selection; the server owns any
-# meaning attached to it.
+# meaning attached to it. With `field:` (a form field name), each segment is a
+# submit button carrying that field and its value, so that the control works
+# inside a form without JavaScript.
 class SegmentedComponent < ViewComponent::Base
   # options: array of [value, label] pairs.
-  def initialize(label:, options:, selected:, disabled: false)
+  def initialize(label:, options:, selected:, disabled: false, field: nil)
     @label = label
     @options = options
     @selected = selected
     @disabled = disabled
+    @field = field
     super()
   end
 
@@ -29,7 +32,8 @@ class SegmentedComponent < ViewComponent::Base
   end
 
   def segment(value, text)
-    tag.button(text, type: "button", class: "ds-segmented__segment", disabled: @disabled,
+    tag.button(text, type: (@field ? "submit" : "button"), name: @field, value: (value if @field),
+               class: "ds-segmented__segment", disabled: @disabled,
                "aria-pressed": (value == @selected).to_s,
                data: { value: value, action: "segmented#select" })
   end
