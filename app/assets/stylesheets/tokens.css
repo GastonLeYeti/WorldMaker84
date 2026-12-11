@@ -8,7 +8,7 @@
  * island reads the same custom properties.
  *
  * Themes: the colour scheme follows prefers-color-scheme, and [data-theme="light|dark"]
- * on <html> forces one (future profile setting). Each primitive is declared once
+ * on <html> forces one (the account theme preference, see the Profile). Each primitive is declared once
  * with light-dark(light value, dark value): the colour scheme of the document picks.
  */
 @layer tokens {
