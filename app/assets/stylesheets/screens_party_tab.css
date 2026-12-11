@@ -401,4 +401,65 @@
   .tv-mode__error {
     color: var(--c-danger);
   }
+
+  /* Publication block of the pitch (game master's tab): state, date, one control, inline confirmation. */
+  .pitch-publication {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .pitch-publication__body,
+  .pitch-publication__form,
+  .pitch-publication__confirm {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pitch-publication__state,
+  .pitch-publication__text,
+  .pitch-publication__warning {
+    max-width: 52ch;
+    margin: 0;
+  }
+
+  .pitch-publication__text,
+  .pitch-publication__warning {
+    color: var(--c-ink-soft);
+    font-size: var(--t2);
+  }
+
+  /* Display rules of the buttons and of the confirmation would otherwise win over the hidden attribute. */
+  .pitch-publication [hidden] {
+    display: none;
+  }
+
+  .pitch-publication__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pitch-publication__status,
+  .pitch-publication__alert {
+    margin: 0;
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  .pitch-publication__status {
+    color: var(--c-success);
+  }
+
+  .pitch-publication__alert {
+    color: var(--c-danger);
+  }
+
+  /* Live regions stay in the tree when empty (announced on change) and take no room. */
+  .pitch-publication__status:not(:empty),
+  .pitch-publication__alert:not(:empty) {
+    margin-bottom: 12px;
+  }
 }

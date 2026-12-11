@@ -77,6 +77,13 @@ RSpec.describe "Party tab of the game master", type: :request do
     [ node.text, node["aria-label"] ].compact.join(" ").match?(/annuler la partie/i)
   end
 
+  # The publication control of the pitch (its own ticket and spec,
+  # spec/requests/party_tab/gm_party_tab_pitch_publication_spec.rb): the POST
+  # form to the publication action and the buttons it holds.
+  def publication_part?(node)
+    node.matches?("form[action$='/pitch/publish']") || node.ancestors("form[action$='/pitch/publish']").any?
+  end
+
   # Visible text of the page once the cancellation section is removed.
   def visible_text_without_cancellation
     copy = doc
@@ -234,7 +241,7 @@ RSpec.describe "Party tab of the game master", type: :request do
       expect(names).to include(*section_names)
       section_names.each do |name|
         section = doc.at_css("[data-party-section='#{name}']")
-        controls = section.css("a, button, input, select, textarea, form").reject { |node| pitch_access?(node) || cancellation_part?(node) }
+        controls = section.css("a, button, input, select, textarea, form").reject { |node| pitch_access?(node) || cancellation_part?(node) || publication_part?(node) }
         expect(controls).to be_empty, "the section #{name} holds a control"
       end
     end
@@ -245,7 +252,7 @@ RSpec.describe "Party tab of the game master", type: :request do
       expect(visible_text_without_cancellation).not_to match(/séance|inviter|invitation|fermer|annuler|supprimer|relancer/i)
       controls = doc.css("a, button, input[type=submit], form").reject do |node|
         node.ancestors("header, nav").any? || node.ancestors("form[action*='sign_out']").any? ||
-          node.matches?("form[action*='sign_out']") || pitch_access?(node) || cancellation_part?(node)
+          node.matches?("form[action*='sign_out']") || pitch_access?(node) || cancellation_part?(node) || publication_part?(node)
       end
       expect(controls).to be_empty, "unexpected controls: #{controls.map { |node| node.to_html[0, 80] }.join(' | ')}"
     end
