@@ -10,8 +10,7 @@ class ReceivedInvitationsController < ApplicationController
 
   # GET /invitations
   def index
-    invitations = received_scope.includes(:party, :creator).order(:created_at, :id)
-    render json: { invitations: invitations.map { |invitation| entry_for(invitation) } }
+    render json: { invitations: received_invitations.map { |invitation| entry_for(invitation) } }
   end
 
   # POST /invitations/:id/accept

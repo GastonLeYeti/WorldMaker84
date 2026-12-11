@@ -35,6 +35,7 @@ RSpec.describe "Launch of the generation of a party", type: :request do
       devise_for :users
       root "home#show"
       get DashboardController::PATH => "dashboard#show", as: :dashboard
+      resource :profile, path: "profil", only: :show
       post "probe_launch" => "launch_probe#create"
     end
   end

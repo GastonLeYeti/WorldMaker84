@@ -7,9 +7,13 @@
 # A party played without a sheet yet links to the sheet creation screen.
 # The next session still to come (read through the GameSession scope, open
 # parties only) and the parties whose generation failed head the page.
+# Pending nominative invitations come from the PartyInvitationPolicy scope
+# (own invitations only), the inviter through its public projection.
 # Only the name, status, closing date, a player count and the public projection
 # of the game master reach the view.
 class DashboardController < ApplicationController
+  include JoinPartyScreen
+
   PATH = "/dashboard".freeze
 
   def show
@@ -22,6 +26,8 @@ class DashboardController < ApplicationController
     @game_masters = game_masters(@played)
     @sheet_todo = sheetless(@played)
     @failed = @led.select(&:failed?)
+    @invitations = received_invitations.to_a
+    @inviters = @invitations.to_h { |invitation| [ invitation.id, PublicAccountProjection.call(invitation.creator) ] }
     @next_session = next_session(@led + @played)
   end
 

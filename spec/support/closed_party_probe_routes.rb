@@ -11,6 +11,7 @@ module ClosedPartyProbeRoutes
       get "up" => "rails/health#show"
       root "home#show"
       get DashboardController::PATH => "dashboard#show", as: :dashboard
+      resource :profile, path: "profil", only: :show
       scope "/parties/:party_id" do
         resources :closed_party_probe, only: %i[show create update destroy]
       end

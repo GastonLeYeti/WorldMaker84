@@ -34,7 +34,8 @@
       </div>
     </div>
 
-    <%= render "dashboard/todo", sheet_todo: @sheet_todo, failed: @failed %>
+    <%= render "dashboard/todo", sheet_todo: @sheet_todo, failed: @failed,
+                                   invitations: @invitations, inviters: @inviters %>
   </div>
 
   <%= render ArchivesComponent.new(parties: @archives, roles: @roles) %>
