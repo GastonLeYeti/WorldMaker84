@@ -5,6 +5,14 @@
 module CharactersHelper
   STEP_KEYS = { 1 => "race", 2 => "job", 3 => "characteristics", 4 => "bonus_skill" }.freeze
 
+  # Non-null modifiers of a race or a job as [characteristic label, value], in sheet order.
+  def template_modifiers(record)
+    Rules::CharacterSheet::CHARACTERISTICS.filter_map do |key|
+      value = record.public_send(:"#{key}_modifier")
+      [ t("character_creation.characteristics.#{key}"), value ] unless value.zero?
+    end
+  end
+
   # Path of a step of the screen, carrying the current choices and points.
   def step_path(number)
     new_character_path(party, step: number, race_id: @race&.id, job_id: @job&.id, points: spread_points_query, bonus_skill_id: @bonus_skill&.id,

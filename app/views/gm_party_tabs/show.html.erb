@@ -72,13 +72,13 @@
         <div class="party-tab__sensitive">
           <% if @closable %>
             <p class="party-tab__sensitive-text"><%= t(".sensitive.close") %></p>
-            <%= render PartyClosingComponent.new(party: party) %>
+            <%= render ConfirmPopupComponent.for(:close, party: party) %>
           <% elsif @deletable %>
             <p class="party-tab__sensitive-text"><%= t(".sensitive.delete") %></p>
-            <%= render PartyDeletionComponent.new(party: party) %>
+            <%= render ConfirmPopupComponent.for(:delete, party: party) %>
           <% else %>
             <p class="party-tab__sensitive-text"><%= t(".sensitive.cancel") %></p>
-            <%= render PartyCancellationComponent.new(party: party) %>
+            <%= render ConfirmPopupComponent.for(:cancel, party: party) %>
           <% end %>
         </div>
       <% end %>

@@ -20,7 +20,7 @@ L'application étant désormais entièrement maquettée ([`parcours-et-ecrans.md
 - Les composants viennent du système visuel documenté, sans variante inventée localement (bouton, carte, champ, segmented, badge de statut, ligne de liste).
 - **[OBLIGATOIRE]** Les exigences d'accessibilité du système sont respectées : éléments interactifs réels (`button`, `a`, `input` associé à un `label`), nom accessible sur toute commande en icône seule, cibles d'au moins 44 px, contraste du texte d'au moins 4,5:1.
 - Les règles métier que la maquette rend visibles le restent : motif écrit d'une suppression bloquée, mention du peuplement partiel accepté, absence de contrôle MJ sur les écrans joueur.
-- Une valeur de maquette signalée comme hypothèse (base 10, PV, défense, emplacements d'équipement, bonus d'objet) n'est **pas** reprise comme une règle sans décision écrite du client — voir [`points-ouverts.md`](points-ouverts.md).
+- Une valeur de maquette signalée comme hypothèse (bonus d'objet de la popup Dés) n'est **pas** reprise comme une règle sans décision écrite du client — voir [`points-ouverts.md`](points-ouverts.md).
 
 ## Exemples illustratifs
 

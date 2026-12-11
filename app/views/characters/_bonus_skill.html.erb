@@ -11,7 +11,7 @@
     <p class="character-creation__hint"><%= t("characters.new.bonus_skill.hint") %></p>
     <div class="character-creation__grid character-creation__grid--skills">
       <% @skills.each do |skill| %>
-        <%= render SkillChoiceComponent.new(skill: skill, selected: skill == @bonus_skill, acquired: acquired_origin(skill)) %>
+        <%= render "characters/skill_choice", skill: skill, selected: skill == @bonus_skill, acquired: acquired_origin(skill) %>
       <% end %>
     </div>
   </section>

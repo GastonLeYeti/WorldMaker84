@@ -5,7 +5,7 @@ Plateforme de gestion de campagnes de jeu de rôle en ligne. Ce document est le 
 > Le projet s'appelle **WorldMaker84**. Le nom « WM42 » qui subsiste dans certains anciens documents et dans le
 > nom du dépôt d'origine est un vestige de la première version ; dépôt de référence : `GastonLeYeti/WorldMaker84`.
 
-> Statut : les décisions listées dans les fichiers `docs/` sont actées côté client. Les points encore ouverts sont explicitement marqués **[À VALIDER]** — voir [`docs/points-ouverts.md`](docs/points-ouverts.md) pour la liste consolidée avant chiffrage. La spécification et la maquette (37 planches, voir [`docs/parcours-et-ecrans.md`](docs/parcours-et-ecrans.md)) sont synchronisées dans les deux sens ; les écarts restants sont listés dans [`docs/points-ouverts.md`](docs/points-ouverts.md).
+> Statut : les décisions listées dans les fichiers `docs/` sont actées côté client. Les points repoussés sont explicitement marqués **[DIFFÉRÉ]** — voir [`docs/points-ouverts.md`](docs/points-ouverts.md) pour la liste consolidée. La spécification et la maquette (37 planches, voir [`docs/parcours-et-ecrans.md`](docs/parcours-et-ecrans.md)) sont synchronisées dans les deux sens ; les écarts restants sont listés dans [`docs/points-ouverts.md`](docs/points-ouverts.md).
 >
 > Les documents `docs/planning-et-seances.md`, `docs/parcours-et-ecrans.md`, `docs/design-system-worldmaker84.md`
 > et de larges parties des autres documents ont été rédigés à partir du cahier initial et des échanges

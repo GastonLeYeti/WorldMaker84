@@ -50,6 +50,20 @@
     </div>
   <% end %>
 
+  <%= render CardComponent.new(aria: { labelledby: "profile-theme" }, class: "profile__card") do %>
+    <h2 id="profile-theme" class="profile__card-title"><%= t(".theme.title") %></h2>
+    <p id="profile-theme-note" class="profile__note"><%= t(".theme.note") %></p>
+    <%# Full page load: Turbo does not carry the data-theme attribute of <html> over. %>
+    <%= form_with model: current_user, scope: :user, url: profile_path, method: :patch, class: "profile__form", data: { turbo: false } do %>
+      <%= render SegmentedComponent.new(label: t(".theme.label"), field: "user[theme_preference]",
+                                        selected: current_user.theme_preference_in_database,
+                                        options: User::THEME_PREFERENCES.map { |value| [ value, t(".theme.#{value}") ] }) %>
+      <% if errors[:theme_preference].any? %>
+        <p class="profile__alert" role="alert"><%= errors.messages_for(:theme_preference).to_sentence %></p>
+      <% end %>
+    <% end %>
+  <% end %>
+
   <%= render CardComponent.new(aria: { labelledby: "profile-email" }, class: "profile__card") do %>
     <h2 id="profile-email" class="profile__card-title"><%= t(".email_title") %></h2>
     <%= form_with model: current_user, scope: :user, url: profile_path, method: :patch, class: "profile__form" do %>

@@ -1,0 +1,38 @@
+<div data-controller="dialog confirm-popup"
+     data-confirm-popup-redirect-value="<%= DashboardController::PATH %>"
+     data-confirm-popup-failed-value="<%= text("dialog.network_error") %>">
+  <%= render ButtonComponent.new(variant: :danger, data: { action: "dialog#open", dialog_target: "opener" }) do %>
+    <%= text("button") %>
+  <% end %>
+
+  <%= render PopupComponent.new(title: text("dialog.title"), title_id: title_id, data: { action: "close->dialog#restoreFocus close->confirm-popup#reset" }, **popup_options) do %>
+    <%= form_with url: form_path, method: :post, data: { confirm_popup_target: "form", action: "submit->confirm-popup#submit" } do %>
+      <div class="ds-popup__body">
+        <p><%= text("dialog.definitive") %></p>
+        <% if consequences.any? %>
+          <ul class="ds-popup__list">
+            <% consequences.each do |key| %>
+              <li><%= text("dialog.consequences.#{key}") %></li>
+            <% end %>
+          </ul>
+        <% end %>
+        <% if confirm_name? %>
+          <%= render FieldComponent.new(name: "name_confirmation", id: field_id,
+                                        label: text("dialog.label", name: party.name),
+                                        autocomplete: "off", autocapitalize: "off", spellcheck: false,
+                                        data: { confirm_popup_target: "input" },
+                                        described_by: alert_id) %>
+        <% end %>
+        <p id="<%= alert_id %>" class="ds-popup__alert" role="alert" data-confirm-popup-target="alert"></p>
+        <div class="ds-popup__actions">
+          <%= render ButtonComponent.new(variant: :tertiary, data: { action: "dialog#close" }) do %>
+            <%= text("dialog.keep") %>
+          <% end %>
+          <%= render ButtonComponent.new(variant: :danger, type: "submit", data: { confirm_popup_target: "submit" }) do %>
+            <%= text("dialog.confirm") %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

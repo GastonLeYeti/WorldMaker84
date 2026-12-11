@@ -1,9 +1,0 @@
-<%= tag.button(**button_options) do %>
-  <span class="skill-choice__name"><%= skill.name %></span>
-  <% if selected? %>
-    <span class="skill-choice__check"><%= render IconComponent.new(name: :check) %></span>
-  <% end %>
-  <% if reason %>
-    <span class="skill-choice__reason"><%= reason %></span>
-  <% end %>
-<% end %>

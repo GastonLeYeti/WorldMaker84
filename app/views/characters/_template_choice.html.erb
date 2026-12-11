@@ -1,0 +1,14 @@
+<%# One race or job of the sheet creation: name, origin, non-null modifiers and own skill, all read from the record. %>
+<%= render ChoiceTileComponent.new(variant: :card, name: record.name, field: field, value: record.id, selected: selected) do |tile| %>
+  <% tile.with_badge { render OriginBadgeComponent.new(universe: record.source_universe) } %>
+  <% tile.with_detail do %>
+    <span class="ds-choice__chips">
+      <% template_modifiers(record).each do |label, value| %>
+        <%= render ModifierChipComponent.new(label: label, value: value) %>
+      <% end %>
+    </span>
+  <% end %>
+  <% tile.with_detail do %>
+    <span class="ds-choice__line"><%= skill_label %> · <strong><%= record.own_skill %></strong></span>
+  <% end %>
+<% end %>

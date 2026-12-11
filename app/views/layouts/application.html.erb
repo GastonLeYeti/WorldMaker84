@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" <%= tag.attributes("data-theme": (current_user.forced_theme if user_signed_in?)) %>>
   <head>
     <title><%= content_for(:title) || "World Maker84" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">

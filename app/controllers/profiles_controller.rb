@@ -5,7 +5,7 @@
 # path or in the accepted parameters, and the readable identifier is never
 # permitted (it is frozen at creation).
 class ProfilesController < ApplicationController
-  PSEUDO_PARAMS = %i[pseudo].freeze
+  NON_CREDENTIAL_PARAMS = %i[pseudo theme_preference].freeze
   CREDENTIAL_PARAMS = %i[email password password_confirmation current_password].freeze
 
   # Brute force protection of the current password (same budget as DeviseRateLimited):
@@ -62,12 +62,12 @@ class ProfilesController < ApplicationController
   end
 
   # Changing the e-mail or the password requires the current password
-  # (Devise's update_with_password); the pseudo alone does not.
+  # (Devise's update_with_password); the pseudo and the theme do not.
   def update_account
     if credentials_change?
       current_user.update_with_password(account_params)
     else
-      current_user.update(account_params.slice(*PSEUDO_PARAMS.map(&:to_s)))
+      current_user.update(account_params.slice(*NON_CREDENTIAL_PARAMS.map(&:to_s)))
     end
   end
 
@@ -78,6 +78,6 @@ class ProfilesController < ApplicationController
 
   # Strict allow-list; `id`, `user_id` and `readable_id` are never read.
   def account_params
-    @account_params ||= params.fetch(:user, {}).permit(*PSEUDO_PARAMS, *CREDENTIAL_PARAMS)
+    @account_params ||= params.fetch(:user, {}).permit(*NON_CREDENTIAL_PARAMS, *CREDENTIAL_PARAMS)
   end
 end

@@ -4,7 +4,9 @@
 
 > Ce document décrit l'application telle qu'elle a été **entièrement maquettée** — 37 planches interactives, dont
 > **33 écrans**, **2 composants partagés** (`TabRail`, `AuthVisual`) et **2 planches de documentation** (anatomie du
-> rail, les 4 étapes de création de fiche) — et sert de référence de navigation pour le développement. Le système
+> rail, les 4 étapes de création de fiche) — et sert de référence de navigation pour le développement. **[TRANCHÉ]**
+> Le rail de marque-pages est remplacé par la barre de partie : les planches `TabRail` et « Anatomie du rail » ne font
+> plus foi, ni les mentions de « rail » des autres planches. Le système
 > visuel correspondant est décrit dans [`design-system-worldmaker84.md`](design-system-worldmaker84.md).
 >
 > Maquettes et rédaction produites à partir du cahier des charges et des demandes du client, intégrant le modèle de
@@ -27,6 +29,15 @@ L'application se divise en deux zones :
 L'information s'organise en Univers → Partie → Séance. Le vocabulaire est « Partie » (jamais « table » pour
 désigner la partie) et « Séance ». Le **Combat** est un mode de la Carte, et les **Dés** une action globale de la barre
 de partie : ni l'un ni l'autre n'est un onglet de plus à terme.
+
+**[TRANCHÉ]** Chaque onglet de la barre de partie porte sa teinte propre (voir
+[`design-system-worldmaker84.md`](design-system-worldmaker84.md)) ; l'onglet courant se lit par sa teinte et par sa
+hauteur. La barre de partie ne se replie jamais : sur la carte en plein écran, elle reste un plan e1 au-dessus de la
+carte, sans gouttière ni tranche à réserver. Le regroupement « Contenu / Rencontres » du prototype n'est pas retenu :
+les onglets sont ceux du tableau ci-dessous.
+
+**[TRANCHÉ]** Le client se reconnecte au canal temps réel à chaque changement d'onglet. Le HUD affiche un indicateur
+discret « Reconnexion… » lorsque la connexion manque depuis plus d'une seconde.
 
 **[OBLIGATOIRE]** Le contenu des onglets dépend du rôle contextuel sur la partie courante, jamais du compte :
 
@@ -105,9 +116,10 @@ Règle des doublons (détection **par nom**, dans une même catégorie, parmi le
 | Mixte (deux versions identiques, une troisième différente) | Les identiques sont fusionnées entre elles, la différente est gardée à côté | Le bloc de la version fusionnée précise « Identique dans Horreur gothique : fusionné dans cette entrée » |
 
 Le principe directeur demandé par le client — **l'utilisateur ne doit jamais se demander laquelle des entrées a
-été retenue** — repose sur les badges d'origine, sans suffixe sur le nom. **[À VALIDER]** C'est suffisant pour le
-MJ qui compose ; ce l'est moins pour le joueur qui verra deux « Humain » à la création de fiche (voir
-[`points-ouverts.md`](points-ouverts.md)).
+été retenue** — repose sur les badges d'origine, sans suffixe sur le nom. **[TRANCHÉ]** Le joueur qui voit deux
+« Humain » à la création de fiche les distingue par le badge d'origine ; le MJ peut renommer une copie dans l'univers de
+la partie. Le critère d'identité mécanique est défini dans
+[`univers-et-referentiels.md`](univers-et-referentiels.md).
 
 Les compétences ne se composent pas sur cet écran : la compétence raciale et la compétence de métier suivent leur
 race ou leur métier, et la compétence bonus vient du pool commun. Le pied de page garde le stepper à 3 étapes.
@@ -120,7 +132,7 @@ race ou leur métier, et la compétence bonus vient du pool commun. Le pied de p
 | Création de la fiche personnage | **4 étapes séquentielles**, détaillées ci-dessous |
 | Onglet Ma fiche | Caractéristiques et modificateurs, **trois compétences avec leur origine** (Raciale · Métier · Bonus), PV, défense, inventaire équipé / sac. Un objet hors restriction reste dans le sac sans action « Équiper », avec son motif ; niveau et poids retirés |
 | Onglet Partie (joueur) | Membres de la table, prochaine séance et réponse de présence, rôle, quitter la partie. **[TRANCHÉ]** Le Pitch n'y apparaît que dans sa **version publiée** par le MJ (jamais le brouillon) ; tant que le MJ n'a jamais publié, rien du Pitch n'est transmis. **[TRANCHÉ]** Un MJ de la partie qui ouvre cette URL est redirigé vers son onglet Partie ; un MJ d'une autre table, comme tout étranger, reçoit la page « introuvable » |
-| Onglet Bible | Lecture seule du **Livret d'univers** (14 pages dans la maquette, généré à partir du Pitch du MJ) ; chapitres verrouillés tant que le MJ ne les révèle pas (**[TRANCHÉ]** : révélation chapitre par chapitre par le MJ). Le **Guide du MJ**, deuxième livret issu de la même génération, ne quitte pas le MJ et n'apparaît sur aucun écran joueur — voir [`parties-et-generation.md`](parties-et-generation.md) |
+| Onglet Bible | Lecture seule du **Livret d'univers** (14 pages dans la maquette, généré à partir du Pitch du MJ) ; chapitres verrouillés tant que le MJ ne les révèle pas (**[TRANCHÉ]** : révélation chapitre par chapitre par le MJ). Une mention discrète « Texte généré à partir du Pitch, relu par le MJ » figure sur le Livret d'univers (**[TRANCHÉ]**). Le **Guide du MJ**, deuxième livret issu de la même génération, ne quitte pas le MJ et n'apparaît sur aucun écran joueur — voir [`parties-et-generation.md`](parties-et-generation.md) |
 | Onglet PNJ rencontrés | **[TRANCHÉ]** Liste **collective, commune à toute la table** : un PNJ révélé par la vision unifiée y entre pour tous les joueurs ; avec notes personnelles |
 
 **Manque comblé** : le cahier initial décrit au flux 5 que l'acceptation d'une invitation « initie la création de
@@ -151,7 +163,7 @@ fiche » n'apparaît qu'une fois la compétence bonus choisie.
 | Carte — éditeur | Palette d'outils (terrains, mur, ville, bâtiment, point de départ, gomme), annuler / rétablir, bascule du brouillard mémorisé, propriétés de l'élément sélectionné, **publication explicite aux joueurs** |
 | Carte — MJ, exploration | Vision totale, rayon de vision par joueur avec forçage manuel, révélation de zone, entrée dans les villes |
 | Carte — MJ, combat | Même carte, même en-tête : initiative, économie d'actions, zones ciblée et d'effet, ligne de vue bloquée |
-| Carte — joueur | Brouillard à 3 états, rail replié, barre du personnage, déplacement |
+| Carte — joueur | Brouillard à 3 états, barre de partie e1 (jamais repliée), barre du personnage, déplacement |
 
 **Ajout** : le cahier initial ne décrivait pas comment une carte est produite ni modifiée après coup. Les maquettes
 posent un parcours en trois temps — générer (ou partir d'une grille vide), puis retoucher dans l'éditeur, puis
@@ -162,7 +174,7 @@ publier — avec un statut « non publié » tant que la carte n'est pas ouverte
 
 | Écran | Rôle dans le parcours |
 |---|---|
-| Onglet Fiches | Vue consolidée des fiches de la table, en carrousel ou en liste compacte ; le détail affiche les **trois compétences avec leur origine**. Colonne et case « Vision » à la place du niveau, poids retirés du sac, modificateurs recalculés |
+| Onglet Fiches | Vue consolidée des fiches de la table, en **liste compacte par défaut** pour surveiller les PV, ou en carrousel ; le choix est mémorisé localement par navigateur (**[TRANCHÉ]**). Le détail affiche les **trois compétences avec leur origine**. Colonne et case « Vision » à la place du niveau, poids retirés du sac, modificateurs recalculés |
 | Onglet PNJ | PNJ et créatures générés, attitude, révélation aux joueurs, placement sur la carte, création manuelle |
 | Onglet Armes | Armurerie de l'univers, table triable, attribution à une fiche ; colonne « Restriction » avec un badge compact par arme, et panneau d'édition des **races autorisées** et **métiers autorisés** — voir ci-dessous |
 | Onglet Univers | Référentiels ; **la suppression d'un élément utilisé par une fiche est bloquée, avec le motif écrit**. Vues Races et Métiers en édition ; **vue Compétences en lecture seule** — voir ci-dessous |
@@ -200,7 +212,7 @@ et éditable par personne — l'écran est donc définitif sur ce point.
 
 | Écran | Rôle |
 |---|---|
-| Popup Dés | Se pose au-dessus de l'écran courant, jamais une page : type de dé, avantage / désavantage, modificateurs, lancer virtuel ou saisie d'un résultat physique. Exemple : Dextérité +2, bonus d'objet +1 (illustratif), couvert −1 |
+| Popup Dés | Se pose au-dessus de l'écran courant, jamais une page : types de dé (lancer mixte), avantage / désavantage sur le type choisi, modificateurs, lancer virtuel animé en 3D ou saisie d'un résultat physique — voir [`systeme-de-des.md`](systeme-de-des.md). Exemple : Dextérité +2, bonus d'objet +1 (illustratif), couvert −1 |
 | Popup Dés — états | Documentation des trois états, dont l'historique de la partie (qui vit dans l'onglet Dés, pas dans la popup) |
 | TV — lien | Plus de page d'appairage : le mode TV s'ouvre par un **lien secret** depuis l'onglet Partie du MJ — voir [`vue-tv.md`](vue-tv.md). Les planches qui montrent le code court d'appairage sont obsolètes |
 | Vue TV | Lecture seule, grands caractères, aucun contrôle |
@@ -209,8 +221,8 @@ et éditable par personne — l'écran est donc définitif sur ce point.
 
 | Planche | Rôle |
 |---|---|
-| Composants partagés (`TabRail`, `AuthVisual`) | Deux planches de composants réutilisés par les écrans, hors parcours utilisateur |
-| Anatomie du rail | Planche de documentation des états du rail de marque-pages |
+| Composants partagés (`TabRail`, `AuthVisual`) | Deux planches de composants réutilisés par les écrans, hors parcours utilisateur. `TabRail` est remplacé par la barre de partie |
+| Anatomie du rail | Planche obsolète : le rail de marque-pages n'existe plus, remplacé par la barre de partie |
 | Création de fiche — les 4 étapes | Planche de documentation qui affiche les quatre étapes côte à côte, en réutilisant l'écran de création lui-même |
 
 ## Choix d'interface réutilisables
@@ -218,9 +230,8 @@ et éditable par personne — l'écran est donc définitif sur ce point.
 - **Deux entrées symétriques ne doivent pas avoir de hiérarchie visuelle différente.** Sur le tableau de bord,
   « Créer une partie » et « Rejoindre une partie » sont deux portes vers une table par des rôles opposés :
   même taille, même forme, seul le remplissage les distingue.
-- **Une liste ne doit pas supposer la taille de l'écran.** Les fiches consolidées passent en carrousel plutôt
-  qu'en grille figée ; une vue en liste compacte reste disponible, parce qu'un carrousel est bon pour consulter
-  et mauvais pour surveiller des points de vie en combat.
+- **Une liste ne doit pas supposer la taille de l'écran.** Les fiches consolidées s'ouvrent en liste compacte,
+  bonne pour surveiller des points de vie en combat ; le carrousel, bon pour consulter, reste disponible.
 - **Les cartes d'une liste gardent une hauteur fixe** quel que soit leur état (prête, en génération, en échec) :
   l'état variable occupe un emplacement réservé, il ne pousse pas la carte.
 - **Les règles métier se montrent, elles ne se découvrent pas au clic.** Suppression bloquée, peuplement partiel
@@ -232,7 +243,7 @@ et éditable par personne — l'écran est donc définitif sur ce point.
   compétence de fiche garde son étiquette Raciale / Métier / Bonus.
 - **Un doublon dit toujours ce qui a été créé** : une entrée (fusion) ou plusieurs entrées de même nom,
   distinguées par leurs badges d'origine.
-- **Une maquette n'invente pas de règle**. Ce qu'aucun document ne spécifie (niveaux, poids) est retiré ;
+- **Une maquette n'invente pas de règle**. Ce qu'aucun document ne spécifie (niveaux, poids, emplacements) est retiré ;
   ce qui est affiché sans règle tranchée est marqué comme hypothèse. Les PV et la défense des maquettes sont
   indicatifs : le serveur les calcule par les formules de [`fiche-personnage.md`](fiche-personnage.md).
 
@@ -260,9 +271,8 @@ multivers — voir aussi [`architecture.md`](architecture.md), [`armes-et-invent
 formules de [`fiche-personnage.md`](fiche-personnage.md), nettement plus basses ; la liste des 20 compétences est
 celle de [`univers-et-referentiels.md`](univers-et-referentiels.md) ; la liste des PNJ rencontrés est collective.
 
-**Hypothèses de maquette non confirmées** : quatre emplacements d'équipement, bonus d'objet de la popup Dés.
+**Hypothèses de maquette non confirmées** : bonus d'objet de la popup Dés. Les quatre emplacements d'équipement ne
+sont pas une règle : un objet est équipé ou non.
 
-**Questions ouvertes** — détaillées dans [`points-ouverts.md`](points-ouverts.md) : cloisonnement de l'usage du
-pool ; recalcul des fiches après modification d'une race ;
-restriction resserrée sur un objet porté ; doublons de même nom vus par le joueur et critère d'identité mécanique ;
-créatures et restrictions dans le multivers ; édition du Pitch après création (non maquettée).
+**Non maquetté** : édition du Pitch après création. Les autres questions de fonctionnement sont tranchées dans
+[`points-ouverts.md`](points-ouverts.md).

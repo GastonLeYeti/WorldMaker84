@@ -88,11 +88,11 @@
   }
 
   .auth-visual__hall {
-    fill: color-mix(in srgb, var(--color-tab-universe) 8%, var(--c-well));
+    fill: color-mix(in srgb, var(--tab-universe) 8%, var(--c-well));
   }
 
   .auth-visual__water {
-    fill: color-mix(in srgb, var(--color-tab-universe) 18%, var(--c-plane));
+    fill: color-mix(in srgb, var(--tab-universe) 18%, var(--c-plane));
   }
 
   .auth-visual__path {
@@ -100,7 +100,7 @@
   }
 
   .auth-visual__garden {
-    fill: color-mix(in srgb, var(--color-tab-bible) 12%, var(--c-plane));
+    fill: color-mix(in srgb, var(--tab-bible) 12%, var(--c-plane));
   }
 
   .auth-visual__grid-line {
@@ -109,7 +109,7 @@
   }
 
   .auth-visual__wall {
-    fill: color-mix(in srgb, var(--color-tab-weapons) 55%, var(--c-plane));
+    fill: color-mix(in srgb, var(--tab-weapons) 55%, var(--c-plane));
   }
 
   .auth-visual__fog {
@@ -122,26 +122,17 @@
     stroke-width: 1;
   }
 
-  .auth-visual__pawn {
-    stroke: color-mix(in srgb, var(--c-success) 5%, var(--c-plane));
-    stroke-width: 2;
-  }
-
   .auth-visual__pawn--ally {
-    fill: var(--c-success);
+    --pawn-fill: var(--c-success);
   }
 
   .auth-visual__pawn--foe {
-    fill: var(--color-tab-npc);
+    --pawn-fill: var(--tab-npc);
   }
 
-  .auth-visual__pawn-initial {
-    fill: var(--c-scene);
-    font-family:var(--f);
-    font-size: 15px;
-    font-weight: 700;
-    text-anchor: middle;
-    dominant-baseline: central;
+  .auth-visual__pawn {
+    --pawn-edge: color-mix(in srgb, var(--c-success) 5%, var(--c-plane));
+    --pawn-initial: var(--c-scene);
   }
 
   .auth-visual__hud {

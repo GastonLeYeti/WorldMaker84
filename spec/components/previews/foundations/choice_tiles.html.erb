@@ -1,0 +1,23 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;">
+      <%= render ChoiceTileComponent.new(variant: :row, name: "Discrétion", field: "bonus_skill_id", value: 1, selected: false) %>
+      <%= render ChoiceTileComponent.new(variant: :row, name: "Athlétisme", field: "bonus_skill_id", value: 2, selected: true) %>
+      <%= render(ChoiceTileComponent.new(variant: :row, name: "Perception", field: "bonus_skill_id", value: 3, selected: false, disabled: true)) { |tile| tile.with_note { tag.span("Déjà acquise par la race", class: "ds-choice__line") } } %>
+      <%= render(ChoiceTileComponent.new(variant: :card, name: race.name, field: "race_id", value: 1, selected: true)) do |tile| %>
+        <% tile.with_badge { render OriginBadgeComponent.new(universe: Universe.new(name: "Brumeval")) } %>
+        <% tile.with_detail { tag.span(class: "ds-choice__chips") { safe_join([render(ModifierChipComponent.new(label: "Dextérité", value: 2)), render(ModifierChipComponent.new(label: "Force", value: -1))]) } } %>
+        <% tile.with_detail { tag.span("Compétence raciale · #{race.own_skill}", class: "ds-choice__line") } %>
+      <% end %>
+      <%= render(ChoiceTileComponent.new(variant: :media, name: "Valmorne", field: "universe_id", value: 1, selected: false, compact: true)) do |tile| %>
+        <% tile.with_media { render VignetteComponent.new(seed: 1, initial: "VA", class: "ds-choice__sigil") } %>
+        <% tile.with_detail { tag.span("7 races", class: "ds-choice__line ds-tabular") } %>
+      <% end %>
+      <%= render(ChoiceTileComponent.new(variant: :media, name: "Univers vierge", field: "universe_id", value: "blank", selected: false, blank: true)) do |tile| %>
+        <% tile.with_media { render VignetteComponent.new(seed: 0, initial: "+", class: "ds-choice__sigil") } %>
+        <% tile.with_detail { tag.span("Partez de zéro", class: "ds-choice__line") } %>
+      <% end %>
+    </div>
+  </section>
+<% end %>
