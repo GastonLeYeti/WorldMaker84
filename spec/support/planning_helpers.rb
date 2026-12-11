@@ -14,7 +14,8 @@
 #   `GameSession#response_status_of(membership)` returns "present", "maybe",
 #   "absent", or nil for "sans réponse" (never "absent");
 # - `NotificationPreference`: belongs_to :user; `category` enum with exactly
-#   four keys (sessions, reminder_24h, player_response, invitation); `enabled`
+#   five keys (sessions, reminder_24h, player_response, invitation,
+#   follow_up — the automatic follow-up of non-respondents); `enabled`
 #   boolean; one row per (user, category), unique in the database; no row =
 #   enabled; `User#notification_enabled?(category)` reads the setting.
 # Enum keys are looked up by pattern so that accents or synonyms ("rappel",
@@ -24,8 +25,8 @@ module PlanningHelpers
   PATTERNS = {
     location: { online: /online|en_ligne/, gm_home: /gm|mj/, other: /other|autre/ },
     status: { present: /\Apresent\z|\Apresente?\z/, maybe: /maybe|peut/, absent: /absent/ },
-    category: { sessions: /session|seance/, reminder: /reminder|rappel/, response: /response|reply|answer|reponse/,
-                invitation: /invitation|invite/ }
+    category: { sessions: /session|seance/, reminder: /24|rappel/, response: /response|reply|answer|reponse/,
+                invitation: /invitation|invite/, follow_up: /follow|relance/ }
   }.freeze
 
   def enum_key(model, attribute, name)

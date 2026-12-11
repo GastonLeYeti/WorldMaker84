@@ -90,8 +90,9 @@ Chaque compte dispose de réglages de notification indépendants par catégorie,
 | Rappel de séance | 24 h avant une séance à laquelle je participe |
 | Réponse d'un joueur | Un joueur répond à une séance que j'ai proposée |
 | Invitation | Un MJ m'invite à rejoindre une partie |
+| Relance | Une séance à laquelle je n'ai pas répondu approche (relance automatique 48 h avant) |
 
-- **[OBLIGATOIRE]** Un utilisateur ayant désactivé une catégorie ne reçoit aucun e-mail de cette catégorie, y compris les relances automatiques.
+- **[OBLIGATOIRE]** Un utilisateur ayant désactivé une catégorie ne reçoit aucun e-mail de cette catégorie, y compris les relances automatiques, qui relèvent de la catégorie « Relance ».
 - **[OBLIGATOIRE]** L'adresse e-mail d'un compte reste privée : elle n'est jamais visible par les autres membres d'une partie (voir [`securite.md`](securite.md)).
 
 Le détail des envois, relances et rappels est spécifié dans [`planning-et-seances.md`](planning-et-seances.md).

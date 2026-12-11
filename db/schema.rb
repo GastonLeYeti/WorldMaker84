@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_030000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -206,7 +206,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_030000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id", "category"], name: "index_notification_preferences_on_user_id_and_category", unique: true
-    t.check_constraint "category::text = ANY (ARRAY['sessions'::character varying::text, 'reminder_24h'::character varying::text, 'player_response'::character varying::text, 'invitation'::character varying::text])", name: "notification_preferences_category_known"
+    t.check_constraint "category::text = ANY (ARRAY['sessions'::character varying::text, 'reminder_24h'::character varying::text, 'player_response'::character varying::text, 'invitation'::character varying::text, 'follow_up'::character varying::text])", name: "notification_preferences_category_known"
   end
 
   create_table "parties", force: :cascade do |t|

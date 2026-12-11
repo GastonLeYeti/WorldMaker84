@@ -63,7 +63,7 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
   partie, la date, l'heure et le lieu de la séance annulée, figés au moment de la suppression, et ne contient
   **aucun lien de réponse**. Supprimer une séance dont l'heure de début est passée n'envoie rien.
 - Une relance automatique part à ceux qui n'ont pas répondu, **48 h avant** la séance. Ce délai est un réglage
-  du MJ au moment de la proposition (activé par défaut).
+  du MJ au moment de la proposition (activé par défaut). Elle relève de la catégorie de notification **« relance »** : un joueur qui l'a désactivée ne la reçoit pas.
 - Un rappel part à tous les participants **24 h avant** la séance.
 - **[OBLIGATOIRE]** L'e-mail contient **deux** liens de réponse directe (« Je serai là » / « Je ne peux pas »)
   qui enregistrent la réponse **sans exiger de connexion** — voir les contraintes de sécurité ci-dessous.
@@ -73,7 +73,7 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
   l'application, ou depuis le lien d'un envoi ultérieur.
 - Chaque utilisateur règle ses notifications depuis son profil, indépendamment par catégorie :
   **notification de séances** (séance proposée, annulée ou reportée sur une de mes tables), rappel 24 h avant,
-  réponse d'un joueur à une séance que je propose, invitation à rejoindre une partie.
+  réponse d'un joueur à une séance que je propose, invitation à rejoindre une partie, relance des séances sans réponse.
 - **[TRANCHÉ]** L'e-mail « réponse d'un joueur » prévient le MJ (seul destinataire) à chaque réponse
   effectivement enregistrée ou modifiée, depuis l'application comme depuis un lien d'e-mail ; il n'en part aucun
   si le statut est inchangé, si la réponse est celle du MJ lui-même, ou si rien n'a été écrit. Envoyé en
@@ -117,9 +117,9 @@ Deux entités nouvelles, plus un réglage rattaché au compte — voir [`archite
 |---|---|---|
 | `GameSession` | Une séance proposée sur une partie : début en UTC (`starts_at`), durée indicative en minutes (`duration_minutes`, strictement positive), lieu (`location` : `online` « en ligne », `at_gm_home` « chez le MJ », `other` « autre lieu »), précision du lieu (`location_details`, texte libre **obligatoire pour « autre lieu » et interdit pour les deux autres**), message libre à la table, réglage de relance du MJ (`follow_up_enabled`, **activé par défaut** : relance des non-répondants 48 h avant), auteur. Les e-mails de séance affichent l'heure en UTC, le fuseau du compte n'étant pas stocké. Une séance existe quel que soit le statut de génération de la partie | `belongs_to :party` ; `belongs_to :author` (`User`, **le MJ de la partie** : validation) ; `has_many :attendances` (`GameSessionAttendance`) |
 | `GameSessionAttendance` | Réponse de présence d'un membre à une séance : `status` `present` « présent », `maybe` « peut-être » ou `absent` « absent ». **L'absence d'enregistrement vaut « sans réponse »**, quatrième état jamais confondu avec « absent » (`GameSession#response_status_of(appartenance)` renvoie `nil`) | `belongs_to :game_session, :party_membership` (le membre appartient à la partie de la séance : validation) ; une seule réponse par séance et par membre (index unique) ; supprimées avec leur séance |
-| `NotificationPreference` | Réglage d'envoi d'e-mails d'un compte pour une catégorie : `sessions` « notification de séances » (séance proposée, annulée ou reportée), `reminder_24h` « rappel 24 h avant », `player_response` « réponse d'un joueur », `invitation` « invitation » ; `enabled` | `belongs_to :user` ; un réglage par compte et par catégorie (index unique) |
+| `NotificationPreference` | Réglage d'envoi d'e-mails d'un compte pour une catégorie : `sessions` « notification de séances » (séance proposée, annulée ou reportée), `reminder_24h` « rappel 24 h avant », `player_response` « réponse d'un joueur », `invitation` « invitation », `follow_up` « relance » (relance automatique 48 h avant) ; `enabled` | `belongs_to :user` ; un réglage par compte et par catégorie (index unique) |
 
-- **[TRANCHÉ]** Les quatre catégories de notification sont **activées par défaut** : un compte sans réglage
+- **[TRANCHÉ]** Les cinq catégories de notification sont **activées par défaut** : un compte sans réglage
   enregistré pour une catégorie la reçoit (`User#notification_enabled?`) ; c'est à l'utilisateur de désactiver
   celles qu'il ne veut pas, chacune indépendamment des autres.
 - Les listes fermées (lieu, statut de réponse, catégorie) et la règle de la précision du lieu sont vérifiées
