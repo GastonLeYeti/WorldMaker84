@@ -49,7 +49,7 @@ Réalisation actuelle (avant brouillard) : la demande est la mutation HTTP `PATC
 > Le job diffuse une progression intermédiaire, lot par lot, et pas seulement un état final.
 
 > **[À VALIDER — choix technique prestataire]** Pour un univers composé (multivers) ou issu d'un univers officiel, la copie du
-> référentiel dans l'univers propre au MJ a lieu **à l'étape 2**, avant la mise en file du job : le peuplement de
+> référentiel dans l'univers propre à la partie a lieu **à l'étape 2**, avant la mise en file du job : le peuplement de
 > l'étape 3 lit l'univers copié, jamais le seed officiel.
 
 ## 5. Invitation et rattachement d'un joueur
