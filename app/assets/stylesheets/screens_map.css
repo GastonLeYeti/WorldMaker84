@@ -230,7 +230,8 @@
   .map-island__empty {
     margin: 0;
     padding: var(--s5);
-    color: var(--c-ink-soft);
+    /* Written on the void of the frame, which stays dark in both themes. */
+    color: var(--l-torch-core);
   }
 
   .map-island__alert {
