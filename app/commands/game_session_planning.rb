@@ -2,7 +2,11 @@
 # Callers authorize the game master first. Changing the start (date or hour)
 # of a session removes every answer and every answer link of the previous
 # start, then queues a new e-mail to each player; any other change keeps them.
+# The follow-up setting can be turned on after the proposal (its job is then
+# queued once) but not turned off again, so a job is never queued twice.
 # Deleting an upcoming session queues a cancellation e-mail to each player.
+# Follow-up and reminder jobs are queued with the start they target and do
+# nothing once the session is gone or moved.
 class GameSessionPlanning
   ATTRIBUTES = %i[starts_at duration_minutes location location_details message follow_up_enabled].freeze
 
@@ -14,6 +18,7 @@ class GameSessionPlanning
 
     game_session.save!(context: :proposal)
     notify(game_session, :proposed)
+    GameSessionReminderJob.schedule(game_session, now: now)
     game_session
   end
 
@@ -21,13 +26,19 @@ class GameSessionPlanning
   def self.change(game_session:, attributes:, now: Time.current)
     game_session.assign_attributes(attributes.slice(*ATTRIBUTES))
     moved = game_session.starts_at_changed?
-    return game_session unless valid_for_planning?(game_session, now, check_start: moved)
+    return game_session unless valid_for_planning?(game_session, now, check_start: moved, check_follow_up: true)
+    follow_up_turned_on = game_session.follow_up_enabled_changed? && game_session.follow_up_enabled
 
     GameSession.transaction do
       game_session.save!(context: :proposal)
       forget_answers(game_session) if moved
     end
-    notify(game_session, :rescheduled) if moved
+    if moved
+      notify(game_session, :rescheduled)
+      GameSessionReminderJob.schedule(game_session, now: now)
+    elsif follow_up_turned_on
+      GameSessionReminderJob.schedule(game_session, now: now, kinds: %w[follow_up])
+    end
     game_session
   end
 
@@ -60,8 +71,9 @@ class GameSessionPlanning
   end
   private_class_method :notify_cancellation
 
-  def self.valid_for_planning?(game_session, now, check_start: true)
+  def self.valid_for_planning?(game_session, now, check_start: true, check_follow_up: false)
     game_session.valid?(:proposal)
+    game_session.errors.add(:follow_up_enabled, :locked) if check_follow_up && game_session.follow_up_enabled_changed? && !game_session.follow_up_enabled
     game_session.errors.add(:starts_at, :in_the_past) if check_start && game_session.starts_at && game_session.starts_at <= now
     game_session.errors.empty?
   end
