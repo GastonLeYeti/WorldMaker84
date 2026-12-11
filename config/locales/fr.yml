@@ -766,15 +766,6 @@ fr:
         races:
           one: "%{count} race"
           other: "%{count} races"
-        jobs:
-          one: "%{count} métier"
-          other: "%{count} métiers"
-        armories:
-          one: "%{count} arme"
-          other: "%{count} armes"
-      own:
-        title: "Vos univers"
-        empty: "Vous n'avez pas encore d'univers à vous."
       official:
         title: "Univers officiels"
         hint: "prêts à jouer, référentiel complet"
@@ -859,6 +850,28 @@ fr:
       published: "Le pitch est publié : les joueurs de la table voient cette version."
       errors:
         too_long: "Le pitch dépasse la taille maximale autorisée : il n'a pas été enregistré, raccourcissez-le puis réessayez."
+  pitch_publication:
+    published_on: "Publié le"
+    cancel: "Ne pas publier"
+    done: "Le pitch est publié : les joueurs le voient désormais."
+    failed: "La publication n'a pas abouti. Réessayez dans un instant."
+    never_published:
+      badge: "Privé"
+      text: "Votre pitch est privé : seul vous le voyez. Une fois publié, les joueurs le lisent et la publication est définitive : il ne pourra plus redevenir privé."
+    up_to_date:
+      badge: "Visible des joueurs"
+      text: "Les joueurs lisent votre pitch. La publication est définitive."
+    draft_differs:
+      badge: "Modifications non publiées"
+      text: "Les joueurs voient encore la version précédente de votre pitch. Vos modifications ne leur parviennent qu'après une nouvelle publication, définitive elle aussi."
+    publish:
+      button: "Publier"
+      warning: "Publier le pitch le rend visible des joueurs, définitivement : vous ne pourrez pas le rendre privé de nouveau."
+      confirm: "Confirmer la publication"
+    republish:
+      button: "Republier"
+      warning: "Republier remplace ce que voient les joueurs par votre version actuelle, définitivement."
+      confirm: "Confirmer la republication"
   party_roles:
     gm: "MJ"
     player: "Joueur"

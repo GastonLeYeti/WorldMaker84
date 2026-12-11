@@ -27,13 +27,6 @@ module PartiesHelper
     (words.size > 1 ? words.first(2).map { |word| word[0] }.join : name.to_s[0, 2]).upcase
   end
 
-  # "3 races · 2 métiers · 4 armes" of an own universe.
-  def universe_counts(counts)
-    [ t("parties.new.counts.races", count: counts[:races]),
-      t("parties.new.counts.jobs", count: counts[:jobs]),
-      t("parties.new.counts.armories", count: counts[:armories]) ].join(" · ")
-  end
-
   # Written reason shown next to « Continuer » when it is disabled.
   def creation_continue_note
     return t("parties.new.continue_needs_universe") unless @choice

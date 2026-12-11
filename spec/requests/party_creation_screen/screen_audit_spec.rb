@@ -26,7 +26,7 @@ RSpec.describe "Party creation screen: audit", type: :request do
 
   describe "criterion 5: planche Création 1, labels of config/locales/fr.yml" do
     it "shows the labels of the planche, each one present in fr.yml" do
-      expected = [ "Nouvelle partie", "Dans quel univers ?", "Vos univers", "Univers officiels", "Univers vierge",
+      expected = [ "Nouvelle partie", "Dans quel univers ?", "Univers officiels", "Univers vierge",
                    "Composer un univers", "Annuler", "Continuer", *PartyCreationScreenHelpers::STEP_NAMES ]
       open_creation
 
@@ -83,7 +83,7 @@ RSpec.describe "Party creation screen: audit", type: :request do
   describe "criterion 5: real interactive elements with an accessible name" do
     it "makes every universe choice a real button or radio with the universe name in its accessible name" do
       doc = page_doc_after_open
-      [ valmorne, ombrelieu, far_west, cyberpunk ].each do |universe|
+      [ far_west, cyberpunk ].each do |universe|
         control = universe_choice(doc, universe)
         name = control.name == "button" ? accessible_name(doc, control) : choice_body(doc, control)&.text.to_s.squish
 
@@ -108,7 +108,7 @@ RSpec.describe "Party creation screen: audit", type: :request do
       doc = page_doc
 
       expect(selected?(universe_choice(doc, cyberpunk))).to be(true)
-      [ valmorne, ombrelieu, far_west ].each { |other| expect(selected?(universe_choice(doc, other))).to be(false) }
+      expect(selected?(universe_choice(doc, far_west))).to be(false)
       expect(selected?(universe_choice(doc, "blank"))).to be(false)
     end
   end

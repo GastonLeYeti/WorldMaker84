@@ -75,7 +75,7 @@ Un « univers vierge » doit pouvoir être créé : il ne contient que le moteur
 - Space opera
 - Urban fantasy contemporaine
 
-**[OBLIGATOIRE]** À la sélection d'un univers officiel par le MJ, son référentiel est **copié** dans un `Universe` propre au MJ — jamais une référence partagée : modifier une race copiée n'affecte ni le seed officiel, ni les autres parties qui en sont issues.
+**[OBLIGATOIRE]** À la sélection d'un univers officiel par le MJ, son référentiel est **copié** dans un `Universe` propre à la **partie** — jamais une référence partagée : un univers n'est jamais réutilisé d'une partie à l'autre, et le MJ qui regénère un univers avec les mêmes paramètres obtient un univers neuf, avec une autre carte de base. Modifier une race copiée n'affecte ni le seed officiel, ni les autres parties qui en sont issues.
 
 ### Chargeur de seeds des univers officiels
 

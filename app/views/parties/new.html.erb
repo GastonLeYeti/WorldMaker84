@@ -29,21 +29,6 @@
             </div>
           </section>
 
-          <section class="party-creation__section" aria-labelledby="party-creation-own-title">
-            <h2 id="party-creation-own-title" class="party-creation__section-title"><%= t(".own.title") %></h2>
-            <% if @own.any? %>
-              <div class="party-creation__grid party-creation__grid--wide">
-                <% @own.each do |universe| %>
-                  <%= render UniverseChoiceComponent.new(value: universe.id, name: universe.name, selected: @choice == universe,
-                                                         monogram: universe_monogram(universe.name),
-                                                         detail: universe_counts(@counts.fetch(universe.id))) %>
-                <% end %>
-              </div>
-            <% else %>
-              <p class="party-creation__empty"><%= t(".own.empty") %></p>
-            <% end %>
-          </section>
-
           <section class="party-creation__section" aria-labelledby="party-creation-other-title">
             <h2 id="party-creation-other-title" class="party-creation__section-title"><%= t(".other.title") %></h2>
             <div class="party-creation__grid party-creation__grid--wide">

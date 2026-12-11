@@ -30,6 +30,8 @@
       <p class="party-tab__pitch-text"><%= t(".pitch.text") %></p>
       <%= render ButtonComponent.new(variant: :secondary, href: edit_party_pitch_path(party)).with_content(t(".pitch.edit")) %>
     </div>
+    <%# Placement: under the text and the edit access, in the same block: the game master reads what the players see, then acts on it. %>
+    <%= render PitchPublicationComponent.new(party: party, pitch: @pitch, publishable: @pitch_publishable) %>
   <% end %>
 
   <%= render CardComponent.new(aria: { labelledby: "party-tab-members-title" }) do %>
