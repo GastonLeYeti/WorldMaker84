@@ -40,6 +40,9 @@ RSpec.describe "Scheduled follow-up and reminder e-mails of a session", type: :j
     it "sends nothing at D - 48 h nor at D - 24 h once its game master has deleted it" do
       game_session = propose_and_flush
       GameSessionPlanning.remove(game_session: game_session)
+      # The cancellation e-mail itself is legitimate and is delivered at once; it carries no response link.
+      cancellation_mails = run_jobs_until(Time.current)
+      expect(cancellation_mails.flat_map { |mail| tokens_of(mail) }).to be_empty
 
       mails = run_jobs_until(follow_up_time + GameSessionReminderHelpers::MARGIN) +
               run_jobs_until(reminder_time + GameSessionReminderHelpers::MARGIN) +
@@ -87,6 +90,8 @@ RSpec.describe "Scheduled follow-up and reminder e-mails of a session", type: :j
       answer(game_session, j3, "present")
       run_jobs_until(follow_up_time - 1.day)
       answer(game_session, j2, "maybe")
+      # The « player answered » e-mail to the game master is legitimate and goes out at once.
+      expect(recipients(run_jobs_until(Time.current))).not_to include(*emails_of(players))
 
       expect(run_jobs_until(follow_up_time - GameSessionReminderHelpers::MARGIN)).to be_empty
 
