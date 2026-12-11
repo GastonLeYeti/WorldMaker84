@@ -380,6 +380,13 @@ fr:
       title: "À faire"
       empty: "Rien en attente."
       sheet: "Vous avez rejoint %{party}. Il vous manque un personnage."
+      invitation:
+        title: "Invitation reçue"
+        text: "MJ %{pseudo}, %{readable_id}, vous invite à rejoindre %{party}."
+        accept: "Accepter"
+        decline: "Refuser"
+        accept_label: "Accepter l'invitation à %{party}"
+        decline_label: "Refuser l'invitation à %{party}"
       failed:
         title: "Génération en échec"
         text: "%{party} n'a pas pu générer sa carte."

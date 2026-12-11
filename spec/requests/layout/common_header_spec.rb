@@ -60,6 +60,14 @@ RSpec.describe "Common header outside a party", type: :request do
       expect(header_node.text).to include("#GAN-1234")
     end
 
+    it "links to the profile, named by its visible text (no aria-label)" do
+      link = header_node.at_css("a[href='/profil']")
+
+      expect(link).not_to be_nil
+      expect(link["aria-label"]).to be_nil
+      expect(link.text.squish).to include(account.reload.readable_id)
+    end
+
     it "contains the e-mail address of the account nowhere in the page" do
       expect(response.body).not_to include(email)
     end

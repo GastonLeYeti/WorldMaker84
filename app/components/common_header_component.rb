@@ -1,6 +1,6 @@
 # Common header of the pages outside a party (docs/design-system-worldmaker84.md,
-# section 5): wordmark, navigation, readable identifier of the account and the
-# sign-out button. Rendered for a signed-in user only.
+# section 5): wordmark, navigation, link to the profile (generated avatar and
+# readable identifier of the account) and the sign-out button. Rendered for a signed-in user only.
 #
 # - The navigation lists the pages that exist; an entry is added here when its
 #   page is delivered, so that no link leads nowhere.
@@ -20,6 +20,8 @@ class CommonHeaderComponent < ViewComponent::Base
   attr_reader :user
 
   def readable_id = user.readable_id
+
+  def profile_path = helpers.profile_path
 
   def sign_out_path = helpers.destroy_user_session_path
 
