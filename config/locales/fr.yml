@@ -186,6 +186,8 @@ fr:
           attributes:
             author:
               not_game_master: "doit être le MJ de la partie"
+            follow_up_enabled:
+              locked: "ne peut plus être désactivée après la proposition"
             location:
               inclusion: "doit être « en ligne », « chez le MJ » ou « autre lieu »"
             starts_at:
@@ -692,6 +694,14 @@ fr:
       subject: "Séance annulée"
       title: "La séance est annulée"
       intro: "Votre MJ a annulé la séance de la partie %{party}."
+    follow_up:
+      subject: "Séance dans 48 h : votre réponse est attendue"
+      title: "Vous n'avez pas encore répondu"
+      intro: "Une séance a lieu dans 48 heures et votre MJ attend votre réponse. Répondez en un clic."
+    reminder:
+      subject: "Rappel : séance demain"
+      title: "La séance approche"
+      intro: "Une séance a lieu dans 24 heures. Confirmez votre présence en un clic."
     start: "Début : %{start}"
     duration: "Durée indicative : %{minutes} minutes"
     location: "Lieu : %{location}"

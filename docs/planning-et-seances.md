@@ -63,8 +63,10 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
   partie, la date, l'heure et le lieu de la séance annulée, figés au moment de la suppression, et ne contient
   **aucun lien de réponse**. Supprimer une séance dont l'heure de début est passée n'envoie rien.
 - Une relance automatique part à ceux qui n'ont pas répondu, **48 h avant** la séance. Ce délai est un réglage
-  du MJ au moment de la proposition (activé par défaut). Elle relève de la catégorie de notification **« relance »** : un joueur qui l'a désactivée ne la reçoit pas.
-- Un rappel part à tous les participants **24 h avant** la séance.
+  du MJ posé à la proposition (activé par défaut) ; il peut être activé ensuite, jamais désactivé. Elle relève de la catégorie de notification **« relance »** : un joueur qui l'a désactivée ne la reçoit pas.
+  Elle vise les joueurs sans réponse ; l'envoi ou non d'une relance au MJ est **[À VALIDER]**.
+- Un rappel part à tous les participants, MJ compris, **24 h avant** la séance, selon le réglage « rappel 24 h »
+  de chacun.
 - **[OBLIGATOIRE]** L'e-mail contient **deux** liens de réponse directe (« Je serai là » / « Je ne peux pas »)
   qui enregistrent la réponse **sans exiger de connexion** — voir les contraintes de sécurité ci-dessous.
   L'e-mail n'offre que ces deux réponses : la valeur **« peut-être » n'est accessible que dans l'application**.
@@ -150,8 +152,12 @@ brique d'infrastructure qui n'existe pas encore dans l'application.
    avec configuration SPF/DKIM du domaine. Aucun e-mail n'est prévu ailleurs dans le cahier des charges actuel —
    c'est donc une première.
 2. **Ordonnancement dans le temps** : les relances à 48 h et les rappels à 24 h supposent des jobs **programmés**,
-   pas seulement mis en file. Solid Queue couvre le cas (`enqueue_at`), mais il faut gérer la reprogrammation
-   quand une séance change de date et l'annulation quand elle est supprimée.
+   pas seulement mis en file. `GameSessionReminderJob` est programmé (`wait_until`) à D − 48 h (relance, si le
+   réglage de la séance est activé) et D − 24 h (rappel) à la proposition et à chaque changement d'heure de début,
+   dans la file persistante de Solid Queue. Le job porte le début visé : une séance supprimée, déplacée ou déjà
+   commencée le rend sans effet, sans erreur. Les destinataires sont choisis à l'exécution : non-répondants
+   ayant gardé la catégorie « relance » pour la relance (joueurs seulement), participants, MJ compris, ayant gardé
+   la catégorie « rappel 24 h » pour le rappel. Aucun job n'est programmé pour une échéance déjà passée.
 3. **Jetons de réponse signés** hors session authentifiée (voir plus haut).
 4. **Fuseaux horaires** dans le stockage et l'affichage.
 5. **Limitation de débit** des envois.
