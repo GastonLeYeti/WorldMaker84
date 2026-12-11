@@ -22,15 +22,31 @@ RSpec.describe "Party creation screen: universe step", type: :request do
     end
   end
 
-  describe "criterion 1: A sees neither the name nor the content of a universe of B, only own and official universes" do
+  describe "criterion 1: only the official universes and the blank universe are offered, never an existing universe" do
     before { sign_in_as(gm_a) }
 
-    it "offers exactly the universes of A, the official universes and the blank universe" do
+    it "offers exactly the official universes and the blank universe, never an existing universe of A" do
       open_creation
 
       expect(response).to have_http_status(:ok)
-      expected = [ valmorne, ombrelieu, far_west, cyberpunk ].map { |u| u.id.to_s } + [ "blank" ]
+      expected = [ far_west, cyberpunk ].map { |u| u.id.to_s } + [ "blank" ]
       expect(offered_universe_values(page_doc)).to eq(expected.sort)
+      expect(response.body).not_to include("Valmorne")
+      expect(response.body).not_to include("Ombrelieu")
+      expect(page_text).not_to include("Vos univers")
+    end
+
+    it "ignores a forged universe_id of an existing universe of A: no choice, nothing reused, step 1" do
+      [ { universe_id: valmorne.id }, { step: 2, universe_id: ombrelieu.id } ].each do |query|
+        expect { open_creation(**query) }.not_to(change { referential_snapshot })
+
+        expect(response).to have_http_status(:ok)
+        expect(current_step_name(page_doc)).to include("Univers")
+        expect(response.body).not_to include("Valmorne")
+        expect(response.body).not_to include("Ombrelieu")
+        expect(page_doc.css("[aria-pressed='true'][name='universe_id']")).to be_empty
+        expect(disabled_control?(control_named(page_doc, "Continuer"))).to be(true)
+      end
     end
 
     it "never contains the name nor the content of the universe of B" do
@@ -54,27 +70,10 @@ RSpec.describe "Party creation screen: universe step", type: :request do
     end
   end
 
-  describe "criterion 2: an own universe announces its races, jobs and weapons, an official one its 6 races" do
+  describe "criterion 2: an official universe announces its 6 races" do
     before do
       sign_in_as(gm_a)
       open_creation
-    end
-
-    it "announces on the universe of the game master its number of races, jobs and weapons" do
-      body = choice_body(page_doc, universe_choice(page_doc, valmorne)).text.squish
-
-      expect(body).to include("Valmorne")
-      expect(body).to match(/(?<!\d)3 races\b/)
-      expect(body).to match(/(?<!\d)2 métiers\b/)
-      expect(body).to match(/(?<!\d)4 armes\b/)
-    end
-
-    it "counts only the content of that universe, in the singular for one" do
-      body = choice_body(page_doc, universe_choice(page_doc, ombrelieu)).text.squish
-
-      expect(body).to match(/(?<!\d)1 race\b(?!s)/)
-      expect(body).to match(/(?<!\d)1 métier\b(?!s)/)
-      expect(body).to match(/(?<!\d)1 arme\b(?!s)/)
     end
 
     it "announces the 6 races of an official universe" do
@@ -112,7 +111,7 @@ RSpec.describe "Party creation screen: universe step", type: :request do
       go_forward_and_back(far_west)
 
       expect(selected?(universe_choice(page_doc, far_west))).to be(true)
-      expect(selected?(universe_choice(page_doc, valmorne))).to be(false)
+      expect(selected?(universe_choice(page_doc, cyberpunk))).to be(false)
     end
 
     it "shows, for the chosen official universe, that its referential will be copied into a universe of the table" do
@@ -122,10 +121,7 @@ RSpec.describe "Party creation screen: universe step", type: :request do
       expect(page_text).to include("Far-West")
     end
 
-    it "keeps an own universe and the blank universe selected the same way" do
-      go_forward_and_back(valmorne)
-      expect(selected?(universe_choice(page_doc, valmorne))).to be(true)
-
+    it "keeps the blank universe selected the same way" do
       go_forward_and_back("blank")
       expect(selected?(universe_choice(page_doc, "blank"))).to be(true)
     end
@@ -168,7 +164,7 @@ RSpec.describe "Party creation screen: universe step", type: :request do
     end
 
     it "enables « Continuer » once a universe is chosen" do
-      open_creation(universe_id: valmorne.id)
+      open_creation(universe_id: far_west.id)
       continue = control_named(page_doc, "Continuer")
 
       expect(continue).not_to be_nil, "no « Continuer » control at step 1"
