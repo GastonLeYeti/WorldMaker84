@@ -749,15 +749,6 @@ fr:
         races:
           one: "%{count} race"
           other: "%{count} races"
-        jobs:
-          one: "%{count} métier"
-          other: "%{count} métiers"
-        armories:
-          one: "%{count} arme"
-          other: "%{count} armes"
-      own:
-        title: "Vos univers"
-        empty: "Vous n'avez pas encore d'univers à vous."
       official:
         title: "Univers officiels"
         hint: "prêts à jouer, référentiel complet"

@@ -6,9 +6,9 @@
 #   is sent to the sign-in page;
 # - query parameters, all optional: `step` (1 = Univers, 2 = Joueurs,
 #   3 = Calibrage; 1 when absent) and `universe_id`, either the id of a universe
-#   offered to the account (one of its own universes, or an official universe)
-#   or the literal `blank` for the blank universe. Any other id (a universe of
-#   another account, an unknown id) is never shown and counts as no choice.
+#   of an official universe, or the literal `blank` for the blank universe.
+#   Any other id (an existing universe of the account, a universe of another
+#   account, an unknown id) is never shown nor reused and counts as no choice.
 #   The screen is a GET form: choosing a universe re-requests the page
 #   (Turbo Frame / Stimulus requestSubmit are free), the choice travels in the
 #   query from step to step. Nothing is written in the database before the
@@ -16,9 +16,7 @@
 # - a universe choice is a `<button name="universe_id" value="<id|blank>">`
 #   (state in aria-pressed) or an `<input type="radio" name="universe_id"
 #   value="<id|blank>">` tied to a `<label>` (state in checked). Its button or
-#   label holds the universe name; for a universe of the account, its counts
-#   written "<n> race(s)", "<n> métier(s)", "<n> arme(s)" (armories of the
-#   universe); for an official universe, its number of races "<n> races"
+#   label holds the universe name; for an official universe, its number of races "<n> races"
 #   (in the choice or in the heading of the officials section);
 # - when an official universe is chosen, the page shows a sentence holding
 #   "référentiel sera copié dans un univers propre à cette table";
@@ -152,7 +150,7 @@ module PartyCreationScreenHelpers
   end
 end
 
-# Two game masters A and B, each with own universes, and two official universes
+# Two game masters A and B, each with existing universes (never offered), and two official universes
 # of six races each.
 RSpec.shared_context "création de partie, étape Univers" do
   include PartyCreationScreenHelpers

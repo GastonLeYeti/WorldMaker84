@@ -12,7 +12,7 @@
         <dt><%= t("parties.new.recap.content") %></dt>
         <dd><%= t("parties.new.recap.content_blank") %></dd>
       <% else %>
-        <% races = @choice.official? ? @official_race_counts.fetch(@choice.id, 0) : @counts.fetch(@choice.id)[:races] %>
+        <% races = @official_race_counts.fetch(@choice.id, 0) %>
         <dt><%= t("parties.new.recap.races") %></dt>
         <dd class="ds-tabular"><%= races %></dd>
         <dt><%= t("parties.new.recap.content") %></dt>
@@ -21,7 +21,7 @@
       <dt><%= t("parties.new.recap.engine") %></dt>
       <dd><%= t("parties.new.recap.engine_value") %></dd>
     </dl>
-    <% if @choice.is_a?(Universe) && @choice.official? %>
+    <% if @choice.is_a?(Universe) %>
       <p class="party-creation__note"><%= t("parties.new.copy_note", name: @choice.name) %></p>
     <% end %>
   <% end %>

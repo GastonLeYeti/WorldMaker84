@@ -4,7 +4,7 @@
 
 - **MJ (Maître du Jeu)** : utilisateur qui crée et anime une partie, avec accès complet à son contenu.
 - **Party (partie)** : une campagne de jeu, rattachée à un `Universe`, réunissant un MJ et les joueurs qu'il a invités.
-- **Universe (univers)** : cadre narratif et référentiel de contenu (races, métiers, arsenal, créatures), réutilisable par plusieurs parties. Les compétences n'en font pas partie : voir « Pool de compétences ».
+- **Universe (univers)** : cadre narratif et référentiel de contenu (races, métiers, arsenal, créatures), propre à une seule partie : il n'est jamais réutilisé dans une autre partie. Les compétences n'en font pas partie : voir « Pool de compétences ».
 - **Bible** : l'ensemble généré à partir du Pitch à la création d'une partie. Elle se compose de deux livrets : le **Livret d'univers** (10 à 20 pages, préquel et monde, lisible par les joueurs) et le **Guide du MJ** (conduite de campagne, réservé au MJ).
 - **PNJ** : personnage non-joueur, généré automatiquement ou créé manuellement par le MJ.
 - **Brouillard de guerre** : mécanisme masquant tout ou partie de la carte selon ce que les personnages ont effectivement pu voir.
@@ -27,7 +27,7 @@
 ## Pitch et univers officiels
 
 - **Pitch** : champ texte libre saisi par le MJ à la création de partie, aussi détaillé qu'il le souhaite. C'est l'entrée fournie au service de génération IA pour produire la Bible — à ne pas confondre avec la Bible elle-même, qui est le texte généré. Voir [`parties-et-generation.md`](parties-et-generation.md).
-- **Univers officiel** : un des 6 à 8 `Universe` fournis en seed par la plateforme (attribut `officiel: true`), avec un référentiel complet prêt à jouer, copié dans l'univers du MJ à la sélection comme n'importe quel autre univers. Voir [`univers-et-referentiels.md`](univers-et-referentiels.md).
+- **Univers officiel** : un des 6 à 8 `Universe` fournis en seed par la plateforme (attribut `officiel: true`), avec un référentiel complet prêt à jouer, copié dans un `Universe` propre à la nouvelle partie à la sélection. Voir [`univers-et-referentiels.md`](univers-et-referentiels.md).
 
 ## Modèle de personnage et multivers
 

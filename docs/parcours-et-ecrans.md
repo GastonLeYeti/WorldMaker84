@@ -68,7 +68,7 @@ Un utilisateur connecté voit un bouton « Se déconnecter » (POST) dans l'en-t
 | Écran | Rôle dans le parcours |
 |---|---|
 | Tableau de bord | Deux listes distinctes : « Vous menez » et « Vous jouez ». Point d'entrée vers chaque table |
-| Création 1 — Univers | Quatre points de départ : **vos univers** (avec leur contenu : races · métiers · armes), les **8 univers officiels** (6 races chacun), l'**univers vierge**, ou **composer un univers**. Le choix d'un univers officiel affiche que son référentiel sera copié dans un univers propre à la table |
+| Création 1 — Univers | Trois points de départ : les **8 univers officiels** (6 races chacun), l'**univers vierge**, ou **composer un univers**. Le choix d'un univers officiel affiche que son référentiel sera copié dans un univers propre à la table |
 | Création 1 bis — Composer un univers (multivers) | Voir le détail ci-dessous |
 | Création 2 — Joueurs | **[TRANCHÉ]** Simple liste d'invités préparée par le MJ, jusqu'à 10 joueurs ; **aucune invitation n'est envoyée à la création** — le MJ les envoie ensuite depuis l'onglet Partie (par identifiant lisible ou code de partie partageable) |
 | Création 3 bis — Peupler | **Inséré uniquement si l'univers choisi est vierge** : races, métiers, armurerie, créatures. Plus de compétences à créer — un encart indique que le pool commun est déjà disponible. Chaque race se crée avec ses six modificateurs et sa compétence raciale |
