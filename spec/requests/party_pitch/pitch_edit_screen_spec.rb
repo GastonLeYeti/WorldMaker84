@@ -42,7 +42,9 @@ RSpec.describe "Pitch edition screen reached from the game master's party tab", 
   def pitch_controls(page)
     page.css("a[href], form[action]").select do |node|
       target = node["href"] || node["action"]
-      URI.parse(target).path.to_s.start_with?(pitch_path(party))
+      path = URI.parse(target).path.to_s
+      # The publication control (its own ticket, own spec) is not an access to the edition.
+      path.start_with?(pitch_path(party)) && path != "#{pitch_path(party)}/publish"
     end
   end
 

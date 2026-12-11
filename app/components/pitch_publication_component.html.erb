@@ -1,0 +1,38 @@
+<div class="pitch-publication" data-controller="pitch-publish"
+     data-pitch-publish-refresh-url-value="<%= refresh_path %>"
+     data-pitch-publish-done-value="<%= t("pitch_publication.done") %>"
+     data-pitch-publish-failed-value="<%= t("pitch_publication.failed") %>">
+  <p class="pitch-publication__status" role="status" tabindex="-1" data-pitch-publish-target="status"></p>
+  <p class="pitch-publication__alert" role="alert" data-pitch-publish-target="alert"></p>
+  <div class="pitch-publication__body" data-pitch-publish-target="body" data-state="<%= state %>">
+    <p class="pitch-publication__state">
+      <%= render(ChipComponent.new(tone: tone)) { t("pitch_publication.#{state}.badge") } %>
+    </p>
+    <p class="pitch-publication__text">
+      <%= t("pitch_publication.#{state}.text") %>
+      <% if published_at %>
+        <%= t("pitch_publication.published_on") %>
+        <time datetime="<%= published_at.utc.iso8601 %>"><%= formatted_date %></time>.
+      <% end %>
+    </p>
+    <% if action %>
+      <%= form_with url: publish_party_pitch_path(party), method: :post, class: "pitch-publication__form",
+                    data: { pitch_publish_target: "form", action: "submit->pitch-publish#submit keydown->pitch-publish#escape" } do %>
+        <%= render ButtonComponent.new(variant: :primary, data: { action: "pitch-publish#ask", pitch_publish_target: "opener" }) do %>
+          <%= t("pitch_publication.#{action}.button") %>
+        <% end %>
+        <div class="pitch-publication__confirm" id="pitch-publication-confirm-<%= party.id %>" hidden data-pitch-publish-target="confirm">
+          <p class="pitch-publication__warning"><%= t("pitch_publication.#{action}.warning") %></p>
+          <div class="pitch-publication__actions">
+            <%= render ButtonComponent.new(variant: :primary, type: "submit", data: { pitch_publish_target: "submit" }) do %>
+              <%= t("pitch_publication.#{action}.confirm") %>
+            <% end %>
+            <%= render ButtonComponent.new(variant: :tertiary, data: { action: "pitch-publish#cancel", pitch_publish_target: "cancel" }) do %>
+              <%= t("pitch_publication.cancel") %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

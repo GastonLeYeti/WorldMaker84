@@ -18,6 +18,8 @@ class GmPartyTabsController < PartyShellController
     @members = members
     @sections = SECTIONS
     @closable = closable?
+    @pitch = GmProjection.pitch(party)
+    @pitch_publishable = policy(party).publish_pitch?
     # The link itself is never handed to the page: the island reads its state
     # by GET /parties/:id/tv_link (the secret is stored hashed).
     @tv_mode_props = { partyId: party.id, labels: I18n.t("gm_party_tabs.show.tv_mode").to_h }
