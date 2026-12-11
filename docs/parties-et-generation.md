@@ -78,6 +78,15 @@
 
 Le Pitch est modifiable par le **MJ de la partie seul** (un joueur ou un étranger reçoit la même réponse qu'une partie inexistante), uniquement par une requête HTTP protégée par CSRF qui n'accepte que ce champ : le statut, la Bible et l'univers ne sont jamais écrits par cette action, et l'enregistrer ne met aucune génération en file. Sa seule contrainte est une **borne technique de 20 000 caractères** (colonne `parties.pitch`, `Party::PITCH_MAX_LENGTH`, doublée d'une contrainte `CHECK` en base) : largement au-delà d'un pitch détaillé (environ 3 000 mots), elle ne limite que la taille du texte stocké et de l'entrée transmise à la génération ; au-delà, le Pitch est refusé avec un message et la valeur précédente est conservée. Le Pitch est stocké tel que saisi et toujours affiché échappé.
 
+**[TRANCHÉ] Brouillon et version publiée.** Le Pitch que le MJ édite est son **brouillon** (`parties.pitch`), entrée de la génération. Les joueurs ne lisent jamais ce brouillon, seulement la **version publiée**, stockée à part (`parties.published_pitch`, même borne de 20 000 caractères, avec sa date de publication `parties.pitch_published_at`, en UTC) :
+
+- **Privé par défaut** : tant que le MJ n'a jamais publié, aucune version publiée n'existe (les deux colonnes sont `NULL`, y compris pour les parties antérieures) et rien du Pitch n'est transmis à un joueur, ni en HTML, ni en JSON, ni sur un canal, même masqué.
+- **Publication** : réservée au MJ de la partie (`POST /parties/:id/pitch/publish`, CSRF, `PartyPolicy#publish_pitch?`, 404 pour un joueur ou un étranger, refusée sur une partie fermée). Elle copie le brouillon courant comme version publiée et date la publication ; elle n'écrit ni le brouillon, ni le statut, ni l'univers, ni la Bible, et ne met aucune génération en file. Aucun paramètre de la requête n'est lu.
+- **Version figée** : modifier ensuite le brouillon ne change pas la version publiée ; les joueurs ne voient les changements qu'après une nouvelle publication.
+- **Republication** : le MJ peut publier de nouveau à tout moment ; la version publiée est remplacée par le brouillon courant. Seule la dernière version publiée est conservée.
+- **Publication définitive** : aucune route ni action ne supprime la version publiée ni ne rend le Pitch de nouveau privé (le modèle refuse de la remettre à `NULL`, et une contrainte `CHECK` lie le texte publié à sa date).
+- **Lecture** : côté joueur, `TableProjection.pitch` ne sert que le texte publié et sa date (`nil` tant que rien n'est publié) ; côté MJ, `GmProjection.pitch` sert le brouillon, la version publiée, sa date et l'état de publication : jamais publié, publié à jour, ou brouillon différent de la version publiée. Le Pitch n'apparaît pas sur la vue TV.
+
 **[TRANCHÉ]** Le Livret d'univers est **révélé chapitre par chapitre par le MJ** au fil de la campagne : le livret
 est découpé en chapitres stables dès la génération, le MJ ouvre chaque chapitre quand il le décide, et un joueur ne
 reçoit que les chapitres révélés — le filtrage des chapitres non révélés est fait côté serveur.

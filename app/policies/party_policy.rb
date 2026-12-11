@@ -14,6 +14,10 @@ class PartyPolicy < ApplicationPolicy
   def update? = game_master? && !record.closed?
   def destroy? = game_master? && !record.closed?
 
+  # Publish the pitch to the players: the game master of this very party only,
+  # never once it is closed.
+  def publish_pitch? = update?
+
   # Close the party for good: the game master of this very party only. Whether
   # the party can still be closed (ready, not yet closed) is a business rule
   # answered with a message, not an authorization.

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_030000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -217,8 +217,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_000000) do
     t.datetime "closed_at"
     t.text "pitch"
     t.bigint "universe_id"
+    t.text "published_pitch"
+    t.datetime "pitch_published_at"
     t.index ["universe_id"], name: "index_parties_on_universe_id"
+    t.check_constraint "(published_pitch IS NULL) = (pitch_published_at IS NULL)", name: "parties_published_pitch_with_date"
     t.check_constraint "char_length(pitch) <= 20000", name: "parties_pitch_max_length"
+    t.check_constraint "char_length(published_pitch) <= 20000", name: "parties_published_pitch_max_length"
     t.check_constraint "closed_at IS NULL OR status::text = 'ready'::text", name: "parties_closed_only_when_ready"
     t.check_constraint "status::text = ANY (ARRAY['generating'::character varying::text, 'ready'::character varying::text, 'failed'::character varying::text])", name: "parties_status_known"
   end

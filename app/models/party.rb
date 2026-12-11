@@ -25,6 +25,7 @@ class Party < ApplicationRecord
   # are all accepted; only its size is bounded.
   validates :pitch, length: { maximum: PITCH_MAX_LENGTH, message: ->(*) { I18n.t("parties.pitch.errors.too_long") } }
   validate :closing_is_final, on: :update
+  validate :pitch_publication_is_final, on: :update
 
   # Parties led by +user+ that are not closed ("active" for the account deletion).
   scope :active_led_by, ->(user) { not_closed.merge(led_by(user)) }
@@ -55,6 +56,11 @@ class Party < ApplicationRecord
     true
   end
 
+  # Whether the game master ever published the pitch. The published version
+  # (published_pitch, stamped with pitch_published_at) is the only pitch the
+  # players read; the draft (pitch) stays the game master's.
+  def pitch_published? = pitch_published_at.present?
+
   # French display label of the generation status (config/locales/fr.yml).
   def status_label
     I18n.t("activerecord.attributes.party.statuses.#{status}")
@@ -78,6 +84,14 @@ class Party < ApplicationRecord
       PartyInvitation.revoke_pending_codes(self) if closed
       closed
     end
+  end
+
+  # Publication is final: once published, the published version can be
+  # replaced by a new publication but never removed.
+  def pitch_publication_is_final
+    return if pitch_published_at_in_database.nil?
+
+    errors.add(:published_pitch, :frozen) if published_pitch.nil? || pitch_published_at.nil?
   end
 
   # The closing date can neither be removed nor moved once set.
