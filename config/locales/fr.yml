@@ -186,6 +186,8 @@ fr:
           attributes:
             author:
               not_game_master: "doit être le MJ de la partie"
+            follow_up_enabled:
+              locked: "ne peut plus être désactivée après la proposition"
             location:
               inclusion: "doit être « en ligne », « chez le MJ » ou « autre lieu »"
             starts_at:

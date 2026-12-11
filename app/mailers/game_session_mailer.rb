@@ -1,7 +1,6 @@
 # E-mails of the "notification de séances" category: a session proposed by the
 # game master, then rescheduled, followed up, reminded or cancelled. One message
-# per player, from the service
-# address only (no Reply-To), carrying the two answer links of that player and
+# per player, from the service address only (no Reply-To), carrying the two answer links of that player and
 # no other member's address. The links are issued when the message is built, so
 # each delivery has its own tokens.
 class GameSessionMailer < ApplicationMailer
