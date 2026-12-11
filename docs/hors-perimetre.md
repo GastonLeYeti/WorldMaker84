@@ -17,4 +17,4 @@ Le lot **Planning des séances** ([`planning-et-seances.md`](planning-et-seances
 - **Sondage de disponibilité** de type « choisissez parmi trois dates ». Le MJ propose une date, les joueurs répondent — il n'y a pas de négociation multi-dates.
 - **Notifications push mobiles** et messagerie interne entre membres d'une table. Les notifications passent exclusivement par l'e-mail et par le temps réel dans l'application.
 
-Ces quatre points sont additifs et pourront être chiffrés séparément. **[À VALIDER]** : les séances récurrentes, en revanche, ne sont pas additives — elles changent la modélisation et doivent être tranchées avant le chiffrage du lot, pas après (voir [`points-ouverts.md`](points-ouverts.md)).
+Ces quatre points sont additifs et pourront être chiffrés séparément. Les séances récurrentes, en revanche, ne sont pas additives — elles changent la modélisation. **[DIFFÉRÉ]** : elles sont repoussées après la V1 et, en V1, le MJ propose chaque séance (voir [`points-ouverts.md`](points-ouverts.md)).

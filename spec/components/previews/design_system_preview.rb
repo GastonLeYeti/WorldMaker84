@@ -59,6 +59,11 @@ class DesignSystemPreview < ViewComponent::Preview
                                              [ "map", t("segmented.map") ] ])
   end
 
+  # @label Segmented dans un formulaire (field:)
+  def segmented_in_form
+    render_with_template
+  end
+
   # @label Chip
   def chip
     render ChipComponent.new(tone: :accent).with_content(t("chips.bonus"))

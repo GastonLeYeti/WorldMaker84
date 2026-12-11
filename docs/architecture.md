@@ -10,7 +10,7 @@ L'application est conçue comme un monolithe applicatif unique, hébergement et 
 |---|---|---|
 | Application | Ruby on Rails 8 (monolithe) | Cœur applicatif : authentification, routing, modèle de données, logique métier |
 | Interfaces standard | Hotwire (Turbo + Stimulus) | Pages classiques à interactivité modérée : auth, gestion de partie, fiches, référentiel d'univers, planning |
-| Interface carte | React + react-konva, intégré via Vite | Rendu canvas de la carte (grille, pions, brouillard, animation de dés) — seule zone de l'appli nécessitant un rendu graphique riche |
+| Interface carte | React + react-konva, intégré via Vite | Rendu canvas de la carte (grille, pions, brouillard) et popup de dés en 3D (three.js, cannon-es) — seule zone de l'appli nécessitant un rendu graphique riche |
 | Temps réel | Action Cable (WebSocket) | Canal unique de synchronisation : positions, brouillard, dés, notifications de génération, invitations, réponses de présence |
 | Traitement asynchrone | Solid Queue | Génération de partie (bible IA, peuplement PNJ/armes/créatures) hors du cycle requête/réponse, **et jobs programmés** des rappels de séance |
 | Envoi d'e-mails | ActionMailer + fournisseur d'envoi transactionnel à choisir | Notifications de séance, relances et rappels — voir [`planning-et-seances.md`](planning-et-seances.md) |
@@ -20,15 +20,15 @@ L'application est conçue comme un monolithe applicatif unique, hébergement et 
 
 ## Principes d'architecture
 
-- **[OBLIGATOIRE]** Le canvas de carte (grille, pions, brouillard, animation de dés) est le seul composant nécessitant un framework JavaScript riche ; le reste de l'application (formulaires, listes, fiches) doit rester porté par le rendu serveur (Hotwire), sans dupliquer de logique métier côté client.
+- **[OBLIGATOIRE]** Le canvas de carte (grille, pions, brouillard) et la popup de dés 3D sont les seuls composants nécessitant un framework JavaScript riche ; le reste de l'application (formulaires, listes, fiches) doit rester porté par le rendu serveur (Hotwire), sans dupliquer de logique métier côté client.
 - **[OBLIGATOIRE]** Toute donnée de visibilité (brouillard de guerre, informations réservées au MJ) est calculée et filtrée côté serveur avant émission. Le client ne doit jamais recevoir de données qu'il n'est pas autorisé à afficher, même masquées visuellement.
 - La génération de contenu par IA est isolée derrière une interface interne (ex. un service applicatif exposant une méthode unique « générer un texte à partir d'un prompt structuré »), sans dépendance directe du reste du code à un fournisseur particulier.
 - Les traitements longs ou dépendants d'un service tiers (génération de bible, peuplement de partie, envoi d'e-mails) sont systématiquement asynchrones, jamais exécutés dans le cycle d'une requête HTTP.
 - **[OBLIGATOIRE]** Tout contrôleur de ressource d'une partie (routes imbriquées sous `/parties/:party_id`) inclut le concern `PartyScoped` (`app/controllers/concerns/party_scoped.rb`). Il charge la partie de l'URL par `policy_scope(Party)` (404 hors de ses parties, y compris pour un identifiant mal formé), autorise `show?`, expose `party`, `current_party_role` (rôle lu dans `PartyMembership`) et `party_scoped(Model)` (relation restreinte à la partie). Toute ressource enfant se cherche avec `party_scoped(Model).find(params[:id])`, jamais avec `Model.find`. L'action réservée au MJ s'autorise par la policy (`authorize party, :update?`), jamais par un test de rôle dans le contrôleur. Une partie fermée est en lecture seule : le concern refuse (403) toute requête autre que GET/HEAD avant l'action, pour tous les rôles ; seul `PartyClosingsController` s'en dispense (`skip_before_action :refuse_mutation_on_closed_party`) pour répondre « déjà fermée » par son propre message.
-- **Shell d'une partie** : toute page d'onglet hérite de `PartyShellController` (qui inclut `PartyScoped`, rend dans le gabarit `party_shell` : rail `TabRailComponent` hors cadre, contenu dans un unique `turbo-frame`) et déclare son onglet par `shell_tab :cle`. Les onglets sont déclarés dans `TabRegistry` (`app/models/tab_registry.rb` : libellé `shell.tabs.<cle>`, icône, couleur `--color-tab-*`, rôles, groupe, page). Le rail d'une partie réelle n'affiche que les onglets dont `page` est renseignée ; la livraison d'une page se fait en renseignant `page:` sur l'entrée du registre. Les rôles de l'entrée décident aussi de l'accès : un rôle hors liste reçoit 404 comme une ressource inconnue. `combat_mode?` vaut `false` tant que le combat n'est pas livré.
+- **Shell d'une partie** : toute page d'onglet hérite de `PartyShellController` (qui inclut `PartyScoped`, rend dans le gabarit `party_shell` : barre de partie `PartyBarComponent` hors cadre, contenu dans un unique `turbo-frame`) et déclare son onglet par `shell_tab :cle`. Les onglets sont déclarés dans `TabRegistry` (`app/models/tab_registry.rb` : libellé `shell.tabs.<cle>`, icône, couleur `--color-tab-*`, rôles, groupe, page). La barre d'une partie réelle n'affiche que les onglets dont `page` est renseignée ; la livraison d'une page se fait en renseignant `page:` sur l'entrée du registre. Les rôles de l'entrée décident aussi de l'accès : un rôle hors liste reçoit 404 comme une ressource inconnue. `combat_mode?` vaut `false` tant que le combat n'est pas livré.
 - **[OBLIGATOIRE]** Tout affichage d'un compte à un tiers (membres d'une table, invitations, fiches consolidées, planning) passe par `PublicAccountProjection` (`app/projections/public_account_projection.rb`) : `PublicAccountProjection.call(compte)` renvoie un Hash à liste blanche (pseudo, identifiant lisible), `call(comptes)` un tableau de ces Hash, jamais l'adresse e-mail. Aucune vue ni aucun contrôleur ne sérialise un `User` directement ; par défense en profondeur, `User#as_json` / `#to_json` se limitent eux aussi à cette liste blanche.
 - **[OBLIGATOIRE]** Les rappels de séance supposent des jobs **programmés dans le futur**, pas seulement mis en file : la reprogrammation à chaque changement de date et l'annulation à la suppression d'une séance font partie du périmètre.
-- **[OBLIGATOIRE]** Toutes les dates et heures manipulées par l'application sont stockées en UTC. L'affichage est converti dans le fuseau du client.
+- **[OBLIGATOIRE]** Toutes les dates et heures manipulées par l'application sont stockées en UTC. L'affichage est converti dans le fuseau stocké sur le compte.
 - **[OBLIGATOIRE]** Les valeurs dérivées d'une fiche (valeur finale d'une caractéristique, indisponibilité d'une compétence du pool, droit d'équiper un objet) sont **calculées et validées côté serveur**. L'aperçu en direct de l'écran de création de fiche n'est qu'un confort d'affichage : le serveur refuse une répartition dépassant 6 points, une compétence bonus hors pool, ou l'équipement d'un objet hors restriction.
 
 ## Modèle de données — vue d'ensemble
@@ -69,8 +69,8 @@ Le tableau suivant liste les entités principales et leurs relations clés. Il n
 > **[TRANCHÉ] Modification du pool.** Personne : le pool est fourni en seed par la plateforme et en lecture seule
 > pour tous (`SkillPolicy`) ; aucun rôle d'administration n'existe en V1 ([`points-ouverts.md`](points-ouverts.md)).
 >
-> **[À VALIDER] Pool global et cloisonnement.**
+> **[TRANCHÉ] Pool global et cloisonnement.**
 > - **Ce que voit un MJ de son usage.** La vérification de suppression porte sur toutes les fiches de la plateforme
->   ([`univers-et-referentiels.md`](univers-et-referentiels.md)), mais un MJ ne doit voir que l'usage dans ses propres
->   tables : afficher un décompte plateforme révélerait l'existence de fiches auxquelles il n'a pas accès
->   (voir [`securite.md`](securite.md)).
+>   ([`univers-et-referentiels.md`](univers-et-referentiels.md)), mais l'interface n'affiche que l'usage dans la
+>   partie courante, jamais un décompte plateforme : il révélerait l'existence de fiches auxquelles le MJ n'a pas
+>   accès (voir [`securite.md`](securite.md)).

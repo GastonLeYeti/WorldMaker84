@@ -8,7 +8,7 @@
 - **Bible** : l'ensemble généré à partir du Pitch à la création d'une partie. Elle se compose de deux livrets : le **Livret d'univers** (10 à 20 pages, préquel et monde, lisible par les joueurs) et le **Guide du MJ** (conduite de campagne, réservé au MJ).
 - **PNJ** : personnage non-joueur, généré automatiquement ou créé manuellement par le MJ.
 - **Brouillard de guerre** : mécanisme masquant tout ou partie de la carte selon ce que les personnages ont effectivement pu voir.
-- **Avantage / désavantage** : mécanisme de résolution consistant à lancer deux d20 et à ne conserver que le meilleur (avantage) ou le pire (désavantage) résultat.
+- **Avantage / désavantage** : mécanisme de résolution consistant à lancer deux fois un dé du type désigné par le joueur et à ne conserver que le meilleur (avantage) ou le pire (désavantage) résultat.
 - **Vue TV** : affichage collectif en lecture seule de la carte, destiné à un écran partagé par l'ensemble des joueurs autour de la table.
 - **Shadowcasting** : famille d'algorithmes de calcul de champ de vision sur une grille, tenant compte des obstacles bloquant la ligne de vue.
 
@@ -20,8 +20,8 @@
 - **Planning** : vue personnelle regroupant les séances de toutes les tables d'un utilisateur, celles qu'il mène comme celles où il joue.
 - **Code de partie** : code partageable permettant de rejoindre une partie sans que le MJ connaisse l'identifiant lisible de l'invité.
 - **Lien du mode TV** : lien secret, valable 12 h et propre à une partie, qui permet à un écran sans compte d'afficher la partie en lecture seule ; le MJ peut le copier, le couper, le régénérer et le prolonger.
-- **Shell** : interface persistante d'une partie ouverte, dont les onglets sont un rail vertical de marque-pages ancré en haut à droite.
-- **Rail de marque-pages** : composant de navigation en icônes seules du shell, dont le libellé apparaît au survol et au focus clavier — c'est le nom accessible de l'onglet.
+- **Shell** : interface persistante d'une partie ouverte, dont les onglets sont portés par la barre de partie.
+- **Barre de partie** : plan e1 persistant en haut de chaque page d'une partie, qui porte les onglets (libellé toujours visible, teinte propre à chaque onglet) ; elle ne se replie jamais.
 - **Carte non publiée** : carte créée ou retouchée par le MJ mais pas encore ouverte aux joueurs.
 
 ## Pitch et univers officiels

@@ -1,0 +1,6 @@
+<form action="#" method="post" onsubmit="return false">
+  <%= render SegmentedComponent.new(label: t("design_system.show.segmented.group_three"), selected: "list", field: "view",
+                                    options: [ [ "cards", t("design_system.show.segmented.cards") ],
+                                               [ "list", t("design_system.show.segmented.list") ],
+                                               [ "map", t("design_system.show.segmented.map") ] ]) %>
+</form>

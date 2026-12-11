@@ -8,7 +8,10 @@ Un client supplémentaire, **sans compte utilisateur associé**, peut rejoindre 
 
 - Authentifié par un **lien secret** propre à la `Party` (pas de connexion à un compte) — voir [`flux-temps-reel.md`](flux-temps-reel.md), flux 1 et flux 7.
 - Reprend la **vue joueurs** de la carte : brouillard de guerre cumulé de la `Party` (voir [`carte-et-brouillard-de-guerre.md`](carte-et-brouillard-de-guerre.md)). **[TRANCHÉ]** Cette vue est une union de la vision de tous les personnages joueurs connectés — la TV n'a pas de règle d'affichage spécifique, elle applique exactement la même logique que l'écran de n'importe quel joueur.
-- **N'affiche ni fiche de personnage, ni information réservée au MJ.**
+- **N'affiche ni fiche de personnage, ni information réservée au MJ.** **[TRANCHÉ]** La TV n'affiche **aucun PV et aucun état de personnage** (ni « Blessé », ni « Critique », ni « À terre »). Elle affiche :
+  - la carte publique ;
+  - les pions ;
+  - en combat, l'ordre d'initiative, **noms seulement**.
 - Rejoint le même canal temps réel que le MJ et les joueurs, pour une mise à jour instantanée des déplacements et de l'état de la carte.
 - **[OBLIGATOIRE]** L'écran TV n'expose **aucun contrôle** : ni bouton, ni lien, ni saisie. Il est en lecture stricte, pour qu'une manipulation accidentelle sur l'écran de la pièce ne puisse rien modifier.
 - **[OBLIGATOIRE]** La vue TV réserve un bandeau à l'historique groupé des derniers lancers de dés de la table, pour que le résultat d'un jet soit lisible de loin.

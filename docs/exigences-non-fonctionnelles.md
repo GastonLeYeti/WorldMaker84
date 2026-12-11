@@ -18,4 +18,4 @@ Les objectifs ci-dessous cadrent les attentes générales ; les valeurs précise
 - **[OBLIGATOIRE]** Le volume d'e-mails reste faible par nature (quelques envois par séance, quelques séances par mois et par table), mais l'exécution doit être **fiable dans le temps** : un rappel programmé plusieurs jours à l'avance doit survivre à un redéploiement de l'application. La file de jobs et son stockage sont donc persistants, jamais en mémoire.
 - **[OBLIGATOIRE]** Un échec d'envoi d'e-mail ne doit jamais faire échouer l'action qui l'a déclenché : proposer une séance réussit même si le service d'envoi est indisponible, et l'envoi est réessayé.
 - **[OBLIGATOIRE]** Les dates et heures sont stockées en UTC ; l'exactitude de l'affichage local, y compris aux changements d'heure saisonniers, fait partie des attendus.
-- **[À VALIDER]** Faut-il conserver une trace des e-mails envoyés (journal d'envoi consultable par le MJ), ou l'état des réponses suffit-il ? Non maquetté.
+- **[TRANCHÉ]** Pas de journal d'envoi des e-mails consultable en V1 : l'état des réponses suffit ; les traces techniques restent côté serveur.
