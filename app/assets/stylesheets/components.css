@@ -340,6 +340,231 @@
     outline-offset: 1px;
   }
 
+  /*
+   * Choice tile: a native button whose state is aria-pressed (a universe, a race
+   * or a job, a skill). Selected = 2 px accent ring and a check mark; disabled
+   * = struck through, its reason written. Variants change the layout only.
+   */
+  .ds-choice {
+    position: relative;
+    display: grid;
+    width: 100%;
+    border: none;
+    color: var(--c-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform var(--d1) var(--ease), box-shadow var(--d1) var(--ease);
+  }
+
+  .ds-choice__body {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ds-choice__head {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    min-height: 24px;
+  }
+
+  .ds-choice__name {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--f);
+    overflow-wrap: anywhere;
+  }
+
+  .ds-choice__check {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--r3);
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
+  .ds-choice__check .ds-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .ds-choice__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ds-choice__line {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    line-height: 1.45;
+  }
+
+  .ds-choice__line strong {
+    color: var(--c-ink);
+    font-weight: 500;
+  }
+
+  .ds-choice:disabled {
+    color: var(--c-ink-soft);
+    cursor: not-allowed;
+  }
+
+  .ds-choice:disabled .ds-choice__name {
+    text-decoration: line-through;
+  }
+
+  /* Row: one skill. */
+  .ds-choice--row {
+    min-height: var(--size-control);
+    padding: 8px var(--s4);
+    border-radius: var(--r1);
+    background: var(--c-plane);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .ds-choice--row .ds-choice__name {
+    font-weight: 500;
+  }
+
+  .ds-choice--row:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px var(--c-ink-soft);
+  }
+
+  .ds-choice--row[aria-pressed="true"],
+  .ds-choice--row[aria-pressed="true"]:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 2px var(--c-accent);
+  }
+
+  /* Card: a race or a job. */
+  .ds-choice--card {
+    align-content: start;
+    min-height: 148px;
+    padding: var(--s4);
+    border-radius: var(--r2);
+    background: var(--c-plane);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .ds-choice--card .ds-choice__body {
+    gap: 10px;
+  }
+
+  .ds-choice--card .ds-choice__name {
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .ds-choice--card:hover {
+    box-shadow: inset 0 0 0 1px var(--c-ink-soft);
+  }
+
+  .ds-choice--card[aria-pressed="true"],
+  .ds-choice--card[aria-pressed="true"]:hover {
+    box-shadow: inset 0 0 0 2px var(--c-accent);
+  }
+
+  .ds-choice--card .ds-origin-badge {
+    justify-self: start;
+    background: color-mix(in srgb, var(--c-success) 12%, transparent);
+  }
+
+  /* Media: a thumbnail of a world beside (wide) or above (compact) the text. */
+  .ds-choice--media {
+    grid-template-columns: 132px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s4);
+    min-height: 104px;
+    padding: 6px var(--s5) 6px 6px;
+    border-radius: calc(var(--r1) + 4px);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 8%, transparent);
+  }
+
+  .ds-choice--media.ds-choice--compact {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 96px auto;
+    gap: 0;
+    padding: 6px;
+  }
+
+  .ds-choice--media:hover {
+    transform: translateY(-2px);
+  }
+
+  .ds-choice--media[aria-pressed="true"],
+  .ds-choice--media[aria-pressed="true"]:hover {
+    background: var(--c-plane);
+    box-shadow: inset 0 0 0 2px var(--c-accent), 0 14px 30px -12px var(--c-shadow);
+    transform: translateY(-3px);
+  }
+
+  /* The blank universe is not a place yet: dashed ring, no ground of its own. */
+  .ds-choice--blank {
+    background: transparent;
+    outline: 1px dashed var(--c-ink-soft);
+    outline-offset: -1px;
+  }
+
+  .ds-choice--media .ds-choice__body {
+    padding: 0;
+  }
+
+  .ds-choice--media.ds-choice--compact .ds-choice__body {
+    padding: var(--s2) var(--s2) var(--s1);
+  }
+
+  .ds-choice--media .ds-choice__name {
+    font-size: var(--t2);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .ds-choice--media .ds-choice__check {
+    position: absolute;
+    top: var(--s3);
+    right: var(--s3);
+    width: 28px;
+    height: 28px;
+  }
+
+  .ds-choice--media .ds-choice__check .ds-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ds-choice .ds-choice__sigil {
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    min-height: 76px;
+    color: var(--c-ink);
+    font-family: var(--f);
+    font-size: var(--t4);
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 0 3px var(--c-plane), 0 0 6px var(--c-plane), 0 0 10px var(--c-plane), 0 0 16px var(--c-plane);
+  }
+
+  .ds-choice--compact .ds-choice__sigil {
+    height: 96px;
+    border-radius: var(--r1);
+    font-size: var(--t3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-choice {
+      transition: none;
+    }
+  }
+
   /* Chip */
   .ds-chip {
     display: inline-flex;
@@ -367,13 +592,19 @@
     color: var(--c-success);
   }
 
+  .ds-chip--warning {
+    background: color-mix(in srgb, var(--c-warning) 14%, transparent);
+    box-shadow: none;
+    color: var(--c-warning);
+  }
+
   .ds-chip--danger {
     background: color-mix(in srgb, var(--c-danger) 14%, transparent);
     box-shadow: none;
     color: var(--c-danger);
   }
 
-  /* Modifier chips on parchment: bonus and malus tokens, the sign stays written in the text. */
+  /* Modifier chips: bonus and malus tokens, the sign stays written in the text. */
   .ds-chip--bonus {
     background: color-mix(in srgb, var(--c-success) 12%, transparent);
     box-shadow: none;
@@ -385,6 +616,98 @@
     box-shadow: none;
     color: var(--c-danger);
   }
+
+  /*
+   * Pawn (SVG): the shape tells the kind (disc, diamond, hexagon), the initial
+   * names it, the colour only reinforces. Offline = dashed edge; secret (game
+   * master view) = dashed moon blue edge.
+   */
+  .ds-pawn__body {
+    fill: var(--pawn-fill, var(--c-ink));
+    stroke: var(--pawn-edge, var(--c-plane));
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .ds-pawn__initial {
+    fill: var(--pawn-initial, var(--c-plane));
+    font-family: var(--f);
+    font-size: 15px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .ds-pawn--offline .ds-pawn__body {
+    fill: var(--c-well);
+    stroke: var(--c-ink-soft);
+    stroke-dasharray: 4 3;
+  }
+
+  .ds-pawn--offline .ds-pawn__initial {
+    fill: var(--c-ink-soft);
+  }
+
+  .ds-pawn--secret .ds-pawn__body {
+    fill: color-mix(in srgb, var(--c-secret) 16%, var(--c-plane));
+    stroke: var(--c-secret);
+    stroke-dasharray: 4 3;
+  }
+
+  .ds-pawn--secret .ds-pawn__initial {
+    fill: var(--c-secret);
+  }
+
+  /* Secret badge: what only the game master sees. Moon blue, always dashed, pictogram and word. */
+  .ds-secret-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px 0 10px;
+    border-radius: var(--r3);
+    background: color-mix(in srgb, var(--c-secret) 10%, transparent);
+    outline: 2px dashed var(--c-secret);
+    outline-offset: -2px;
+    color: var(--c-secret);
+    font-size: var(--t1);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ds-secret-badge .ds-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Rarity badge: a hue per level, always with its word and its pictogram. */
+  .ds-rarity-badge {
+    --rarity: var(--rarity-common);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px 0 10px;
+    border-radius: var(--r3);
+    background: color-mix(in srgb, var(--rarity) 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rarity) 45%, transparent);
+    color: var(--rarity);
+    font-size: var(--t1);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .ds-rarity-badge .ds-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  .ds-rarity-badge--uncommon { --rarity: var(--rarity-uncommon); }
+  .ds-rarity-badge--rare { --rarity: var(--rarity-rare); }
+  .ds-rarity-badge--epic { --rarity: var(--rarity-epic); }
+  .ds-rarity-badge--legendary { --rarity: var(--rarity-legendary); }
 
   /* Origin badge (multiverse): 24 px chip, globe pictogram and universe name, no colour per universe. */
   .ds-origin-badge {
@@ -470,6 +793,10 @@
 
   .ds-status-badge--success {
     color: var(--c-success);
+  }
+
+  .ds-status-badge--warning {
+    color: var(--c-warning);
   }
 
   .ds-status-badge--danger {

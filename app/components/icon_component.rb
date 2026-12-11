@@ -32,7 +32,13 @@ class IconComponent < ViewComponent::Base
     tv: [ "M3.6 5.6h16.8v10.8H3.6Z", "M8.4 20.4h7.2", "M12 16.4v4" ],
     calendar: [ "M5.6 5.6h12.8A2 2 0 0 1 20.4 7.6v11a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z", "M3.6 10.4h16.8", "M8 3.6v3.6", "M16 3.6v3.6" ],
     refresh: [ "M19.6 11.2A7.6 7.6 0 1 0 17.4 16.6", "M19.8 4.8v6.4h-6.4" ],
-    bookmark: [ "M6.2 3.2v17.6L12 17.4l5.8 3.4V3.2Z", "M6.2 8.6h11.6" ]
+    bookmark: [ "M6.2 3.2v17.6L12 17.4l5.8 3.4V3.2Z", "M6.2 8.6h11.6" ],
+    # Rarity glyphs: one distinct shape per level, so the hue never stands alone.
+    rarity_common: [ "M12 6.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" ],
+    rarity_uncommon: [ "M12 4.6 19.6 18.6H4.4Z" ],
+    rarity_rare: [ "M12 3.2 19.4 12 12 20.8 4.6 12Z" ],
+    rarity_epic: [ "M12 3 19.8 7.5v9L12 21l-7.8-4.5v-9Z" ],
+    rarity_legendary: [ "M12 3.4l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.8l6.1-.8Z" ]
   }.freeze
 
   def initialize(name:)

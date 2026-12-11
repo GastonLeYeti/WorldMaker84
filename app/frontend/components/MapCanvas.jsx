@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react"
-import { Circle, Group, Layer, Rect, Shape, Stage, Text } from "react-konva"
+import { Circle, Group, Layer, Line, Rect, Shape, Stage, Text } from "react-konva"
 import Konva from "konva"
 import { cssToken, prefersReducedMotion } from "../lib/cssToken"
+import { pawnOutline } from "../lib/pawnShapes"
 
 const TWEEN_SECONDS = 0.2
 
@@ -70,6 +71,23 @@ function CellNodes({ map, cell, palette }) {
   return nodes
 }
 
+// Body of a pawn: the outline of its kind (disc by default), from the shared
+// shape file also used by the Rails views.
+function PawnBody({ kind, radius, palette, mine }) {
+  const outline = pawnOutline(kind, radius)
+  const style = {
+    fill: palette.ink,
+    stroke: mine ? palette.accent : palette.page,
+    strokeWidth: mine ? 3 : 2,
+    shadowColor: palette.shadow,
+    shadowBlur: 4,
+    shadowOffsetY: 3,
+    shadowOpacity: 0.5,
+  }
+  if (outline.type === "circle") return <Circle radius={radius} {...style} />
+  return <Line points={outline.points} closed {...style} />
+}
+
 // A pawn: the Konva group is placed on its cell. The position is not a React
 // prop: it is set at mount and then moved by a tween (or a jump under
 // prefers-reduced-motion), so that React never fights the animation.
@@ -102,7 +120,7 @@ function Pawn({ token, cell, palette, mine, movable, rows, onDrop }) {
   const fontSize = palette.fontSize
   return (
     <Group ref={groupRef} name="token" tokenId={token.id} draggable={movable} onDragEnd={handleDragEnd}>
-      <Circle radius={radius} fill={palette.ink} stroke={mine ? palette.accent : palette.page} strokeWidth={mine ? 3 : 2} shadowColor={palette.shadow} shadowBlur={4} shadowOffsetY={3} shadowOpacity={0.5} />
+      <PawnBody kind={token.kind} radius={radius} palette={palette} mine={mine} />
       <Text
         text={String(token.label ?? "").slice(0, 1).toUpperCase()}
         fontFamily={palette.fontUi}

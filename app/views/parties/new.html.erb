@@ -22,9 +22,9 @@
             </div>
             <div class="party-creation__grid party-creation__grid--tiles">
               <% @official.each do |universe| %>
-                <%= render UniverseChoiceComponent.new(value: universe.id, name: universe.name, selected: @choice == universe, compact: true,
+                <%= render "parties/universe_choice", value: universe.id, name: universe.name, selected: @choice == universe, compact: true,
                                                        monogram: universe_monogram(universe.name),
-                                                       detail: t(".counts.races", count: @official_race_counts.fetch(universe.id, 0))) %>
+                                                       detail: t(".counts.races", count: @official_race_counts.fetch(universe.id, 0)) %>
               <% end %>
             </div>
           </section>
@@ -32,8 +32,8 @@
           <section class="party-creation__section" aria-labelledby="party-creation-other-title">
             <h2 id="party-creation-other-title" class="party-creation__section-title"><%= t(".other.title") %></h2>
             <div class="party-creation__grid party-creation__grid--wide">
-              <%= render UniverseChoiceComponent.new(value: PartiesController::BLANK, name: t(".blank.name"), selected: @choice == PartiesController::BLANK,
-                                                     monogram: t(".blank.monogram"), detail: t(".blank.detail")) %>
+              <%= render "parties/universe_choice", value: PartiesController::BLANK, name: t(".blank.name"), selected: @choice == PartiesController::BLANK,
+                                                     monogram: t(".blank.monogram"), detail: t(".blank.detail") %>
               <div class="party-creation__compose">
                 <%# Not delivered yet: shown disabled, its reason written next to it (never the colour alone). %>
                 <%= render ButtonComponent.new(variant: :secondary, disabled: true, "aria-describedby": "party-creation-compose-reason") do %>

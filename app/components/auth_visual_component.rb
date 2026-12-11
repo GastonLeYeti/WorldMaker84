@@ -4,12 +4,12 @@
 # card holds the page meaning. Colours come from the tokens only (auth_visual
 # classes in screens_access.css).
 class AuthVisualComponent < ViewComponent::Base
-  # Pawns of the illustration: initial, centre x / y in the 760 x 588 map, tone.
+  # Pawns of the illustration: initial, centre x / y in the 760 x 588 map, tone, kind of PawnComponent.
   PAWNS = [
-    { initial: "N", x: 296, y: 304, tone: :ally },
-    { initial: "K", x: 348, y: 352, tone: :ally },
-    { initial: "O", x: 256, y: 364, tone: :ally },
-    { initial: "M", x: 456, y: 168, tone: :foe }
+    { initial: "N", x: 296, y: 304, tone: :ally, kind: :player },
+    { initial: "K", x: 348, y: 352, tone: :ally, kind: :player },
+    { initial: "O", x: 256, y: 364, tone: :ally, kind: :player },
+    { initial: "M", x: 456, y: 168, tone: :foe, kind: :hostile }
   ].freeze
 
   def initialize(headline: nil, sub: nil)

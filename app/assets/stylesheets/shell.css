@@ -1,8 +1,8 @@
 /*
  * Party shell: the party bar (a glass plane held above the scene) and its tabs
  * (docs/design-system-worldmaker84.md, section 4). Every colour comes from a
- * token. The current tab is read by its height, not by its colour: it is raised
- * as a plane of glass; the rest stay flat.
+ * token. Each tab has its own hue (--tab-*); the current tab is read by that
+ * hue and by its height: it is raised as a plane of glass; the rest stay flat.
  */
 @layer components {
   .ds-party-bar {
@@ -110,7 +110,7 @@
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--d1) var(--ease), color var(--d1) var(--ease), box-shadow var(--d1) var(--ease);
+    transition: background-color var(--d1) var(--ease), color var(--d1) var(--ease), box-shadow var(--d1) var(--ease), transform var(--d1) var(--ease);
   }
 
   .ds-tab-rail__tab:hover {
@@ -121,14 +121,28 @@
   .ds-tab-rail__tab .ds-icon {
     width: 18px;
     height: 18px;
+    color: var(--tab-hue, currentColor);
   }
 
+  /* One hue per tab, read from the registry (data-tab-color). */
+  .ds-tab-rail__tab[data-tab-color="map"] { --tab-hue: var(--tab-map); }
+  .ds-tab-rail__tab[data-tab-color="combat"] { --tab-hue: var(--tab-combat); }
+  .ds-tab-rail__tab[data-tab-color="sheets"] { --tab-hue: var(--tab-sheets); }
+  .ds-tab-rail__tab[data-tab-color="npc"] { --tab-hue: var(--tab-npc); }
+  .ds-tab-rail__tab[data-tab-color="bible"] { --tab-hue: var(--tab-bible); }
+  .ds-tab-rail__tab[data-tab-color="dice"] { --tab-hue: var(--tab-dice); }
+  .ds-tab-rail__tab[data-tab-color="weapons"] { --tab-hue: var(--tab-weapons); }
+  .ds-tab-rail__tab[data-tab-color="universe"] { --tab-hue: var(--tab-universe); }
+  .ds-tab-rail__tab[data-tab-color="party"] { --tab-hue: var(--tab-party); }
+
+  /* Current tab: its hue (tinted ground, hue bar) and its height (raised plane). */
   .ds-tab-rail__tab--active,
   .ds-tab-rail__tab--active:hover {
-    background: color-mix(in srgb, var(--c-ink) 9%, var(--c-plane));
-    box-shadow: inset 0 1px 0 var(--c-rim), 0 1px 2px var(--c-shadow), 0 6px 14px -6px var(--c-shadow);
+    background: color-mix(in srgb, var(--tab-hue, var(--c-ink)) 16%, var(--c-plane));
+    box-shadow: inset 0 1px 0 var(--c-rim), inset 0 -3px 0 var(--tab-hue, var(--c-ink)), 0 1px 2px var(--c-shadow), 0 8px 16px -6px var(--c-shadow);
     color: var(--c-ink);
     font-weight: 600;
+    transform: translateY(-2px);
   }
 
   /* Disabled (Combat outside combat mode): visible, switched off, opens nothing. */
@@ -139,6 +153,11 @@
     outline-offset: -1px;
     color: var(--c-ink-soft);
     cursor: not-allowed;
+    transform: none;
+  }
+
+  .ds-tab-rail__tab--disabled .ds-icon {
+    color: currentColor;
   }
 
   /* Separator between the game group and the preparation group. */

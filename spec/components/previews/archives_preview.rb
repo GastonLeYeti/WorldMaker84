@@ -1,11 +1,6 @@
-# Lookbook catalogue of the party closing control and of the Archives history
+# Lookbook catalogue of the Archives history
 # (/lookbook in development). Records are built in memory, never saved.
-class PartyClosingPreview < ViewComponent::Preview
-  # @label Fermer la partie (bouton danger et popup de confirmation)
-  def closing_control
-    render PartyClosingComponent.new(party: sample_party("Les Brumes d'Ys", 1))
-  end
-
+class ArchivesPreview < ViewComponent::Preview
   # @label Archives : parties fermées
   def archives
     parties = [ sample_party("Les Brumes d'Ys", 1, closed_at: Time.utc(2026, 9, 1)),

@@ -1,0 +1,10 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;">
+      <% 6.times do |seed| %>
+        <%= render VignetteComponent.new(seed: seed, initial: seed.to_s) %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

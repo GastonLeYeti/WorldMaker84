@@ -1,0 +1,13 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <ul style="display:flex;gap:16px;flex-wrap:wrap;list-style:none;margin:0;padding:0;">
+      <% IconComponent::PATHS.each_key do |name| %>
+        <li style="display:grid;gap:4px;justify-items:center;font-size:12px;width:92px;">
+          <span style="width:24px;height:24px;display:block;"><%= render IconComponent.new(name: name) %></span>
+          <%= name %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

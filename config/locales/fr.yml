@@ -814,7 +814,7 @@ fr:
           sessions: "Les séances à venir sont annulées."
           mail: "Les joueurs sont prévenus par e-mail."
         label: "Pour confirmer, saisissez le nom de la partie : %{name}"
-        cancel: "Annuler"
+        keep: "Annuler"
         confirm: "Fermer définitivement"
         network_error: "La fermeture n'a pas pu être envoyée : vérifiez votre connexion puis réessayez."
       success: "La partie est fermée : elle est désormais en archive, en lecture seule."
@@ -865,6 +865,15 @@ fr:
       button: "Republier"
       warning: "Republier remplace ce que voient les joueurs par votre version actuelle, définitivement."
       confirm: "Confirmer la republication"
+  secret_badge:
+    label: "Secret"
+    audience: "visible du MJ seulement"
+  rarity:
+    common: "Commun"
+    uncommon: "Peu commun"
+    rare: "Rare"
+    epic: "Épique"
+    legendary: "Légendaire"
   party_roles:
     gm: "MJ"
     player: "Joueur"

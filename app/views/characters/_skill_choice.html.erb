@@ -1,0 +1,5 @@
+<%# One skill of the pool: disabled and struck through when the race or the job already gives it, with the reason written. %>
+<%= render ChoiceTileComponent.new(variant: :row, name: skill.name, field: "bonus_skill_id", value: skill.id, selected: selected,
+                                   disabled: acquired.present?) do |tile| %>
+  <% tile.with_note { tag.span(t("character_creation.acquired.#{acquired}"), class: "ds-choice__line") } if acquired %>
+<% end %>
