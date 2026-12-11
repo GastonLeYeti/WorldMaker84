@@ -1,0 +1,96 @@
+import { createElement, useState } from "react"
+import { createRoot } from "react-dom/client"
+import DemoIsland from "../components/DemoIsland"
+import MapCanvas from "../components/MapCanvas"
+import MapGeneration from "../components/MapGeneration"
+import { MapContextPanel, MapLegendPanel, MapSelectionPanel } from "../components/MapHud"
+import MapIsland from "../components/MapIsland"
+import MapPreview from "../components/MapPreview"
+import MapPublication from "../components/MapPublication"
+import MapSizeField from "../components/MapSizeField"
+import MapTokenList from "../components/MapTokenList"
+import PlanningCalendar from "../components/PlanningCalendar"
+import PlanningIsland from "../components/PlanningIsland"
+import PlanningSessionList from "../components/PlanningSessionList"
+import Segmented from "../components/Segmented"
+import TvModeBlock from "../components/TvModeBlock"
+import TvScreen from "../components/TvScreen"
+import { buildCable, installFetch } from "./stubs"
+
+const noop = () => {}
+
+// Controlled wrapper: a preview keeps the state a real screen would hold.
+function SegmentedPreview({ options, initial, label, ...props }) {
+  const [value, setValue] = useState(initial)
+  return (
+    <>
+      <span id="preview-segmented-label" className="ds-field__label">{label}</span>
+      <Segmented labelledBy="preview-segmented-label" options={options} value={value} onChange={setValue} {...props} />
+    </>
+  )
+}
+
+function MapSizeFieldPreview({ initial, ...props }) {
+  const [size, setSize] = useState(initial)
+  return <MapSizeField size={size} onChange={setSize} {...props} />
+}
+
+function MapLegendPreview({ zoom, ...props }) {
+  const [step, setStep] = useState(zoom)
+  return <MapLegendPanel zoom={step} canZoomIn={step < 2} canZoomOut={step > 0.5} onZoomIn={() => setStep(step + 0.25)} onZoomOut={() => setStep(step - 0.25)} {...props} />
+}
+
+// The panels of the table sit on the scene, as on the real screen.
+function HudStage({ children }) {
+  return <div className="map-island map-island--hud"><div className="map-hud">{children}</div></div>
+}
+
+// Previewable components by the value of data-react-preview. A component whose
+// props are not plain JSON (callbacks) is wrapped here, never edited.
+export const PREVIEWS = {
+  "demo-island": DemoIsland,
+  "map-island": MapIsland,
+  "map-canvas": (props) => <MapCanvas onDrop={noop} {...props} />,
+  "map-token-list": (props) => <MapTokenList onMove={noop} {...props} />,
+  "map-context-panel": (props) => <HudStage><MapContextPanel {...props} /></HudStage>,
+  "map-selection-panel": ({ tokens, ...props }) => (
+    <HudStage>
+      <MapSelectionPanel count={tokens.length} {...props}>
+        <MapTokenList tokens={tokens} role={props.role} labels={props.labels} onMove={noop} />
+      </MapSelectionPanel>
+    </HudStage>
+  ),
+  "map-legend-panel": (props) => <HudStage><MapLegendPreview {...props} /></HudStage>,
+  "map-generation": (props) => <MapGeneration onSaved={noop} {...props} />,
+  "map-preview": MapPreview,
+  "map-publication": MapPublication,
+  "map-size-field": MapSizeFieldPreview,
+  "segmented": SegmentedPreview,
+  "planning-island": PlanningIsland,
+  "planning-calendar": ({ today, ...props }) => <PlanningCalendar today={new Date(today)} onPrevious={noop} onNext={noop} {...props} />,
+  "planning-session-list": (props) => <PlanningSessionList answers={{}} onAnswered={noop} announce={noop} {...props} />,
+  "tv-mode": TvModeBlock,
+  "tv-screen": TvScreen,
+}
+
+// Props of a mount point: the JSON of the preview, plus a cable double (silent
+// unless the preview scripts what the channel broadcasts): a component that
+// subscribes never reaches a real socket.
+function propsOf(element) {
+  const props = JSON.parse(element.dataset.previewProps || "{}")
+  const stub = JSON.parse(element.dataset.previewStub || "{}")
+  props.createCable = buildCable(stub.cable ?? [])
+  return { props, stub }
+}
+
+// Mounts every preview of the page. The network is cut first: whatever the
+// preview does not script answers 404.
+export function mountPreviews() {
+  document.querySelectorAll("[data-react-preview]").forEach((element) => {
+    const component = PREVIEWS[element.dataset.reactPreview]
+    if (!component) return
+    const { props, stub } = propsOf(element)
+    installFetch(stub.routes)
+    createRoot(element).render(createElement(component, props))
+  })
+}
