@@ -16,13 +16,18 @@ module JoinPartyScreen
     policy_scope(PartyInvitation).kind_nominative.pending.where(invited_user_id: current_user.id)
   end
 
+  # Own pending invitations with the data the views need, oldest first.
+  def received_invitations
+    received_scope.includes(:party, :creator).order(:created_at, :id)
+  end
+
   # Renders the screen. +code+ and +code_error+ feed the code field;
   # +refusals+ maps an invitation id to the written reason of its refusal.
   def render_join_screen(status: :ok, code: nil, code_error: nil, refusals: {})
     @code = code
     @code_error = code_error
     @refusals = refusals
-    @invitations = received_scope.includes(:party, :creator).order(:created_at, :id).to_a
+    @invitations = received_invitations.to_a
     @game_masters = @invitations.to_h { |invitation| [ invitation.id, PublicAccountProjection.call(invitation.creator) ] }
     render "join_party_screens/show", status: status
   end

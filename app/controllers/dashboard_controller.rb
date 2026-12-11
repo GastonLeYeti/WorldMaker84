@@ -26,7 +26,7 @@ class DashboardController < ApplicationController
     @game_masters = game_masters(@played)
     @sheet_todo = sheetless(@played)
     @failed = @led.select(&:failed?)
-    @invitations = received_scope.includes(:party, :creator).order(:created_at, :id).to_a
+    @invitations = received_invitations.to_a
     @inviters = @invitations.to_h { |invitation| [ invitation.id, PublicAccountProjection.call(invitation.creator) ] }
     @next_session = next_session(@led + @played)
   end

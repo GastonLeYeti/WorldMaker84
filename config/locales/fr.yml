@@ -534,7 +534,6 @@ fr:
     brand_label: "WorldMaker84, retour à vos parties"
     identifier_caption: "Votre identifiant"
     sign_out: "Se déconnecter"
-    profile_label: "Votre profil, identifiant %{readable_id}"
     nav:
       label: "Navigation principale"
       tables: "Parties"
