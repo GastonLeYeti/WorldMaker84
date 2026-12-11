@@ -84,6 +84,7 @@ personnage l'a effectivement vu.
 |---|---|---|---|
 | Carte (positions, brouillard) | Vision complète, sans brouillard | Brouillard 3 états, historique partagé de la Party | Identique à la vue joueurs (brouillard cumulé) |
 | Fiches personnage | Accès à toutes les fiches de la partie | Accès à sa propre fiche | Non affichées |
+| PV et états de personnage (Blessé, Critique, À terre) | Visibles | Visibles | **Jamais affichés** ; en combat, l'ordre d'initiative s'affiche, noms seulement |
 | Pitch de la partie | Brouillon et version publiée | **Version publiée seule**, rien tant que le MJ n'a pas publié | Non affiché |
 | Bible narrative de l'univers | Accès complet | Lecture seule ; **chapitres révélables un à un par le MJ** | Non affichée |
 | Référentiel d'univers | Édition complète | Lecture seule (création de fiche) | Non affiché |

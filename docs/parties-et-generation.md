@@ -72,6 +72,8 @@
   - le **Livret d'univers** — 10 à 20 pages, le préquel et le monde, **lisible par les joueurs** dans leur onglet Bible ;
   - le **Guide du MJ** — la conduite de campagne : comment amener les joueurs dans l'univers, ce qu'il faut révéler et quand. **Il ne quitte jamais le MJ.**
 
+**[TRANCHÉ]** **Signalement** : une mention discrète figure sur le Livret d'univers et sur le Guide du MJ : « Texte généré à partir du Pitch, relu par le MJ ».
+
 **[OBLIGATOIRE]** Le Guide du MJ n'est jamais transmis à un client joueur, même masqué visuellement : le filtrage est fait côté serveur, comme toute donnée réservée au MJ (voir [`securite.md`](securite.md)).
 
 **[OBLIGATOIRE]** Le Pitch reste entièrement à la main du MJ et indépendant du référentiel structurel de l'univers de départ : le MJ peut librement enrichir le contenu de sa partie (ex. ajouter des zombies à un univers Far-West officiel) sans contrainte de « pureté de genre » imposée par le système. Le Pitch reste modifiable après la création de la partie, sans que cette modification ne redéclenche automatiquement une régénération de la bible.

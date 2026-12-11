@@ -4,7 +4,7 @@
 
 ## Moteur de résolution
 
-Le système de règles repose sur un moteur de résolution **unique**, commun à tous les univers indépendamment de leur époque ou de leur genre (fantasy, contemporain, science-fiction...) : jet de d20 + modificateur de caractéristique, avec gestion de l'avantage et du désavantage (deux d20 lancés, on conserve le meilleur résultat en cas d'avantage, le pire en cas de désavantage). Voir [`systeme-de-des.md`](systeme-de-des.md) pour le détail du mécanisme.
+Le système de règles repose sur un moteur de résolution **unique**, commun à tous les univers indépendamment de leur époque ou de leur genre (fantasy, contemporain, science-fiction...) : jet de d20 + modificateur de caractéristique, avec gestion de l'avantage et du désavantage (un dé du type désigné par le joueur est lancé deux fois ; on conserve le meilleur résultat en cas d'avantage, le pire en cas de désavantage). Voir [`systeme-de-des.md`](systeme-de-des.md) pour le détail du mécanisme.
 
 **[TRANCHÉ]** Les 6 caractéristiques de base — Force, Dextérité, Constitution, Intelligence, Sagesse, Charisme — sont **fixes, identiques et communes à tous les univers**, y compris un univers vierge : ni 7ᵉ caractéristique propre à un genre, ni total de points variable d'un univers à l'autre. Le modificateur associé se calcule selon la formule standard `(score − 10) / 2`, arrondi vers le bas.
 
@@ -22,7 +22,7 @@ Le système de règles repose sur un moteur de résolution **unique**, commun à
 **[TRANCHÉ]** La Race et le Métier suivent tous les deux le **même schéma enrichi**. Chacun porte :
 
 - Un ou plusieurs **modificateurs de caractéristiques**, bonus et malus cumulables librement, portant exclusivement sur les **6 caractéristiques fixes** ci-dessus — jamais sur une compétence (un métier peut très bien donner +3 sur une caractéristique et −1 sur une autre en même temps, ex. Chasseur : Dextérité +3, Charisme −1).
-- Une **compétence propre**, distincte du pool générique de compétences décrit plus bas — une capacité narrative ou mécanique spécifique (ex. « peut améliorer une arme grâce à des gemmes », « peut prélever vivres et peaux des cadavres »).
+- Une **compétence propre**, distincte du pool générique de compétences décrit plus bas — une capacité narrative ou mécanique spécifique (ex. « peut améliorer une arme grâce à des gemmes », « peut prélever vivres et peaux des cadavres »). **[TRANCHÉ]** Une compétence spéciale de race ou de métier est un **texte descriptif à la disposition du MJ**, sans effet automatisé en V1.
 
 **[TRANCHÉ]** Race et Métier sont choisis **librement et indépendamment l'un de l'autre** par le joueur : aucun métier n'est réservé à une race précise, aucune matrice de compatibilité. Le Métier reste défini au niveau de l'`Universe` (comme la Race), pas rattaché à une race en particulier.
 
@@ -36,7 +36,7 @@ Le système de règles repose sur un moteur de résolution **unique**, commun à
 
 **[TRANCHÉ]** Les 20 compétences du pool sont : Acrobaties, Arcanes, Artisanat, Athlétisme, Discrétion, Dressage, Escamotage, Histoire, Intimidation, Investigation, Médecine, Nature, Navigation, Perception, Perspicacité, Persuasion, Survie, Technologie, Tromperie, Vision. La compétence « Vision » agrandit le rayon de vision du personnage (voir [`carte-et-brouillard-de-guerre.md`](carte-et-brouillard-de-guerre.md), « Rayon de vision »).
 
-Conséquence directe sur l'intégrité référentielle (voir plus bas) : la vérification d'usage avant suppression d'une compétence porte désormais sur **l'ensemble des fiches de la plateforme**, pas seulement sur celles d'un univers donné.
+Conséquence directe sur l'intégrité référentielle (voir plus bas) : la vérification d'usage avant suppression d'une compétence porte désormais sur **l'ensemble des fiches de la plateforme**, pas seulement sur celles d'un univers donné. **[TRANCHÉ]** **Cloisonnement de l'usage** : comme le pool est figé en V1, aucune suppression n'est possible depuis l'interface ; celle-ci n'affiche que l'usage **dans la partie courante**, jamais un décompte plateforme.
 
 ## Compétences d'un personnage
 
@@ -46,6 +46,8 @@ Conséquence directe sur l'intégrité référentielle (voir plus bas) : la vér
 2. La **compétence de métier**, octroyée automatiquement par le métier choisi.
 3. Une **compétence bonus**, choisie librement par le joueur dans le pool global des 20 — en plus des deux précédentes, jamais à leur place.
 
+**[TRANCHÉ]** Une compétence maîtrisée apporte **+2** à un jet de d20 qui l'invoque. Quand la race et le métier portent la même compétence, elle ne compte qu'une fois et le joueur choisit une **seconde** compétence bonus dans le pool (voir [`fiche-personnage.md`](fiche-personnage.md)).
+
 ## Répartition libre des caractéristiques
 
 **[TRANCHÉ]** Une fois race et métier choisis (et leurs modificateurs appliqués), le joueur répartit librement **6 points** entre les 6 caractéristiques de base. Ce total est fixe, identique quel que soit l'univers — voir la note sur les 6 caractéristiques en tête de document.
@@ -54,7 +56,7 @@ Conséquence directe sur l'intégrité référentielle (voir plus bas) : la vér
 
 ## Échelle de rareté
 
-**[TRANCHÉ]** Les référentiels qui gradent leur contenu (arsenal, bestiaire) partagent une seule échelle de rareté, à cinq niveaux ordonnés : **commun, peu commun, rare, épique, légendaire**. Elle est stockée en clés anglaises (`common`, `uncommon`, `rare`, `epic`, `legendary`) ; les libellés français viennent de `config/locales/fr.yml` (`rarities`), et le chargeur de seeds convertit les libellés des brouillons en clés (module `Rarity`). La rareté est facultative pour un objet d'arsenal et obligatoire pour une créature. Le tirage pondéré du peuplement s'appuie sur cette échelle (voir [`parties-et-generation.md`](parties-et-generation.md)).
+**[TRANCHÉ]** Les référentiels qui gradent leur contenu (arsenal, bestiaire) partagent une seule échelle de rareté, à cinq niveaux ordonnés : **commun, peu commun, rare, épique, légendaire**. Elle s'affiche par une teinte propre à chaque niveau, toujours accompagnée du mot et d'une icône (voir [`design-system-worldmaker84.md`](design-system-worldmaker84.md)). Elle est stockée en clés anglaises (`common`, `uncommon`, `rare`, `epic`, `legendary`) ; les libellés français viennent de `config/locales/fr.yml` (`rarities`), et le chargeur de seeds convertit les libellés des brouillons en clés (module `Rarity`). La rareté est facultative pour un objet d'arsenal et obligatoire pour une créature. Le tirage pondéré du peuplement s'appuie sur cette échelle (voir [`parties-et-generation.md`](parties-et-generation.md)).
 
 ## Univers vierge
 
@@ -92,8 +94,9 @@ Chaque univers officiel vit dans un dossier `seeds/<slug>/` : `universe.json` (a
 
 - **Granularité** : sélection **à la carte, élément par élément** (une race précise ici, un métier précis là, une arme précise ailleurs) — pas une sélection d'univers entiers en bloc.
 - **Doublons de noms** : résolus **par type de contenu**, pas par une règle unique :
-  - Deux entrées de même nom et **mécaniquement identiques** (mêmes modificateurs, même compétence) → **fusionnées** en une seule.
-  - Deux entrées de même nom mais dont le **contenu mécanique diffère** (ex. deux armes appelées « Couteau » avec des dégâts différents) → **coexistent** telles quelles dans le référentiel du MJ, à charge pour lui de trier ensuite si besoin.
+  - Deux entrées de même nom et **mécaniquement identiques** → **fusionnées** en une seule. **[TRANCHÉ]** Critère d'identité mécanique : pour une race ou un métier, mêmes modificateurs, mêmes compétences propres, mêmes restrictions ; pour une arme, **tous les champs mécaniques comptent** (dégâts, portée, armure, restrictions). La description est toujours exclue.
+  - Deux entrées de même nom mais dont le **contenu mécanique diffère** (ex. deux armes appelées « Couteau » avec des dégâts différents) → **coexistent** telles quelles dans le référentiel du MJ, à charge pour lui de trier ensuite si besoin. **[TRANCHÉ]** Le MJ peut **renommer une copie** dans l'univers de la partie ; côté joueur, le badge d'origine distingue les doublons.
+- **Créatures** **[TRANCHÉ]** : les créatures se piochent comme les races et les métiers, avec les mêmes règles de doublons.
 - **Plafond** : aucun, au-delà d'une éventuelle contrainte technique laissée à l'appréciation du prestataire.
 - Ce mécanisme ne pose aucune contrainte de compatibilité entre éléments piochés (une race et un métier restent indépendants l'un de l'autre, voir plus haut) — le multivers n'introduit donc pas de nouvelle règle de validation croisée.
 
@@ -101,13 +104,14 @@ Chaque univers officiel vit dans un dossier `seeds/<slug>/` : `universe.json` (a
 
 **[TRANCHÉ]** La suppression d'une race, d'un métier ou d'un objet déjà utilisé par au moins une fiche de personnage existante est **bloquée** — et, pour une compétence, sur l'ensemble de la plateforme puisque le pool est désormais global (voir plus haut). La règle se montre avant le clic : la **commande de suppression est désactivée et le motif est affiché en clair à côté** (éléments utilisés, fiches concernées), plutôt qu'une erreur découverte au clic. Le MJ doit d'abord retirer l'élément de toutes les fiches concernées avant de pouvoir le supprimer du référentiel.
 
+**[TRANCHÉ]** Modifier les modificateurs d'une race ou d'un métier déjà utilisé **recalcule** les fiches concernées côté serveur ; avant d'enregistrer, le MJ est prévenu : « N fiches seront recalculées ».
+
 **[OBLIGATOIRE]** Le serveur refuse la suppression en toute hypothèse : l'interface ne remplace jamais le contrôle serveur, y compris si la requête est forgée. Aucune suppression en cascade, aucun archivage silencieux — la protection est stricte et visible.
 
 ## Ce que montrent les maquettes, et ce qu'elles révèlent
 
 > Section rédigée en confrontant ce document aux écrans maquettés
-> ([`parcours-et-ecrans.md`](parcours-et-ecrans.md)). Elle ne tranche rien : les points **[À VALIDER]** attendent
-> une décision du client.
+> ([`parcours-et-ecrans.md`](parcours-et-ecrans.md)).
 
 **Ce que montrent les maquettes** :
 
@@ -116,11 +120,7 @@ Chaque univers officiel vit dans un dossier `seeds/<slug>/` : `universe.json` (a
 - **Onglet Univers › Races et Métiers** : un champ de modificateur par caractéristique (six steppers), un champ texte pour la compétence propre, suppression bloquée avec le motif écrit.
 - **Composition multivers** : un doublon de contenu différent garde **son nom d'origine, tel quel** (« Humain » et « Humain ») ; seul un **badge d'origine** (monogramme d'univers) distingue les versions, sans suffixe.
 
-**Points encore ouverts** :
+**Points tranchés** :
 
-- **[À VALIDER] Cloisonnement de l'usage du pool.** Montrer à un MJ qu'une compétence est « utilisée par 214 fiches » révélerait des fiches d'autres tables. La maquette n'affiche que l'usage dans la table courante ; la vérification plateforme reste côté serveur.
-- **[À VALIDER] Deux entrées de même nom dans le référentiel d'un joueur.** Garder « Humain » et « Humain » « telles quelles » est conforme à ce document, mais la création de fiche proposera alors deux races au même nom : seul le badge d'origine les distingue, et il suppose que le joueur connaisse les univers sources. Faut-il permettre (ou imposer) un renommage par le MJ au moment de la composition ?
-- **[À VALIDER] Critère de « mécaniquement identique ».** Pour une race ou un métier : mêmes modificateurs et même compétence propre (au caractère près ?). Pour une arme : dégâts, portée, type de portée… et restrictions ? La maquette compare le contenu affiché en entier.
-- **[À VALIDER] Créatures dans le multivers.** La granularité cite race, métier et arme. Les créatures peuvent-elles être piochées aussi ? Non maquetté.
 - **[TRANCHÉ] Restrictions d'une arme importée** : les races et métiers non retenus dans l'univers composé sont retirés de sa restriction, une liste vidée ne devient jamais « toutes / tous », et une arme que plus aucune race ni aucun métier retenus ne peut équiper n'est pas importée — voir [`armes-et-inventaire.md`](armes-et-inventaire.md).
-- **Données de maquette** : les 20 noms du pool (Acrobaties … Tromperie) sont une **liste de maquette** ; ce document fixe le nombre, pas les noms. Les univers officiels de l'écran multivers ne montrent qu'un échantillon de leurs races, pas les 6 prévues.
+- **Données de maquette** : les noms du pool de l'écran maquetté sont ceux de la liste ci-dessus. Les univers officiels de l'écran multivers ne montrent qu'un échantillon de leurs races, pas les 6 prévues.

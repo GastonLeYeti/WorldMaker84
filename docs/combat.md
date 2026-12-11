@@ -27,7 +27,19 @@ Le mode combat est déclenché **à la main du MJ**, pas automatiquement par un 
 2. Le MJ décide de faire entrer la partie en mode combat.
 3. Seuls les personnages/PNJ présents sur la case ou à portée au moment du déclenchement participent au combat initial (des renforts peuvent rejoindre en cours de combat selon le scénario du MJ).
 
-**[À VALIDER]** Modalités précises de la portée « à portée d'une arme à distance » (rayon fixe par arme ? ligne de vue requise, donc dépendance au brouillard de guerre ?) — à préciser techniquement, cohérent avec le calcul de champ de vision déjà posé pour le brouillard.
+**[TRANCHÉ]** **Portée de déclenchement.** Chaque arme à distance a une **portée en cases**. Une cible est « à portée » si sa distance sur la grille est inférieure ou égale à cette portée, **en comptant les diagonales comme une case**, **et** si sa case est visible des joueurs (ligne de vue, hors brouillard de guerre — voir [`carte-et-brouillard-de-guerre.md`](carte-et-brouillard-de-guerre.md)). Le MJ déclenche toujours le combat à la main.
+
+## Déplacement
+
+**[TRANCHÉ]** Un personnage se déplace de **6 cases par tour**, une case valant 1,5 m. La valeur s'affiche en cases (« 2 / 6 cases »).
+
+## États de PV
+
+**[TRANCHÉ]** L'état d'un personnage se déduit de ses PV et est **calculé par le serveur** :
+
+- **Blessé** : PV à 50 % des PV maximum ou moins ;
+- **Critique** : PV à 25 % des PV maximum ou moins ;
+- **À terre** : PV à 0.
 
 ## Type de portée par arme/sort
 

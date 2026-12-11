@@ -21,7 +21,8 @@ Principes :
   `data-theme="dark"` sur `<html>` en force un. Le compte choisit dans son Profil entre Système (aucun attribut,
   l'appareil décide), Clair et Sombre ; seul le layout applicatif des pages connectées pose l'attribut, jamais
   l'écran TV ni les pages sans session.
-- **Une seule couleur d'accent** (magenta), et le **secret** en bleu lune, toujours en pointillé.
+- **Une seule couleur d'accent** (magenta) pour l'action, et le **secret** en bleu lune, toujours en pointillé. **[TRANCHÉ]**
+  Les teintes d'onglet et de rareté désignent une catégorie, pas une action : elles ne concurrencent pas l'accent.
 - **Une seule famille de caractères** (Parkinsans), des chiffres alignés partout.
 - **Le client affiche, le serveur décide** : aucun composant ne recalcule une règle de jeu.
 - **Le téléphone n'est pas une cible** : le plus petit gabarit est la tablette 1024 × 768.
@@ -51,6 +52,9 @@ Graphite, onze pas rangés par distance à la scène (g0 = la scène, g10 = l'en
 
 Teintes : accent `#A0106F` (clair) / `#F46CCB` (sombre), texte sur accent `#FFFFFF` / `#1C0618`, succès `#0A6B49` / `#4CD69E`,
 alerte `#7A4C00` / `#F4BA4E`, danger `#AE2F0C` / `#FF8A63`, lune (secret) `#2D5591` / `#9DB4E2`.
+**[TRANCHÉ]** Teintes d'onglet et de rareté : une teinte par onglet de la barre de partie et une par rareté
+(commun, peu commun, rare, épique, légendaire), toutes définies dans `tokens.css`, en clair et en sombre, avec les mêmes
+planchers de contraste que les autres teintes (élément ≥ 3:1, texte ≥ 4,5:1).
 Lumière et verre : ombre `rgb(28 34 58 / 0.55)` / `rgb(0 0 0 / 1)`, liseré `rgb(255 255 255 / 0.95)` / `rgb(255 255 255 / 0.16)`.
 
 Lumière de la carte (la nuit, rien n'éclaire le sol hormis les torches) : ambiance `rgb(195 205 224 / 1)` / `rgb(126 147 198 / 0.52)`,
@@ -79,7 +83,9 @@ Quatorze rôles ; les composants ne lisent que ceux-ci.
 | `--c-rim` | liseré | arête éclairée d'un plan |
 
 **Grammaire de l'accent.** Il signifie « ici, l'action » : le bouton principal, l'élément sélectionné, le focus,
-la valeur qui change. Il ne signifie jamais un état (succès, alerte, erreur), ni une catégorie, ni le secret.
+la valeur qui change. Il ne signifie jamais un état (succès, alerte, erreur), ni une catégorie, ni le secret. Les
+seules couleurs de catégorie admises sont les teintes d'onglet et les teintes de rareté, jamais une couleur par univers
+d'origine.
 
 ### Élévation, typographie, espace, forme, mouvement
 
@@ -108,7 +114,12 @@ Parkinsans, auto-hébergée (licence SIL OFL, `app/assets/fonts/LICENSE-parkinsa
 - **Segmented** : piste en creux, la pastille est un plan surélevé qui glisse (`transform`, `--d2`) ; sans animation au premier rendu ni sous `prefers-reduced-motion` ; les boutons restent des `aria-pressed`. Avec `field:`, chaque bouton est un `submit` portant le champ et sa valeur (réglage du thème du Profil), sans JavaScript.
 - **Interrupteur** : piste 38 × 22 (accent si actif), `<label for>` + `<input type="checkbox">` masqué.
 - **Chip, badge de statut, avatar** : tons nommés par rôle (`accent`, `success`, `danger`), teinte d'état à 14 %, texte dans la teinte ; le mot porte le sens, la couleur le renforce. Le **secret** est un badge en pointillé bleu lune.
-- **Onglets** : l'onglet courant se lit en hauteur (plan surélevé), pas en couleur ; libellés toujours visibles.
+- **Onglets** **[TRANCHÉ]** : chaque onglet de la barre de partie a sa teinte propre, en clair et en sombre (contraste de
+  l'élément ≥ 3:1, texte ≥ 4,5:1). L'onglet courant se lit **à la fois** par sa teinte et par sa hauteur (plan surélevé) ;
+  libellés toujours visibles. La teinte est une catégorie, pas une action.
+- **Rareté** **[TRANCHÉ]** : échelle commun / peu commun / rare / épique / légendaire, une teinte par rareté. La teinte n'est
+  jamais seule : le mot et une icône portent toujours le sens. C'est une exception explicite à « pas de couleur par
+  catégorie ».
 - **Pions** : forme et initiale, jamais la seule couleur (disque = joueur, losange = PNJ, hexagone = hostile, pointillé = hors ligne).
 - **Popup** : `<dialog>` modal natif en plan e3, focus piégé, Échap la ferme, le focus revient au déclencheur.
 - **Message flash** : information = teinte accent, alerte = teinte danger, `role="status"` / `role="alert"`.
@@ -126,6 +137,7 @@ Parkinsans, auto-hébergée (licence SIL OFL, `app/assets/fonts/LICENSE-parkinsa
 `PartyBarComponent`, plan e1 persistant en haut de chaque page d'une partie : retour vers « Parties », nom de la partie avec son
 statut en seconde ligne, onglets selon le rôle (groupe « Jouer », puis « Préparer » pour le MJ, séparés par un filet), et à droite
 « Écran de table » (MJ). Le Combat est un mode de la Carte et les Dés une action globale, pas des onglets de plus.
+**[TRANCHÉ]** La barre ne se replie jamais : sur la carte en plein écran, elle reste un plan e1.
 
 ## 5. Mise en page
 
@@ -150,9 +162,10 @@ Combat comme mode de la Carte ; Dés comme action globale ; vocabulaire « Parti
 1. **« Lancer la génération » ouvre l'onglet Partie, pas la carte.** La `Party` existe dès la soumission au statut
    « en génération » (flux 4 du cahier des charges) ; l'onglet Partie est le seul endroit qui montre la progression par lot
    et qui porte la relance en cas d'échec.
-2. **La carte se crée en trois temps** : génération paramétrée (ou grille vide), puis éditeur, puis publication explicite. **[À VALIDER]**
+2. **La carte se crée en trois temps** : génération paramétrée (ou grille vide), puis éditeur, puis publication explicite. **[TRANCHÉ]**
 3. **Une invitation acceptée mène à la création de fiche**, pas directement à la table.
-4. **Brouillard collectif, rencontres individuelles.** **[À VALIDER]**
+4. **Brouillard collectif, rencontres collectives.** **[TRANCHÉ]** La vision est unifiée (union des joueurs connectés) et
+   la liste des PNJ rencontrés est commune à toute la table.
 5. **Suppression bloquée rendue visible** : bouton éteint et motif écrit, plutôt qu'une erreur au clic.
 6. **Mode TV par un lien secret, propre à la partie**, ouvert depuis l'onglet Partie du MJ (plus de code d'appairage) — voir [`vue-tv.md`](vue-tv.md).
 7. **Le composant Dés est une popup**, jamais une page ; l'historique vit dans l'onglet Dés.
@@ -160,19 +173,19 @@ Combat comme mode de la Carte ; Dés comme action globale ; vocabulaire « Parti
 9. **Le planning est une page à part, pas un onglet de partie**, parce qu'il agrège plusieurs tables : il ne peut
    pas vivre dans le shell d'une partie donnée.
 10. **Le MJ propose, les joueurs répondent** — pas de sondage multi-dates. L'interface reflète cette asymétrie :
-    boutons de réponse côté joueur, décompte et relance côté MJ.
+    boutons de réponse côté joueur, décompte des réponses côté MJ (qui ne reçoit pas de relance).
 11. **La création de fiche est une seule planche à état partagé**, pas quatre écrans séparés : les choix de race et
     de métier conditionnent la répartition et l'exclusion du pool. Une planche de documentation montre les
     quatre étapes côte à côte en réutilisant l'écran lui-même.
-12. **Pas de couleur par univers d'origine.** Le système réserve la couleur à l'accent, aux statuts et aux onglets ;
-    huit couleurs d'univers l'auraient fait exploser. L'origine se lit par un monogramme.
+12. **Pas de couleur par univers d'origine.** **[TRANCHÉ]** Le système réserve la couleur à l'accent, aux statuts, aux
+    onglets et aux raretés ; huit couleurs d'univers l'auraient fait exploser. L'origine se lit par un monogramme.
 13. **Un doublon dit toujours ce qui a été créé** : une entrée s'il est fusionné (contenu identique), une entrée par
     version, **sous le même nom, sans suffixe**, s'il est conservé côte à côte (contenu différent) — les badges
-    d'origine les distinguent. **[À VALIDER côté joueur]**
+    d'origine les distinguent, côté joueur comme côté MJ. **[TRANCHÉ]**
 14. **Une restriction d'objet se lit en OU** — race autorisée ou métier autorisé, **[TRANCHÉ]** — et **est résumée
     dans la liste, détaillée à l'édition** ; le résumé ne remplace jamais la règle complète, portée par le nom
-    accessible. Un porteur qui ne remplit plus la restriction est **signalé**, sans conséquence automatique.
-    **[À VALIDER]**
+    accessible. Un porteur qui ne remplit plus la restriction est **signalé**, sans conséquence automatique : le MJ
+    décide. **[TRANCHÉ]**
 15. **Le pool global se montre, il ne s'édite pas depuis un univers.** **[TRANCHÉ]** Un MJ ne peut pas modifier une
     liste partagée par toutes les tables ; l'écran l'annonce par un badge « lecture seule » plutôt que par des
     boutons éteints. Seul l'usage **dans la table courante** est affiché, jamais un décompte plateforme — le pool
@@ -180,8 +193,9 @@ Combat comme mode de la Carte ; Dés comme action globale ; vocabulaire « Parti
 16. **La bible se lit à deux niveaux** : le livret d'univers côté joueur (onglet Bible, chapitres révélés par le MJ)
     et le guide du MJ, qui n'apparaît sur aucun écran joueur. La carte de génération de l'onglet Partie annonce les
     deux.
-17. **Une valeur non spécifiée n'est pas inventée.** Niveaux et poids retirés ; PV, défense et base 10 conservés parce
-    que la fiche doit les afficher, mais signalés comme hypothèses dans les documents.
+17. **Une valeur non spécifiée n'est pas inventée.** **[TRANCHÉ]** Pas de niveaux, de poids ni d'emplacements fixes en
+    V1 (les niveaux sont **[DIFFÉRÉ]** en V2) ; PV, défense et base 10 suivent les formules de
+    [`fiche-personnage.md`](fiche-personnage.md).
 
 ## 8. Données de référence des maquettes
 
@@ -200,10 +214,10 @@ villes Valmorne-la-Basse (4 bâtiments) et Port-Cendre (2).
   [`parcours-et-ecrans.md`](parcours-et-ecrans.md) et les planches elles-mêmes.
 - Pool commun de 20 compétences : Acrobaties, Arcanes, Artisanat, Athlétisme, Discrétion, Dressage, Escamotage,
   Histoire, Intimidation, Investigation, Médecine, Nature, Navigation, Perception, Perspicacité, Persuasion,
-  Religion, Représentation, Survie, Tromperie. **Liste de maquette** — le cahier fixe le nombre, pas ces 20 noms.
+  Survie, Technologie, Tromperie, Vision — liste définie dans [`univers-et-referentiels.md`](univers-et-referentiels.md).
 - Univers officiels et monogrammes : Fantasy médiévale (FM), Far-West (FW), Cyberpunk (CY), Post-apocalyptique (PA),
   Piraterie / mers fantastiques (PI), Horreur gothique victorienne (HG), Space opera (SO), Urban fantasy contemporaine (UF).
-- **Hypothèse de maquette** : base 10 pour chaque caractéristique avant modificateurs et répartition.
+- **[TRANCHÉ]** Base 10 pour chaque caractéristique avant modificateurs et répartition.
 
 **Caractéristiques des personnages** (base 10 + race + métier + 6 points exactement ; ordre
 FOR · DEX · CON · INT · SAG · CHA) :
