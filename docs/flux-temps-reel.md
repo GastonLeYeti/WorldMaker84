@@ -29,7 +29,7 @@ Réalisation actuelle (avant brouillard) : la demande est la mutation HTTP `PATC
 
 | # | Émetteur → Récepteur | Contenu / effet |
 |---|---|---|
-| 1 | Client → Serveur | Émet une demande de lancer : composition (types et nombre de dés), modificateurs (bonus/malus, avantage/désavantage), et indication du mode — lancer virtuel ou saisie d'un résultat physique. |
+| 1 | Client → Serveur | Émet une demande de lancer : composition (types et nombre de dés, lancer mixte possible, 10 dés au maximum), modificateurs (bonus/malus, avantage/désavantage sur le type de dé désigné), et indication du mode — lancer virtuel ou saisie d'un résultat physique. |
 | 2 | Serveur | Lancer virtuel : génère les résultats aléatoires et calcule la somme avec les modificateurs. Lancer physique : enregistre directement le résultat saisi par l'utilisateur, sans recalcul, mais avec les mêmes modificateurs appliqués si pertinent. |
 | 3 | Serveur | Persiste l'entrée dans l'historique de la partie (auteur, composition, résultat, mode, horodatage). |
 | 4 | Serveur → Clients | Diffuse le résultat à l'ensemble des participants connectés au canal de la `Party`, pour déclencher une animation synchronisée chez tous les clients (lancer virtuel) ou un simple ajout à l'historique visible (lancer physique). |

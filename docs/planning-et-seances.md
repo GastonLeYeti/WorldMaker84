@@ -7,7 +7,7 @@
 > **lot à part entière** et doit être chiffrée comme tel.
 >
 > La rédaction de ce document a été produite à partir de la demande du
-> client et des maquettes ; les arbitrages marqués **[À VALIDER]** attendent une décision.
+> client et des maquettes.
 
 ## Intention
 
@@ -33,9 +33,9 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
   peut déjà avoir une date.
 - Le MJ peut modifier, reporter ou annuler une séance qu'il a proposée ; l'annulation et le report suivent la même règle d'envoi que la proposition (catégorie « notification de séances »). Toute modification de date ou d'heure **réinitialise
   les réponses** des joueurs et déclenche un nouvel envoi.
-- **[À VALIDER]** Séances récurrentes (« tous les deuxièmes samedis »). Non retenues dans cette spécification :
-  elles changent la modélisation (série d'occurrences, exceptions, modification d'une occurrence contre toute la
-  série). À trancher avant chiffrage — voir [`points-ouverts.md`](points-ouverts.md).
+- **[DIFFÉRÉ]** Séances récurrentes (« tous les deuxièmes samedis »), repoussées après la V1 : elles changent la
+  modélisation (série d'occurrences, exceptions, modification d'une occurrence contre toute la série). **[TRANCHÉ]** En
+  V1, le MJ propose chaque séance — voir [`points-ouverts.md`](points-ouverts.md).
 
 ### Répondre à une séance
 
@@ -64,7 +64,7 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
   **aucun lien de réponse**. Supprimer une séance dont l'heure de début est passée n'envoie rien.
 - Une relance automatique part à ceux qui n'ont pas répondu, **48 h avant** la séance. Ce délai est un réglage
   du MJ posé à la proposition (activé par défaut) ; il peut être activé ensuite, jamais désactivé. Elle relève de la catégorie de notification **« relance »** : un joueur qui l'a désactivée ne la reçoit pas.
-  Elle vise les joueurs sans réponse ; l'envoi ou non d'une relance au MJ est **[À VALIDER]**.
+  Elle vise les joueurs sans réponse. **[TRANCHÉ]** Le MJ ne reçoit pas de relance : il voit le décompte des réponses sur le planning.
 - Un rappel part à tous les participants, MJ compris, **24 h avant** la séance, selon le réglage « rappel 24 h »
   de chacun.
 - **[OBLIGATOIRE]** L'e-mail contient **deux** liens de réponse directe (« Je serai là » / « Je ne peux pas »)
@@ -105,11 +105,11 @@ Ces règles complètent [`securite.md`](securite.md) et sont **impératives**.
 
 ## Fuseaux horaires
 
-- **[OBLIGATOIRE]** Les dates et heures de séance sont stockées en UTC et affichées dans le fuseau horaire du
-  navigateur de chaque utilisateur. Une table dont les membres ne sont pas dans le même pays doit afficher la
+- **[OBLIGATOIRE]** Les dates et heures de séance sont stockées en UTC et affichées dans le fuseau horaire de
+  chaque utilisateur. Une table dont les membres ne sont pas dans le même pays doit afficher la
   bonne heure locale à chacun.
-- **[À VALIDER]** Faut-il afficher explicitement le fuseau de référence de la table (celui du MJ) à côté de
-  l'heure, pour lever toute ambiguïté ? Non maquetté.
+- **[TRANCHÉ]** Chaque compte voit les heures dans son propre fuseau, avec l'abréviation de la ville (« 20:30, Paris »).
+  Aucun fuseau de table (celui du MJ) n'est affiché.
 
 ## Modèle de données
 

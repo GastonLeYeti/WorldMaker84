@@ -6,7 +6,7 @@ Ce domaine couvre deux notions liées mais distinctes : l'**arsenal** (`Armory`)
 
 > Les restrictions d'usage par race et par métier, posées dans [`fiche-personnage.md`](fiche-personnage.md) et
 > maquettées dans l'onglet Armes, sont intégrées ci-dessous. Ce document est rédigé à partir des maquettes et des
-> décisions du client ; les points marqués **[À VALIDER]** attendent une décision.
+> décisions du client.
 
 ## Arsenal de l'univers (`Armory`)
 
@@ -21,7 +21,7 @@ Ce domaine couvre deux notions liées mais distinctes : l'**arsenal** (`Armory`)
 - **Genre** (`kind`) : `melee` (corps à corps), `ranged` (tir), `thrown` (lancer), `explosive` (explosif), `power` (pouvoir). Clés anglaises en base, libellés français dans `config/locales/fr.yml`.
 - **Type de portée** lié au genre : le corps à corps n'a aucun type de portée ; l'explosif est toujours de zone ; le tir et le lancer sont ciblés ou de zone ; le pouvoir est libre (ciblé, de zone ou aucun). Un objet sans genre garde un type de portée obligatoire.
 - **Dégâts** : `NdM` ou `NdM+B` avec B ≥ 0 (« 1d8 », « 2d6+1 ») ; un bonus négatif (« 1d8-1 ») est refusé.
-- **Portée** : entier ≥ 1, en cases.
+- **Portée** : entier ≥ 1, en cases. **[TRANCHÉ]** Pour une arme à distance, elle sert au déclenchement du combat : une cible est à portée si sa distance sur la grille (diagonales comptées pour une case) est inférieure ou égale à cette portée et si sa case est visible des joueurs (voir [`combat.md`](combat.md)).
 - **Rareté** : échelle commune à tous les référentiels, décrite dans [`univers-et-referentiels.md`](univers-et-referentiels.md), « Échelle de rareté ».
 - Genre, dégâts, portée et rareté sont **facultatifs** ; le serveur valide la cohérence et la base la garantit par des contraintes.
 
@@ -65,9 +65,7 @@ Ce que la maquette montre (voir [`parcours-et-ecrans.md`](parcours-et-ecrans.md)
 - à l'édition, un interrupteur « Toutes les races » / « Tous les métiers » et une liste cochable par groupe, une phrase de synthèse en direct, et un rappel que « toutes / tous » n'ouvre pas l'objet à soi seul ;
 - la liste des porteurs actuels, chacun marqué conforme ou hors restriction.
 
-> **[À VALIDER]** Resserrer la restriction d'un objet **déjà porté** par un personnage qui ne la remplit plus :
-> l'objet est-il déséquipé automatiquement, retiré de l'inventaire, ou seulement signalé ? La maquette se contente
-> de signaler, sans conséquence automatique.
+**[TRANCHÉ]** Resserrer la restriction d'un objet **déjà porté** par un personnage qui ne la remplit plus est **seulement signalé** : l'objet n'est ni déséquipé ni retiré automatiquement, le MJ décide.
 
 **[TRANCHÉ]** Arme importée d'un autre univers (multivers) : sa restriction cite des races et des métiers de son
 univers d'origine, qui ne sont pas forcément retenus dans l'univers composé.
@@ -87,14 +85,14 @@ univers d'origine, qui ne sont pas forcément retenus dans l'univers composé.
 **[OBLIGATOIRE]** L'inventaire d'un personnage joueur doit permettre **plusieurs objets équipables et déséquipables simultanément** — évolution structurante par rapport à une version antérieure où un objet n'était associé qu'à un PNJ, jamais à un joueur, et limité à un seul objet.
 
 - Un `InventoryItem` appartient à un `Character` (`belongs_to :character` — voir [`architecture.md`](architecture.md)).
-- Un objet d'inventaire peut être équipé ou déséquipé, dans la limite de la règle d'accès ci-dessus ; le détail des règles d'effet mécanique (bonus lié à un objet équipé, emplacements d'équipement...) est à la charge du prestataire, en cohérence avec le moteur de résolution.
+- Un objet d'inventaire peut être équipé ou déséquipé, dans la limite de la règle d'accès ci-dessus. **[TRANCHÉ]** Il n'y a ni progression par niveaux, ni poids, ni emplacements fixes en V1 : un objet est équipé ou non ; les niveaux sont **[DIFFÉRÉ]** en V2.
 - Les objets disponibles pour un personnage proviennent de l'arsenal de l'`Universe` de la partie, mais rien n'empêche le MJ de créer manuellement un objet unique non issu du référentiel (modalité à préciser avec le prestataire si besoin).
 
 > **Précision de maquette** : les maquettes affichent quatre emplacements d'équipement (main directrice,
 > main secondaire, armure, talisman) et un bonus d'objet dans la popup Dés. Ce sont des **illustrations**, pas des
-> règles : ni le nombre d'emplacements, ni un bonus d'objet aux jets de dés ne sont spécifiés. Seules la valeur
-> d'armure et le bonus de vision, décrits plus haut, sont des règles. Le **poids** des objets,
-> présent dans une version antérieure des maquettes, a été retiré faute de spécification.
+> règles : il n'y a pas d'emplacements fixes (un objet est équipé ou non), et aucun bonus d'objet aux jets de dés n'est
+> spécifié. Seules la valeur d'armure et le bonus de vision, décrits plus haut, sont des règles. Il n'y a pas de poids
+> des objets en V1.
 
 ## Type de portée (armes et sorts à distance)
 

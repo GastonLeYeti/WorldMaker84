@@ -29,7 +29,7 @@
 | Base de données | PostgreSQL **sur la VM** (accessoire Kamal), 1 instance, 4 bases logiques, sauvegardes doublées | 17 | Précisé |
 | Rendu serveur | Hotwire (Turbo 8 + Stimulus) + **ViewComponent** + **Lookbook** | — | Complété |
 | CSS | CSS natif à tokens (custom properties, `@layer`), **pas de Tailwind** | — | Ajout |
-| Île carte & dés | React 19 en **JSX** + react-konva + Zustand + Motion, bundlé par **Vite** (`vite_rails`) | — | Complété |
+| Île carte & dés | React 19 en **JSX** + react-konva + three.js + cannon-es + Zustand, bundlé par **Vite** (`vite_rails`) | — | Complété |
 | Authentification | Devise (confirmable, recoverable, lockable) | — | Confirmé |
 | Autorisation | **Pundit**, vérification forcée par `after_action` | — | Ajout |
 | Génération IA | Port interne `NarrativeGenerator` + adaptateur **RubyLLM** (sortie structurée JSON) | fournisseur différé | Précisé |
@@ -67,7 +67,7 @@ avec la raison.
 | R4 | Code d'appairage TV court de type `7QR2` (maquette) | **Sans objet** : le mode TV s'ouvre par un lien secret d'au moins 32 caractères, sans code ni page d'appairage (**[TRANCHÉ]**, ADR-12) | Un lien long et aléatoire n'est pas attaquable par force brute ; le partage du lien à distance est voulu |
 | R5 | Heure affichée « dans le fuseau du navigateur » (`planning-et-seances.md`) | **Fuseau stocké sur le compte** (détecté à l'inscription, modifiable au profil), le navigateur ne sert qu'à le proposer | Les e-mails de rappel sont rendus côté serveur, sans navigateur : sans fuseau persisté, un rappel « samedi 20 h » serait écrit en UTC |
 | R6 | Isolation par worktree = « nom de base dérivé de la branche » | Dériver **aussi les ports** (Rails, Vite) du worktree | Deux worktrees en parallèle entrent sinon en collision sur `:3000` et `:3036` avant même d'atteindre la base |
-| R7 | Shell en Turbo Frames, question ouverte de la reconnexion Action Cable | **La carte reste montée** (`data-turbo-permanent`), masquée quand un autre onglet est actif | Tranche le point ouvert technique : une seule connexion WebSocket pour toute la durée de la partie, aucun indicateur de reconnexion à ajouter hors coupure réseau réelle |
+| R7 | Shell en Turbo Frames, question ouverte de la reconnexion Action Cable | **Le client se reconnecte au canal à chaque changement d'onglet** ; le HUD affiche un indicateur discret « Reconnexion… » au-delà d'une seconde sans connexion (**[TRANCHÉ]**, [`parcours-et-ecrans.md`](parcours-et-ecrans.md)) | Le shell navigue par Turbo Frames sans garder la carte montée en arrière-plan ; l'indicateur rend visible une reconnexion plus longue que prévu |
 
 ---
 
@@ -138,7 +138,7 @@ flowchart LR
 flowchart TB
     subgraph Front["Navigateur"]
         HW["Pages Hotwire<br/>Turbo Frames / Streams<br/>ViewComponent"]
-        ISL["Île React permanente<br/>Carte (react-konva) · Popup Dés (Motion)<br/>store Zustand"]
+        ISL["Île React permanente<br/>Carte (react-konva) · Popup Dés (three.js)<br/>store Zustand"]
     end
 
     subgraph Edge["Entrées HTTP / WS"]
@@ -342,8 +342,8 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
     **Lookbook** : c'est la référence consultée par toute revue d'interface.
   - **CSS natif** : tokens du §2 du design system en custom properties, `@layer reset, tokens, components, pages`,
     servi par Propshaft. Les mêmes variables sont lues par l'île React.
-  - **Shell** : layout de partie avec le rail d'onglets et un `turbo-frame#shell_content` ; l'île carte est hors du
-    frame, marquée `data-turbo-permanent`, et **reste montée** quand un autre onglet s'affiche (R7).
+  - **Shell** : layout de partie avec la barre de partie et un `turbo-frame#shell_content` ; l'île carte se
+    remonte à chaque affichage de l'onglet Carte et le client se reconnecte alors au canal (R7).
 - **Alternatives écartées** : Tailwind (très efficace, mais rend triviale la création de variantes locales, exactement
   ce que la checklist de conformité interdit) ; tout-React (contraire au principe obligatoire « un seul composant en
   framework JS riche »).
@@ -352,18 +352,18 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
 
 ### ADR-09 — Île React : carte et dés **[TRANCHÉ]**
 
-- **Contexte** : canvas de carte (grille, pions, brouillard, halos), animation de dés « façon BG3 » dans une popup qui
+- **Contexte** : canvas de carte (grille, pions, brouillard, halos), animation de dés en 3D dans une popup qui
   peut s'ouvrir **au-dessus de n'importe quel onglet**.
 - **Décision** : React 19 en **JSX, sans TypeScript**, bundlé par Vite via le gem `vite_rails` (qui s'appuie sur
   `vite_ruby`). Le projet n'a qu'une seule technologie JavaScript : contrôleurs Stimulus et île React s'écrivent en
   JavaScript. Hotwire reste chargé par importmap ; l'île est un bundle Vite distinct, inclus uniquement par les pages
   qui en ont besoin. Deux points de montage dans ce même bundle et le même store **Zustand** : `MapIsland` (react-konva, couches séparées terrain / brouillard / pions /
-  surcouches de combat, mise en cache des couches statiques) et `DiceOverlay` (DOM/SVG animé avec **Motion**, pas du
-  canvas : il flotte au-dessus des pages Hotwire). Un seul *consumer* `@rails/actioncable`. Le résultat d'un dé est
+  surcouches de combat, mise en cache des couches statiques) et `DiceOverlay` (dés 3D rendus avec **three.js** et **cannon-es** dans une popup,
+  qui flotte au-dessus des pages Hotwire). Un seul *consumer* `@rails/actioncable`. Le résultat d'un dé est
   **tiré par le serveur avant l'animation** ; l'animation ne fait que converger vers une valeur connue, identique chez
-  tous les clients.
+  tous les clients ; sous `prefers-reduced-motion`, le résultat s'affiche sans animation.
 - **Alternatives écartées** : PixiJS (WebGL, surdimensionné pour 1 200 cases) ; Konva sans React (moins de code
-  déclaratif) ; dés en 3D physique (non demandé, coûteux, non déterministe).
+  déclaratif) .
 - **Conséquences** : le contrat serveur/île est la zone la plus fragile d'un monolithe hybride ; il repose sur les
   projections à liste blanche côté serveur (**[OBLIGATOIRE]**, [`securite.md`](securite.md)). Aucun typage statique
   côté client ne le vérifie.
@@ -437,8 +437,8 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
   bancaire, SPF/DKIM/DMARC), adresse d'expédition de service sans `Reply-To` humain. Le volume attendu (quelques
   envois par séance, quelques séances par mois et par table) reste très en dessous du plafond. Toujours
   `deliver_later` avec reprise automatique : un échec d'envoi n'annule jamais l'action. Limitation de débit par partie
-  et par utilisateur via un compteur en base (`email_deliveries`), qui sert aussi de **journal d'envoi** si le point
-  ouvert correspondant est tranché positivement, et d'alerte si l'on approche du plafond journalier. Rendu dans le
+  et par utilisateur via un compteur en base (`email_deliveries`), qui n'est pas un journal consultable (aucun journal d'envoi
+  en V1, **[TRANCHÉ]**), et d'alerte si l'on approche du plafond journalier. Rendu dans le
   **fuseau du destinataire** (R5).
 - **Alternatives écartées** : Scaleway TEM (choix précédent, cohérent avec un hébergement Scaleway abandonné) ;
   Postmark (excellente délivrabilité, payant, hors UE) ; SES (configuration plus lourde, compte AWS).
@@ -465,7 +465,7 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
 | Modificateurs de race/métier | **Six colonnes entières** (`str_mod` … `cha_mod`, défaut 0, `NOT NULL`) plutôt qu'un JSONB : contrainte « six caractéristiques uniquement » garantie par le schéma |
 | Restrictions d'objet | `all_races` / `all_jobs` booléens + tables `armory_allowed_races` / `armory_allowed_jobs` ; évaluation par `Equipment::AccessRule` |
 | Valeurs dérivées de fiche | **Calculées**, jamais stockées (caractéristiques finales, modificateurs) ; seuls les 6 points répartis sont persistés, avec `CHECK (point ≥ 0)` et somme ≤ 6 validée serveur |
-| Copie d'univers officiel / multivers | Service transactionnel `Universes::Copier`, colonne `source_universe_id` sur chaque élément copié ; fusion des doublons par **empreinte** (condensat des attributs mécaniques normalisés) — le critère exact d'identité reste un point ouvert, l'empreinte le rend paramétrable |
+| Copie d'univers officiel / multivers | Service transactionnel `Universes::Copier`, colonne `source_universe_id` sur chaque élément copié ; fusion des doublons par **empreinte** (condensat des attributs mécaniques normalisés) — critère d'identité **[TRANCHÉ]** : mêmes modificateurs, mêmes compétences propres, mêmes restrictions, description ignorée |
 | Pool de compétences | Table `skills` globale, seed de production, aucune route d'écriture |
 | Carte | `map_states` : dimensions, graine, terrain `bytea`, explorées `bytea`, `published_at`, `lock_version` |
 | Dates | `timestamptz` UTC partout ; `users.time_zone` (R5) |
@@ -554,7 +554,7 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
 
 | Point (`points-ouverts.md`) | Décision |
 |---|---|
-| Persistance de la connexion Action Cable entre onglets | Carte montée en permanence, une seule connexion (ADR-08, R7) |
+| Persistance de la connexion Action Cable entre onglets | Reconnexion au canal à chaque changement d'onglet, indicateur « Reconnexion… » au-delà d'une seconde (ADR-08, R7) |
 | Critère « petit changement » vs cœur du modèle | Chemins `CODEOWNERS` + label `core-model` (ADR-19) |
 
 ### Points techniques [DIFFÉRÉ]
@@ -564,11 +564,11 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
 | Fournisseur cloud précis | **[DIFFÉRÉ]** à la fin de la bêta. Proposition : VPS OVHcloud (France), PostgreSQL sur la VM, Kamal 2 (ADR-17) ; repli Hetzner CX23 |
 | Fournisseur d'envoi d'e-mails | **[DIFFÉRÉ]** à la fin de la bêta. Proposition : Brevo, offre gratuite (ADR-14) |
 
-### Points fonctionnels qui restent les vôtres (aucun n'est bloquant pour démarrer l'infra)
+### Points fonctionnels qui restent ouverts (aucun n'est bloquant pour démarrer l'infra)
 
-Séances récurrentes (**à trancher avant le lot Planning** : change le modèle), durée du jeton TV (proposition
-en ADR-12), journal d'envoi (le modèle le permet déjà), critère d'identité mécanique des doublons (l'empreinte le rend
-paramétrable), fournisseur IA (dernier lot).
+Fournisseur IA (dernier lot), séances récurrentes (**[DIFFÉRÉ]** après la V1 : change le modèle). Le journal d'envoi
+n'est pas retenu en V1 ; le critère d'identité mécanique des doublons est tranché (mêmes modificateurs, mêmes
+compétences propres, mêmes restrictions, description ignorée).
 
 ### Nouveaux points soulevés par ce document
 

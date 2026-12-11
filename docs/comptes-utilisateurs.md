@@ -19,6 +19,7 @@
 - **[TRANCHÉ]** La page Profil est servie à l'adresse singulière `/profil`, sans identifiant de compte dans le chemin : elle concerne toujours le compte connecté, jamais un compte désigné par la requête. Les paramètres acceptés sont en liste blanche (pseudo, e-mail, mot de passe et sa confirmation, mot de passe actuel) ; `id`, `user_id` et l'identifiant lisible sont ignorés.
 - Elle affiche le pseudo et l'identifiant lisible, et permet de modifier le pseudo (non vide après suppression des espaces) sans toucher à l'identifiant lisible, figé.
 - Changer l'adresse e-mail ou le mot de passe exige le mot de passe actuel ; sans lui, ou s'il est erroné, la modification est refusée et les anciennes valeurs restent en vigueur. Un changement de mot de passe garde la session courante ouverte.
+- **[TRANCHÉ]** **Apparence des dés** : le joueur règle dans son Profil la **couleur** de ses dés (une parmi 8 teintes nommées) et leur **finition** (mat, verre, métal ou nacré). Par défaut : la teinte accent, en finition mat. Tous les joueurs de la partie voient cette apparence sur ses lancers (voir [`systeme-de-des.md`](systeme-de-des.md)).
 - L'autorisation passe par `ProfilePolicy` (compte connecté), vérifiée sur chaque action.
 
 ## Connexion et sécurité du compte
