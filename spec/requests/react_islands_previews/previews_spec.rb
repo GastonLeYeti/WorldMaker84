@@ -15,7 +15,7 @@ RSpec.describe "React island previews", type: :request do
   previews.each do |preview|
     preview.examples.each do |example|
       it "renders #{preview.preview_name}/#{example}" do
-        get "/rails/view_components/#{preview.preview_name}/#{example}"
+        get "#{Rails.application.config.view_component.previews.route}/#{preview.preview_name}/#{example}"
 
         expect(response).to have_http_status(:ok)
         mount = response.body[/data-react-preview="([^"]+)"/, 1]

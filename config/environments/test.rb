@@ -52,6 +52,9 @@ Rails.application.configure do
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
 
-  # Component previews are requested by the specs (React island previews).
+  # Component previews are requested by the specs (React island previews). Their
+  # route avoids the word "components": the design system demonstration page
+  # spec looks its page up by that word.
   config.view_component.previews.enabled = true
+  config.view_component.previews.route = "/rails/previews"
 end
