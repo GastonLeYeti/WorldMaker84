@@ -18,7 +18,9 @@ Principes :
   e2 (panneaux, cartes) et e3 (dés, fenêtres modales) sont des plans de verre : fond translucide, flou de ce qui est
   derrière, liseré lumineux sur l'arête haute et gauche, ombre portée.
 - **Deux thèmes complets**, clair et sombre. Le thème suit `prefers-color-scheme` ; `data-theme="light"` ou
-  `data-theme="dark"` sur `<html>` en force un (réglage futur du profil).
+  `data-theme="dark"` sur `<html>` en force un. Le compte choisit dans son Profil entre Système (aucun attribut,
+  l'appareil décide), Clair et Sombre ; seul le layout applicatif des pages connectées pose l'attribut, jamais
+  l'écran TV ni les pages sans session.
 - **Une seule couleur d'accent** (magenta), et le **secret** en bleu lune, toujours en pointillé.
 - **Une seule famille de caractères** (Parkinsans), des chiffres alignés partout.
 - **Le client affiche, le serveur décide** : aucun composant ne recalcule une règle de jeu.
@@ -103,7 +105,7 @@ Parkinsans, auto-hébergée (licence SIL OFL, `app/assets/fonts/LICENSE-parkinsa
 - **Icône seule** : 44 × 44, `aria-label` obligatoire.
 - **Plan / carte** (`ds-card`, `ds-plane`) : verre e2 par défaut, `ds-e1` / `ds-e3` pour changer de hauteur. Sélection : anneau accent de 2 px.
 - **Champ** : 44 px, fond creux, contour `--c-ink-soft` (3:1), ombre interne, `<label>` 13 px au-dessus ; focus = anneau accent. Champ multiligne : `FieldComponent` avec `multiline: true` (classe `ds-field__input--multiline`).
-- **Segmented** : piste en creux, la pastille est un plan surélevé qui glisse (`transform`, `--d2`) ; sans animation au premier rendu ni sous `prefers-reduced-motion` ; les boutons restent des `aria-pressed`.
+- **Segmented** : piste en creux, la pastille est un plan surélevé qui glisse (`transform`, `--d2`) ; sans animation au premier rendu ni sous `prefers-reduced-motion` ; les boutons restent des `aria-pressed`. Avec `field:`, chaque bouton est un `submit` portant le champ et sa valeur (réglage du thème du Profil), sans JavaScript.
 - **Interrupteur** : piste 38 × 22 (accent si actif), `<label for>` + `<input type="checkbox">` masqué.
 - **Chip, badge de statut, avatar** : tons nommés par rôle (`accent`, `success`, `danger`), teinte d'état à 14 %, texte dans la teinte ; le mot porte le sens, la couleur le renforce. Le **secret** est un badge en pointillé bleu lune.
 - **Onglets** : l'onglet courant se lit en hauteur (plan surélevé), pas en couleur ; libellés toujours visibles.

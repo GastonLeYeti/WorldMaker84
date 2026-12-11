@@ -7,12 +7,19 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable, :lockable
 
+  THEME_PREFERENCES = %w[system light dark].freeze
+
   has_many :party_memberships, dependent: :restrict_with_error
   has_many :notification_preferences, dependent: :delete_all
 
   normalizes :pseudo, with: ->(value) { value.to_s.strip }
 
   validates :pseudo, presence: true
+  validates :theme_preference, inclusion: { in: THEME_PREFERENCES }
+
+  # Value of <html data-theme> for this account; nil with "system", so that the
+  # colour scheme of the device decides.
+  def forced_theme = (theme_preference unless theme_preference == "system")
 
   # The readable identifier is generated once, at creation, and never changes
   # (even when the pseudo does): any write after creation is refused.

@@ -16,9 +16,11 @@
 
 ## Profil
 
-- **[TRANCHÉ]** La page Profil est servie à l'adresse singulière `/profil`, sans identifiant de compte dans le chemin : elle concerne toujours le compte connecté, jamais un compte désigné par la requête. Les paramètres acceptés sont en liste blanche (pseudo, e-mail, mot de passe et sa confirmation, mot de passe actuel) ; `id`, `user_id` et l'identifiant lisible sont ignorés.
+- **[TRANCHÉ]** La page Profil est servie à l'adresse singulière `/profil`, sans identifiant de compte dans le chemin : elle concerne toujours le compte connecté, jamais un compte désigné par la requête. Les paramètres acceptés sont en liste blanche (pseudo, thème, e-mail, mot de passe et sa confirmation, mot de passe actuel) ; `id`, `user_id` et l'identifiant lisible sont ignorés.
 - Elle affiche le pseudo et l'identifiant lisible, et permet de modifier le pseudo (non vide après suppression des espaces) sans toucher à l'identifiant lisible, figé.
 - Changer l'adresse e-mail ou le mot de passe exige le mot de passe actuel ; sans lui, ou s'il est erroné, la modification est refusée et les anciennes valeurs restent en vigueur. Un changement de mot de passe garde la session courante ouverte.
+- **[TRANCHÉ]** **Préférences du compte : thème.** Le compte porte un thème d'interface `system` (par défaut, suit `prefers-color-scheme` de l'appareil), `light` ou `dark`, stocké sur `users.theme_preference` (colonne non nulle, contrainte `CHECK` sur ces trois valeurs, validation du modèle). Il se règle depuis le Profil, par un groupe segmenté Système / Clair / Sombre qui envoie un `PATCH /profil` (CSRF, paramètre en liste blanche, compte courant uniquement, sans mot de passe actuel) ; une valeur inconnue est refusée et l'ancienne reste en vigueur. Le choix est strictement personnel : il n'apparaît dans aucune projection montrée aux autres membres.
+- Le layout applicatif des pages connectées pose `data-theme="light"` ou `data-theme="dark"` sur `<html>` selon ce choix, et aucun attribut avec `system`. L'écran TV et les pages sans session (connexion, inscription, accueil) ne lisent jamais la préférence et suivent l'appareil.
 - L'autorisation passe par `ProfilePolicy` (compte connecté), vérifiée sur chaque action.
 
 ## Connexion et sécurité du compte

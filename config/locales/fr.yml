@@ -506,6 +506,13 @@ fr:
       eyebrow: "Compte"
       intro: "Un seul compte, des rôles par table. L'identifiant est ce que les MJ saisissent pour vous inviter."
       identity: "Identité"
+      theme:
+        title: "Apparence"
+        note: "Système suit le réglage clair ou sombre de votre appareil."
+        label: "Thème de l'interface"
+        system: "Système"
+        light: "Clair"
+        dark: "Sombre"
       pseudo: "Pseudo"
       readable_id: "Identifiant"
       readable_id_note: "Fixé à la création du compte, il ne suit pas les changements de pseudo."
