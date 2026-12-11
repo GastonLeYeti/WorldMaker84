@@ -83,6 +83,7 @@ fr:
           reminder_24h: "Rappel 24 h avant"
           player_response: "Réponse d'un joueur"
           invitation: "Invitation"
+          follow_up: "Relance"
         enabled: "Activé"
       universe:
         name: "Nom de l'univers"
