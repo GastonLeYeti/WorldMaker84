@@ -17,9 +17,13 @@ class User < ApplicationRecord
   validates :pseudo, presence: true
   validates :theme_preference, inclusion: { in: THEME_PREFERENCES }
 
-  # Value of <html data-theme> for this account; nil with "system", so that the
-  # colour scheme of the device decides.
-  def forced_theme = (theme_preference unless theme_preference == "system")
+  # Value of <html data-theme> for this account: the stored choice (never an
+  # unsaved or refused value), nil with "system" so that the colour scheme of the
+  # device decides.
+  def forced_theme
+    stored = theme_preference_in_database
+    stored if %w[light dark].include?(stored)
+  end
 
   # The readable identifier is generated once, at creation, and never changes
   # (even when the pseudo does): any write after creation is refused.
