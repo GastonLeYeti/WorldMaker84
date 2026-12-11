@@ -29,13 +29,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.string "rarity"
     t.index ["source_universe_id"], name: "index_armories_on_source_universe_id"
     t.index ["universe_id"], name: "index_armories_on_universe_id"
-    t.check_constraint "(kind IS NULL OR kind::text = 'power'::text OR kind::text = 'melee'::text AND range_type IS NULL OR kind::text = 'explosive'::text AND range_type::text = 'area'::text OR (kind::text = ANY (ARRAY['ranged'::character varying, 'thrown'::character varying]::text[])) AND range_type IS NOT NULL) AND NOT (kind IS NULL AND range_type IS NULL)", name: "armories_kind_range_type_consistent"
+    t.check_constraint "(kind IS NULL OR kind::text = 'power'::text OR kind::text = 'melee'::text AND range_type IS NULL OR kind::text = 'explosive'::text AND range_type::text = 'area'::text OR (kind::text = ANY (ARRAY['ranged'::character varying::text, 'thrown'::character varying::text])) AND range_type IS NOT NULL) AND NOT (kind IS NULL AND range_type IS NULL)", name: "armories_kind_range_type_consistent"
     t.check_constraint "btrim(name::text) <> ''::text", name: "armories_name_not_blank"
     t.check_constraint "damage IS NULL OR damage::text ~ '^[1-9][0-9]*d[1-9][0-9]*(\\+[0-9]+)?$'::text", name: "armories_damage_format"
-    t.check_constraint "kind IS NULL OR (kind::text = ANY (ARRAY['melee'::character varying, 'ranged'::character varying, 'thrown'::character varying, 'explosive'::character varying, 'power'::character varying]::text[]))", name: "armories_kind_known"
+    t.check_constraint "kind IS NULL OR (kind::text = ANY (ARRAY['melee'::character varying::text, 'ranged'::character varying::text, 'thrown'::character varying::text, 'explosive'::character varying::text, 'power'::character varying::text]))", name: "armories_kind_known"
     t.check_constraint "range IS NULL OR range >= 1", name: "armories_range_positive"
-    t.check_constraint "range_type IS NULL OR (range_type::text = ANY (ARRAY['targeted'::character varying, 'area'::character varying]::text[]))", name: "armories_range_type_known"
-    t.check_constraint "rarity IS NULL OR (rarity::text = ANY (ARRAY['common'::character varying, 'uncommon'::character varying, 'rare'::character varying, 'epic'::character varying, 'legendary'::character varying]::text[]))", name: "armories_rarity_known"
+    t.check_constraint "range_type IS NULL OR (range_type::text = ANY (ARRAY['targeted'::character varying::text, 'area'::character varying::text]))", name: "armories_range_type_known"
+    t.check_constraint "rarity IS NULL OR (rarity::text = ANY (ARRAY['common'::character varying::text, 'uncommon'::character varying::text, 'rare'::character varying::text, 'epic'::character varying::text, 'legendary'::character varying::text]))", name: "armories_rarity_known"
   end
 
   create_table "armory_jobs", force: :cascade do |t|
@@ -80,9 +80,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.index ["race_id"], name: "index_characters_on_race_id"
     t.index ["user_id"], name: "index_characters_on_user_id"
     t.check_constraint "(strength_points + dexterity_points + constitution_points + intelligence_points + wisdom_points + charisma_points) = 6", name: "characters_points_total_six"
+    t.check_constraint "char_length(name::text) >= 1 AND char_length(name::text) <= 30", name: "characters_name_length"
     t.check_constraint "charisma_points >= 0", name: "characters_charisma_points_not_negative"
     t.check_constraint "constitution_points >= 0", name: "characters_constitution_points_not_negative"
-    t.check_constraint "char_length(name::text) >= 1 AND char_length(name::text) <= 30", name: "characters_name_length"
     t.check_constraint "dexterity_points >= 0", name: "characters_dexterity_points_not_negative"
     t.check_constraint "intelligence_points >= 0", name: "characters_intelligence_points_not_negative"
     t.check_constraint "strength_points >= 0", name: "characters_strength_points_not_negative"
@@ -114,7 +114,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.check_constraint "dexterity >= 1 AND dexterity <= 30", name: "creatures_dexterity_range"
     t.check_constraint "hit_points >= 1 AND hit_points <= 999", name: "creatures_hit_points_range"
     t.check_constraint "intelligence >= 1 AND intelligence <= 30", name: "creatures_intelligence_range"
-    t.check_constraint "rarity::text = ANY (ARRAY['common'::character varying, 'uncommon'::character varying, 'rare'::character varying, 'epic'::character varying, 'legendary'::character varying]::text[])", name: "creatures_rarity_known"
+    t.check_constraint "rarity::text = ANY (ARRAY['common'::character varying::text, 'uncommon'::character varying::text, 'rare'::character varying::text, 'epic'::character varying::text, 'legendary'::character varying::text])", name: "creatures_rarity_known"
     t.check_constraint "strength >= 1 AND strength <= 30", name: "creatures_strength_range"
     t.check_constraint "wisdom >= 1 AND wisdom <= 30", name: "creatures_wisdom_range"
   end
@@ -182,7 +182,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.index ["universe_id"], name: "index_jobs_on_universe_id"
     t.check_constraint "btrim(name::text) <> ''::text", name: "jobs_name_not_blank"
     t.check_constraint "btrim(own_skill) <> ''::text", name: "jobs_own_skill_not_blank"
-    t.check_constraint "hit_die::text = ANY (ARRAY['d6'::character varying, 'd8'::character varying, 'd10'::character varying, 'd12'::character varying]::text[])", name: "jobs_hit_die_allowed"
+    t.check_constraint "hit_die::text = ANY (ARRAY['d6'::character varying::text, 'd8'::character varying::text, 'd10'::character varying::text, 'd12'::character varying::text])", name: "jobs_hit_die_allowed"
   end
 
   create_table "map_states", force: :cascade do |t|

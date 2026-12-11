@@ -54,7 +54,26 @@ Teintes : accent `#A0106F` (clair) / `#F46CCB` (sombre), texte sur accent `#FFFF
 alerte `#7A4C00` / `#F4BA4E`, danger `#AE2F0C` / `#FF8A63`, lune (secret) `#2D5591` / `#9DB4E2`.
 **[TRANCHÉ]** Teintes d'onglet et de rareté : une teinte par onglet de la barre de partie et une par rareté
 (commun, peu commun, rare, épique, légendaire), toutes définies dans `tokens.css`, en clair et en sombre, avec les mêmes
-planchers de contraste que les autres teintes (élément ≥ 3:1, texte ≥ 4,5:1).
+planchers de contraste que les autres teintes (élément ≥ 3:1, texte ≥ 4,5:1). Chaque valeur ci-dessous atteint 4,5:1 sur
+la scène, le plan et sa propre teinte à 16 %, dans les deux thèmes :
+
+| Token | Clair | Sombre |
+|---|---|---|
+| `--tab-combat` | `#9F2F25` | `#E0857D` |
+| `--tab-npc` | `#7E4E1E` | `#D48F49` |
+| `--tab-weapons` | `#635917` | `#CFB930` |
+| `--tab-bible` | `#3E6117` | `#85CF30` |
+| `--tab-map` | `#186532` | `#30CF65` |
+| `--tab-sheets` | `#17635D` | `#30CFC1` |
+| `--tab-party` | `#205D88` | `#5EA6D9` |
+| `--tab-universe` | `#3E30CF` | `#9C96E6` |
+| `--tab-dice` | `#7D2BB8` | `#BE89E3` |
+| `--rarity-common` | `#525968` | `#98A0AE` |
+| `--rarity-uncommon` | `#186532` | `#30CF65` |
+| `--rarity-rare` | `#1C599E` | `#69A3E5` |
+| `--rarity-epic` | `#8329B0` | `#C487E3` |
+| `--rarity-legendary` | `#78500A` | `#EC9C13` |
+
 Lumière et verre : ombre `rgb(28 34 58 / 0.55)` / `rgb(0 0 0 / 1)`, liseré `rgb(255 255 255 / 0.95)` / `rgb(255 255 255 / 0.16)`.
 
 Lumière de la carte (la nuit, rien n'éclaire le sol hormis les torches) : ambiance `rgb(195 205 224 / 1)` / `rgb(126 147 198 / 0.52)`,
