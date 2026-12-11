@@ -108,7 +108,7 @@ Ces règles complètent [`securite.md`](securite.md) et sont **impératives**.
 - **[OBLIGATOIRE]** Les dates et heures de séance sont stockées en UTC et affichées dans le fuseau horaire de
   chaque utilisateur. Une table dont les membres ne sont pas dans le même pays doit afficher la
   bonne heure locale à chacun.
-- **[TRANCHÉ]** Chaque compte voit les heures dans son propre fuseau, avec l'abréviation de la ville (« 20:30, Paris »).
+- **[TRANCHÉ]** Le fuseau est **stocké sur le compte** : initialisé à l'inscription depuis le navigateur, modifiable dans le Profil. Les heures de séance restent stockées en UTC (`GameSession` ne stocke aucun fuseau). Chaque compte voit les heures dans son propre fuseau, avec l'abréviation de la ville (« 20:30, Paris »).
   Aucun fuseau de table (celui du MJ) n'est affiché.
 
 ## Modèle de données
@@ -117,7 +117,7 @@ Deux entités nouvelles, plus un réglage rattaché au compte — voir [`archite
 
 | Entité | Rôle | Relations principales |
 |---|---|---|
-| `GameSession` | Une séance proposée sur une partie : début en UTC (`starts_at`), durée indicative en minutes (`duration_minutes`, strictement positive), lieu (`location` : `online` « en ligne », `at_gm_home` « chez le MJ », `other` « autre lieu »), précision du lieu (`location_details`, texte libre **obligatoire pour « autre lieu » et interdit pour les deux autres**), message libre à la table, réglage de relance du MJ (`follow_up_enabled`, **activé par défaut** : relance des non-répondants 48 h avant), auteur. Les e-mails de séance affichent l'heure en UTC, le fuseau du compte n'étant pas stocké. Une séance existe quel que soit le statut de génération de la partie | `belongs_to :party` ; `belongs_to :author` (`User`, **le MJ de la partie** : validation) ; `has_many :attendances` (`GameSessionAttendance`) |
+| `GameSession` | Une séance proposée sur une partie : début en UTC (`starts_at`), durée indicative en minutes (`duration_minutes`, strictement positive), lieu (`location` : `online` « en ligne », `at_gm_home` « chez le MJ », `other` « autre lieu »), précision du lieu (`location_details`, texte libre **obligatoire pour « autre lieu » et interdit pour les deux autres**), message libre à la table, réglage de relance du MJ (`follow_up_enabled`, **activé par défaut** : relance des non-répondants 48 h avant), auteur. Les e-mails de séance affichent l'heure dans le fuseau du compte destinataire. Une séance existe quel que soit le statut de génération de la partie | `belongs_to :party` ; `belongs_to :author` (`User`, **le MJ de la partie** : validation) ; `has_many :attendances` (`GameSessionAttendance`) |
 | `GameSessionAttendance` | Réponse de présence d'un membre à une séance : `status` `present` « présent », `maybe` « peut-être » ou `absent` « absent ». **L'absence d'enregistrement vaut « sans réponse »**, quatrième état jamais confondu avec « absent » (`GameSession#response_status_of(appartenance)` renvoie `nil`) | `belongs_to :game_session, :party_membership` (le membre appartient à la partie de la séance : validation) ; une seule réponse par séance et par membre (index unique) ; supprimées avec leur séance |
 | `NotificationPreference` | Réglage d'envoi d'e-mails d'un compte pour une catégorie : `sessions` « notification de séances » (séance proposée, annulée ou reportée), `reminder_24h` « rappel 24 h avant », `player_response` « réponse d'un joueur », `invitation` « invitation », `follow_up` « relance » (relance automatique 48 h avant) ; `enabled` | `belongs_to :user` ; un réglage par compte et par catégorie (index unique) |
 

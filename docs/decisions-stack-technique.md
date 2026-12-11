@@ -65,7 +65,7 @@ avec la raison.
 | R2 | Temps réel bidirectionnel (« Client → Serveur : émet un événement de déplacement », flux 2 et 3) | Mutations en **HTTP**, WebSocket en **réception seule** | Une seule chaîne d'autorisation (Pundit) et de CSRF, testable en request specs ; la TV est en lecture seule par construction (son canal n'expose aucune action) ; pas de second protocole d'erreur à maintenir. Surcoût de latence : quelques dizaines de ms, imperceptible pour un jeu au tour par tour |
 | R3 | « Diffuse un état différent par destinataire » (flux 2, étape 4) | **Deux projections par événement** (MJ, table) + flux personnel | La règle d'union rend les vues joueur identiques entre elles et identiques à la TV. Calculer 12 vues serait du travail inutile et une source de divergences |
 | R4 | Code d'appairage TV court de type `7QR2` (maquette) | **Sans objet** : le mode TV s'ouvre par un lien secret d'au moins 32 caractères, sans code ni page d'appairage (**[TRANCHÉ]**, ADR-12) | Un lien long et aléatoire n'est pas attaquable par force brute ; le partage du lien à distance est voulu |
-| R5 | Heure affichée « dans le fuseau du navigateur » (`planning-et-seances.md`) | **Fuseau stocké sur le compte** (détecté à l'inscription, modifiable au profil), le navigateur ne sert qu'à le proposer | Les e-mails de rappel sont rendus côté serveur, sans navigateur : sans fuseau persisté, un rappel « samedi 20 h » serait écrit en UTC |
+| R5 | Heure affichée « dans le fuseau du navigateur » (`planning-et-seances.md`) | **Fuseau stocké sur le compte** (initialisé à l'inscription depuis le navigateur, modifiable au Profil ; **[TRANCHÉ]**), heures stockées en UTC | Les e-mails de rappel sont rendus côté serveur, sans navigateur : sans fuseau persisté, un rappel « samedi 20 h » serait écrit en UTC |
 | R6 | Isolation par worktree = « nom de base dérivé de la branche » | Dériver **aussi les ports** (Rails, Vite) du worktree | Deux worktrees en parallèle entrent sinon en collision sur `:3000` et `:3036` avant même d'atteindre la base |
 | R7 | Shell en Turbo Frames, question ouverte de la reconnexion Action Cable | **Le client se reconnecte au canal à chaque changement d'onglet** ; le HUD affiche un indicateur discret « Reconnexion… » au-delà d'une seconde sans connexion (**[TRANCHÉ]**, [`parcours-et-ecrans.md`](parcours-et-ecrans.md)) | Le shell navigue par Turbo Frames sans garder la carte montée en arrière-plan ; l'indicateur rend visible une reconnexion plus longue que prévu |
 
@@ -465,7 +465,7 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
 | Modificateurs de race/métier | **Six colonnes entières** (`str_mod` … `cha_mod`, défaut 0, `NOT NULL`) plutôt qu'un JSONB : contrainte « six caractéristiques uniquement » garantie par le schéma |
 | Restrictions d'objet | `all_races` / `all_jobs` booléens + tables `armory_allowed_races` / `armory_allowed_jobs` ; évaluation par `Equipment::AccessRule` |
 | Valeurs dérivées de fiche | **Calculées**, jamais stockées (caractéristiques finales, modificateurs) ; seuls les 6 points répartis sont persistés, avec `CHECK (point ≥ 0)` et somme ≤ 6 validée serveur |
-| Copie d'univers officiel / multivers | Service transactionnel `Universes::Copier`, colonne `source_universe_id` sur chaque élément copié ; fusion des doublons par **empreinte** (condensat des attributs mécaniques normalisés) — critère d'identité **[TRANCHÉ]** : mêmes modificateurs, mêmes compétences propres, mêmes restrictions, description ignorée |
+| Copie d'univers officiel / multivers | Service transactionnel `Universes::Copier`, colonne `source_universe_id` sur chaque élément copié ; fusion des doublons par **empreinte** (condensat des attributs mécaniques normalisés) — critère d'identité **[TRANCHÉ]** : mêmes modificateurs, mêmes compétences propres, mêmes restrictions (pour une arme : dégâts, portée, armure, restrictions), description ignorée |
 | Pool de compétences | Table `skills` globale, seed de production, aucune route d'écriture |
 | Carte | `map_states` : dimensions, graine, terrain `bytea`, explorées `bytea`, `published_at`, `lock_version` |
 | Dates | `timestamptz` UTC partout ; `users.time_zone` (R5) |
@@ -568,7 +568,7 @@ Format de chaque décision : **Contexte → Décision → Alternatives écartée
 
 Fournisseur IA (dernier lot), séances récurrentes (**[DIFFÉRÉ]** après la V1 : change le modèle). Le journal d'envoi
 n'est pas retenu en V1 ; le critère d'identité mécanique des doublons est tranché (mêmes modificateurs, mêmes
-compétences propres, mêmes restrictions, description ignorée).
+compétences propres, mêmes restrictions (pour une arme : dégâts, portée, armure, restrictions), description ignorée).
 
 ### Nouveaux points soulevés par ce document
 

@@ -94,7 +94,7 @@ Chaque univers officiel vit dans un dossier `seeds/<slug>/` : `universe.json` (a
 
 - **Granularité** : sélection **à la carte, élément par élément** (une race précise ici, un métier précis là, une arme précise ailleurs) — pas une sélection d'univers entiers en bloc.
 - **Doublons de noms** : résolus **par type de contenu**, pas par une règle unique :
-  - Deux entrées de même nom et **mécaniquement identiques** → **fusionnées** en une seule. **[TRANCHÉ]** Critère d'identité mécanique : mêmes modificateurs, mêmes compétences propres, mêmes restrictions ; la description est ignorée.
+  - Deux entrées de même nom et **mécaniquement identiques** → **fusionnées** en une seule. **[TRANCHÉ]** Critère d'identité mécanique : pour une race ou un métier, mêmes modificateurs, mêmes compétences propres, mêmes restrictions ; pour une arme, **tous les champs mécaniques comptent** (dégâts, portée, armure, restrictions). La description est toujours exclue.
   - Deux entrées de même nom mais dont le **contenu mécanique diffère** (ex. deux armes appelées « Couteau » avec des dégâts différents) → **coexistent** telles quelles dans le référentiel du MJ, à charge pour lui de trier ensuite si besoin. **[TRANCHÉ]** Le MJ peut **renommer une copie** dans l'univers de la partie ; côté joueur, le badge d'origine distingue les doublons.
 - **Créatures** **[TRANCHÉ]** : les créatures se piochent comme les races et les métiers, avec les mêmes règles de doublons.
 - **Plafond** : aucun, au-delà d'une éventuelle contrainte technique laissée à l'appréciation du prestataire.
