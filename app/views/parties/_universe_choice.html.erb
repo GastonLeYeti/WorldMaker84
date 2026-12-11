@@ -1,0 +1,6 @@
+<%# One universe of the creation (or the blank one): a decorative thumbnail, the name and a line of counts. %>
+<%= render ChoiceTileComponent.new(variant: :media, name: name, field: "universe_id", value: value, selected: selected,
+                                   compact: local_assigns.fetch(:compact, false), blank: value.to_s == PartiesController::BLANK.to_s) do |tile| %>
+  <% tile.with_media { render VignetteComponent.new(seed: value, initial: monogram, class: "ds-choice__sigil") } %>
+  <% tile.with_detail { tag.span(detail, class: "ds-choice__line ds-tabular") } %>
+<% end %>

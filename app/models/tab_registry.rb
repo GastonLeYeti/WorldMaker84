@@ -1,6 +1,6 @@
 # Declarative registry of the tabs of the party shell (docs/parcours-et-ecrans.md,
 # "Principe de navigation"). One entry per tab and per audience: the label, the
-# icon, the colour (suffix of a --color-tab-<name> token), the roles that see it
+# icon, the colour (suffix of a --tab-<name> token), the roles that see it
 # and the page it opens.
 #
 # A tab whose `page` is nil is declared but not delivered: the rail of a real

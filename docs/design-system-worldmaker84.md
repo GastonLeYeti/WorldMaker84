@@ -54,7 +54,26 @@ Teintes : accent `#A0106F` (clair) / `#F46CCB` (sombre), texte sur accent `#FFFF
 alerte `#7A4C00` / `#F4BA4E`, danger `#AE2F0C` / `#FF8A63`, lune (secret) `#2D5591` / `#9DB4E2`.
 **[TRANCHÉ]** Teintes d'onglet et de rareté : une teinte par onglet de la barre de partie et une par rareté
 (commun, peu commun, rare, épique, légendaire), toutes définies dans `tokens.css`, en clair et en sombre, avec les mêmes
-planchers de contraste que les autres teintes (élément ≥ 3:1, texte ≥ 4,5:1).
+planchers de contraste que les autres teintes (élément ≥ 3:1, texte ≥ 4,5:1). Chaque valeur ci-dessous atteint 4,5:1 sur
+la scène, le plan et sa propre teinte à 16 %, dans les deux thèmes :
+
+| Token | Clair | Sombre |
+|---|---|---|
+| `--tab-combat` | `#9F2F25` | `#E0857D` |
+| `--tab-npc` | `#7E4E1E` | `#D48F49` |
+| `--tab-weapons` | `#635917` | `#CFB930` |
+| `--tab-bible` | `#3E6117` | `#85CF30` |
+| `--tab-map` | `#186532` | `#30CF65` |
+| `--tab-sheets` | `#17635D` | `#30CFC1` |
+| `--tab-party` | `#205D88` | `#5EA6D9` |
+| `--tab-universe` | `#3E30CF` | `#9C96E6` |
+| `--tab-dice` | `#7D2BB8` | `#BE89E3` |
+| `--rarity-common` | `#525968` | `#98A0AE` |
+| `--rarity-uncommon` | `#186532` | `#30CF65` |
+| `--rarity-rare` | `#1C599E` | `#69A3E5` |
+| `--rarity-epic` | `#8329B0` | `#C487E3` |
+| `--rarity-legendary` | `#78500A` | `#EC9C13` |
+
 Lumière et verre : ombre `rgb(28 34 58 / 0.55)` / `rgb(0 0 0 / 1)`, liseré `rgb(255 255 255 / 0.95)` / `rgb(255 255 255 / 0.16)`.
 
 Lumière de la carte (la nuit, rien n'éclaire le sol hormis les torches) : ambiance `rgb(195 205 224 / 1)` / `rgb(126 147 198 / 0.52)`,
@@ -127,7 +146,11 @@ Parkinsans, auto-hébergée (licence SIL OFL, `app/assets/fonts/LICENSE-parkinsa
 - **Carte de partie** (`PartyCardComponent`) : plan e2 en lien vers l'onglet Partie selon le rôle, hauteur fixe, vignette de monde en tête (`VignetteComponent`) portant l'initiale décorative du dernier mot du nom (article élidé ignoré), nom, ligne serveur, statut en mots.
 - **Scène et voile** (`ds-scene`, `ds-veil`, `scene.css`) : le monde vu du dessus, fait des seuls matériaux de carte (`--m-*`) et de la lumière de carte (`--l-*`), posé derrière toutes les pages connectées sous un voile qui laisse les plans de verre se lire (voile à 88 % : texte secondaire nu ≥ 4,5:1 dans les deux thèmes). Six mondes (`ds-world--0` à `5`) partagés par la scène et les vignettes ; la création de partie met le monde choisi en scène avec un voile mince, tout son texte étant sur des plans.
 - **Vignette** (`VignetteComponent`, `ds-vignette`) : aperçu décoratif et masqué aux technologies d'assistance d'un monde (graine = identifiant de la partie ou de l'univers), en attendant une vraie miniature de carte servie par le serveur.
-- **Choix d'univers** (`UniverseChoiceComponent`) : bouton natif `aria-pressed`, vignette au-dessus (tuile) ou à côté (large), anneau accent et pastille de coche quand il est choisi ; l'univers vierge est en pointillé.
+- **Tuile de choix** (`ChoiceTileComponent`, `ds-choice`) : bouton natif `aria-pressed` pour un choix exclusif (univers, race ou métier, compétence). Variantes de mise en page : `row` (une ligne), `card` (carte avec badge et détails), `media` (vignette à côté ou au-dessus ; l'univers vierge est en pointillé). Choisie : anneau accent de 2 px et pastille de coche ; désactivée : texte barré et raison écrite.
+- **Badge secret** (`SecretBadgeComponent`) : ce que seul le MJ voit. Bleu lune `--c-secret`, toujours en pointillé, œil barré et mot « Secret » ; nom accessible « Secret, visible du MJ seulement ». Composant à part et non un ton de badge de statut : le secret est une règle de visibilité, ni un état ni une catégorie. Le serveur décide de le rendre ; une page de joueur n'en contient jamais.
+- **Badge de rareté** (`RarityBadgeComponent`) : commun, peu commun, rare, épique, légendaire. Une teinte par niveau (`--rarity-*`, deux thèmes), toujours accompagnée du mot et d'un pictogramme de forme distincte.
+- **Confirmation d'une action définitive** (`ConfirmPopupComponent`) : bouton danger et popup e3, un seul composant pour annuler, supprimer et fermer une partie (textes sous `parties.<action>`). Variantes : liste de conséquences et saisie du nom de la partie (fermeture). Le serveur décide, la popup affiche son refus dans une région `role="alert"`.
+- **Chip et badge de statut** : vocabulaire de tons commun (`neutral`, `accent`, `success`, `warning`, `danger`). Chip = catégorie ou étiquette ; badge de statut = état.
 - **HUD de la table** (`MapHud.jsx`) : la carte plein cadre est la scène ; trois plans de verre la survolent. En bas à gauche, mode de jeu (Exploration choisi, Combat désactivé avec sa raison écrite), vision (état neutre tant que le serveur n'envoie pas le brouillard) et publication (MJ) ; à droite, les pions ; en bas à droite, légende des cases et zoom d'affichage (réglage local du navigateur, aucune donnée).
 - **Panneau d'accès** (`AccessPanelComponent`) : visuel décoratif de carte à gauche, carte d'accès à droite (onglets Se connecter / Créer un compte).
 - **Aperçu d'e-mail** et **fiche** : posés sur des plans, aucun papier distinct.

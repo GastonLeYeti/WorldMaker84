@@ -5,7 +5,7 @@
 # 1. Registry: `TabRegistry` (app/models/tab_registry.rb), declarative.
 #    - `TabRegistry.register(key:, icon:, color:, roles:, group:, label: nil, page: nil)`
 #      appends an entry; `key` Symbol; `icon` a name known to IconComponent;
-#      `color` the suffix of a `--color-tab-<color>` token; `roles` an array of
+#      `color` the suffix of a `--tab-<color>` token; `roles` an array of
 #      PartyMembership role keys (`:gm`, `:player`); `group` `:play` or `:admin`;
 #      `label` optional literal (default: I18n `shell.tabs.<key>`); `page` nil
 #      (page not delivered) or a callable `->(party) { path }`.

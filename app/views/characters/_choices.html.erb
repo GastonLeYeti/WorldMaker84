@@ -7,7 +7,7 @@
   <p class="character-creation__hint"><%= hint %></p>
   <div class="character-creation__grid">
     <% records.each do |record| %>
-      <%= render TemplateChoiceComponent.new(field: field, record: record, selected: record == selected, skill_label: skill_label) %>
+      <%= render "characters/template_choice", field: field, record: record, selected: record == selected, skill_label: skill_label %>
     <% end %>
   </div>
 </section>

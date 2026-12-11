@@ -1,0 +1,16 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="position:relative;min-height:280px;">
+      <%= render(PopupComponent.new(title: "Titre de la popup", title_id: "popup-#{scheme}", open: true, style: "position:absolute;inset:0;margin:auto;height:fit-content;")) do %>
+        <div class="ds-popup__body">
+          <p>Contenu de la popup : plan e3, focus piégé, Échap la ferme.</p>
+          <div class="ds-popup__actions">
+            <%= render(ButtonComponent.new(variant: :tertiary)) { "Annuler" } %>
+            <%= render(ButtonComponent.new(variant: :primary)) { "Confirmer" } %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>

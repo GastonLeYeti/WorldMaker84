@@ -1,17 +1,6 @@
 # Lookbook catalogue of the sheet creation components (/lookbook in
 # development). Records are built in memory, never saved.
 class CharacterCreationPreview < ViewComponent::Preview
-  # @label Choix de race, non sélectionné
-  def race_choice
-    render TemplateChoiceComponent.new(field: "race_id", record: sample_race, selected: false, skill_label: t("character_creation.skill_labels.race"))
-  end
-
-  # @label Choix de race, sélectionné, avec badge d'origine
-  def race_choice_selected_with_origin
-    render TemplateChoiceComponent.new(field: "race_id", record: sample_race(source: Universe.new(name: "Brumeval")), selected: true,
-                                       skill_label: t("character_creation.skill_labels.race"))
-  end
-
   # @label Stepper, étape Métier
   def stepper
     render CreationStepperComponent.new(current: 2, links: { 1 => "#", 2 => "#" })
@@ -34,21 +23,6 @@ class CharacterCreationPreview < ViewComponent::Preview
     sheet = Rules::CharacterSheet.call(race: sample_race, job: Job.new, points: { dexterity: 2 })
     allocation = CharacteristicTileComponent::Allocation.new(url: "#", fields: "".html_safe, points: 2, can_add: true, can_remove: true)
     render CharacteristicTileComponent.new(key: :dexterity, values: sheet.characteristics[:dexterity], allocation: allocation)
-  end
-
-  # @label Choix de compétence bonus, libre
-  def skill_choice
-    render SkillChoiceComponent.new(skill: Skill.new(name: "Discrétion"), selected: false)
-  end
-
-  # @label Choix de compétence bonus, sélectionné
-  def skill_choice_selected
-    render SkillChoiceComponent.new(skill: Skill.new(name: "Discrétion"), selected: true)
-  end
-
-  # @label Choix de compétence bonus, déjà acquise (raciale)
-  def skill_choice_acquired
-    render SkillChoiceComponent.new(skill: Skill.new(name: "Perception"), selected: false, acquired: :racial)
   end
 
   private

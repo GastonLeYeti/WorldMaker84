@@ -1,0 +1,9 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <% [[:gm, :map], [:gm, :party], [:player, :my_sheet]].each do |role, active| %>
+      <%= render TabRailComponent.new(role: role, party: nil, active: active, delivered_only: false) %>
+    <% end %>
+    <%= render TabRailComponent.new(role: :gm, active: :combat, combat_mode: true, delivered_only: false) %>
+  </section>
+<% end %>

@@ -1,0 +1,16 @@
+<% unique_party = ->(party, scheme, slot) { Party.instantiate("id" => party.id + slot * 10 + (scheme == "dark" ? 100 : 0), "name" => party.name, "status" => party.status) } %>
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+      <% %i[cancel delete close].each do |action| %>
+        <%= render ConfirmPopupComponent.for(action, party: unique_party.call(party, scheme, 0)) %>
+      <% end %>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;">
+      <% %i[cancel delete close].each do |action| %>
+        <%= render ConfirmPopupComponent.for(action, party: unique_party.call(party, scheme, 1), open: true, style: "position: static; width: auto; margin: 0;") %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

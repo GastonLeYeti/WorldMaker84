@@ -36,6 +36,33 @@
     --p-bad: light-dark(#AE2F0C, #FF8A63);
     --p-moon: light-dark(#2D5591, #9DB4E2);
 
+    /*
+     * Tabs of the party bar: one hue per tab (a category, never an action: the
+     * accent stays the only colour of the action). Each hue reaches 4.5:1 on the
+     * three planes (g0, g1, g2) and on its own 16 % tint, in both themes, so it
+     * serves as an element (3:1 needed) and as a text. The word stays written.
+     */
+    --tab-combat: light-dark(#9F2F25, #E0857D);
+    --tab-npc: light-dark(#7E4E1E, #D48F49);
+    --tab-weapons: light-dark(#635917, #CFB930);
+    --tab-bible: light-dark(#3E6117, #85CF30);
+    --tab-map: light-dark(#186532, #30CF65);
+    --tab-sheets: light-dark(#17635D, #30CFC1);
+    --tab-party: light-dark(#205D88, #5EA6D9);
+    --tab-universe: light-dark(#3E30CF, #9C96E6);
+    --tab-dice: light-dark(#7D2BB8, #BE89E3);
+
+    /*
+     * Rarity of an object or a creature: one hue per level, same contrast rule as
+     * the tabs. The hue never stands alone: the word and a pictogram carry the
+     * meaning (RarityBadgeComponent).
+     */
+    --rarity-common: light-dark(#525968, #98A0AE);
+    --rarity-uncommon: light-dark(#186532, #30CF65);
+    --rarity-rare: light-dark(#1C599E, #69A3E5);
+    --rarity-epic: light-dark(#8329B0, #C487E3);
+    --rarity-legendary: light-dark(#78500A, #EC9C13);
+
     /* Light and glass: shadow colour, rim light of the glass edge */
     --p-shadow: light-dark(rgb(28 34 58 / 0.55), rgb(0 0 0 / 1));
     --p-rim: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.16));

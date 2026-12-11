@@ -9,13 +9,13 @@
         <% href = href_for(item) %>
         <li class="ds-tab-rail__item">
           <% if href %>
-            <%= link_to href, class: tab_classes(item), data: { tab_key: item.key, turbo_frame: CONTENT_FRAME, turbo_action: "advance" },
+            <%= link_to href, class: tab_classes(item), data: { tab_key: item.key, tab_color: item.color, turbo_frame: CONTENT_FRAME, turbo_action: "advance" },
                               aria: { current: (active?(item) ? "page" : nil) } do %>
               <%= render IconComponent.new(name: item.icon) %>
               <span class="ds-tab-rail__label"><%= item.label %></span>
             <% end %>
           <% else %>
-            <%= tag.button type: "button", class: tab_classes(item), data: { tab_key: item.key },
+            <%= tag.button type: "button", class: tab_classes(item), data: { tab_key: item.key, tab_color: item.color },
                            aria: { disabled: (disabled?(item) ? "true" : nil), current: (active?(item) ? "page" : nil) } do %>
               <%= render IconComponent.new(name: item.icon) %>
               <span class="ds-tab-rail__label"><%= item.label %></span>

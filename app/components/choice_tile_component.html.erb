@@ -1,0 +1,16 @@
+<%= tag.button(**button_options) do %>
+  <%= media %>
+  <span class="ds-choice__body">
+    <span class="ds-choice__head">
+      <span class="ds-choice__name"><%= name %></span>
+      <% if selected? %>
+        <span class="ds-choice__check"><%= render IconComponent.new(name: :check) %></span>
+      <% end %>
+    </span>
+    <%= badge %>
+    <% details.each do |detail| %>
+      <%= detail %>
+    <% end %>
+    <%= note %>
+  </span>
+<% end %>
