@@ -24,6 +24,7 @@ module PartyProbeRoutes
       # Routes the application layout links to once a user is signed in (common header).
       root "home#show"
       get DashboardController::PATH => "dashboard#show", as: :dashboard
+      resource :profile, path: "profil", only: :show
       get "probe_csrf" => "probe_memberships#csrf"
       scope "/parties/:party_id" do
         resources :probe_memberships, only: %i[index show destroy]

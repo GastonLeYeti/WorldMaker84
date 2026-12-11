@@ -13,8 +13,12 @@
   </nav>
 
   <div class="ds-header__account">
-    <span class="ds-header__id-caption"><%= t("common_header.identifier_caption") %></span>
-    <span class="ds-header__id"><%= readable_id %></span>
+    <%# The profile link carries the readable identifier as its accessible name; the avatar is decorative. %>
+    <%= link_to profile_path, class: "ds-header__profile", aria: { label: t("common_header.profile_label", readable_id: readable_id) } do %>
+      <%= render AvatarComponent.new(pseudo: user.pseudo) %>
+      <span class="ds-header__id-caption" aria-hidden="true"><%= t("common_header.identifier_caption") %></span>
+      <span class="ds-header__id" aria-hidden="true"><%= readable_id %></span>
+    <% end %>
     <%= helpers.button_to t("common_header.sign_out"), sign_out_path, method: :delete,
           class: "ds-button ds-button--secondary", form_class: "ds-header__sign-out" %>
   </div>

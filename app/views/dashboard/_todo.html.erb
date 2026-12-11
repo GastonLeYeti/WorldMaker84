@@ -1,5 +1,5 @@
-<%# Pending actions of the account, on the side: sheets to create, generations that failed. %>
-<% count = sheet_todo.size + failed.size %>
+<%# Pending actions of the account, on the side: invitations to answer, sheets to create, generations that failed. %>
+<% count = invitations.size + sheet_todo.size + failed.size %>
 <aside class="ds-card dashboard__todo" aria-labelledby="dashboard-todo-title">
   <div class="dashboard__todo-head">
     <h2 id="dashboard-todo-title" class="dashboard__list-title"><%= t("dashboard.todo.title") %></h2>
@@ -9,6 +9,23 @@
     <p class="dashboard__empty"><%= t("dashboard.todo.empty") %></p>
   <% else %>
     <ul class="dashboard__tasks">
+      <% invitations.each do |invitation| %>
+        <% inviter = inviters.fetch(invitation.id) %>
+        <li class="dashboard__task">
+          <span class="dashboard__task-kind"><%= render IconComponent.new(name: :people) %><%= t("dashboard.todo.invitation.title") %></span>
+          <p class="dashboard__task-text"><%= t("dashboard.todo.invitation.text", party: invitation.party.name, pseudo: inviter[:pseudo], readable_id: inviter[:readable_id]) %></p>
+          <span class="dashboard__task-answers">
+            <%= form_with url: accept_received_invitation_path(invitation), method: :post do %>
+              <%= render ButtonComponent.new(type: "submit", "aria-label": t("dashboard.todo.invitation.accept_label", party: invitation.party.name))
+                         .with_content(t("dashboard.todo.invitation.accept")) %>
+            <% end %>
+            <%= form_with url: decline_received_invitation_path(invitation), method: :post do %>
+              <%= render ButtonComponent.new(variant: :secondary, type: "submit", "aria-label": t("dashboard.todo.invitation.decline_label", party: invitation.party.name))
+                         .with_content(t("dashboard.todo.invitation.decline")) %>
+            <% end %>
+          </span>
+        </li>
+      <% end %>
       <% sheet_todo.each do |party| %>
         <li class="dashboard__task">
           <span class="dashboard__task-kind"><%= render IconComponent.new(name: :sheets) %><%= t("dashboard.show.sheet_todo.title") %></span>

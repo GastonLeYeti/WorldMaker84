@@ -190,6 +190,12 @@
     color: var(--c-danger);
   }
 
+  .dashboard__task-answers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
   .dashboard__task-text {
     overflow-wrap: anywhere;
   }
