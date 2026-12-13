@@ -25,6 +25,15 @@ function ensureWorker() {
   return worker
 }
 
+// Ends the worker (the tray closes): in-flight simulations are rejected and the
+// next throw starts a fresh worker.
+export function terminateWorker() {
+  worker?.terminate()
+  worker = null
+  pending.forEach(({ reject }) => reject(new Error("dice worker terminated")))
+  pending.clear()
+}
+
 // Simulates the throw of +types+ from +seed+; always asynchronous.
 export function simulateInWorker(types, seed, force = 1) {
   const active = ensureWorker()

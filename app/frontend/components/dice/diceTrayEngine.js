@@ -4,7 +4,7 @@ import { defsOf, readableTurn, relabel } from "./diceGeometry"
 import { clack } from "./diceSound"
 import { inksOfTheme } from "./diceInk"
 import { colorToken, normalizeStyle } from "./diceStyle"
-import { simulateInWorker } from "./simulateInWorker"
+import { simulateInWorker, terminateWorker } from "./simulateInWorker"
 
 // Drives the 3D tray of one canvas: loads three.js on demand, asks the worker
 // for the physics, renumbers the dice so that the face up carries the value
@@ -172,6 +172,7 @@ export async function createTrayEngine(canvas, hooks) {
     token++
     cancelAnimationFrame(raf)
     scene.dispose()
+    terminateWorker()
   }
 
   return { throwRoll, refresh, destroy }
