@@ -8,7 +8,7 @@ RSpec.describe "React island previews", type: :request do
 
   it "catalogues at least one preview per family" do
     expect(previews.map(&:preview_name)).to include(
-      "react_islands/map_island", "react_islands/map_parts", "react_islands/planning", "react_islands/tv", "react_islands/controls"
+      "react_islands/map_island", "react_islands/map_parts", "react_islands/planning", "react_islands/tv", "react_islands/controls", "react_islands/dice"
     )
   end
 

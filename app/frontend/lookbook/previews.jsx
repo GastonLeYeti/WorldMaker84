@@ -15,6 +15,18 @@ import PlanningSessionList from "../components/PlanningSessionList"
 import Segmented from "../components/Segmented"
 import TvModeBlock from "../components/TvModeBlock"
 import TvScreen from "../components/TvScreen"
+import AdvantageSelector from "../components/dice/AdvantageSelector"
+import DiceComposer from "../components/dice/DiceComposer"
+import DicePopup from "../components/dice/DicePopup"
+import DiceStyleEditor from "../components/dice/DiceStyleEditor"
+import DiceTray3D from "../components/dice/DiceTray3D"
+import PhysicalRollEntry from "../components/dice/PhysicalRollEntry"
+import PlayerDiceKey from "../components/dice/PlayerDiceKey"
+import RollHistory from "../components/dice/RollHistory"
+import RollModifier from "../components/dice/RollModifier"
+import RollReadout from "../components/dice/RollReadout"
+import SoundToggle from "../components/dice/SoundToggle"
+import { rollDouble } from "./diceDouble"
 import { buildCable, installFetch } from "./stubs"
 
 const noop = () => {}
@@ -45,6 +57,44 @@ function HudStage({ children }) {
   return <div className="map-island map-island--hud"><div className="map-hud">{children}</div></div>
 }
 
+// Composer and advantage choice share their state, as in the popup.
+function DiceControlsPreview({ initialCounts, initialMode, initialAdvType, withAdvantage, labels }) {
+  const [counts, setCounts] = useState(initialCounts)
+  const [mode, setMode] = useState(initialMode)
+  const [advType, setAdvType] = useState(initialAdvType)
+  return (
+    <div className="ds-popup__body">
+      <DiceComposer counts={counts} onChange={setCounts} mode={mode} advType={advType} labels={labels} />
+      {withAdvantage && <AdvantageSelector counts={counts} mode={mode} advType={advType} onChange={(next) => { setMode(next.mode); setAdvType(next.advType) }} labels={labels} />}
+    </div>
+  )
+}
+
+function RollModifierPreview({ initial, ...props }) {
+  const [value, setValue] = useState(initial)
+  return <RollModifier value={value} onChange={setValue} {...props} />
+}
+
+// Tray with a button that throws the next roll of the list, as the popup does.
+function DiceTrayPreview({ rolls, labels, ...props }) {
+  const [index, setIndex] = useState(0)
+  return (
+    <div className="ds-popup__body">
+      <DiceTray3D roll={rolls[index % rolls.length]} labels={labels} {...props} />
+      <button type="button" className="ds-button ds-button--secondary" onClick={() => setIndex(index + 1)}>{labels.popup.roll}</button>
+    </div>
+  )
+}
+
+function PhysicalRollEntryPreview(props) {
+  return <PhysicalRollEntry onSubmit={noop} {...props} />
+}
+
+// The popup answers its roll requests with the offline double of the server.
+function DicePopupPreview({ roll, ...props }) {
+  return <DicePopup onRoll={async (request) => rollDouble(request, roll)} {...props} />
+}
+
 // Previewable components by the value of data-react-preview. A component whose
 // props are not plain JSON (callbacks) is wrapped here, never edited.
 export const PREVIEWS = {
@@ -69,6 +119,16 @@ export const PREVIEWS = {
   "planning-island": PlanningIsland,
   "planning-calendar": ({ today, ...props }) => <PlanningCalendar today={new Date(today)} onPrevious={noop} onNext={noop} {...props} />,
   "planning-session-list": (props) => <PlanningSessionList answers={{}} onAnswered={noop} announce={noop} {...props} />,
+  "dice-controls": DiceControlsPreview,
+  "dice-modifier": RollModifierPreview,
+  "dice-readout": RollReadout,
+  "dice-physical-entry": PhysicalRollEntryPreview,
+  "dice-history": RollHistory,
+  "dice-key": PlayerDiceKey,
+  "dice-sound": SoundToggle,
+  "dice-style-editor": DiceStyleEditor,
+  "dice-tray": DiceTrayPreview,
+  "dice-popup": DicePopupPreview,
   "tv-mode": TvModeBlock,
   "tv-screen": TvScreen,
 }

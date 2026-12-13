@@ -162,6 +162,17 @@ statut en seconde ligne, onglets selon le rôle (groupe « Jouer », puis « Pr�
 « Écran de table » (MJ). Le Combat est un mode de la Carte et les Dés une action globale, pas des onglets de plus.
 **[TRANCHÉ]** La barre ne se replie jamais : sur la carte en plein écran, elle reste un plan e1.
 
+### Dés
+
+Composants React de `app/frontend/components/dice/`, aperçus dans Lookbook (« Île React / Dés ») dans les deux thèmes. Le serveur tire les valeurs, désigne les dés écartés, calcule le total, le critique et le verdict ; le client affiche.
+
+- **Teintes de dé** : huit tokens `--dice-*` (accent par défaut, graphite, ivoire, vert forêt, bleu nuit, rouge sang, ambre, violet), en clair et en sombre. Le chiffre gravé prend l'encre au meilleur contraste (≥ 4,5:1 sur chaque finition, vérifié par test). Finitions : mat, verre, métal, nacré. Une teinte n'est jamais seule : son nom et la finition sont écrits.
+- **Table 3D** (`DiceTray3D`) : canvas WebGL (three.js) et physique (cannon-es) rejouée depuis une graine, simulée dans un Web Worker. Le dé est réétiqueté par une symétrie pour que la face du haut porte la valeur du serveur ; la valeur s'affiche au-dessus du dé et le repos s'atteint par un lissage de 0,6 s. three.js est importé à l'ouverture de la popup seulement. Sans WebGL, les valeurs s'affichent en 2D ; sous `prefers-reduced-motion`, le résultat s'affiche directement.
+- **Composition** (`DiceComposer`) : compteurs d4 à d20, 10 dés au plus, second jet d'un avantage compris, formule affichée. **Avantage** (`AdvantageSelector`) : Normal, Avantage ou Désavantage ; « Appliquer à » (un dé du type choisi est lancé deux fois) est masqué en Normal et désactive les types sans dé. **Modificateur** (`RollModifier`) : pas signé.
+- **Résultat** (`RollReadout`) : total, formule avec le dé écarté barré, « Réussite critique » ou « Échec critique » sur le d20 conservé ; « Touché » ou « Raté » seulement si la Défense est fournie. **Saisie physique** (`PhysicalRollEntry`) : une valeur par dé, plus de 10 dés refusés.
+- **Historique** (`RollHistory`, `size="tv"` pour les grands caractères), **clé des dés** (`PlayerDiceKey`), **son** (`SoundToggle`, coupé par défaut, préférence du navigateur), **apparence** (`DiceStyleEditor` : 8 couleurs, 4 finitions, aperçu d20 ; données statiques, la préférence serveur viendra plus tard).
+- **Fenêtre** (`DicePopup`) : assemble le tout dans la `<dialog>` modale e3 (focus piégé, Échap).
+
 ## 5. Mise en page
 
 | Contexte | Gabarit | Gouttière |
