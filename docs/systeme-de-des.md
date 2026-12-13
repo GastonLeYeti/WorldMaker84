@@ -13,6 +13,18 @@ Deux modes de saisie coexistent dans le **même historique** de partie :
 
 **[TRANCHÉ]** **Lancer mixte** : un lancer combine plusieurs types de dés (par exemple 1d20 + 2d6), dans la limite de 10 dés au total.
 
+**[TRANCHÉ]** **Lancer mixte** : un lancer combine plusieurs types de dés (d4, d6, d8, d10, d12, d20), par exemple 1d20 + 2d6, dans la limite de 10.
+
+**[TRANCHÉ]** **Avantage et désavantage par type** : le joueur désigne un type de dé du lancer ; **un** dé de ce type est lancé deux fois, on garde le meilleur résultat (avantage) ou le pire (désavantage). Les autres dés ne changent pas. Le second jet compte dans le plafond de 10 dés ; le serveur tire tout.
+
+**[TRANCHÉ]** **Critiques et verdict** : sur un d20, un 20 naturel est une réussite critique et un 1 naturel un échec critique (lu sur le d20 conservé en cas d'avantage ou de désavantage). Le verdict « Touché » (total ≥ Défense) ou « Raté » n'est affiché qu'au MJ, ou au joueur si la Défense lui est visible ; la TV affiche le total, jamais la Défense.
+
+**[TRANCHÉ]** **Rendu 3D** : la valeur vient du serveur, le client n'anime que jusqu'à elle (la face du haut porte la valeur imposée) et l'affiche au-dessus du dé. La physique est simulée hors de l'interface, dans un Web Worker, et rejouée depuis une graine. Sans WebGL, les valeurs s'affichent en 2D ; sous `prefers-reduced-motion`, le résultat s'affiche directement.
+
+**[TRANCHÉ]** **Apparence des dés** : réglée dans le Profil, vue par tous les joueurs de la partie ; une couleur parmi 8 teintes nommées (tokens `--dice-*`) et une finition parmi mat, verre, métal et nacré. Par défaut : la teinte accent, finition mat.
+
+**[TRANCHÉ]** **Son des dés** : coupé par défaut ; c'est une préférence locale du navigateur, pas une donnée du compte.
+
 Voir le déroulé séquencé dans [`flux-temps-reel.md`](flux-temps-reel.md), flux 3.
 
 ## Moteur de résolution

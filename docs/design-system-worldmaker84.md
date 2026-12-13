@@ -74,6 +74,20 @@ la scène, le plan et sa propre teinte à 16 %, dans les deux thèmes :
 | `--rarity-epic` | `#8329B0` | `#C487E3` |
 | `--rarity-legendary` | `#78500A` | `#EC9C13` |
 
+**Teintes de dé.** Huit teintes nommées que le joueur choisit pour ses dés, toutes dans `tokens.css`, en clair et en sombre ;
+l'accent (`--dice-accent`) reprend `--p-accent`. Le chiffre gravé garde au moins 4,5:1 sur chaque finition (mat, verre,
+métal, nacré), avec l'encre claire ou sombre de la scène :
+
+| Token | Clair | Sombre |
+|---|---|---|
+| `--dice-graphite` | `#3A4252` | `#485268` |
+| `--dice-ivory` | `#E9E2D0` | `#E4DCC6` |
+| `--dice-forest` | `#2F7A52` | `#35A06A` |
+| `--dice-midnight` | `#22366B` | `#324C94` |
+| `--dice-blood` | `#9E1F2A` | `#A02B38` |
+| `--dice-amber` | `#D08A22` | `#E5A83A` |
+| `--dice-violet` | `#5B3E9A` | `#6F52BA` |
+
 Lumière et verre : ombre `rgb(28 34 58 / 0.55)` / `rgb(0 0 0 / 1)`, liseré `rgb(255 255 255 / 0.95)` / `rgb(255 255 255 / 0.16)`.
 
 Lumière de la carte (la nuit, rien n'éclaire le sol hormis les torches) : ambiance `rgb(195 205 224 / 1)` / `rgb(126 147 198 / 0.52)`,
@@ -199,6 +213,17 @@ Composants React de l'île (`app/frontend/components/combat/`), catalogués dans
 - **Barre d'outils de l'éditeur de carte** (`MapEditorToolbar`) : terrain, mur, ville, bâtiment, départ, gomme (`aria-pressed`, icône et mot), annuler et rétablir.
 - **Zoom de la carte** (`MapZoomControl`) : de 50 % à 200 %, réglage local du navigateur, partagé avec `MapHud`.
 - **Indicateur de reconnexion** (`ReconnectIndicator`) : « Reconnexion… » discret (`role="status"`), affiché seulement après une seconde sans connexion ; la rotation de son icône est coupée sous `prefers-reduced-motion`.
+
+### Dés
+
+Composants React de `app/frontend/components/dice/`, aperçus dans Lookbook (« Île React / Dés ») dans les deux thèmes. Le serveur tire les valeurs, désigne les dés écartés, calcule le total, le critique et le verdict ; le client affiche.
+
+- **Teintes de dé** : huit tokens `--dice-*` (accent par défaut, graphite, ivoire, vert forêt, bleu nuit, rouge sang, ambre, violet), en clair et en sombre. Le chiffre gravé prend l'encre au meilleur contraste (≥ 4,5:1 sur chaque finition, vérifié par test). Finitions : mat, verre, métal, nacré. Une teinte n'est jamais seule : son nom et la finition sont écrits.
+- **Table 3D** (`DiceTray3D`) : canvas WebGL (three.js) et physique (cannon-es) rejouée depuis une graine, simulée dans un Web Worker. Le dé est réétiqueté par une symétrie pour que la face du haut porte la valeur du serveur ; la valeur s'affiche au-dessus du dé et le repos s'atteint par un lissage de 0,6 s. three.js est importé à l'ouverture de la popup seulement. Sans WebGL, les valeurs s'affichent en 2D ; sous `prefers-reduced-motion`, le résultat s'affiche directement.
+- **Composition** (`DiceComposer`) : compteurs d4 à d20, 10 dés au plus, second jet d'un avantage compris, formule affichée. **Avantage** (`AdvantageSelector`) : Normal, Avantage ou Désavantage ; « Appliquer à » (un dé du type choisi est lancé deux fois) est masqué en Normal et désactive les types sans dé. **Modificateur** (`RollModifier`) : pas signé.
+- **Résultat** (`RollReadout`) : total, formule avec le dé écarté barré, « Réussite critique » ou « Échec critique » sur le d20 conservé ; « Touché » ou « Raté » seulement si la Défense est fournie. **Saisie physique** (`PhysicalRollEntry`) : une valeur par dé, plus de 10 dés refusés.
+- **Historique** (`RollHistory`, `size="tv"` pour les grands caractères), **clé des dés** (`PlayerDiceKey`), **son** (`SoundToggle`, coupé par défaut, préférence du navigateur), **apparence** (`DiceStyleEditor` : 8 couleurs, 4 finitions, aperçu d20 ; données statiques, la préférence serveur viendra plus tard).
+- **Fenêtre** (`DicePopup`) : assemble le tout dans la `<dialog>` modale e3 (focus piégé, Échap).
 
 ## 5. Mise en page
 

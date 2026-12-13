@@ -172,3 +172,22 @@
   font-display: swap;
   src: url("parkinsans-latin-variable.woff2") format("woff2");
 }
+
+/*
+ * Dice hues: the eight named colours a player can give their dice (light,
+ * dark). The number engraved on a die is ink chosen for the best contrast on
+ * its hue (at least 4.5:1, checked by diceTokens.test.js). The default hue is
+ * the accent. Names are the keys used by DiceStyleEditor and the dice tray.
+ */
+@layer tokens {
+  :root {
+    --dice-graphite: light-dark(#3A4252, #485268);
+    --dice-ivory: light-dark(#E9E2D0, #E4DCC6);
+    --dice-forest: light-dark(#2F7A52, #35A06A);
+    --dice-midnight: light-dark(#22366B, #324C94);
+    --dice-blood: light-dark(#9E1F2A, #A02B38);
+    --dice-amber: light-dark(#D08A22, #E5A83A);
+    --dice-violet: light-dark(#5B3E9A, #6F52BA);
+    --dice-accent: var(--p-accent);
+  }
+}

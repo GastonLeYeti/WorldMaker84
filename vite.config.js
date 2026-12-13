@@ -6,8 +6,8 @@ import ruby from "vite-plugin-ruby"
 // the worktree); there is no fixed default shared between worktrees.
 export default defineConfig({
   plugins: [ruby(), react()],
-  // Konva and React weigh about 570 kB together; the island is the only bundle.
-  build: { chunkSizeWarningLimit: 700 },
+  // Konva and React weigh about 570 kB together; three.js (about 750 kB) is a lazy chunk loaded when the dice popup opens.
+  build: { chunkSizeWarningLimit: 800 },
   test: {
     environment: "jsdom",
     setupFiles: ["./test-setup.js"],

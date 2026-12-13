@@ -1,0 +1,469 @@
+/*
+ * Dice components (docs/design-system-worldmaker84.md, section 4, « Dés »):
+ * composer, advantage, modifier, readout, history, key, style editor, 3D tray
+ * and the popup that assembles them. Tokens only: the die hues are the
+ * --dice-* tokens, the plane is the modal e3 of ds-popup.
+ */
+@layer components {
+  .dice-section-title {
+    margin: 0 0 var(--s2);
+    font-size: var(--t2);
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  /* Hues of the dice: one class per named colour sets --hue. */
+  .dice-hue--accent { --hue: var(--dice-accent); }
+  .dice-hue--graphite { --hue: var(--dice-graphite); }
+  .dice-hue--ivory { --hue: var(--dice-ivory); }
+  .dice-hue--forest { --hue: var(--dice-forest); }
+  .dice-hue--midnight { --hue: var(--dice-midnight); }
+  .dice-hue--blood { --hue: var(--dice-blood); }
+  .dice-hue--amber { --hue: var(--dice-amber); }
+  .dice-hue--violet { --hue: var(--dice-violet); }
+
+  /* Die silhouette (hexagon) in a hue and a finish; always decorative. */
+  .dice-swatch,
+  .dice-color__chip {
+    display: inline-block;
+    flex: none;
+    width: 28px;
+    height: 32px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--hue);
+  }
+
+  .dice-swatch[data-finish="verre"] {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--hue) 45%, var(--l-torch-core)), var(--hue) 75%);
+  }
+
+  .dice-swatch[data-finish="metal"] {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--hue) 55%, var(--l-torch-core)), var(--hue) 45%, color-mix(in srgb, var(--hue) 65%, var(--l-void)));
+  }
+
+  .dice-swatch[data-finish="nacre"] {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--hue) 70%, var(--l-torch-core)), var(--hue) 50%, color-mix(in srgb, var(--hue) 70%, var(--p-moon)));
+  }
+
+  .dice-swatch--offline {
+    opacity: 0.45;
+  }
+
+  /* Composer: counters d4 to d20 */
+  .dice-composer__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dice-composer__item {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s1) var(--s2);
+    border-radius: var(--r1);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .dice-composer__type {
+    min-width: 40px;
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  .dice-composer__count,
+  .dice-modifier__value {
+    min-width: 32px;
+    text-align: center;
+    font-size: var(--t3);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-ink);
+  }
+
+  .dice-composer__step {
+    flex: none;
+    color: var(--c-ink);
+    font-size: var(--t4);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .dice-composer__step:focus-visible,
+  .dice-popup .ds-button:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
+  .dice-composer__formula {
+    margin: var(--s3) 0 var(--s1);
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  .dice-composer__count-note {
+    margin: 0;
+    font-size: var(--t1);
+    color: var(--c-ink-soft);
+  }
+
+  .dice-composer__count-note--full {
+    color: var(--c-warning);
+    font-weight: 600;
+  }
+
+  /* Advantage, modifier */
+  .dice-advantage,
+  .dice-modifier,
+  .dice-popup__kind {
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .dice-advantage__type {
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .dice-advantage__help {
+    margin: 0;
+  }
+
+  .dice-modifier__stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+
+  /* Readout */
+  .dice-readout__total {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s3);
+    margin: 0;
+  }
+
+  .dice-readout__label {
+    color: var(--c-ink-soft);
+    font-size: var(--t2);
+  }
+
+  .dice-readout__figure {
+    font-size: var(--t5);
+    font-variant-numeric: tabular-nums;
+    color: var(--c-ink);
+  }
+
+  .dice-readout__formula {
+    margin: var(--s1) 0 var(--s2);
+    color: var(--c-ink);
+    font-size: var(--t2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dice-readout__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0;
+  }
+
+  .dice-formula__dropped {
+    color: var(--c-ink-soft);
+    text-decoration-thickness: 2px;
+  }
+
+  .dice-readout--empty {
+    margin: 0;
+  }
+
+  /* Physical entry */
+  .dice-physical {
+    display: grid;
+    gap: var(--s3);
+  }
+
+  /* History */
+  .dice-history__list {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dice-history__row {
+    display: grid;
+    grid-template-columns: minmax(64px, auto) 1fr auto;
+    align-items: baseline;
+    gap: var(--s3);
+    padding: var(--s2) var(--s3);
+    border-radius: var(--r1);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    color: var(--c-ink);
+  }
+
+  .dice-history__who {
+    font-weight: 700;
+  }
+
+  .dice-history__what {
+    display: grid;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dice-history__kind {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .dice-history__total {
+    font-size: var(--t3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Large print for the TV screen: 24 px and more */
+  .dice-history--tv .dice-section-title {
+    font-size: var(--t5);
+  }
+
+  .dice-history--tv .dice-history__row {
+    padding: var(--s3) var(--s5);
+    font-size: var(--t4);
+  }
+
+  .dice-history--tv .dice-history__kind {
+    font-size: var(--t4);
+  }
+
+  .dice-history--tv .dice-history__total {
+    font-size: var(--t5);
+  }
+
+  /* Key of the players' dice */
+  .dice-key__list {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dice-key__item {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    min-height: var(--size-control);
+  }
+
+  .dice-key__text {
+    display: grid;
+  }
+
+  .dice-key__name {
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  .dice-key__style {
+    font-size: var(--t1);
+    color: var(--c-ink-soft);
+  }
+
+  /* Style editor */
+  .dice-style__body {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s5);
+    align-items: start;
+  }
+
+  .dice-style__preview {
+    display: grid;
+    place-items: center;
+    width: 132px;
+    height: 132px;
+    border-radius: var(--r2);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .dice-style__canvas {
+    width: 132px;
+    height: 132px;
+  }
+
+  .dice-style__controls {
+    display: grid;
+    gap: var(--s4);
+  }
+
+  .dice-style__colors {
+    margin: 0;
+    padding: 0;
+    border: none;
+    min-inline-size: 0;
+  }
+
+  .dice-style__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s2) 0;
+  }
+
+  .dice-color {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--size-control);
+    height: var(--size-control);
+    border-radius: var(--r1);
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .dice-color__input:checked ~ .dice-color__chip {
+    outline: 3px solid var(--c-ink);
+    outline-offset: 3px;
+  }
+
+  .dice-color:has(.dice-color__input:focus-visible) {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
+  /* 3D tray */
+  .dice-tray {
+    position: relative;
+  }
+
+  .dice-tray__stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r2);
+    overflow: hidden;
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .dice-tray__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dice-tray__loading {
+    position: absolute;
+    inset: auto 0 var(--s3);
+    margin: 0;
+    text-align: center;
+  }
+
+  .dice-tray__tags {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .dice-tray__tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(calc(var(--tag-x, 0px) - 50%), calc(var(--tag-y, 0px) - 100%));
+    min-width: 32px;
+    padding: 2px var(--s2);
+    border-radius: var(--r3);
+    background: var(--c-plane);
+    box-shadow: inset 0 0 0 1px var(--c-line), var(--e2-shadow);
+    color: var(--c-ink);
+    font-size: var(--t3);
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dice-tray__tag--dropped {
+    color: var(--c-ink-soft);
+    text-decoration: line-through;
+  }
+
+  .dice-tray__plain {
+    display: grid;
+    gap: var(--s3);
+    padding: var(--s4);
+    border-radius: var(--r2);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .dice-tray__fallback {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dice-tray__fallback-die {
+    padding: var(--s2) var(--s3);
+    border-radius: var(--r1);
+    background: var(--c-plane);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    color: var(--c-ink);
+    font-size: var(--t3);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dice-tray__fallback-die--dropped {
+    color: var(--c-ink-soft);
+  }
+
+  /* Popup */
+  .dice-popup {
+    width: min(1240px, calc(100vw - 32px));
+  }
+
+  .dice-popup__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s4);
+  }
+
+  .dice-popup__body {
+    display: grid;
+    grid-template-columns: minmax(390px, 1fr) minmax(0, 1.4fr) minmax(220px, 0.9fr);
+    gap: var(--s5);
+    align-items: start;
+  }
+
+  .dice-popup__controls,
+  .dice-popup__table,
+  .dice-popup__side {
+    display: grid;
+    gap: var(--s4);
+    min-width: 0;
+  }
+
+  .dice-popup__roll {
+    width: 100%;
+  }
+
+  @media (max-width: 1100px) {
+    .dice-popup__body {
+      grid-template-columns: 1fr;
+    }
+
+    .dice-style__body {
+      grid-template-columns: 1fr;
+    }
+  }
+}
