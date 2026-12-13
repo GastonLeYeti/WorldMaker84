@@ -1,0 +1,10 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;gap:16px;">
+      <%= render BlockedDeletionComponent.new(name: "Elfe", usage_count: 3, delete_url: "#", scope: scheme) %>
+      <%= render BlockedDeletionComponent.new(name: "Nain", usage_count: 1, delete_url: "#", scope: scheme) %>
+      <%= render BlockedDeletionComponent.new(name: "Gnome", usage_count: 0, delete_url: "#", scope: scheme) %>
+    </div>
+  </section>
+<% end %>

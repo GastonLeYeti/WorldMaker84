@@ -1,0 +1,11 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;gap:24px;">
+      <%= render(ReferentialTableComponent.new(rows: rows, caption: "Races (#{scheme})", sort: :name, sort_urls: { name: "#", usage: "#" })) { |table| table.with_editor { render ModifierEditorComponent.new(name: "Elfe", values: { strength: -1, dexterity: 2, constitution: 0, intelligence: 1, wisdom: 0, charisma: 0 }, url: "#", scope: "ref-#{scheme}") } } %>
+      <%= render ReferentialTableComponent.new(rows: [], caption: "Vide") %>
+      <%= render ReferentialTableComponent.new(rows: [], caption: "Chargement", state: :loading) %>
+      <%= render ReferentialTableComponent.new(rows: [], caption: "Erreur", state: :error, retry_url: "#") %>
+    </div>
+  </section>
+<% end %>

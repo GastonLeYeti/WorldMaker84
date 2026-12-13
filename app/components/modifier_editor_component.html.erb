@@ -1,0 +1,19 @@
+<%= form_with url: @url, method: :patch, class: "ds-modifier-editor" do %>
+  <fieldset class="ds-modifier-editor__set">
+    <legend class="ds-modifier-editor__legend"><%= t("library_sheet.modifier_editor.legend", name: @name) %></legend>
+    <p class="ds-modifier-editor__hint" id="<%= @scope %>-hint"><%= t("library_sheet.modifier_editor.hint") %></p>
+    <div class="ds-modifier-editor__grid">
+      <% KEYS.each do |key| %>
+        <%= render FieldComponent.new(name: "modifiers[#{key}]", id: "#{@scope}-#{key}", label: characteristic(key), type: "number",
+                                      value: @values[key], error: @errors[key], described_by: "#{@scope}-hint", step: 1, inputmode: "numeric") %>
+      <% end %>
+    </div>
+  </fieldset>
+  <% if warning? %>
+    <p class="ds-modifier-editor__warning" role="status">
+      <%= render IconComponent.new(name: :alert) %>
+      <span><%= t("library_sheet.modifier_editor.recalculated", count: @recalculated_count) %></span>
+    </p>
+  <% end %>
+  <%= render(ButtonComponent.new(type: "submit")) { t("library_sheet.modifier_editor.save") } %>
+<% end %>

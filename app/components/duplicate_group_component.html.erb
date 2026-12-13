@@ -1,0 +1,23 @@
+<%= render CardComponent.new(tag_name: :article, class: "ds-duplicate-group", "aria-labelledby": "#{@scope}-#{name.parameterize}") do %>
+  <header class="ds-duplicate-group__head">
+    <h3 class="ds-duplicate-group__name" id="<%= @scope %>-<%= name.parameterize %>"><%= name %></h3>
+    <%= render(StatusBadgeComponent.new(tone: merged? ? :success : :accent)) { t(merged? ? "library_sheet.duplicates.merged" : "library_sheet.duplicates.side_by_side") } %>
+    <span class="ds-duplicate-group__count ds-tabular"><%= t("library_sheet.duplicates.copies", count: copies.size) %></span>
+  </header>
+  <ul class="ds-list">
+    <% copies.each do |copy| %>
+      <li class="ds-list-row ds-duplicate-group__copy">
+        <div>
+          <div class="ds-list-row__title"><%= name %> <%= render OriginBadgeComponent.new(universe: Universe.new(name: copy.universe)) %></div>
+          <% if copy.detail %><div class="ds-list-row__detail"><%= copy.detail %></div><% end %>
+        </div>
+        <% if renamable? %>
+          <%= form_with url: rename_url(copy), method: :patch, class: "ds-duplicate-group__rename" do %>
+            <%= render FieldComponent.new(name: "name", id: field_id(copy), label: t("library_sheet.duplicates.rename_label", origin: copy.universe), value: name) %>
+            <%= render(ButtonComponent.new(variant: :secondary, type: "submit", "aria-label": t("library_sheet.duplicates.rename_named", origin: copy.universe))) { t("library_sheet.duplicates.rename") } %>
+          <% end %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

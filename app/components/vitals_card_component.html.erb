@@ -1,0 +1,20 @@
+<%= render CardComponent.new(tag_name: :article, class: "ds-vitals", "aria-labelledby": title_id) do %>
+  <header class="ds-vitals__head">
+    <div>
+      <h3 class="ds-vitals__name" id="<%= title_id %>"><%= summary.name %></h3>
+      <p class="ds-vitals__subtitle"><%= summary.subtitle %></p>
+    </div>
+    <% if state? %>
+      <%= render(StatusBadgeComponent.new(tone: state_tone)) { state_label } %>
+    <% end %>
+  </header>
+  <div class="ds-vitals__hp">
+    <span class="ds-vitals__hp-label"><%= t("library_sheet.vitals.hp") %></span>
+    <span class="ds-vitals__hp-value ds-tabular"><%= summary.hp %> / <%= summary.hp_max %></span>
+  </div>
+  <%= render ProgressBarComponent.new(value: summary.hp, max: summary.hp_max, state: summary.hp_state) %>
+  <div class="ds-vitals__stats">
+    <%= render StatTileComponent.new(label: t("library_sheet.vitals.defense"), value: summary.defense) %>
+    <%= render StatTileComponent.new(label: t("library_sheet.vitals.initiative"), value: initiative, hint: t("library_sheet.vitals.initiative_hint")) %>
+  </div>
+<% end %>
