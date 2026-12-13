@@ -1,5 +1,5 @@
 import { act } from "react"
-import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { mountPreviews, PREVIEWS } from "./previews"
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -53,10 +53,9 @@ describe("mountPreviews", () => {
     document.body.append(element)
 
     await act(async () => mountPreviews())
-    await act(async () => new Promise((resolve) => setTimeout(resolve, 300)))
+    await vi.waitFor(() => expect(element.textContent).toContain("Lien copié."), { timeout: 4000 })
 
     expect(element.textContent).toContain("https://tv.test/x-abc")
-    expect(element.textContent).toContain("Lien copié.")
   })
 
   it("keeps the answer chosen in the presence response preview", async () => {
