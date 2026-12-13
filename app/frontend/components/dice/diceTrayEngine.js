@@ -2,6 +2,7 @@ import { cssToken, prefersReducedMotion } from "../../lib/cssToken"
 import { STEP } from "./diceConstants"
 import { defsOf, readableTurn, relabel } from "./diceGeometry"
 import { clack } from "./diceSound"
+import { inksOfTheme } from "./diceInk"
 import { colorToken, normalizeStyle } from "./diceStyle"
 import { simulateInWorker } from "./simulateInWorker"
 
@@ -33,15 +34,29 @@ function readTheme() {
     dark,
     felt: dark ? cssToken("--g4") : cssToken("--g6"),
     rim: dark ? cssToken("--g2") : cssToken("--g8"),
-    ambient: cssToken("--l-ambient") || "#7e93c6",
+    ambient: dark ? cssToken("--l-ambient") : cssToken("--g2"),
+    ground: dark ? cssToken("--g0") : cssToken("--g6"),
+    keyLight: dark ? cssToken("--l-torch-edge") : cssToken("--l-torch-core"),
+    softbox: cssToken("--l-torch-core"),
+    skyTop: dark ? cssToken("--g5") : cssToken("--g1"),
+    skyMid: dark ? cssToken("--g2") : cssToken("--g5"),
+    skyBottom: dark ? cssToken("--g0") : cssToken("--g8"),
   }
 }
+
+// Light and dark ink of the numbers, from the scene tokens.
+function inksOf() {
+  return inksOfTheme(isDark())
+}
+
+// True when the document is in the dark theme.
+const isDark = () => getComputedStyle(document.documentElement).colorScheme.includes("dark")
 
 // Resolved style of each die: its hue as a colour value and its finish.
 function stylesOf(roll) {
   return roll.dice.map((die) => {
     const style = normalizeStyle(die)
-    return { hex: cssToken(colorToken(style.color)) || "#808080", finish: style.finish }
+    return { hex: cssToken(colorToken(style.color)) || cssToken("--g6"), finish: style.finish, inks: inksOf() }
   })
 }
 

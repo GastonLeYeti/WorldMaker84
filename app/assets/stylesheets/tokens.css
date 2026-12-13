@@ -187,7 +187,7 @@
     --dice-midnight: light-dark(#22366B, #324C94);
     --dice-blood: light-dark(#9E1F2A, #A02B38);
     --dice-amber: light-dark(#D08A22, #E5A83A);
-    --dice-violet: light-dark(#5B3E9A, #7B5FC8);
+    --dice-violet: light-dark(#5B3E9A, #6F52BA);
     --dice-accent: var(--p-accent);
   }
 }

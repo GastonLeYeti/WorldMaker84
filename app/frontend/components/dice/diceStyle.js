@@ -15,7 +15,7 @@ export function normalizeStyle(style = {}) {
   }
 }
 
-// [r, g, b] of a "#RRGGBB" or "rgb(r, g, b)" colour.
+// [r, g, b] of a colour written as a six digit hexadecimal or as computed by the browser (three numbers).
 export function toRgb(color) {
   const hex = /^#([0-9a-f]{6})/i.exec(color)
   if (hex) {
@@ -26,10 +26,12 @@ export function toRgb(color) {
   return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : [128, 128, 128]
 }
 
-// Lightens (amount > 0) a colour towards white, as an "rgb(r, g, b)" string.
+// Hexadecimal text of an [r, g, b] triple.
+export const toHex = (rgb) => `#${rgb.map((v) => v.toString(16).padStart(2, "0")).join("")}`
+
+// Lightens (amount > 0) a colour towards white; returns hexadecimal text.
 export function lighten(color, amount) {
-  const [r, g, b] = toRgb(color).map((v) => Math.round(v + (255 - v) * amount))
-  return `rgb(${r}, ${g}, ${b})`
+  return toHex(toRgb(color).map((v) => Math.round(v + (255 - v) * amount)))
 }
 
 // WCAG relative luminance of a colour.
@@ -47,17 +49,15 @@ export function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-const INK_LIGHT = "#F6F7F9"
-const INK_DARK = "#15171C"
-
 // Colour painted on the faces: glass lets light through, so its paint is lighter.
 export const bodyPaint = (color, finish) => {
   if (finish === "verre") return lighten(color, 0.4)
   return finish === "nacre" ? lighten(color, 0.16) : color
 }
 
-// Ink of the numbers with the best contrast on a body colour.
-export const inkFor = (paint) => (contrast(INK_LIGHT, paint) >= contrast(INK_DARK, paint) ? INK_LIGHT : INK_DARK)
+// Ink of the numbers with the best contrast on a body colour, among the light
+// and the dark ink of the theme ({ light, dark }, read from the tokens).
+export const inkFor = (paint, inks) => (contrast(inks.light, paint) >= contrast(inks.dark, paint) ? inks.light : inks.dark)
 
 // Physical material parameters of each finish (three.js MeshPhysicalMaterial).
 export const FINISH_PARAMS = {

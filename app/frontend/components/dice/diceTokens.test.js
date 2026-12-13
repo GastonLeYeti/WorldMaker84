@@ -1,7 +1,10 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
+import { INK_TOKENS } from "./diceInk"
 import { DICE_COLORS, DICE_FINISHES, bodyPaint, colorToken, contrast, inkFor, normalizeStyle } from "./diceStyle"
+
+
 
 const css = readFileSync(join(process.cwd(), "app/assets/stylesheets/tokens.css"), "utf8")
 
@@ -26,7 +29,9 @@ describe("dice hues", () => {
       const hue = pairOf(colorToken(color))[theme]
       DICE_FINISHES.forEach((finish) => {
         const paint = bodyPaint(hue, finish)
-        expect(contrast(inkFor(paint), paint)).toBeGreaterThanOrEqual(4.5)
+        const tokens = INK_TOKENS[theme ? "dark" : "light"]
+        const inks = { light: pairOf(tokens.light)[theme], dark: pairOf(tokens.dark)[theme] }
+        expect(contrast(inkFor(paint, inks), paint)).toBeGreaterThanOrEqual(4.5)
       })
     },
   )

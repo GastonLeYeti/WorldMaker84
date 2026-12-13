@@ -8,6 +8,9 @@ const ATLAS_MARGIN = 0.04
 // Number size relative to the inscribed circle of the face, per die type.
 const GLYPH = { d4: 0.8, d6: 1.2, d8: 1.4, d10: 1.3, d12: 1.25, d20: 1.55 }
 
+// Neutral grey of the bump and transmission maps (data, not a design colour), in percent of white.
+const grey = (percent, alpha = 1) => `hsl(0 0% ${percent}% / ${alpha})`
+
 // An offscreen canvas of at least 1 x 1.
 function layer(w, h) {
   const canvas = document.createElement("canvas")
@@ -52,13 +55,13 @@ function glyphTo(ctxs, text, x, y, rot, size, colors, underline) {
     ctx.restore()
   }
   g.save()
-  g.shadowColor = "rgba(0,0,0,.35)"
+  g.shadowColor = grey(0, 0.35)
   g.shadowBlur = size * 0.04
   g.shadowOffsetY = size * 0.02
   draw(g, colors.ink, 0)
   g.restore()
-  draw(b, "#4a4a4a", Math.max(0.6, size * 0.012))
-  draw(t, "#000000", 0)
+  draw(b, grey(29), Math.max(0.6, size * 0.012))
+  draw(t, grey(0), 0)
 }
 
 // Paints the numbers of a die for a numbering and a colour pair.
@@ -67,7 +70,7 @@ export function paintSkin(def, labels, colors, skin, turn) {
   const W = cols * cell
   const H = rows * cell
   const ctxs = [skin.map, skin.bump, skin.trans].map((c) => c.getContext("2d"))
-  ;[colors.body, "#d0d0d0", "#ffffff"].forEach((fill, i) => { ctxs[i].fillStyle = fill; ctxs[i].fillRect(0, 0, W, H) })
+  ;[colors.body, grey(82), grey(100)].forEach((fill, i) => { ctxs[i].fillStyle = fill; ctxs[i].fillRect(0, 0, W, H) })
   const px = (i, p) => {
     const [u, v] = cellUV(def.faces[i], p)
     return [((i % cols) + u) * cell, (Math.floor(i / cols) + 1 - v) * cell]
@@ -137,7 +140,7 @@ export function applyFinish(mat, skin, style) {
 // Paints and dresses one die for a style ({ hex, finish }).
 export function dressDie(def, labels, style, skin, mat, turn) {
   const paint = bodyPaint(style.hex, style.finish)
-  paintSkin(def, labels, { body: paint, ink: inkFor(paint) }, skin, turn)
+  paintSkin(def, labels, { body: paint, ink: inkFor(paint, style.inks) }, skin, turn)
   applyFinish(mat, skin, style)
 }
 

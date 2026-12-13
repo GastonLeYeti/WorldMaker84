@@ -74,6 +74,20 @@ la scène, le plan et sa propre teinte à 16 %, dans les deux thèmes :
 | `--rarity-epic` | `#8329B0` | `#C487E3` |
 | `--rarity-legendary` | `#78500A` | `#EC9C13` |
 
+**Teintes de dé.** Huit teintes nommées que le joueur choisit pour ses dés, toutes dans `tokens.css`, en clair et en sombre ;
+l'accent (`--dice-accent`) reprend `--p-accent`. Le chiffre gravé garde au moins 4,5:1 sur chaque finition (mat, verre,
+métal, nacré), avec l'encre claire ou sombre de la scène :
+
+| Token | Clair | Sombre |
+|---|---|---|
+| `--dice-graphite` | `#3A4252` | `#485268` |
+| `--dice-ivory` | `#E9E2D0` | `#E4DCC6` |
+| `--dice-forest` | `#2F7A52` | `#35A06A` |
+| `--dice-midnight` | `#22366B` | `#324C94` |
+| `--dice-blood` | `#9E1F2A` | `#A02B38` |
+| `--dice-amber` | `#D08A22` | `#E5A83A` |
+| `--dice-violet` | `#5B3E9A` | `#6F52BA` |
+
 Lumière et verre : ombre `rgb(28 34 58 / 0.55)` / `rgb(0 0 0 / 1)`, liseré `rgb(255 255 255 / 0.95)` / `rgb(255 255 255 / 0.16)`.
 
 Lumière de la carte (la nuit, rien n'éclaire le sol hormis les torches) : ambiance `rgb(195 205 224 / 1)` / `rgb(126 147 198 / 0.52)`,

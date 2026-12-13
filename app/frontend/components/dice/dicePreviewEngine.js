@@ -1,6 +1,17 @@
 import { cssToken, prefersReducedMotion } from "../../lib/cssToken"
 import { dieDef } from "./diceGeometry"
+import { inksOfTheme } from "./diceInk"
 import { colorToken, normalizeStyle } from "./diceStyle"
+
+// Sky of the preview, from the scene tokens.
+function previewTheme(dark) {
+  return {
+    skyTop: dark ? cssToken("--g5") : cssToken("--g1"),
+    skyMid: dark ? cssToken("--g2") : cssToken("--g5"),
+    skyBottom: dark ? cssToken("--g0") : cssToken("--g8"),
+    softbox: cssToken("--l-torch-core"),
+  }
+}
 
 // Mini scene of the style editor: one d20 turning slowly in the player's colour
 // and finish. three.js is imported on demand, like the tray.
@@ -47,8 +58,8 @@ export async function createPreviewEngine(canvas) {
     show(style) {
       const dark = getComputedStyle(document.documentElement).colorScheme.includes("dark")
       const { color, finish } = normalizeStyle(style)
-      scene.environment = envs[dark] || (envs[dark] = scene3d.envTexture(THREE, pmrem, dark))
-      skinModule.dressDie(def, def.labels, { hex: cssToken(colorToken(color)) || "#808080", finish }, skin, mat, { face: def.labels.indexOf(20), rot: 0 })
+      scene.environment = envs[dark] || (envs[dark] = scene3d.envTexture(THREE, pmrem, previewTheme(dark)))
+      skinModule.dressDie(def, def.labels, { hex: cssToken(colorToken(color)) || cssToken("--g6"), finish, inks: inksOfTheme(getComputedStyle(document.documentElement).colorScheme.includes("dark")) }, skin, mat, { face: def.labels.indexOf(20), rot: 0 })
       wake()
     },
     destroy() {

@@ -8,20 +8,20 @@ import { dieGeometry, dieMaterial, dieSkin, dressDie } from "./diceSkin"
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 
 // Studio light baked into a PMREM: soft boxes for the highlights on glass and metal.
-export function envTexture(THREE, pmrem, dark) {
+export function envTexture(THREE, pmrem, theme) {
   const cv = document.createElement("canvas")
   cv.width = 512
   cv.height = 256
   const g = cv.getContext("2d")
   const sky = g.createLinearGradient(0, 0, 0, 256)
-  sky.addColorStop(0, dark ? "#4a4038" : "#e8ecf3")
-  sky.addColorStop(0.5, dark ? "#191a20" : "#9ca3b2")
-  sky.addColorStop(1, dark ? "#050608" : "#4a4f5a")
+  sky.addColorStop(0, theme.skyTop)
+  sky.addColorStop(0.5, theme.skyMid)
+  sky.addColorStop(1, theme.skyBottom)
   g.fillStyle = sky
   g.fillRect(0, 0, 512, 256)
   const box = (x, y, w, h, color) => { g.fillStyle = color; g.filter = "blur(6px)"; g.fillRect(x, y, w, h); g.filter = "none" }
-  box(60, 30, 120, 50, dark ? "#ffd7a6" : "#ffffff")
-  box(300, 40, 90, 34, dark ? "#c7d3f0" : "#f4f6fb")
+  box(60, 30, 120, 50, theme.softbox)
+  box(300, 40, 90, 34, theme.softbox)
   const tex = new THREE.CanvasTexture(cv)
   tex.mapping = THREE.EquirectangularReflectionMapping
   tex.colorSpace = THREE.SRGBColorSpace
@@ -49,7 +49,7 @@ function feltCanvas() {
   cv.width = S
   cv.height = S
   const g = cv.getContext("2d")
-  g.fillStyle = "#808080"
+  g.fillStyle = "hsl(0 0% 50%)"
   g.fillRect(0, 0, S, S)
   let seed = 5
   const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
@@ -58,7 +58,7 @@ function feltCanvas() {
     const y = R() * S
     const a = R() * Math.PI
     const l = 2 + R() * 5
-    g.strokeStyle = R() < 0.5 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.09)"
+    g.strokeStyle = R() < 0.5 ? "hsl(0 0% 100% / 0.05)" : "hsl(0 0% 0% / 0.09)"
     g.lineWidth = 0.8
     g.beginPath()
     g.moveTo(x, y)
@@ -100,9 +100,9 @@ function blobTexture(THREE) {
   cv.width = cv.height = 128
   const g = cv.getContext("2d")
   const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64)
-  grd.addColorStop(0, "rgba(0,0,0,.62)")
-  grd.addColorStop(0.55, "rgba(0,0,0,.22)")
-  grd.addColorStop(1, "rgba(0,0,0,0)")
+  grd.addColorStop(0, "hsl(0 0% 0% / 0.62)")
+  grd.addColorStop(0.55, "hsl(0 0% 0% / 0.22)")
+  grd.addColorStop(1, "hsl(0 0% 0% / 0)")
   g.fillStyle = grd
   g.fillRect(0, 0, 128, 128)
   return new THREE.CanvasTexture(cv)
@@ -144,23 +144,23 @@ export function createDiceScene(THREE, canvas) {
   const vTmp = new THREE.Vector3()
   let dice = []
 
-  // Colours and light of a theme ({ dark, felt, rim, ambient }).
+  // Colours and light of a theme (read from the design system tokens by the tray).
   function applyTheme(theme) {
-    if (!envCache[theme.dark]) envCache[theme.dark] = envTexture(THREE, pmrem, theme.dark)
+    if (!envCache[theme.dark]) envCache[theme.dark] = envTexture(THREE, pmrem, theme)
     scene.environment = envCache[theme.dark]
     if (theme.dark) {
       hemi.color.set(theme.ambient)
-      hemi.groundColor.set("#15110c")
+      hemi.groundColor.set(theme.ground)
       hemi.intensity = 0.32
-      key.color.set("#ffc488")
+      key.color.set(theme.keyLight)
       key.intensity = 11
       key.angle = 0.46
       key.penumbra = 1
     } else {
-      hemi.color.set("#e6ebf3")
-      hemi.groundColor.set("#7d725f")
+      hemi.color.set(theme.ambient)
+      hemi.groundColor.set(theme.ground)
       hemi.intensity = 1.25
-      key.color.set("#fff0dc")
+      key.color.set(theme.keyLight)
       key.intensity = 3.1
       key.angle = 0.9
       key.penumbra = 0.8
