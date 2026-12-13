@@ -25,7 +25,7 @@
         </thead>
         <tbody>
           <% rows.each do |row| %>
-            <tr class="<%= "ds-referential__row--selected" if row.selected %>" aria-selected="<%= row.selected %>">
+            <tr class="<%= "ds-referential__row--selected" if row.selected %>">
               <th scope="row">
                 <% if row.edit_url %>
                   <a class="ds-referential__edit" href="<%= row.edit_url %>" aria-current="<%= row.selected ? "true" : nil %>"><%= row.name %></a>

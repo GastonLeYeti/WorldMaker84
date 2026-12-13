@@ -25,11 +25,11 @@ RSpec.describe "Sheet list, carousel and browser", type: :component do
   end
 
   describe SheetCarouselComponent do
-    it "puts one vitals card per slide in a named focusable region, with previous and next buttons" do
+    it "puts one vitals card per slide in a named focusable group, with previous and next buttons" do
       node = render_inline(described_class.new(summaries: summaries))
 
       expect(node.css(".ds-sheet-carousel__slide").size).to eq(2)
-      expect(node.at_css("[role=region]")["tabindex"]).to eq("0")
+      expect(node.at_css("[role=group]")["tabindex"]).to eq("0")
       expect(node.css("button").map { |button| button["aria-label"] }).to eq([ "Fiche précédente", "Fiche suivante" ])
     end
 

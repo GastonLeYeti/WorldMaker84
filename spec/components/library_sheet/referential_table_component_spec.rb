@@ -26,7 +26,7 @@ RSpec.describe ReferentialTableComponent, type: :component do
   it "marks the selected row and links its name to the editor" do
     node = render_it
 
-    expect(node.at_css("tr[aria-selected=true]")).not_to be_nil
+    expect(node.at_css("tr.ds-referential__row--selected")).not_to be_nil
     expect(node.at_css("a.ds-referential__edit")["aria-current"]).to eq("true")
   end
 
