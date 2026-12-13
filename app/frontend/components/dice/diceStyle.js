@@ -49,11 +49,9 @@ export function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-// Colour painted on the faces: glass lets light through, so its paint is lighter.
-export const bodyPaint = (color, finish) => {
-  if (finish === "verre") return lighten(color, 0.4)
-  return finish === "nacre" ? lighten(color, 0.16) : color
-}
+// Colour painted on the faces. Glass keeps the hue itself: its depth tints the
+// light that passes, so a lightened paint would put a dark ink on a dark die.
+export const bodyPaint = (color, finish) => (finish === "nacre" ? lighten(color, 0.16) : color)
 
 // Ink of the numbers with the best contrast on a body colour, among the light
 // and the dark ink of the theme ({ light, dark }, read from the tokens).
