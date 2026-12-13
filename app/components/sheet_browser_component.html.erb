@@ -1,0 +1,11 @@
+<div class="ds-sheet-browser" data-controller="sheet-view" data-sheet-view-default-value="list" data-sheet-view-storage-key-value="wm84.sheetView">
+  <div class="ds-sheet-browser__bar" data-action="segmented:change->sheet-view#choose">
+    <%= render SegmentedComponent.new(label: t("library_sheet.sheets.view_label"), options: options, selected: "list") %>
+  </div>
+  <div data-sheet-view-target="panel" data-view="list">
+    <%= render SheetListComponent.new(summaries: summaries) %>
+  </div>
+  <div data-sheet-view-target="panel" data-view="carousel" hidden>
+    <%= render SheetCarouselComponent.new(summaries: summaries, scope: scope) %>
+  </div>
+</div>

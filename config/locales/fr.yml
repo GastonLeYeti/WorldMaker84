@@ -1145,3 +1145,132 @@ fr:
             connected: "Canal connecté, en attente d'un message"
             disconnected: "Canal non connecté (connexion refusée si vous n'êtes pas connecté·e)"
           last_message: "Dernier message reçu : %{message}"
+  library_sheet:
+    skill:
+      origin:
+        race: "Raciale"
+        job: "Métier"
+        bonus: "Bonus"
+      taken_by: "Prise par %{names}"
+      nobody: "Aucune fiche"
+    vitals:
+      hp: "PV"
+      defense: "Défense"
+      initiative: "Initiative"
+      initiative_hint: "d20 + Dextérité"
+      defense_hint: "Valeur à égaler ou dépasser pour toucher"
+      state:
+        wounded: "Blessé"
+        critical: "Critique"
+        down: "À terre"
+      hidden: "Masqué"
+    progress:
+      hp: "Points de vie : %{value} sur %{max}"
+    restriction:
+      free: "Libre"
+      races:
+        one: "%{count} race"
+        other: "%{count} races"
+      jobs:
+        one: "%{count} métier"
+        other: "%{count} métiers"
+      mixed: "Races · Métiers"
+      rule_free: "aucune restriction, tout le monde peut l'équiper"
+      rule_races: "réservé aux races %{races}"
+      rule_jobs: "réservé aux métiers %{jobs}"
+      rule_either: "réservé aux races %{races}, ou aux métiers %{jobs} : remplir l'une des deux conditions suffit"
+    inventory:
+      equipped: "Équipé"
+      in_bag: "Dans le sac"
+      equip: "Équiper"
+      unequip: "Retirer"
+      equip_named: "Équiper %{name}"
+      unequip_named: "Retirer %{name}"
+      blocked: "Non équipable : %{reason}"
+      list_label: "Objets de %{name}"
+    bearer:
+      holds: "%{name} porte cet objet"
+      compliant: "Conforme à la restriction"
+      non_compliant: "Ne remplit plus la restriction"
+      note: "Simple signalement : le MJ décide de la suite."
+    sheets:
+      view_label: "Affichage des fiches"
+      list: "Liste"
+      carousel: "Carrousel"
+      list_label: "Fiches de la table"
+      carousel_label: "Carrousel des fiches"
+      previous: "Fiche précédente"
+      next: "Fiche suivante"
+      columns:
+        name: "Personnage"
+        hp: "PV"
+        defense: "Défense"
+        initiative: "Initiative"
+      empty_title: "Aucune fiche pour l'instant"
+      empty_hint: "Les fiches apparaissent ici dès que les joueurs les ont créées."
+    referential:
+      columns:
+        name: "Nom"
+        modifiers: "Modificateurs"
+        own_skill: "Compétence propre"
+        usage: "Usage"
+      sort_by: "Trier par %{column}"
+      usage_none: "Aucune fiche"
+      usage:
+        one: "%{count} fiche"
+        other: "%{count} fiches"
+      edit: "Modifier %{name}"
+      empty_title: "Rien à afficher"
+      empty_hint: "Ajoutez une première entrée pour remplir cette liste."
+      error_title: "La liste n'a pas pu être chargée"
+      error_message: "Vérifiez votre connexion, puis réessayez."
+    blocked_deletion:
+      delete: "Supprimer"
+      delete_named: "Supprimer %{name}"
+      reason:
+        one: "Utilisé par %{count} fiche de cette partie : suppression impossible tant qu'elle l'utilise."
+        other: "Utilisé par %{count} fiches de cette partie : suppression impossible tant qu'elles l'utilisent."
+      free: "Aucune fiche de cette partie ne l'utilise : la suppression est possible."
+    pool:
+      badge: "Pool commun · lecture seule"
+    modifier_editor:
+      legend: "Modificateurs de %{name}"
+      hint: "Entier positif, négatif ou nul."
+      save: "Enregistrer"
+      recalculated:
+        one: "%{count} fiche sera recalculée"
+        other: "%{count} fiches seront recalculées"
+    duplicates:
+      merged: "Fusionnés"
+      side_by_side: "Conservés côte à côte"
+      copies:
+        one: "%{count} copie"
+        other: "%{count} copies"
+      rename_label: "Nom de la copie de %{origin}"
+      rename: "Renommer"
+      rename_named: "Renommer la copie de %{origin}"
+    creature:
+      hp: "PV"
+      behavior: "Comportement"
+      modified_copy: "Copie modifiée"
+      hidden: "Cachée des joueurs"
+      characteristics: "Caractéristiques de %{name}"
+    npc_met:
+      list_label: "PNJ rencontrés"
+      your_note: "Votre note"
+      no_note: "Aucune note"
+      empty_title: "Aucun PNJ rencontré"
+      empty_hint: "Les PNJ que le MJ vous présente s'ajoutent ici."
+    bible:
+      notice: "Texte généré à partir du Pitch, relu par le MJ"
+      revealed: "Révélé"
+      locked: "Chapitre %{number} · verrouillé"
+      locked_hint: "Le MJ le révélera en cours de partie."
+      chapters_label: "Chapitres de la bible"
+      empty_title: "La bible est vide"
+      empty_hint: "Aucun chapitre n'a encore été révélé."
+    state:
+      loading: "Chargement en cours"
+      retry: "Réessayer"
+      error_title: "Une erreur est survenue"
+      error_hint: "L'action n'a pas abouti."

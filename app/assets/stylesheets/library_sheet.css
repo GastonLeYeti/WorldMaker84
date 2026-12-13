@@ -1,0 +1,634 @@
+/*
+ * Component library, sheet, inventory and "Préparer" tabs (docs/design-system-worldmaker84.md,
+ * § « Fiche, inventaire, référentiels »). Tokens only; hairlines are inset
+ * shadows; a dashed outline is reserved to the secret and to the disabled.
+ */
+@layer components {
+  /* States: empty, loading, error */
+  .ds-state {
+    display: grid;
+    gap: var(--s2);
+    justify-items: start;
+    padding: var(--s5);
+  }
+
+  .ds-state__title {
+    margin: 0;
+    font-size: var(--t3);
+    font-weight: 700;
+  }
+
+  .ds-state__hint {
+    margin: 0;
+    color: var(--c-ink-soft);
+  }
+
+  .ds-state--error {
+    box-shadow: inset 0 0 0 2px var(--c-danger);
+  }
+
+  .ds-state--error .ds-state__title {
+    color: var(--c-danger);
+  }
+
+  .ds-skeleton {
+    display: block;
+    inline-size: 100%;
+    block-size: 16px;
+    border-radius: var(--r1);
+    background: var(--c-well);
+    animation: ds-skeleton-pulse 1.4s var(--ease) infinite alternate;
+  }
+
+  .ds-skeleton:nth-child(odd) {
+    inline-size: 82%;
+  }
+
+  @keyframes ds-skeleton-pulse {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-skeleton {
+      animation: none;
+    }
+  }
+
+  /* Progress bar */
+  .ds-progress {
+    block-size: 10px;
+    border-radius: var(--r3);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    overflow: hidden;
+  }
+
+  .ds-progress__fill {
+    display: block;
+    block-size: 100%;
+    border-radius: var(--r3);
+    background: var(--c-success);
+    transition: inline-size var(--d2) var(--ease);
+  }
+
+  .ds-progress--wounded .ds-progress__fill {
+    background: var(--c-warning);
+  }
+
+  .ds-progress--critical .ds-progress__fill,
+  .ds-progress--down .ds-progress__fill {
+    background: var(--c-danger);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-progress__fill {
+      transition: none;
+    }
+  }
+
+  /* Stat tile */
+  .ds-stat-tile {
+    display: grid;
+    gap: 2px;
+    padding: var(--s2) var(--s3);
+    border-radius: var(--r1);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .ds-stat-tile--secret {
+    box-shadow: none;
+    outline: 2px dashed var(--c-secret);
+    outline-offset: -2px;
+  }
+
+  .ds-stat-tile__label,
+  .ds-stat-tile__hint {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .ds-stat-tile__label {
+    font-weight: 600;
+  }
+
+  .ds-stat-tile__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    font-size: var(--t4);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* Vitals card */
+  .ds-vitals {
+    display: grid;
+    gap: var(--s2);
+    padding: var(--s4);
+  }
+
+  .ds-vitals__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s3);
+  }
+
+  .ds-vitals__name {
+    margin: 0;
+    font-size: var(--t3);
+    font-weight: 700;
+  }
+
+  .ds-vitals__subtitle {
+    margin: 0;
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .ds-vitals__hp {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 600;
+  }
+
+  .ds-vitals__hp-value {
+    font-size: var(--t3);
+    font-weight: 700;
+  }
+
+  .ds-vitals__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s2);
+  }
+
+  /* Skill row */
+  .ds-skill-row .ds-chip {
+    flex: none;
+  }
+
+  /* Restriction badge */
+  .ds-restriction {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 28px;
+    padding: 0 12px 0 10px;
+    border-radius: var(--r3);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    color: var(--c-ink);
+    font-size: var(--t1);
+    font-weight: 700;
+  }
+
+  .ds-restriction .ds-icon {
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+  }
+
+  /* Inventory item */
+  .ds-inventory-item {
+    align-items: flex-start;
+    padding-block: var(--s2);
+  }
+
+  .ds-inventory-item__summary {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+    min-inline-size: 0;
+  }
+
+  .ds-inventory-item__side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--s2);
+  }
+
+  .ds-inventory-item__blocked {
+    max-inline-size: 28ch;
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .ds-inventory-item__form {
+    display: contents;
+  }
+
+  /* Bearer status */
+  .ds-bearer-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    margin: 0;
+  }
+
+  .ds-bearer-status__who {
+    font-weight: 600;
+  }
+
+  .ds-bearer-status__note {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  /* Sheets: switch, compact list, carousel */
+  .ds-sheet-browser {
+    display: grid;
+    gap: var(--s3);
+  }
+
+  .ds-sheet-browser__bar {
+    justify-self: start;
+  }
+
+  .ds-sheet-list {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+
+  .ds-sheet-list th,
+  .ds-sheet-list td {
+    padding: var(--s2) var(--s3);
+    text-align: start;
+    vertical-align: middle;
+    box-shadow: inset 0 -1px 0 var(--c-line);
+  }
+
+  .ds-sheet-list thead th {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  .ds-sheet-list tbody th {
+    font-weight: 600;
+  }
+
+  .ds-sheet-list__name,
+  .ds-sheet-list__subtitle {
+    display: block;
+  }
+
+  .ds-sheet-list__subtitle {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    font-weight: 400;
+  }
+
+  .ds-sheet-list__hp {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin-block-end: 4px;
+  }
+
+  .ds-sheet-carousel {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+  }
+
+  .ds-sheet-carousel__strip {
+    display: flex;
+    flex: 1;
+    gap: var(--s3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    min-inline-size: 0;
+    border-radius: var(--r1);
+  }
+
+  .ds-sheet-carousel__slide {
+    flex: 0 0 min(320px, 100%);
+    scroll-snap-align: start;
+  }
+
+  /* Blocked deletion */
+  .ds-blocked-deletion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+  }
+
+  .ds-blocked-deletion__form {
+    display: contents;
+  }
+
+  .ds-blocked-deletion__reason {
+    flex: 1 1 24ch;
+    margin: 0;
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  /* Modifier editor */
+  .ds-modifier-editor {
+    display: grid;
+    gap: var(--s3);
+  }
+
+  .ds-modifier-editor__set {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    border: none;
+    min-inline-size: 0;
+  }
+
+  .ds-modifier-editor__legend {
+    padding: 0;
+    font-size: var(--t2);
+    font-weight: 700;
+  }
+
+  .ds-modifier-editor__hint {
+    margin: 0;
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .ds-modifier-editor__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--s3);
+  }
+
+  .ds-modifier-editor__warning {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin: 0;
+    padding: var(--s2) var(--s3);
+    border-radius: var(--r1);
+    background: color-mix(in srgb, var(--c-warning) 14%, transparent);
+    color: var(--c-warning);
+    font-weight: 700;
+  }
+
+  .ds-modifier-editor__warning .ds-icon {
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  /* Duplicate group */
+  .ds-duplicate-group {
+    display: grid;
+    gap: var(--s2);
+    padding: var(--s4);
+  }
+
+  .ds-duplicate-group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+  }
+
+  .ds-duplicate-group__name {
+    margin: 0;
+    font-size: var(--t3);
+    font-weight: 700;
+  }
+
+  .ds-duplicate-group__count {
+    margin-inline-start: auto;
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .ds-duplicate-group__copy {
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .ds-duplicate-group__rename {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--s2);
+  }
+
+  /* Referential table */
+  .ds-referential {
+    display: grid;
+    gap: var(--s3);
+  }
+
+  .ds-referential__table {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  .ds-referential__table th,
+  .ds-referential__table td {
+    padding: var(--s2) var(--s3);
+    text-align: start;
+    vertical-align: middle;
+    box-shadow: inset 0 -1px 0 var(--c-line);
+  }
+
+  .ds-referential__table thead th {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  .ds-referential__sort,
+  .ds-referential__edit {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-control);
+    color: inherit;
+  }
+
+  .ds-referential__edit {
+    font-weight: 600;
+  }
+
+  .ds-referential__row--selected th,
+  .ds-referential__row--selected td {
+    background: color-mix(in srgb, var(--c-accent) 8%, transparent);
+  }
+
+  .ds-referential__row--selected th:first-child {
+    box-shadow: inset 2px 0 0 var(--c-accent), inset 0 -1px 0 var(--c-line);
+  }
+
+  .ds-referential__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ds-referential__editor {
+    padding: var(--s4);
+  }
+
+  /* Creature card */
+  .ds-creature {
+    display: grid;
+    gap: var(--s3);
+    padding: var(--s4);
+  }
+
+  .ds-creature__head {
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .ds-creature__name {
+    margin: 0;
+    font-size: var(--t3);
+    font-weight: 700;
+  }
+
+  .ds-creature__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
+  .ds-creature__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s2);
+    margin: 0;
+  }
+
+  .ds-creature__stat {
+    display: grid;
+    gap: 2px;
+    padding: var(--s2);
+    border-radius: var(--r1);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .ds-creature__stat dt {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .ds-creature__stat dd {
+    margin: 0;
+    font-size: var(--t3);
+    font-weight: 700;
+  }
+
+  .ds-creature__behavior {
+    margin: 0;
+  }
+
+  .ds-creature__behavior-label {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  /* NPC met */
+  .ds-npc-met {
+    display: grid;
+    gap: var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-npc-met__item {
+    display: flex;
+    gap: var(--s3);
+    padding: var(--s4);
+  }
+
+  .ds-npc-met__text {
+    display: grid;
+    gap: var(--s1);
+    min-inline-size: 0;
+  }
+
+  .ds-npc-met__name {
+    margin: 0;
+    font-size: var(--t2);
+    font-weight: 700;
+  }
+
+  .ds-npc-met__description,
+  .ds-npc-met__note {
+    margin: 0;
+  }
+
+  .ds-npc-met__note-label {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  /* Bible reader */
+  .ds-bible {
+    display: grid;
+    gap: var(--s3);
+  }
+
+  .ds-bible__notice {
+    margin: 0;
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .ds-bible__chapters {
+    display: grid;
+    gap: var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-bible__chapter {
+    padding: var(--s4);
+    border-radius: var(--r2);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+  }
+
+  .ds-bible__chapter--locked {
+    background: var(--c-well);
+  }
+
+  .ds-bible__title {
+    margin: 0 0 var(--s2);
+    font-size: var(--t3);
+    font-weight: 700;
+  }
+
+  .ds-bible__body {
+    margin: 0;
+    max-inline-size: 68ch;
+    line-height: 1.6;
+  }
+
+  .ds-bible__locked {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    margin: 0;
+    color: var(--c-ink-soft);
+  }
+
+  .ds-bible__locked .ds-icon {
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+  }
+}

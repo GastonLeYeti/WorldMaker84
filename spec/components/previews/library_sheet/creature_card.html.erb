@@ -1,0 +1,10 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;">
+      <%= render CreatureCardComponent.new(creature: CreatureCardComponent::Creature.new(name: "Loup des brumes", rarity: :common, characteristics: { strength: 12, dexterity: 15, constitution: 12, intelligence: 3, wisdom: 12, charisma: 6 }, hp: 28, behavior: "Chasse en meute, fuit sous la moitié de ses PV."), scope: scheme) %>
+      <%= render CreatureCardComponent.new(creature: CreatureCardComponent::Creature.new(name: "Gardien de cendre", rarity: :epic, hidden: true, characteristics: { strength: 20, dexterity: 8, constitution: 18, intelligence: 6, wisdom: 10, charisma: 5 }, hp: 210, behavior: "Ne quitte jamais son pont."), scope: scheme) %>
+      <%= render CreatureCardComponent.new(creature: CreatureCardComponent::Creature.new(name: "Dragonnet", rarity: :legendary, modified_copy: true, characteristics: { strength: 16, dexterity: 12, constitution: 14, intelligence: 10, wisdom: 12, charisma: 14 }, hp: 90, behavior: "Curieux, agressif s'il est affamé."), scope: scheme) %>
+    </div>
+  </section>
+<% end %>

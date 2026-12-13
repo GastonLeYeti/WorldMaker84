@@ -1,6 +1,7 @@
-<%= content_tag(@allocation ? :form : :div, class: "characteristic-tile", data: { characteristic: key, turbo_frame: (@allocation ? "character-creation" : nil) }, action: @allocation&.url, method: (@allocation ? "get" : nil)) do %>
+<%= content_tag(@allocation ? :form : :div, class: class_names("characteristic-tile", "characteristic-tile--malus": malus?, "characteristic-tile--secret": secret?), data: { characteristic: key, turbo_frame: (@allocation ? "character-creation" : nil) }, action: @allocation&.url, method: (@allocation ? "get" : nil)) do %>
   <%= @allocation.fields if @allocation %>
   <span class="characteristic-tile__name"><%= name %></span>
+  <% if secret? %><%= render SecretBadgeComponent.new %><% end %>
   <span class="characteristic-tile__figures">
     <span class="characteristic-tile__total ds-tabular"><%= total %></span>
     <span class="characteristic-tile__modifier ds-tabular">

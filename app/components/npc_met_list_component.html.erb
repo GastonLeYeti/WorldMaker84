@@ -1,0 +1,19 @@
+<% if npcs.empty? %>
+  <%= render EmptyStateComponent.new(title: t("library_sheet.npc_met.empty_title"), hint: t("library_sheet.npc_met.empty_hint")) %>
+<% else %>
+  <ul class="ds-npc-met" aria-label="<%= t("library_sheet.npc_met.list_label") %>">
+    <% npcs.each do |npc| %>
+      <li class="ds-npc-met__item ds-card">
+        <%= render PawnComponent.new(kind: :npc, initial: npc.name, size: 40) %>
+        <div class="ds-npc-met__text">
+          <h3 class="ds-npc-met__name"><%= npc.name %></h3>
+          <p class="ds-npc-met__description"><%= npc.description %></p>
+          <p class="ds-npc-met__note">
+            <span class="ds-npc-met__note-label"><%= t("library_sheet.npc_met.your_note") %></span>
+            <%= npc.note.presence || t("library_sheet.npc_met.no_note") %>
+          </p>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

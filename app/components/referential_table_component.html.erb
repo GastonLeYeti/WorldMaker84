@@ -1,0 +1,50 @@
+<div class="ds-referential">
+  <% case state %>
+  <% when :loading %>
+    <%= render LoadingStateComponent.new(rows: 4) %>
+  <% when :error %>
+    <%= render ErrorStateComponent.new(title: t("library_sheet.referential.error_title"), message: t("library_sheet.referential.error_message"), retry_url: @retry_url) %>
+  <% else %>
+    <% if rows.empty? %>
+      <%= render EmptyStateComponent.new(title: t("library_sheet.referential.empty_title"), hint: t("library_sheet.referential.empty_hint")) %>
+    <% else %>
+      <table class="ds-referential__table">
+        <caption class="ds-visually-hidden"><%= caption %></caption>
+        <thead>
+          <tr>
+            <% columns.each do |key| %>
+              <th scope="col" aria-sort="<%= sorted?(key) ? "ascending" : (sort_url(key) ? "none" : nil) %>">
+                <% if sort_url(key) %>
+                  <a class="ds-referential__sort" href="<%= sort_url(key) %>" aria-label="<%= t("library_sheet.referential.sort_by", column: column_label(key)) %>"><%= column_label(key) %></a>
+                <% else %>
+                  <%= column_label(key) %>
+                <% end %>
+              </th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <% rows.each do |row| %>
+            <tr class="<%= "ds-referential__row--selected" if row.selected %>">
+              <th scope="row">
+                <% if row.edit_url %>
+                  <a class="ds-referential__edit" href="<%= row.edit_url %>" aria-current="<%= row.selected ? "true" : nil %>"><%= row.name %></a>
+                <% else %>
+                  <%= row.name %>
+                <% end %>
+              </th>
+              <td>
+                <span class="ds-referential__chips">
+                  <% row.modifiers.each do |label, value| %><%= render ModifierChipComponent.new(label: label, value: value) %><% end %>
+                </span>
+              </td>
+              <td><%= row.own_skill %></td>
+              <td class="ds-tabular"><%= usage_text(row.usage) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+    <% if editor? %><div class="ds-referential__editor ds-card"><%= editor %></div><% end %>
+  <% end %>
+</div>

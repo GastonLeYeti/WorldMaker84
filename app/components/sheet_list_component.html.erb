@@ -1,0 +1,36 @@
+<% if summaries.empty? %>
+  <%= render EmptyStateComponent.new(title: t("library_sheet.sheets.empty_title"), hint: t("library_sheet.sheets.empty_hint")) %>
+<% else %>
+  <table class="ds-sheet-list">
+    <caption class="ds-visually-hidden"><%= t("library_sheet.sheets.list_label") %></caption>
+    <thead>
+      <tr>
+        <th scope="col"><%= t("library_sheet.sheets.columns.name") %></th>
+        <th scope="col"><%= t("library_sheet.sheets.columns.hp") %></th>
+        <th scope="col"><%= t("library_sheet.sheets.columns.defense") %></th>
+        <th scope="col"><%= t("library_sheet.sheets.columns.initiative") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% summaries.each do |summary| %>
+        <tr>
+          <th scope="row">
+            <span class="ds-sheet-list__name"><%= summary.name %></span>
+            <span class="ds-sheet-list__subtitle"><%= summary.subtitle %></span>
+          </th>
+          <td>
+            <div class="ds-sheet-list__hp">
+              <span class="ds-tabular"><%= summary.hp %> / <%= summary.hp_max %></span>
+              <% if summary.hp_state != :normal %>
+                <%= render(StatusBadgeComponent.new(tone: state_tone(summary))) { state_label(summary) } %>
+              <% end %>
+            </div>
+            <%= render ProgressBarComponent.new(value: summary.hp, max: summary.hp_max, state: summary.hp_state) %>
+          </td>
+          <td class="ds-tabular"><%= summary.defense %></td>
+          <td class="ds-tabular"><%= initiative(summary) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
