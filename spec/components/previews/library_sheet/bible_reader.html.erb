@@ -1,0 +1,9 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;gap:16px;max-width:760px;">
+      <%= render BibleReaderComponent.new(scope: "bible-#{scheme}", chapters: [ BibleReaderComponent::Chapter.new(title: "Le monde", body: "Valmorne est une vallée prise dans les brumes, où les anciens ponts mènent encore à des royaumes oubliés.", revealed: true), BibleReaderComponent::Chapter.new(title: "Chapitre 2", body: nil, revealed: false) ]) %>
+      <%= render BibleReaderComponent.new(chapters: [], scope: "empty-#{scheme}") %>
+    </div>
+  </section>
+<% end %>

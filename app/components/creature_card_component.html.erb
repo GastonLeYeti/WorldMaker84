@@ -1,0 +1,17 @@
+<%= render CardComponent.new(tag_name: :article, class: "ds-creature", "aria-labelledby": title_id) do %>
+  <header class="ds-creature__head">
+    <h3 class="ds-creature__name" id="<%= title_id %>"><%= creature.name %></h3>
+    <div class="ds-creature__badges">
+      <%= render RarityBadgeComponent.new(level: creature.rarity) %>
+      <% if creature.hidden %><%= render SecretBadgeComponent.new(label: t("library_sheet.creature.hidden")) %><% end %>
+      <% if creature.modified_copy %><%= render(ChipComponent.new(tone: :accent)) { t("library_sheet.creature.modified_copy") } %><% end %>
+    </div>
+  </header>
+  <dl class="ds-creature__stats" aria-label="<%= t("library_sheet.creature.characteristics", name: creature.name) %>">
+    <% KEYS.each do |key| %>
+      <div class="ds-creature__stat"><dt><%= characteristic(key) %></dt><dd class="ds-tabular"><%= creature.characteristics.fetch(key) %></dd></div>
+    <% end %>
+    <div class="ds-creature__stat ds-creature__stat--hp"><dt><%= t("library_sheet.creature.hp") %></dt><dd class="ds-tabular"><%= creature.hp %></dd></div>
+  </dl>
+  <p class="ds-creature__behavior"><span class="ds-creature__behavior-label"><%= t("library_sheet.creature.behavior") %></span> <%= creature.behavior %></p>
+<% end %>

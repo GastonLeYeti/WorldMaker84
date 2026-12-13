@@ -1,0 +1,13 @@
+<% if summaries.empty? %>
+  <%= render EmptyStateComponent.new(title: t("library_sheet.sheets.empty_title"), hint: t("library_sheet.sheets.empty_hint")) %>
+<% else %>
+  <div class="ds-sheet-carousel" data-controller="sheet-carousel">
+    <%= render IconButtonComponent.new(label: t("library_sheet.sheets.previous"), icon: :arrow_left, data: { action: "sheet-carousel#previous" }) %>
+    <div class="ds-sheet-carousel__strip" role="region" tabindex="0" aria-label="<%= t("library_sheet.sheets.carousel_label") %>" data-sheet-carousel-target="strip">
+      <% summaries.each do |summary| %>
+        <div class="ds-sheet-carousel__slide"><%= render VitalsCardComponent.new(summary: summary, scope: scope) %></div>
+      <% end %>
+    </div>
+    <%= render IconButtonComponent.new(label: t("library_sheet.sheets.next"), icon: :arrow_right, data: { action: "sheet-carousel#next" }) %>
+  </div>
+<% end %>

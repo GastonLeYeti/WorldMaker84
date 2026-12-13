@@ -1,0 +1,24 @@
+<% if chapters.empty? %>
+  <%= render EmptyStateComponent.new(title: t("library_sheet.bible.empty_title"), hint: t("library_sheet.bible.empty_hint")) %>
+<% else %>
+  <div class="ds-bible">
+    <p class="ds-bible__notice"><%= t("library_sheet.bible.notice") %></p>
+    <ol class="ds-bible__chapters" aria-label="<%= t("library_sheet.bible.chapters_label") %>">
+      <% chapters.each_with_index do |chapter, index| %>
+        <li class="<%= class_names("ds-bible__chapter", "ds-bible__chapter--locked": !chapter.revealed) %>">
+          <article aria-labelledby="<%= chapter_id(index) %>">
+            <h3 class="ds-bible__title" id="<%= chapter_id(index) %>"><%= chapter.title %></h3>
+            <% if chapter.revealed %>
+              <p class="ds-bible__body"><%= chapter.body %></p>
+            <% else %>
+              <p class="ds-bible__locked">
+                <%= render IconComponent.new(name: :lock) %>
+                <span><%= t("library_sheet.bible.locked") %>. <%= t("library_sheet.bible.locked_hint") %></span>
+              </p>
+            <% end %>
+          </article>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+<% end %>

@@ -1,0 +1,10 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start;">
+      <%= render ModifierEditorComponent.new(name: "Forgeron", values: { strength: 3, dexterity: -1, constitution: 0, intelligence: 0, wisdom: 0, charisma: 0 }, url: "#", scope: "a-#{scheme}") %>
+      <%= render ModifierEditorComponent.new(name: "Elfe", values: { strength: -1, dexterity: 2, constitution: 0, intelligence: 1, wisdom: 0, charisma: 0 }, url: "#", recalculated_count: 4, scope: "b-#{scheme}") %>
+      <%= render ModifierEditorComponent.new(name: "Nain", values: { strength: 12, dexterity: 0, constitution: 2, intelligence: 0, wisdom: 0, charisma: 0 }, url: "#", errors: { strength: "Doit être compris entre −5 et 5." }, recalculated_count: 1, scope: "c-#{scheme}") %>
+    </div>
+  </section>
+<% end %>
