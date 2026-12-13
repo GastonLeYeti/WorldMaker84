@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { createConsumer } from "@rails/actioncable"
+import TvExpiryBanner from "./tv/TvExpiryBanner"
 
 // The secret of the link is what follows the last "-" of the page address.
 function secretOfAddress() {
@@ -56,9 +57,7 @@ export default function TvScreen({ partyId, labels, createCable }) {
 
   return (
     <div className="tv-screen">
-      <div className="tv-screen__status" role="status">
-        {endingSoon && <p className="tv-screen__ending-soon">{labels.ending_soon}</p>}
-      </div>
+      <TvExpiryBanner kind="ending_soon" visible={endingSoon} labels={labels} />
     </div>
   )
 }

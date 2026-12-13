@@ -1,0 +1,35 @@
+<div class="ds-card dashboard__todo" role="group" aria-labelledby="<%= title_id %>">
+  <div class="dashboard__todo-head">
+    <h2 id="<%= title_id %>" class="dashboard__list-title"><%= t("library_tv.dashboard_todo.title") %></h2>
+    <span class="dashboard__list-count ds-tabular"><%= tasks.size %></span>
+  </div>
+  <% if tasks.empty? %>
+    <%= render EmptyStateComponent.new(title: t("library_tv.dashboard_todo.empty_title"), hint: t("library_tv.dashboard_todo.empty_hint")) %>
+  <% else %>
+    <ul class="dashboard__tasks">
+      <% tasks.each do |task| %>
+        <li class="dashboard__task dashboard__task--<%= task.kind %>">
+          <span class="dashboard__task-kind"><%= render IconComponent.new(name: icon_of(task)) %><%= title_of(task) %></span>
+          <p class="dashboard__task-text"><%= text_of(task) %></p>
+          <% case task.kind %>
+          <% when :invitation %>
+            <span class="dashboard__task-answers">
+              <%= form_with url: task.path, method: :post do %>
+                <%= render(ButtonComponent.new(type: "submit", "aria-label": t("library_tv.dashboard_todo.accept_label", party: task.party))) { t("library_tv.dashboard_todo.accept") } %>
+              <% end %>
+              <%= form_with url: task.decline_path, method: :post do %>
+                <%= render(ButtonComponent.new(variant: :secondary, type: "submit", "aria-label": t("library_tv.dashboard_todo.decline_label", party: task.party))) { t("library_tv.dashboard_todo.decline") } %>
+              <% end %>
+            </span>
+          <% when :failed %>
+            <%= form_with url: task.path, method: :post do %>
+              <%= render(ButtonComponent.new(variant: :secondary, type: "submit", "aria-label": t("library_tv.dashboard_todo.failed_label", party: task.party))) { t("library_tv.dashboard_todo.failed_action") } %>
+            <% end %>
+          <% else %>
+            <%= render(ButtonComponent.new(variant: :secondary, href: task.path)) { t("library_tv.dashboard_todo.#{task.kind}_action") } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>

@@ -1,0 +1,151 @@
+/*
+ * TV screen bands, presence and generation progress (components of the "TV et
+ * présence" library). Tokens only: no literal colour here. On the TV screen
+ * every text is at least 24 px (--t4) and nothing is a control.
+ */
+@layer components {
+  /* TV header: name of the party and the game mode, large and still. */
+  .tv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s5);
+    padding: var(--s4) var(--s6);
+  }
+
+  .tv-header__name {
+    margin: 0;
+    font-size: var(--t5);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .tv-header__mode {
+    height: 40px;
+    font-size: var(--t4);
+  }
+
+  /* TV bands: the same lists as the table, in large print. */
+  .tv-band {
+    display: grid;
+    gap: var(--s4);
+  }
+
+  /* Text of the bands that the library components size for a table: 24 px at least on the TV. */
+  .tv-band .initiative-order__empty,
+  .tv-band .dice-history__empty,
+  .tv-band .ds-pawn__initial {
+    font-size: var(--t4);
+  }
+
+  /* TV banner: end of the mode, link not found or expired. */
+  .tv-expiry {
+    display: grid;
+    gap: var(--s3);
+    justify-items: center;
+    padding: var(--s6) var(--s7);
+    text-align: center;
+    font-size: var(--t4);
+  }
+
+  .tv-expiry__title {
+    margin: 0;
+    font-size: var(--t5);
+    font-weight: 600;
+  }
+
+  .tv-expiry__hint {
+    margin: 0;
+    color: var(--c-ink-soft);
+    font-size: var(--t4);
+  }
+
+  .tv-screen__status:empty {
+    display: none;
+  }
+
+  /* Presence in the party bar: a stack of pawns, dashed when offline. */
+  .ds-presence {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s3);
+  }
+
+  .ds-presence__stack {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-presence__item {
+    display: inline-flex;
+    line-height: 0;
+  }
+
+  .ds-presence__item + .ds-presence__item {
+    margin-inline-start: calc(var(--s2) * -1);
+  }
+
+  /* Answer of a player to a session: three choices and the count of the table. */
+  .presence-response {
+    display: grid;
+    gap: var(--s3);
+  }
+
+  .presence-response__group {
+    font-size: var(--t1);
+    font-weight: 600;
+    color: var(--c-ink-soft);
+  }
+
+  .presence-response__counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Progress of a generation: one row per batch. */
+  .ds-generation {
+    display: grid;
+    gap: var(--s4);
+    padding: var(--s5);
+  }
+
+  .ds-generation__title {
+    margin: 0;
+    font-size: var(--t3);
+    font-weight: 600;
+  }
+
+  .ds-generation__list {
+    display: grid;
+    gap: var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ds-generation__row {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+    min-height: 56px;
+    padding: var(--s2) var(--s4);
+    border-radius: var(--r1);
+    background: var(--c-well);
+  }
+
+  .ds-generation__name {
+    flex: 1;
+    font-weight: 600;
+  }
+
+  .ds-generation__retry {
+    margin: 0;
+  }
+}

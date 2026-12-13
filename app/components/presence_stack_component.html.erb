@@ -1,0 +1,15 @@
+<div class="ds-presence">
+  <ul class="ds-presence__stack" aria-label="<%= t("library_tv.presence_stack.title") %>">
+    <% players.each do |player| %>
+      <li class="ds-presence__item ds-presence__item--<%= player.online ? "online" : "offline" %>">
+        <%= render PawnComponent.new(kind: :player, initial: player.name, state: state_of(player), size: 36) %>
+        <span class="ds-visually-hidden"><%= state_text(player) %></span>
+      </li>
+    <% end %>
+  </ul>
+  <% if show_tv? %>
+    <%= render(ChipComponent.new(tone: :success)) do %>
+      <%= render IconComponent.new(name: :tv) %><%= t("library_tv.presence_stack.tv_connected") %>
+    <% end %>
+  <% end %>
+</div>
