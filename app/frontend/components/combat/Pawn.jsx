@@ -7,7 +7,8 @@ const RADIUS = 20
 // (pawn_shapes.json), same classes (ds-pawn). A shape and an initial, never the
 // colour alone. Decorative unless a +label+ is given.
 export default function Pawn({ kind = "player", initial, state = "present", label, size = 48 }) {
-  const shape = shapes[kind] ?? shapes.player
+  const shape = shapes[kind]
+  if (!shape) throw new Error(`unknown pawn kind ${JSON.stringify(kind)}`)
   const points = shape.type === "polygon" ? shape.points.map(([x, y]) => `${(x * RADIUS).toFixed(2)},${(y * RADIUS).toFixed(2)}`).join(" ") : null
   const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": "true", focusable: "false" }
   const className = ["ds-pawn", `ds-pawn--${kind}`, state !== "present" && `ds-pawn--${state}`].filter(Boolean).join(" ")

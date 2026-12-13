@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import Pawn from "./Pawn"
 
 describe("Pawn", () => {
@@ -16,5 +16,11 @@ describe("Pawn", () => {
     expect(decorative.getAttribute("aria-hidden")).toBe("true")
     expect(decorative.classList.contains("ds-pawn--offline")).toBe(true)
     expect(render(<Pawn label="Nessa" />).getByRole("img", { name: "Nessa" })).toBeTruthy()
+  })
+
+  it("refuses an unknown kind, like PawnComponent", () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {})
+    expect(() => render(<Pawn kind="dragon" />)).toThrow("unknown pawn kind")
+    quiet.mockRestore()
   })
 })
