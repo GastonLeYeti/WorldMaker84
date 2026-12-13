@@ -162,6 +162,22 @@ statut en seconde ligne, onglets selon le rôle (groupe « Jouer », puis « Pr�
 « Écran de table » (MJ). Le Combat est un mode de la Carte et les Dés une action globale, pas des onglets de plus.
 **[TRANCHÉ]** La barre ne se replie jamais : sur la carte en plein écran, elle reste un plan e1.
 
+#### Table et combat
+
+Composants React de l'île (`app/frontend/components/combat/`), catalogués dans Lookbook (rubrique « Île React »). Ils n'affichent que ce que le serveur calcule : ordre, tour courant, égalités, PV et états, distances, portée, rayon de vision.
+
+- **Ordre d'initiative** (`InitiativeOrder`) : plan e2, round en chip, une ligne de 56 px par participant (pion, nom, total). Le tour courant porte l'anneau accent de 2 px et un nom accessible « Tour en cours » (`aria-current="step"`). Une égalité parfaite est signalée par un chip « Égalité » ; le MJ la départage avec deux boutons d'icône nommés (« Passer X avant / après »). La barre de PV (`<meter>`, valeur chiffrée et état écrit : Blessé, Critique, À terre) n'existe que côté MJ. `size="tv"` : caractères ≥ 24 px, noms seulement, aucun PV ni contrôle.
+- **Économie d'actions** (`ActionEconomy`) : Action, Action bonus, Réaction ; disponible (contour plein et coche) ou utilisée (pointillé et libellé barré), toujours avec le mot.
+- **Déplacement** (`MovementMeter`) : « 2 / 6 cases » sur un `<meter>` ; le total vient du serveur ; épuisé = chip « Déplacement épuisé ».
+- **Cible** (`TargetCard`) : pion, nom, chip « Ciblée » ou « Zone », distance en cases, chip « Hors de vue » si la case n'est pas visible, badge secret pour une cible cachée aux joueurs.
+- **Choix d'action** (`ActionPicker`) : une tuile par arme (nom, type de portée, portée, formule `1d20 + n`). Indisponible = désactivée en pointillé avec la raison écrite (« Aucune cible à portée »).
+- **Mode de jeu** (`CombatModeToggle`) : `Segmented` Exploration / Combat, partagé avec `MapHud`. Combat désactivé tant que le serveur ne l'autorise pas, raison écrite sous le contrôle.
+- **Rayon de vision** (`VisionRadiusStepper`) : pas de 1 case, minimum 1, chip « Forcé par le MJ » avec le rayon calculé écrit à côté.
+- **Légende du brouillard** (`FogLegend`) : visible, déjà vu, jamais vu ; le MJ n'a pas de brouillard et la légende le dit.
+- **Barre d'outils de l'éditeur de carte** (`MapEditorToolbar`) : terrain, mur, ville, bâtiment, départ, gomme (`aria-pressed`, icône et mot), annuler et rétablir.
+- **Zoom de la carte** (`MapZoomControl`) : de 50 % à 200 %, réglage local du navigateur, partagé avec `MapHud`.
+- **Indicateur de reconnexion** (`ReconnectIndicator`) : « Reconnexion… » discret (`role="status"`), affiché seulement après une seconde sans connexion ; la rotation de son icône est coupée sous `prefers-reduced-motion`.
+
 ## 5. Mise en page
 
 | Contexte | Gabarit | Gouttière |

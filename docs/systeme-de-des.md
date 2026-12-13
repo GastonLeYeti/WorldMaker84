@@ -21,6 +21,10 @@ Le moteur applique le mécanisme **d20 + modificateur de caractéristique**, ave
 
 **[TRANCHÉ]** **Avantage et désavantage sur le type de dé choisi.** Le joueur désigne un type de dé du lancer (d4, d6, d8, d10, d12 ou d20). **Un** dé de ce type est lancé deux fois : on garde le meilleur résultat en cas d'avantage, le pire en cas de désavantage. Les autres dés du lancer ne changent pas. Le second jet compte dans le plafond de 10 dés ; le serveur tire tous les dés.
 
+**[TRANCHÉ]** **Critiques.** Sur un d20, un 20 naturel est une **réussite critique** et un 1 naturel est un **échec critique** : le serveur le calcule et le résultat l'affiche en toutes lettres. Avec avantage ou désavantage, le critique se lit sur le d20 conservé.
+
+**[TRANCHÉ]** **Verdict d'attaque.** Si le total est supérieur ou égal à la Défense de la cible, c'est « Touché », sinon « Raté ». Le verdict n'est affiché qu'au MJ, ou au joueur si la Défense lui est visible. La TV affiche le total, jamais la Défense.
+
 Ce mécanisme est décrit plus en détail dans [`univers-et-referentiels.md`](univers-et-referentiels.md), dont il constitue le cœur : il est identique pour tous les univers, quel que soit leur contenu.
 
 ## Rendu 3D

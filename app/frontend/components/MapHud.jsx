@@ -1,5 +1,5 @@
-import { fill } from "../lib/fill"
-import Segmented from "./Segmented"
+import CombatModeToggle from "./combat/CombatModeToggle"
+import MapZoomControl from "./combat/MapZoomControl"
 import MapPublication from "./MapPublication"
 
 // Cells drawn on the map, in the order of the legend: [label key, swatch class].
@@ -23,23 +23,7 @@ export function MapContextPanel({ partyId, role, mapPublished, labels }) {
         {hud.context_title}
       </h2>
       <div className="map-hud__block">
-        <span id="map-hud-mode" className="map-hud__label">
-          {hud.mode}
-        </span>
-        <Segmented
-          labelledBy="map-hud-mode"
-          describedBy="map-hud-mode-note"
-          options={[
-            ["exploration", hud.exploration],
-            ["combat", hud.combat],
-          ]}
-          value="exploration"
-          disabledValues={["combat"]}
-          onChange={() => {}}
-        />
-        <p id="map-hud-mode-note" className="map-hud__note">
-          {hud.combat_unavailable}
-        </p>
+        <CombatModeToggle mode="exploration" combatAvailable={false} reason={hud.combat_unavailable} onChange={() => {}} labels={hud} />
       </div>
       <div className="map-hud__block">
         <span className="map-hud__label">{hud.vision}</span>
@@ -92,22 +76,7 @@ export function MapLegendPanel({ labels, zoom, canZoomIn, canZoomOut, onZoomIn, 
           {legend.start_point}
         </li>
       </ul>
-      <div className="map-hud__zoom" role="group" aria-label={labels.hud.zoom}>
-        <button type="button" className="ds-icon-button" aria-label={labels.hud.zoom_out} disabled={!canZoomOut} onClick={onZoomOut}>
-          <svg className="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-            <path d="M5 12h14" />
-          </svg>
-        </button>
-        <output className="map-hud__zoom-level" aria-live="polite" aria-label={labels.hud.zoom}>
-          {fill(labels.hud.zoom_level, { percent: Math.round(zoom * 100) })}
-        </output>
-        <button type="button" className="ds-icon-button" aria-label={labels.hud.zoom_in} disabled={!canZoomIn} onClick={onZoomIn}>
-          <svg className="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-            <path d="M12 5v14" />
-            <path d="M5 12h14" />
-          </svg>
-        </button>
-      </div>
+      <MapZoomControl zoom={zoom} canZoomIn={canZoomIn} canZoomOut={canZoomOut} onZoomIn={onZoomIn} onZoomOut={onZoomOut} labels={labels.hud} />
     </section>
   )
 }

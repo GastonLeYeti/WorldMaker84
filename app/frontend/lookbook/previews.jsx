@@ -15,6 +15,7 @@ import PlanningSessionList from "../components/PlanningSessionList"
 import Segmented from "../components/Segmented"
 import TvModeBlock from "../components/TvModeBlock"
 import TvScreen from "../components/TvScreen"
+import { COMBAT_PREVIEWS } from "./combatPreviews"
 import { buildCable, installFetch } from "./stubs"
 
 const noop = () => {}
@@ -71,6 +72,7 @@ export const PREVIEWS = {
   "planning-session-list": (props) => <PlanningSessionList answers={{}} onAnswered={noop} announce={noop} {...props} />,
   "tv-mode": TvModeBlock,
   "tv-screen": TvScreen,
+  ...COMBAT_PREVIEWS,
 }
 
 // Props of a mount point: the JSON of the preview, plus a cable double (silent

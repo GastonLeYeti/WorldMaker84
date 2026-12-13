@@ -20,6 +20,8 @@ La carte repose sur une **grille carrée** (retenue pour sa simplicité d'implé
 
 **[TRANCHÉ]** Si une fiche sans pion ne peut pas être placée (point de départ occupé et aucune case praticable libre), l'enregistrement de la carte est refusé avec un message demandant au MJ de libérer de la place ; rien n'est écrit, ni carte ni pion. Cette règle ne s'applique pas à la création d'une fiche : une fiche créée sans case libre reste sans pion.
 
+**[TRANCHÉ]** **Zoom de la carte.** C'est un réglage d'affichage local au navigateur, de 50 % à 200 %, sans aucune donnée serveur : il ne change ni la carte, ni les pions, ni le brouillard.
+
 ## Création et édition de la carte
 
 La génération initiale d'une partie produit une carte, mais une table peut aussi en être dépourvue, et une carte
