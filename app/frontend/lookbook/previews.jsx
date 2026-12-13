@@ -27,6 +27,7 @@ import RollModifier from "../components/dice/RollModifier"
 import RollReadout from "../components/dice/RollReadout"
 import SoundToggle from "../components/dice/SoundToggle"
 import { rollDouble } from "./diceDouble"
+import { COMBAT_PREVIEWS } from "./combatPreviews"
 import { buildCable, installFetch } from "./stubs"
 
 const noop = () => {}
@@ -131,6 +132,7 @@ export const PREVIEWS = {
   "dice-popup": DicePopupPreview,
   "tv-mode": TvModeBlock,
   "tv-screen": TvScreen,
+  ...COMBAT_PREVIEWS,
 }
 
 // Props of a mount point: the JSON of the preview, plus a cable double (silent

@@ -4,11 +4,12 @@ require "rails_helper"
 # point the Vite "lookbook" entry mounts the component on.
 RSpec.describe "React island previews", type: :request do
   previews = ViewComponent::Preview.all.select { |preview| preview.name.start_with?("ReactIslands::") }
-  registry = Rails.root.join("app/frontend/lookbook/previews.jsx").read
+  registry = Rails.root.glob("app/frontend/lookbook/*.jsx").map(&:read).join
 
   it "catalogues at least one preview per family" do
     expect(previews.map(&:preview_name)).to include(
-      "react_islands/map_island", "react_islands/map_parts", "react_islands/planning", "react_islands/tv", "react_islands/controls", "react_islands/dice"
+      "react_islands/map_island", "react_islands/map_parts", "react_islands/planning", "react_islands/tv", "react_islands/controls",
+      "react_islands/combat_table", "react_islands/combat_map", "react_islands/dice"
     )
   end
 

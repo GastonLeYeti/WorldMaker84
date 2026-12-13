@@ -1,0 +1,10 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;">
+      <%= render CharacteristicTileComponent.new(key: :strength, values: { total: 14, modifier: 2, base: 10, race: 2, job: 1, points: 1 }) %>
+      <%= render CharacteristicTileComponent.new(key: :dexterity, values: { total: 7, modifier: -2, base: 10, race: -2, job: 0, points: -1 }) %>
+      <%= render CharacteristicTileComponent.new(key: :wisdom, values: { total: 12, modifier: 1, base: 10, race: 0, job: 2, points: 0 }, secret: true) %>
+    </div>
+  </section>
+<% end %>

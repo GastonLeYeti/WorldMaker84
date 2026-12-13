@@ -1,0 +1,12 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+      <%= render RestrictionBadgeComponent.new %>
+      <%= render RestrictionBadgeComponent.new(jobs: [ "Rôdeur" ]) %>
+      <%= render RestrictionBadgeComponent.new(races: [ "Elfe", "Demi-elfe" ]) %>
+      <%= render RestrictionBadgeComponent.new(jobs: %w[Rôdeur Voleur Barde Moine]) %>
+      <%= render RestrictionBadgeComponent.new(races: [ "Elfe" ], jobs: [ "Rôdeur", "Barde" ]) %>
+    </div>
+  </section>
+<% end %>
