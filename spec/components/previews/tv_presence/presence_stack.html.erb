@@ -1,0 +1,11 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <p style="margin: 0;">Vue du MJ, TV connectée</p>
+    <%= render PresenceStackComponent.new(players: players, role: :gm, tv_connected: true) %>
+    <p style="margin: 0;">Vue du MJ, TV non connectée</p>
+    <%= render PresenceStackComponent.new(players: players, role: :gm) %>
+    <p style="margin: 0;">Vue d'un joueur (jamais « TV connectée »)</p>
+    <%= render PresenceStackComponent.new(players: players, role: :player, tv_connected: true) %>
+  </section>
+<% end %>

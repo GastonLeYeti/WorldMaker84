@@ -1,0 +1,13 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;">
+      <%= render DashboardTodoComponent.new(tasks: [
+            task.new(kind: :invitation, party: "Les Cendres de Valmorne", detail: "Selka, GAN-4821", path: "#", decline_path: "#"),
+            task.new(kind: :sheet, party: "La Tour d'Ivoire", path: "#"),
+            task.new(kind: :session, party: "Les Marches du Nord", detail: "samedi 19 décembre à 20 h", path: "#"),
+            task.new(kind: :failed, party: "Les Ombres de Vaalen", path: "#") ]) %>
+      <%= render DashboardTodoComponent.new %>
+    </div>
+  </section>
+<% end %>

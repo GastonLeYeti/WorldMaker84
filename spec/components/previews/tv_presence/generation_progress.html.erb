@@ -1,0 +1,13 @@
+<% %w[light dark].each do |scheme| %>
+  <section class="foundations-preview" style="color-scheme: <%= scheme %>; background: var(--c-plane); color: var(--c-ink); padding: 24px; display: grid; gap: 16px; font-family: var(--f);" data-scheme="<%= scheme %>">
+    <h2 style="margin: 0; font-size: 15px;"><%= scheme == "light" ? "Thème clair" : "Thème sombre" %></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;">
+      <%= render GenerationProgressComponent.new(batches: [ batch.new(key: :bible, status: :done), batch.new(key: :map, status: :running), batch.new(key: :population, status: :running) ]) %>
+      <%= render GenerationProgressComponent.new(batches: [ batch.new(key: :bible, status: :done), batch.new(key: :map, status: :failed, retry_path: "#"), batch.new(key: :population, status: :done) ]) %>
+      <%= render GenerationProgressComponent.new(batches: [ batch.new(key: :bible, status: :done), batch.new(key: :map, status: :done), batch.new(key: :population, status: :done) ]) %>
+      <%= render GenerationProgressComponent.new %>
+      <%= render GenerationProgressComponent.new(state: :loading) %>
+      <%= render GenerationProgressComponent.new(state: :error, retry_url: "#") %>
+    </div>
+  </section>
+<% end %>

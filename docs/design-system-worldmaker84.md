@@ -214,6 +214,17 @@ Composants React de l'île (`app/frontend/components/combat/`), catalogués dans
 - **Zoom de la carte** (`MapZoomControl`) : de 50 % à 200 %, réglage local du navigateur, partagé avec `MapHud`.
 - **Indicateur de reconnexion** (`ReconnectIndicator`) : « Reconnexion… » discret (`role="status"`), affiché seulement après une seconde sans connexion ; la rotation de son icône est coupée sous `prefers-reduced-motion`.
 
+### TV et présence
+
+Composants de l'écran TV (React, île `tv_screen`) et de la présence, catalogués dans Lookbook (« Île React / TV et présence », et `TvPresenceComponentsPreview` pour les composants serveur), dans les deux thèmes. Aucune variante locale : uniquement les tokens `--c-*` et les composants existants.
+
+- **Écran TV** : lecture stricte, sans aucun contrôle, texte d'au moins 24 px (`--t4`). `TvHeader` (nom de la partie, mode Combat ou Exploration écrit), `TvInitiativeBand` (`InitiativeOrder size="tv"` : noms et ordre seulement, jamais de PV ni d'état, même si le serveur en envoyait), `TvRollBand` (`RollHistory size="tv"` : le total, jamais la Défense ni le verdict), `TvExpiryBanner` (« Fin du mode TV dans 1 h » dans une région `role="status"` toujours présente ; lien introuvable ou expiré, sans trace de la partie).
+- **Lien TV du MJ** : variantes Lookbook de `TvModeBlock` (actif, expire bientôt, coupé, copié), pilotées par ses vrais boutons sur un serveur factice.
+- **Présence** (`PresenceStackComponent`, barre de partie) : un pion par joueur (`PawnComponent`, forme et initiale), plein si connecté, en pointillé si hors ligne, avec l'état écrit pour les aides techniques. « TV connectée » n'apparaît que pour le MJ. La présence vient du serveur ; le composant n'en calcule rien.
+- **Réponse à une séance** (`PresenceResponse`) : Oui, Non, Peut-être en `aria-pressed` (`Segmented`) et décompte écrit des réponses de la table ; aucune relance du MJ.
+- **Génération** (`GenerationProgressComponent`) : une ligne par lot (bible, carte, peuplement), statut écrit (En cours, Terminé, Échec) et bouton « Relancer » nommé par le lot, seulement sur un lot en échec. Vide, chargement et erreur reprennent les composants d'états communs.
+- **À faire du tableau de bord** (`DashboardTodoComponent`) : invitations en attente, « Créer votre fiche » par partie rejointe sans fiche, « Répondre à la séance » par séance proposée sans réponse et, pour le MJ, génération en échec à « Relancer » ; état vide commun.
+
 ### Dés
 
 Composants React de `app/frontend/components/dice/`, aperçus dans Lookbook (« Île React / Dés ») dans les deux thèmes. Le serveur tire les valeurs, désigne les dés écartés, calcule le total, le critique et le verdict ; le client affiche.

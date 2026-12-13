@@ -1,4 +1,4 @@
-import { createElement, useState } from "react"
+import { createElement, useEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
 import DemoIsland from "../components/DemoIsland"
 import MapCanvas from "../components/MapCanvas"
@@ -15,6 +15,11 @@ import PlanningSessionList from "../components/PlanningSessionList"
 import Segmented from "../components/Segmented"
 import TvModeBlock from "../components/TvModeBlock"
 import TvScreen from "../components/TvScreen"
+import PresenceResponse from "../components/presence/PresenceResponse"
+import TvExpiryBanner from "../components/tv/TvExpiryBanner"
+import TvHeader from "../components/tv/TvHeader"
+import TvInitiativeBand from "../components/tv/TvInitiativeBand"
+import TvRollBand from "../components/tv/TvRollBand"
 import AdvantageSelector from "../components/dice/AdvantageSelector"
 import DiceComposer from "../components/dice/DiceComposer"
 import DicePopup from "../components/dice/DicePopup"
@@ -96,6 +101,44 @@ function DicePopupPreview({ roll, ...props }) {
   return <DicePopup onRoll={async (request) => rollDouble(request, roll)} {...props} />
 }
 
+// Presence answer with the state a real screen would hold; the count follows
+// the choice the way the server's count would.
+function PresenceResponsePreview({ initial, counts, ...props }) {
+  const [current, setCurrent] = useState(initial)
+  return <PresenceResponse current={current} counts={counts} onAnswer={setCurrent} {...props} />
+}
+
+// First enabled button of +root+ named +text+, waited for up to two seconds.
+async function waitForButton(root, text) {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const found = [...(root?.querySelectorAll("button") ?? [])].find((button) => button.textContent === text && !button.disabled)
+    if (found) return found
+    await new Promise((resolve) => setTimeout(resolve, 20))
+  }
+  return null
+}
+
+// The real "Mode TV" block, driven through the controls the game master would
+// press (+steps+: keys of its labels) so that a preview shows the state they
+// lead to: link opened, copied, cut. The clipboard and the server are doubles.
+function TvLinkPanelPreview({ steps = [], ...props }) {
+  const root = useRef(null)
+  useEffect(() => {
+    let cancelled = false
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async () => {} }, configurable: true })
+    ;(async () => {
+      for (const step of steps) {
+        const button = await waitForButton(root.current, props.labels[step])
+        if (cancelled || !button) return
+        button.click()
+      }
+    })()
+    return () => { cancelled = true }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return <div ref={root}><TvModeBlock {...props} /></div>
+}
+
 // Previewable components by the value of data-react-preview. A component whose
 // props are not plain JSON (callbacks) is wrapped here, never edited.
 export const PREVIEWS = {
@@ -132,6 +175,12 @@ export const PREVIEWS = {
   "dice-popup": DicePopupPreview,
   "tv-mode": TvModeBlock,
   "tv-screen": TvScreen,
+  "tv-header": TvHeader,
+  "tv-initiative-band": TvInitiativeBand,
+  "tv-roll-band": TvRollBand,
+  "tv-expiry-banner": TvExpiryBanner,
+  "tv-link-panel": TvLinkPanelPreview,
+  "presence-response": PresenceResponsePreview,
   ...COMBAT_PREVIEWS,
 }
 

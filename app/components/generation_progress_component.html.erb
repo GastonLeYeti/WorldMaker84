@@ -1,0 +1,26 @@
+<% if state == :loading %>
+  <%= render LoadingStateComponent.new(rows: 3) %>
+<% elsif state == :error %>
+  <%= render ErrorStateComponent.new(retry_url: retry_url) %>
+<% elsif batches.empty? %>
+  <%= render EmptyStateComponent.new(title: t("library_tv.generation_progress.empty_title"), hint: t("library_tv.generation_progress.empty_hint")) %>
+<% else %>
+  <div class="ds-card ds-generation" role="group" aria-labelledby="<%= title_id %>">
+    <h2 id="<%= title_id %>" class="ds-generation__title"><%= t("library_tv.generation_progress.title") %></h2>
+    <ul class="ds-generation__list">
+      <% batches.each do |batch| %>
+        <li class="ds-generation__row ds-generation__row--<%= batch.status %>">
+          <span class="ds-generation__name"><%= batch_name(batch) %></span>
+          <%= render(StatusBadgeComponent.new(tone: status_tone(batch))) { status_text(batch) } %>
+          <% if retryable?(batch) %>
+            <%= form_with url: batch.retry_path, method: :post, class: "ds-generation__retry" do %>
+              <%= render ButtonComponent.new(variant: :secondary, type: "submit", "aria-label": t("library_tv.generation_progress.retry_batch", batch: batch_name(batch))) do %>
+                <%= render IconComponent.new(name: :refresh) %><%= t("library_tv.generation_progress.retry") %>
+              <% end %>
+            <% end %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
