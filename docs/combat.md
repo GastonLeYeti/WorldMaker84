@@ -41,6 +41,12 @@ Le mode combat est déclenché **à la main du MJ**, pas automatiquement par un 
 - **Critique** : PV à 25 % des PV maximum ou moins ;
 - **À terre** : PV à 0.
 
+## Réussite critique et verdict d'attaque
+
+**[TRANCHÉ]** Sur un d20, un **20 naturel** est une **réussite critique** et un **1 naturel** est un **échec critique**. Le serveur le calcule et le résultat l'affiche en toutes lettres. Avec avantage ou désavantage, le critique se lit sur le d20 conservé.
+
+**[TRANCHÉ]** Pour une attaque, si le total est supérieur ou égal à la Défense de la cible, c'est « Touché », sinon « Raté ». Le verdict n'est affiché qu'au MJ, ou au joueur si la Défense lui est visible. La TV affiche le total, jamais la Défense.
+
 ## Type de portée par arme/sort
 
 **[TRANCHÉ]** Il n'y a pas de règle unique de portée : chaque arme ou sort porte son propre **type de portée**, à modéliser comme un attribut de l'objet/sort dans le référentiel de l'univers (voir [`armes-et-inventaire.md`](armes-et-inventaire.md)) :
