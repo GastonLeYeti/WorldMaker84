@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe BibleReaderComponent, type: :component do
   let(:chapter) { described_class::Chapter }
-  let(:chapters) { [ chapter.new(title: "Le monde", body: "Une vallée de brume.", revealed: true), chapter.new(title: "Chapitre 2", body: "SECRET-TEXT", revealed: false) ] }
+  let(:chapters) { [ chapter.new(title: "Le monde", body: "Une vallée de brume.", revealed: true), chapter.new(revealed: false) ] }
 
   subject(:node) { render_inline(described_class.new(chapters: chapters)) }
 
@@ -17,9 +17,10 @@ RSpec.describe BibleReaderComponent, type: :component do
   it "shows a locked chapter as a title and a padlock, never its text" do
     locked = node.css("li").last
 
-    expect(locked.text).to include("Chapitre verrouillé")
+    expect(locked.at_css("h3").text).to eq("Chapitre 2 · verrouillé")
     expect(locked.at_css("svg.ds-icon")).not_to be_nil
-    expect(locked.text).not_to include("SECRET-TEXT")
+    expect(locked.css("p").map(&:text).join).not_to include("Le monde")
+    expect(described_class::Chapter.new(revealed: false).title).to be_nil
   end
 
   it "shows an empty state for an empty bible" do

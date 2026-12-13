@@ -1264,7 +1264,7 @@ fr:
     bible:
       notice: "Texte généré à partir du Pitch, relu par le MJ"
       revealed: "Révélé"
-      locked: "Chapitre verrouillé"
+      locked: "Chapitre %{number} · verrouillé"
       locked_hint: "Le MJ le révélera en cours de partie."
       chapters_label: "Chapitres de la bible"
       empty_title: "La bible est vide"

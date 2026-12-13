@@ -182,7 +182,7 @@ fournit chaque chiffre et chaque état ; aucun composant ne calcule une règle.
 - **Tableau de référentiel** (`ReferentialTableComponent`) : colonnes triables (liens, `aria-sort`), modificateurs en chips, usage, éditeur de l'entrée sélectionnée sous la liste. **Suppression bloquée** (`BlockedDeletionComponent`) : bouton éteint et motif écrit ; l'usage compté est celui de la partie courante, jamais un décompte de la plateforme.
 - **Éditeur de modificateurs** (`ModifierEditorComponent`) : six champs distincts, erreurs par champ, et l'avertissement « N fiches seront recalculées » avant l'enregistrement d'une entrée déjà utilisée.
 - **Groupe de doublons** (`DuplicateGroupComponent`) : « Fusionnés » ou « Conservés côte à côte » ; le badge d'origine distingue les copies, et le MJ peut renommer une copie dans l'univers de la partie.
-- **Carte de créature** (`CreatureCardComponent`), **PNJ rencontrés** (`NpcMetListComponent`, liste collective et note personnelle) et **lecteur de la bible** (`BibleReaderComponent` : chapitre verrouillé = titre et cadenas sans texte ; mention « Texte généré à partir du Pitch, relu par le MJ »).
+- **Carte de créature** (`CreatureCardComponent`), **PNJ rencontrés** (`NpcMetListComponent`, liste collective et note personnelle) et **lecteur de la bible** (`BibleReaderComponent` : chapitre verrouillé = « Chapitre N · verrouillé » et cadenas, sans titre ni texte (le serveur n'envoie jamais le titre d'un chapitre non révélé) ; mention « Texte généré à partir du Pitch, relu par le MJ »).
 
 ## 5. Mise en page
 
