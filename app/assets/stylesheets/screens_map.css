@@ -143,6 +143,11 @@
     gap: var(--s2);
   }
 
+  /* The "−" and "+" buttons hold a single glyph: keep the 44 px target width. */
+  .map-fog__steppers .ds-button {
+    min-width: var(--size-control);
+  }
+
   .map-hud__title {
     margin: 0;
     font-size: var(--t2);
