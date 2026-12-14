@@ -8,6 +8,4 @@
 <main class="map-tab">
   <h1 class="map-tab__title"><%= t(".heading") %></h1>
   <div data-island="map" data-island-props="<%= @island_props.to_json %>"></div>
-  <%# In the body, so that Turbo also runs it when the tab is opened from the rail (frame navigation). %>
-  <%= vite_javascript_tag "application" %>
 </main>
