@@ -118,6 +118,11 @@ Rails.application.routes.draw do
     post "map", to: "party_maps#create", as: :party_map
     patch "map", to: "map_edits#update"
 
+    # Dice rolls of the table, any member: virtual roll (thrown by the server)
+    # and entry of a physical roll. Both are saved, then broadcast.
+    post "dice_rolls", to: "dice_rolls#create", as: :dice_rolls
+    post "physical_dice_rolls", to: "physical_dice_rolls#create", as: :physical_dice_rolls
+
     get "partie-mj", to: "gm_party_tabs#show", as: :gm_party_tab
 
     # Sessions of the party (proposal, change, deletion: game master only) and
