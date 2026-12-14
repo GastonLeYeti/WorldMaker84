@@ -12,11 +12,12 @@
   .tv-page {
     position: relative;
     z-index: 1;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     display: grid;
-    grid-template-rows: auto auto 1fr;
-    gap: var(--s5);
-    padding: var(--s6);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--s4);
+    padding: var(--s4) var(--s6);
     font-size: var(--t4);
   }
 
@@ -26,7 +27,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--s5);
-    padding: var(--s4) var(--s6);
+    padding: var(--s2) var(--s6);
   }
 
   .tv-page__brand {
@@ -50,14 +51,33 @@
     font-weight: 600;
   }
 
-  /* The table: waits for what the server will send. Nothing is invented here. */
-  .tv-page__stage {
-    display: grid;
-    place-items: center;
-    min-height: 50vh;
-    padding: var(--s7);
+  .tv-page__island {
+    min-height: 0;
   }
 
+  /* Fixed 1280 x 720 template, never scrolling: the header on top, then the map
+     (two thirds) and the roll band (one third) side by side. */
+  .tv-screen {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--s4);
+    height: 100%;
+    min-height: 0;
+  }
+
+  .tv-screen__top {
+    display: grid;
+    gap: var(--s4);
+  }
+
+  .tv-screen__body {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--s4);
+    min-height: 0;
+  }
+
+  /* The table: waits for what the server will send. Nothing is invented here. */
   .tv-page__waiting {
     color: var(--c-ink-soft);
     font-size: var(--t5);

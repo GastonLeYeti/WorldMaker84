@@ -46,5 +46,6 @@ class TokenPositionsController < ApplicationController
     return unless token.map_state.published?
 
     ActionCable.server.broadcast(PartyChannel.stream_name(party.id, :table), move_message(token))
+    TvScreenBroadcast.call(party.id) { TvProjection.token_moved(token) }
   end
 end

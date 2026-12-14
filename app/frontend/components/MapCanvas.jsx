@@ -91,7 +91,7 @@ function PawnBody({ kind, radius, palette, mine }) {
 // A pawn: the Konva group is placed on its cell. The position is not a React
 // prop: it is set at mount and then moved by a tween (or a jump under
 // prefers-reduced-motion), so that React never fights the animation.
-function Pawn({ token, cell, palette, mine, movable, rows, onDrop }) {
+function Pawn({ token, cell, palette, mine, movable, rows, onDrop, animated }) {
   const groupRef = useRef(null)
   const placed = useRef(false)
   const target = { x: token.x * cell + cell / 2, y: token.y * cell + cell / 2 }
@@ -99,7 +99,7 @@ function Pawn({ token, cell, palette, mine, movable, rows, onDrop }) {
   useEffect(() => {
     const node = groupRef.current
     const arrived = Math.abs(node.x() - target.x) < 0.5 && Math.abs(node.y() - target.y) < 0.5
-    if (!placed.current || arrived || prefersReducedMotion()) {
+    if (!placed.current || arrived || !animated || prefersReducedMotion()) {
       node.position(target)
     } else {
       node.to({ ...target, duration: TWEEN_SECONDS, easing: Konva.Easings.EaseInOut })
@@ -155,8 +155,9 @@ function Pawn({ token, cell, palette, mine, movable, rows, onDrop }) {
 
 // Canvas of the map: grid, cells, start points and pawns. Everything it draws
 // comes from the server projection; it computes no visibility.
-export default function MapCanvas({ map, tokens, cell, role, onDrop }) {
+export default function MapCanvas({ map, tokens, cell, role, onDrop, labelSize, animated = true }) {
   const palette = readPalette()
+  if (labelSize) palette.fontSize = labelSize
   // No map served (player before publication): an empty one-pixel stage, nothing is drawn.
   if (!map) {
     return (
@@ -196,6 +197,7 @@ export default function MapCanvas({ map, tokens, cell, role, onDrop }) {
             movable={role === "gm" || token.mine === true}
             rows={map.height}
             onDrop={onDrop}
+            animated={animated}
           />
         ))}
       </Layer>

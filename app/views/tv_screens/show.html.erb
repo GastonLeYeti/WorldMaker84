@@ -7,11 +7,8 @@
       <span class="tv-page__mark" aria-hidden="true"></span>
       <span aria-hidden="true">WorldMaker84</span>
     </span>
-    <h1 class="tv-page__title"><%= t("tv_screens.title") %></h1>
+    <p class="tv-page__title"><%= t("tv_screens.title") %></p>
   </header>
-  <%# Only the party id and the texts reach the island: no name, slug nor secret. %>
-  <div data-island="tv_screen" data-island-props="<%= { partyId: @link.party_id, labels: { ending_soon: t("tv_screens.ending_soon") } }.to_json %>"></div>
-  <section class="tv-page__stage ds-card" aria-label="<%= t("tv_screens.stage") %>">
-    <p class="tv-page__waiting"><%= t("tv_screens.waiting") %></p>
-  </section>
+  <%# Only the party id and the texts reach the island: no name, slug nor secret. The party data comes through the channel. %>
+  <div class="tv-page__island" data-island="tv_screen" data-island-props="<%= { partyId: @link.party_id, labels: { ending_soon: t("tv_screens.ending_soon"), waiting: t("tv_screens.waiting"), stage: t("tv_screens.stage"), header: t("library_tv.header").to_h, dice: t("library_dice").to_h } }.to_json %>"></div>
 </main>

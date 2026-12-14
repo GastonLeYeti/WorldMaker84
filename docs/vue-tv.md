@@ -55,3 +55,13 @@ Il n'y a ni code d'appairage ni page d'appairage : le MJ ouvre le mode TV depuis
   `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex, nofollow` et `Cache-Control: no-store`, et son titre est
   « Écran de jeu ». Le journal des requêtes remplace le slug par `[FILTERED]` (le même filtre masque le jeton de `/seances/reponse/…`).
 - Le HUD du MJ affiche l'état « TV connectée » dès qu'un écran est connecté.
+
+## Contenu de l'écran **[TRANCHÉ]**
+
+L'écran reçoit ses données par `TvChannel` uniquement (la page ne contient que l'identifiant de la partie et les textes) :
+
+- un **en-tête** (`TvHeader`) : nom de la partie en titre de page et mode de jeu en toutes lettres ;
+- la **carte publique** en lecture seule, avec ses pions (un pion = identifiant, case, nom du personnage), dessinée avec le canevas de l'île de carte, sans contrôle ni élément focusable ; tant qu'aucune carte n'est publiée, l'écran affiche un texte d'attente et ne reçoit ni carte ni pion ;
+- le **bandeau des lancers** (`TvRollBand`) : les 10 derniers lancers, le plus récent en premier, auteur par son pseudo et total ; jamais de Défense ni de verdict.
+
+Gabarit 1280 × 720, texte de 24 px au moins. `TvProjection` (`app/projections`) est la liste blanche de ce qui part vers un écran : aucun PV, état, Défense, verdict, point de départ, brouillon, e-mail ni identifiant de compte.
