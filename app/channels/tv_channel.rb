@@ -11,10 +11,15 @@ class TvChannel < ApplicationCable::Channel
 
   def self.game_master_stream(party_id) = "tv:party:#{party_id}:game_master"
 
+  # Server-side timer: keeps the presence row of a screen alive.
+  periodically :refresh_presence, every: PartyPresence::TOUCH_EVERY
+
   def subscribed
     party_id = params[:party_id].to_s
     if screen_of?(party_id)
       stream_from self.class.screen_stream(party_id)
+      @presence = { party_id: party_id.to_i, kind: "tv" }
+      @presence_key = PartyPresence.register(**@presence)
     elsif game_master_of?(party_id)
       stream_from self.class.game_master_stream(party_id)
     else
@@ -22,7 +27,15 @@ class TvChannel < ApplicationCable::Channel
     end
   end
 
+  def unsubscribed
+    PartyPresence.unregister(@presence_key) if @presence_key
+  end
+
   private
+
+  def refresh_presence
+    PartyPresence.touch(@presence_key, **@presence) if @presence_key
+  end
 
   # The link of the connection must still be usable and belong to that party.
   def screen_of?(party_id)

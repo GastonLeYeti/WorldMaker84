@@ -75,10 +75,14 @@
     color: var(--c-danger);
   }
 
+  .ds-party-bar__presence {
+    margin-left: auto;
+  }
+
   .ds-party-bar__tools {
     display: flex;
     gap: var(--s2);
-    margin-left: auto;
+    margin-left: var(--s4);
   }
 
   /* Tabs */

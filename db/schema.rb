@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,6 +56,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
     t.index ["armory_id", "race_id"], name: "index_armory_races_on_armory_id_and_race_id", unique: true
     t.index ["armory_id"], name: "index_armory_races_on_armory_id"
     t.index ["race_id"], name: "index_armory_races_on_race_id"
+  end
+
+  create_table "channel_presences", force: :cascade do |t|
+    t.bigint "party_id", null: false
+    t.bigint "user_id"
+    t.string "kind", null: false
+    t.string "connection_key", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["connection_key"], name: "index_channel_presences_on_connection_key", unique: true
+    t.index ["expires_at"], name: "index_channel_presences_on_expires_at"
+    t.index ["party_id", "kind", "user_id"], name: "index_channel_presences_on_party_id_and_kind_and_user_id"
+    t.index ["party_id"], name: "index_channel_presences_on_party_id"
+    t.index ["user_id"], name: "index_channel_presences_on_user_id"
+    t.check_constraint "(kind::text = 'party'::text) = (user_id IS NOT NULL)", name: "channel_presences_user_for_party_only"
+    t.check_constraint "kind::text = ANY (ARRAY['party'::character varying, 'tv'::character varying]::text[])", name: "channel_presences_kind_known"
   end
 
   create_table "characters", force: :cascade do |t|
@@ -373,6 +390,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
   add_foreign_key "armory_jobs", "jobs", on_delete: :restrict
   add_foreign_key "armory_races", "armories", on_delete: :cascade
   add_foreign_key "armory_races", "races", on_delete: :restrict
+  add_foreign_key "channel_presences", "parties", on_delete: :cascade
+  add_foreign_key "channel_presences", "users", on_delete: :cascade
   add_foreign_key "characters", "jobs", on_delete: :restrict
   add_foreign_key "characters", "parties", on_delete: :restrict
   add_foreign_key "characters", "races", on_delete: :restrict

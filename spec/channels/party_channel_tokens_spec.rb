@@ -95,7 +95,7 @@ RSpec.describe "Party channel: pawns in the initial state", :party_channel, type
 
     it "confirms the subscription with an initial state reduced to the event and a nil map" do
       expect(subscription).to be_confirmed
-      expect(serialized_initial_state).to eq("event" => "initial_state", "map" => nil)
+      expect(serialized_initial_state.except("presence")).to eq("event" => "initial_state", "map" => nil)
     end
 
     it "carries no pawn key at any depth, although the table has pawns" do
@@ -104,7 +104,8 @@ RSpec.describe "Party channel: pawns in the initial state", :party_channel, type
     end
 
     it "reveals neither a position, a pseudo of another member nor a cell kind" do
-      payload = JSON.generate(received_messages)
+      # The presence of the table lists the pseudos of the members by design.
+      payload = JSON.generate(received_messages.map { |message| message.to_h.stringify_keys.except("presence") })
 
       expect(payload).not_to include(player_b.pseudo)
       expect(payload).not_to match(/wall|city|building|terrain|"x"|"y"/)
@@ -194,7 +195,7 @@ RSpec.describe "Party channel: pawns in the initial state", :party_channel, type
     end
 
     it "keeps the map of the player view next to the pawns" do
-      expect(serialized_initial_state.keys).to contain_exactly("event", "map", "tokens")
+      expect(serialized_initial_state.keys).to contain_exactly("event", "map", "presence", "tokens")
       expect(serialized_initial_state["map"]).to eq(JSON.parse(JSON.generate(TableProjection.map_state(map.reload))))
     end
   end
@@ -228,7 +229,7 @@ RSpec.describe "Party channel: pawns in the initial state", :party_channel, type
         end
 
         it "keeps the game master view of the map next to the pawns" do
-          expect(serialized_initial_state.keys).to contain_exactly("event", "map", "tokens")
+          expect(serialized_initial_state.keys).to contain_exactly("event", "map", "presence", "tokens")
           expect(serialized_initial_state["map"]).to eq(JSON.parse(JSON.generate(GmProjection.map_state(map.reload))))
         end
       end
