@@ -76,11 +76,16 @@ Le MJ ne subit aucun brouillard : il dispose d'une vision complète de la carte 
   (« vision », « Vision » et «  VISION » comptent ; « Vision nocturne » ne compte pas) ;
 - **+ la somme des bonus de vision de tous les objets équipés** : chaque objet de l'arsenal porte un bonus de vision
   réglé par le MJ, positif ou négatif (un malus est permis) — voir [`armes-et-inventaire.md`](armes-et-inventaire.md) ;
+- **+ l'ajustement manuel du MJ** (voir ci-dessous) ;
 - le résultat **ne descend jamais sous 1 case**.
 
 Aucune caractéristique ne module le rayon de vision.
 
 **[OBLIGATOIRE]** Le rayon de vision d'un personnage doit pouvoir être **ajusté manuellement par le MJ**, en plus du calcul automatique ci-dessus — un override du MJ au cas par cas (besoin narratif ponctuel, équipement temporaire, sort de vision, etc.), qui vient s'ajouter au calcul automatique sans le remplacer structurellement.
+
+**[TRANCHÉ]** L'ajustement est un entier de −10 à +10 par personnage (`characters.vision_adjustment`, 0 par défaut, borné aussi par une contrainte CHECK en base), additionné au rayon automatique avant le plancher de 1 case : `max(1, 4 + compétence + objets + ajustement)`. Le MJ le règle dans l'onglet Carte, panneau « Table », avec deux boutons − et + par personnage et le détail du rayon (base, compétence, objets, ajustement, total) ; la requête est `PATCH /parties/:party_id/characters/:id/vision_adjustment` (MJ seul, CSRF, personnage de la partie de l'URL), qui recalcule et diffuse le brouillard d'une carte publiée. L'ajustement et le détail du rayon ne sortent que vers le MJ : jamais côté table ni côté TV.
+
+**[TRANCHÉ]** La mémoire du brouillard s'active ou se coupe par un interrupteur du même panneau (`map_states.fog_memory`, activée par défaut ; `PATCH /parties/:party_id/map/fog_memory`, MJ seul, CSRF). Coupée, le brouillard est binaire : aucune case n'est « déjà vue » ni ne porte de type hors de la vue actuelle, pour la table comme pour la TV, et l'historique `seen_cells` n'est ni lu ni enrichi — il reste tel quel et réapparaît à la réactivation (seules les cases vues pendant que la mémoire était active).
 
 ## État « actuellement visible » : une vue unifiée
 

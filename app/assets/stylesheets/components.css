@@ -325,6 +325,31 @@
     transform: translateX(16px);
   }
 
+  /* Switch driven by a button (role="switch") instead of a checkbox */
+  .ds-switch__button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+
+  .ds-switch__button[aria-checked="true"] .ds-switch__track {
+    background: var(--c-accent);
+    box-shadow: none;
+  }
+
+  .ds-switch__button[aria-checked="true"] .ds-switch__track::after {
+    background: var(--c-on-accent);
+    transform: translateX(16px);
+  }
+
+  .ds-switch__button:focus-visible .ds-switch__track {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
   .ds-switch__input:focus-visible + .ds-switch__label .ds-switch__track {
     outline: 2px solid var(--c-accent);
     outline-offset: 2px;

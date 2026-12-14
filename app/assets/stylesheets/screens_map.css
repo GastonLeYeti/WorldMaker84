@@ -66,6 +66,12 @@
     width: 340px;
   }
 
+  .map-hud__context {
+    max-height: calc(100% - var(--s4) * 2);
+    overflow: auto;
+    align-content: start;
+  }
+
   .map-hud__selection {
     top: var(--s4);
     right: var(--s4);
@@ -79,6 +85,62 @@
     right: var(--s4);
     bottom: var(--s4);
     width: 220px;
+  }
+
+  /* Settings of the fog of the game master */
+  .map-fog,
+  .map-fog__vision {
+    display: grid;
+    gap: var(--s3);
+    width: 100%;
+  }
+
+  .map-fog__list {
+    display: grid;
+    gap: var(--s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .map-fog__group {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--s2) var(--s3);
+  }
+
+  .map-fog__name {
+    grid-column: 1 / -1;
+  }
+
+  .map-fog__breakdown {
+    display: grid;
+    gap: var(--s1);
+    margin: 0;
+    font-size: var(--t1);
+  }
+
+  .map-fog__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s3);
+    color: var(--c-ink-soft);
+  }
+
+  .map-fog__row dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .map-fog__row--total {
+    color: var(--c-ink);
+    font-weight: 600;
+  }
+
+  .map-fog__steppers {
+    display: grid;
+    gap: var(--s2);
   }
 
   .map-hud__title {

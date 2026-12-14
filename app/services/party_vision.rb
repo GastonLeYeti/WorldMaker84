@@ -3,7 +3,9 @@
 # radius of Rules::VisionRadius, only walls block the sight) of the pawns whose
 # character belongs to a player online on the party channel. The game master
 # and the TV screens contribute nothing. The cells ever seen are kept in
-# map_states.seen_cells, a history shared by the party that only grows.
+# map_states.seen_cells, a history shared by the party that only grows. When
+# the game master switches the memory off (map_states.fog_memory), the fog is
+# binary: the history is neither read nor enriched, only kept as it is.
 #
 # Players and TV receive a map where a never seen cell has no kind
 # (TableProjection) and only the pawns standing on a visible cell.
@@ -22,7 +24,7 @@ class PartyVision
 
     # State of a cell for the table: "visible", "seen" or "unseen".
     def fog_matrix(map, visible)
-      history = map.seen_cells
+      history = map.fog_memory? ? map.seen_cells : ""
       Array.new(map.height) do |y|
         Array.new(map.width) do |x|
           if visible.include?([ x, y ]) then "visible"
@@ -67,8 +69,7 @@ class PartyVision
         # Computed on the map as reloaded by the lock: a resize meanwhile
         # can never shift the bits of the history.
         visible = visible_cells(map)
-        merged = Fog::SeenBitmap.merge(map.seen_cells, width: map.width, height: map.height, cells: visible)
-        map.update_columns(seen_cells: merged) unless merged == map.seen_cells
+        merge_into_history(map, visible) if map.fog_memory?
       end
       visible
     end
@@ -76,10 +77,16 @@ class PartyVision
     # What the table and the screen can see of +map+: visible cells, seen
     # cells and visible pawns. Two equal signatures need no new broadcast.
     def signature(map, visible = visible_cells(map))
-      [ visible, map.seen_cells, TableProjection.visible_pawns(map, visible).map { |pawn| [ pawn.id, pawn.x, pawn.y ] } ]
+      [ visible, (map.seen_cells if map.fog_memory?), map.fog_memory?, TableProjection.visible_pawns(map, visible).map { |pawn| [ pawn.id, pawn.x, pawn.y ] } ]
     end
 
     private
+
+    # Adds +visible+ to the stored history of +map+ (row already locked).
+    def merge_into_history(map, visible)
+      merged = Fog::SeenBitmap.merge(map.seen_cells, width: map.width, height: map.height, cells: visible)
+      map.update_columns(seen_cells: merged) unless merged == map.seen_cells
+    end
 
     # Union of the fields of view of +pawns+ on the cells of +map+.
     def field_of_view(map, pawns)

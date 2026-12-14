@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_190000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -90,6 +90,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_190000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "name", null: false
+    t.integer "vision_adjustment", default: 0, null: false
     t.index ["bonus_skill_id"], name: "index_characters_on_bonus_skill_id"
     t.index ["job_id"], name: "index_characters_on_job_id"
     t.index ["party_id", "user_id"], name: "index_characters_on_party_id_and_user_id", unique: true
@@ -104,6 +105,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_190000) do
     t.check_constraint "intelligence_points >= 0", name: "characters_intelligence_points_not_negative"
     t.check_constraint "strength_points >= 0", name: "characters_strength_points_not_negative"
     t.check_constraint "wisdom_points >= 0", name: "characters_wisdom_points_not_negative"
+    t.check_constraint "vision_adjustment >= -10 AND vision_adjustment <= 10", name: "characters_vision_adjustment_range"
   end
 
   create_table "creatures", force: :cascade do |t|
@@ -232,6 +234,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_190000) do
     t.datetime "updated_at", null: false
     t.datetime "published_at"
     t.binary "seen_cells", default: "", null: false
+    t.boolean "fog_memory", default: true, null: false
     t.index ["party_id"], name: "index_map_states_on_party_id", unique: true
     t.check_constraint "jsonb_typeof(cells) = 'array'::text AND jsonb_typeof(start_points) = 'array'::text", name: "map_states_json_arrays"
     t.check_constraint "width >= 1 AND height >= 1", name: "map_states_dimensions_positive"
