@@ -89,17 +89,19 @@ export default function TvScreen({ partyId, labels, createCable }) {
 
   return (
     <div className="tv-screen">
-      <TvExpiryBanner kind="ending_soon" visible={endingSoon} labels={labels} />
+      <div className="tv-screen__top">
+        <TvExpiryBanner kind="ending_soon" visible={endingSoon} labels={labels} />
+        {screen && <TvHeader partyName={screen.party.name} mode={screen.party.mode} labels={labels.header} />}
+      </div>
       {screen ? (
-        <>
-          <TvHeader partyName={screen.party.name} mode={screen.party.mode} labels={labels.header} />
+        <div className="tv-screen__body">
           {screen.map ? (
             <TvMapStage map={screen.map} tokens={screen.tokens} label={labels.stage} />
           ) : (
             <p className="tv-page__waiting">{labels.waiting}</p>
           )}
           <TvRollBand entries={[...screen.rolls].reverse().map(toEntry)} labels={labels.dice} />
-        </>
+        </div>
       ) : (
         <p className="tv-page__waiting">{labels.waiting}</p>
       )}

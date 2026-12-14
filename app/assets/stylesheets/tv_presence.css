@@ -29,14 +29,23 @@
   .tv-map {
     display: grid;
     place-items: center;
-    padding: var(--s4);
+    min-height: 0;
+    min-width: 0;
     overflow: hidden;
   }
 
   /* TV bands: the same lists as the table, in large print. */
   .tv-band {
     display: grid;
-    gap: var(--s4);
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* Newest rolls first; the oldest ones that do not fit are hidden, never scrolled. */
+  .tv-band .dice-history {
+    overflow: hidden;
+    min-height: 0;
   }
 
   /* Text of the bands that the library components size for a table: 24 px at least on the TV. */

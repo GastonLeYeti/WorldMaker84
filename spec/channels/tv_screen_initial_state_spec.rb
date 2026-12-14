@@ -63,7 +63,7 @@ RSpec.describe "TV screen initial state", :tv_screen, type: :request do
 
       tokens = initial_state.fetch("tokens")
       expect(tokens.map { |t| t["id"] }).to match_array(pawns.map(&:id))
-      expect(tokens).to all(satisfy { |t| t.keys.sort == PAWN_KEYS.sort })
+      expect(tokens).to all(satisfy { |t| t.keys.sort == TvScreenHelpers::PAWN_KEYS.sort })
       expect(tokens.map { |t| t["label"] }).to match_array(pawns.map { |p| p.character.name })
     end
 
@@ -91,7 +91,7 @@ RSpec.describe "TV screen initial state", :tv_screen, type: :request do
 
       sent = initial_state.fetch("rolls")
       expect(sent.map { |r| r["id"] }).to eq(rolls.last(10).map(&:id))
-      expect(sent).to all(satisfy { |r| (r.keys - ROLL_KEYS).empty? })
+      expect(sent).to all(satisfy { |r| (r.keys - TvScreenHelpers::ROLL_KEYS).empty? })
       expect(sent.first).to include("author" => "Maelle", "total" => 5, "composition" => [ { "sides" => 20, "count" => 1 } ])
       expect(sent.first.keys).to include("author_dice_style", "dice", "critical")
     end
@@ -107,7 +107,7 @@ RSpec.describe "TV screen initial state", :tv_screen, type: :request do
       create(:dice_roll, party: party, user: player)
       subscribe_screen(link_for(party, gm))
 
-      expect(deep_keys(initial_state) & FORBIDDEN_KEYS).to be_empty
+      expect(deep_keys(initial_state) & TvScreenHelpers::FORBIDDEN_KEYS).to be_empty
       raw = JSON.generate(initial_state)
       expect(raw).not_to include(player.email, gm.email)
       expect(raw).not_to match(/"(user|account)_id"/)

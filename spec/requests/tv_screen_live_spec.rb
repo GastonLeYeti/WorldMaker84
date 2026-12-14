@@ -31,15 +31,15 @@ RSpec.describe "TV screen live broadcasts", :tv_screen, type: :request do
   describe "a roll (dice_rolled)" do
     before { sign_in_through_form(player) }
 
-    it "is broadcast on the screen stream with the author pseudo, dice, total and critical, ROLL_KEYS only" do
+    it "is broadcast on the screen stream with the author pseudo, dice, total and critical, TvScreenHelpers::ROLL_KEYS only" do
       roll_one_d20
 
       message = screen_messages(party).find { |m| m["event"] == "dice_rolled" }
       expect(message).not_to be_nil
-      expect(message.keys - ROLL_KEYS).to be_empty
+      expect(message.keys - TvScreenHelpers::ROLL_KEYS).to be_empty
       expect(message).to include("author" => "Maelle", "total" => DiceRoll.last.total)
       expect(message.keys).to include("dice", "composition", "critical", "author_dice_style")
-      expect(deep_keys(message) & FORBIDDEN_KEYS).to be_empty
+      expect(deep_keys(message) & TvScreenHelpers::FORBIDDEN_KEYS).to be_empty
       expect(JSON.generate(message)).not_to include(player.email)
     end
 
@@ -90,7 +90,7 @@ RSpec.describe "TV screen live broadcasts", :tv_screen, type: :request do
       message = screen_messages(party).find { |m| m["event"] == "map_published" }
       expect(message.fetch("map")).to eq(TableProjection.map_state(map.reload).deep_stringify_keys)
       expect(message.fetch("tokens")).to eq([ { "id" => pawn.id, "x" => 1, "y" => 1, "label" => character.name } ])
-      expect(deep_keys(message) & FORBIDDEN_KEYS).to be_empty
+      expect(deep_keys(message) & TvScreenHelpers::FORBIDDEN_KEYS).to be_empty
     end
   end
 
