@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { fetchHistory, requestRoll, toEntry } from "../lib/diceRequests"
 import DicePopup from "./dice/DicePopup"
 import { defaultCable } from "./usePartyChannel"
@@ -10,18 +10,29 @@ function merge(list, events) {
   return [...fresh, ...list].sort((a, b) => b.id - a.id)
 }
 
-// Receive-only subscription to the dice events of the table.
-function useDiceChannel(partyId, createCable, onEvent) {
+// Receive-only subscription to the dice events and to the presence of the table.
+function useDiceChannel(partyId, createCable, onEvent, onPresence) {
   useEffect(() => {
     const consumer = createCable ? createCable() : defaultCable()
     const subscription = consumer.subscriptions.create({ channel: "PartyChannel", party_id: partyId }, {
-      received: (data) => { if (data?.event === "dice_rolled") onEvent(data) },
+      received: (data) => {
+        if (data?.event === "dice_rolled") onEvent(data)
+        if (data?.event === "initial_state" && data.presence) onPresence(data.presence.members)
+        if (data?.event === "presence_changed") onPresence(data.members)
+      },
     })
     return () => {
       subscription.unsubscribe()
       if (createCable) consumer.disconnect()
     }
-  }, [partyId, createCable, onEvent])
+  }, [partyId, createCable, onEvent, onPresence])
+}
+
+// Key of the dice: one entry per player of the table, read from its presence.
+function playersOf(members) {
+  return (members ?? [])
+    .filter((member) => member.role === "player")
+    .map((member) => ({ id: member.pseudo, name: member.pseudo, color: member.dice_style.color, finish: member.dice_style.finish, online: member.online }))
 }
 
 // Opens the popup on any click of an element [data-dice-open] of the page.
@@ -42,6 +53,7 @@ function useOpenRequests() {
 export default function DiceIsland({ partyId, labels, createCable }) {
   const [history, setHistory] = useState([])
   const openRequests = useOpenRequests()
+  const [members, setMembers] = useState(null)
   const add = useCallback((event) => setHistory((list) => merge(list, [event])), [])
 
   useEffect(() => {
@@ -49,8 +61,9 @@ export default function DiceIsland({ partyId, labels, createCable }) {
     fetchHistory(partyId).then((events) => { if (!cancelled) setHistory((list) => merge(list, events)) })
     return () => { cancelled = true }
   }, [partyId])
-  useDiceChannel(partyId, createCable, add)
+  useDiceChannel(partyId, createCable, add, setMembers)
+  const players = useMemo(() => playersOf(members), [members])
 
   const roll = useCallback((request) => requestRoll(partyId, request), [partyId])
-  return <DicePopup labels={labels} onRoll={roll} history={history} openRequests={openRequests} />
+  return <DicePopup labels={labels} onRoll={roll} players={players} history={history} openRequests={openRequests} />
 }

@@ -4,11 +4,12 @@ import DemoIsland from "./components/DemoIsland"
 import DiceIsland from "./components/DiceIsland"
 import MapIsland from "./components/MapIsland"
 import PlanningIsland from "./components/PlanningIsland"
+import PresenceIsland from "./components/presence/PresenceIsland"
 import TvModeBlock from "./components/TvModeBlock"
 import TvScreen from "./components/TvScreen"
 
 // Islands available to the pages, by the value of their data-island attribute.
-const REGISTRY = { demo: DemoIsland, dice: DiceIsland, map: MapIsland, planning: PlanningIsland, "tv-mode": TvModeBlock, tv_screen: TvScreen }
+const REGISTRY = { demo: DemoIsland, dice: DiceIsland, map: MapIsland, planning: PlanningIsland, presence: PresenceIsland, "tv-mode": TvModeBlock, tv_screen: TvScreen }
 
 // Roots currently mounted, by container element: guarantees one root per
 // container however many times mountIslands runs (script load, turbo:load).

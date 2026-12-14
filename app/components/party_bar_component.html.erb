@@ -12,6 +12,12 @@
   </div>
   <span class="ds-party-bar__separator" aria-hidden="true"></span>
   <%= render TabRailComponent.new(role: role, party: party, active: active, combat_mode: combat_mode) %>
+  <% if presence %>
+    <%# Server-rendered stack, replaced by the live island once mounted. %>
+    <div class="ds-party-bar__presence" data-island="presence" data-island-props="<%= island_props.to_json %>">
+      <%= render PresenceStackComponent.new(players: players, role: role, tv_connected: presence["tv_connected"] == true) %>
+    </div>
+  <% end %>
   <div class="ds-party-bar__tools">
     <% if table_screen_path %>
       <%= link_to table_screen_path, class: "ds-button ds-button--secondary" do %>
