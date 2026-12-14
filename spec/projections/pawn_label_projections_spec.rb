@@ -12,7 +12,7 @@ RSpec.describe "Pawn label projections", :party_channel do
   let!(:tablemate) { create(:party_membership, :player, party: party, user: create(:user, pseudo: "Compte Brune")).user }
   let!(:map) { detailed_map_for(party, published: true) }
   let!(:pawn) { pawn_named(player, "Aldric le Rouge", x: 0, y: 1) }
-  let!(:tablemate_pawn) { pawn_named(tablemate, "Brune Main-d'Acier", x: 4, y: 0) }
+  let!(:tablemate_pawn) { pawn_named(tablemate, "Brune Main-d'Acier", x: 2, y: 2) }
 
   def pawn_named(user, name, x:, y:)
     character = create(:character, party: party, user: user)
@@ -53,6 +53,9 @@ RSpec.describe "Pawn label projections", :party_channel do
 
     describe "TableProjection.tokens" do
       let(:tokens) { serialized(TableProjection.tokens(map.reload, player)) }
+
+      # The player is online: both pawns stand in sight of his own (fog of war).
+      before { PartyPresence.register(party_id: party.id, kind: "party", user_id: player.id) }
 
       it "labels each pawn with the name of its character, the own pawn included" do
         expect(tokens.to_h { |token| [ token["id"], [ token["label"], token["mine"] ] ] })

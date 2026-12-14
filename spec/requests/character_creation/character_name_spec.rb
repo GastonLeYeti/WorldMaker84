@@ -105,6 +105,8 @@ RSpec.describe "Character name at the creation of a sheet", type: :request do
 
     it "labels the pawn with the character name in the player view, never with the pseudo" do
       map.update!(published_at: Time.current)
+      # Online, the player sees his own pawn through the fog of war.
+      PartyPresence.register(party_id: party.id, kind: "party", user_id: player.id)
 
       expect(pawn_labels_of(player)).to eq([ "Ysolde la Grise" ])
       expect(JSON.generate(TableProjection.tokens(map.reload, player))).not_to include("Compte de Lise")

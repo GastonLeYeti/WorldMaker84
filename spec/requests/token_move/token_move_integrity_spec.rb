@@ -134,6 +134,8 @@ RSpec.describe "Moving a pawn: one pawn per cell and malformed coordinates", :to
   describe "critère 6 : Étant donné des cas valides existants, Quand un pion est déplacé vers une case libre " \
            "praticable, Alors la réponse 200 et le message « token_moved » sont inchangés" do
     it "moves the pawn of its owner to a free cell (integer JSON) with a 200 and token_moved on both streams" do
+      # Online, the player keeps his own pawn in sight through the fog of war.
+      PartyPresence.register(party_id: party.id, kind: "party", user_id: player_a.id)
       sign_in_through_form(player_a)
       patch_move(party, pawn_a.id, x: 0, y: 2)
 

@@ -19,6 +19,9 @@ class MapState < ApplicationRecord
   validate :cities_within_limit
   validate :start_points_valid
 
+  # The history of the seen cells is indexed by the grid size: a new size starts it over.
+  before_save :reset_seen_cells, if: -> { persisted? && (will_save_change_to_width? || will_save_change_to_height?) }
+
   def published? = published_at.present?
 
   # Atomically sets the publication date (UTC) when none is set yet. Returns
@@ -30,6 +33,8 @@ class MapState < ApplicationRecord
   end
 
   private
+
+  def reset_seen_cells = self.seen_cells = ""
 
   # Every row has `width` cells, there are `height` rows, all of a known kind.
   def cells_fit_the_grid

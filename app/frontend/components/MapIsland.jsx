@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useId, useRef, useState } from "react"
+import { fill } from "../lib/fill"
 import { requestMove } from "../lib/moveToken"
 import MapCanvas from "./MapCanvas"
 import MapGeneration from "./MapGeneration"
@@ -34,6 +35,24 @@ function useAvailableSize(ref) {
   return size
 }
 
+// Number of cells in each state of the fog, from the map the server sent.
+function fogCounts(fog) {
+  const counts = { visible: 0, seen: 0, unseen: 0 }
+  fog.forEach((row) => row.forEach((state) => (counts[state] += 1)))
+  return counts
+}
+
+// Text that gives the three states of the cells to assistive technologies,
+// attached to the map region (nothing for the game master, who has no fog).
+function FogSummary({ id, map, template }) {
+  if (!map?.fog || !template) return null
+  return (
+    <p id={id} className="ds-visually-hidden">
+      {fill(template, fogCounts(map.fog))}
+    </p>
+  )
+}
+
 // Map island: draws the map and the pawns the server sends through the
 // PartyChannel (same component for the game master and the players). A move
 // is a PATCH over HTTP; the island never writes on the WebSocket and
@@ -43,6 +62,8 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
   const [refusal, setRefusal] = useState("")
   const [zoomIndex, setZoomIndex] = useState(ZOOM_STEPS.indexOf(1))
   const frame = useRef(null)
+  const fogSummaryId = useId()
+  const described = map?.fog && labels.fog_summary ? fogSummaryId : undefined
   const available = useAvailableSize(frame)
 
   // Asks for a move; resolves true when the server accepted it.
@@ -107,7 +128,8 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
   // The table: the map is the scene, the panels are planes of glass held above it.
   if (hud) {
     return (
-      <section className="map-island map-island--hud" aria-label={labels.region}>
+      <section className="map-island map-island--hud" aria-label={labels.region} aria-describedby={described}>
+        <FogSummary id={fogSummaryId} map={map} template={labels.fog_summary} />
         <div className="map-hud">
           {canvas}
           {map && <MapContextPanel partyId={partyId} role={role} mapPublished={mapPublished} labels={labels} />}
@@ -133,7 +155,8 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
   }
 
   return (
-    <section className="map-island" aria-label={labels.region}>
+    <section className="map-island" aria-label={labels.region} aria-describedby={described}>
+      <FogSummary id={fogSummaryId} map={map} template={labels.fog_summary} />
       {role === "gm" && map && labels.publication && (
         <MapPublication partyId={partyId} initiallyPublished={mapPublished} labels={labels.publication} />
       )}

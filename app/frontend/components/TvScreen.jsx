@@ -30,6 +30,7 @@ function applyMessage(state, data) {
         ...state,
         tokens: state.tokens.map((t) => (t.id === data.token_id ? { ...t, x: data.x, y: data.y } : t)),
       }
+    case "fog_updated":
     case "map_published":
     case "map_updated":
       return state && { ...state, map: data.map, tokens: data.tokens ?? [] }

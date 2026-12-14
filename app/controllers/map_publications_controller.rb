@@ -11,7 +11,10 @@ class MapPublicationsController < ApplicationController
   def create
     map = party_scoped(MapState).first!
     authorize map, :publish?
-    broadcast_publication(map) if map.publish!
+    if map.publish!
+      broadcast_publication(map)
+      PartyVision.recompute_and_broadcast(map)
+    end
 
     respond_to do |format|
       format.json { render json: { published_at: map.published_at.utc.iso8601 } }

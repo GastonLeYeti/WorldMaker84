@@ -23,14 +23,15 @@
 # - `GmProjection.map_state(map)` returns a Hash with at least `width`,
 #   `height`, `cells` (cells[y][x], the cell kinds) and `start_points`;
 #   `TableProjection.map_state(map)` returns a Hash whose keys are taken from
-#   TABLE_MAP_KEYS only, with at least `width`, `height` and `cells` (the fog
-#   comes with a later ticket). Both list their fields explicitly: neither
+#   TABLE_MAP_KEYS only, with at least `width`, `height` and `cells`; the
+#   fog of war filters it (spec/support/fog_of_war_helpers.rb). Both list
+#   their fields explicitly: neither
 #   calls as_json / to_json / serializable_hash / attributes on the model.
 #   Keys may be strings or symbols.
 module PartyChannelHelpers
   # Allow-list of the player view of the map. Whether players see the start
   # point is not decided by the ticket: allowed, not required.
-  TABLE_MAP_KEYS = %w[width height cells start_points].freeze
+  TABLE_MAP_KEYS = %w[width height cells fog start_points].freeze
   REQUIRED_TABLE_MAP_KEYS = %w[width height cells].freeze
   GM_MAP_KEYS = %w[width height cells start_points].freeze
   # Model internals that no view of the map carries.

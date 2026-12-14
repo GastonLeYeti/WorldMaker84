@@ -12,9 +12,11 @@ class TokenPositionsController < ApplicationController
     token = policy_scope(TokenPosition).where(map_state_id: party_map_ids).find(params[:id])
     authorize token
     return render_integer_error unless integer_coordinates?
+    return render_hidden_cell if hidden_from_player?(token)
 
+    fog_before = PartyVision.signature(token.map_state)
     if token.update(x: Integer(params[:x].to_s, 10), y: Integer(params[:y].to_s, 10))
-      broadcast_move(token)
+      broadcast_move(token, fog_before)
       render json: move_message(token)
     else
       render json: { errors: token.errors.full_messages }, status: :unprocessable_content
@@ -37,15 +39,49 @@ class TokenPositionsController < ApplicationController
            status: :unprocessable_content
   end
 
+  # A player may only move to a cell currently visible: the answer for any
+  # other cell is one and the same whatever the cell holds (wall, hidden pawn,
+  # free), so that no request betrays the hidden map. The game master is free.
+  def hidden_from_player?(token)
+    return false if party.role_of(current_user) == "gm"
+
+    map = token.map_state
+    x = Integer(params[:x].to_s, 10)
+    y = Integer(params[:y].to_s, 10)
+    # The size of the grid is no secret: a cell off the grid keeps its own error.
+    return false unless x.between?(0, map.width - 1) && y.between?(0, map.height - 1)
+
+    # What the table sees, plus the view of the moving pawn itself (what its
+    # player would see once connected): no more than he is entitled to.
+    allowed = PartyVision.visible_cells(map) | PartyVision.pawn_view(map, token)
+    !allowed.include?([ x, y ])
+  end
+
+  def render_hidden_cell
+    render json: { errors: [ I18n.t("token_positions.errors.cell_not_visible") ] }, status: :unprocessable_content
+  end
+
   def move_message(token) = { event: "token_moved", token_id: token.id, x: token.x, y: token.y }
 
-  # Raw position on the game master stream; the table gets it only when the
-  # map is published (the fog filter comes with the fog ticket).
-  def broadcast_move(token)
+  # Raw position on the game master stream. The table and the screen get the
+  # new fog (the vision may have changed) and, when the pawn stands on a visible
+  # cell, its move; nothing about a pawn out of sight.
+  def broadcast_move(token, fog_before)
     ActionCable.server.broadcast(PartyChannel.stream_name(party.id, :gm), move_message(token))
-    return unless token.map_state.published?
+    map = token.map_state
+    return unless map.published?
+
+    visible = PartyVision.refresh_history(map)
+    broadcast_move_to_table(token, visible)
+    # Nothing is sent when what the table sees is unchanged: a hidden pawn that
+    # moves leaves no trace, not even a message.
+    PartyVision.broadcast_fog(map, visible) unless PartyVision.signature(map, visible) == fog_before
+  end
+
+  def broadcast_move_to_table(token, visible)
+    return unless visible.include?([ token.x, token.y ])
 
     ActionCable.server.broadcast(PartyChannel.stream_name(party.id, :table), move_message(token))
-    TvScreenBroadcast.call(party.id) { TvProjection.token_moved(token) }
+    TvScreenBroadcast.call(party.id) { TvProjection.token_moved(token, visible: visible) }
   end
 end
