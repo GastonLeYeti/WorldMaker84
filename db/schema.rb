@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -357,9 +357,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_010000) do
     t.datetime "locked_at"
     t.datetime "deleted_at"
     t.string "theme_preference", default: "system", null: false
+    t.string "dice_color", default: "accent", null: false
+    t.string "dice_finish", default: "mat", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["readable_id"], name: "index_users_on_readable_id", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.check_constraint "dice_color::text = ANY (ARRAY['accent'::character varying, 'graphite'::character varying, 'ivory'::character varying, 'forest'::character varying, 'midnight'::character varying, 'blood'::character varying, 'amber'::character varying, 'violet'::character varying]::text[])", name: "users_dice_color_known"
+    t.check_constraint "dice_finish::text = ANY (ARRAY['mat'::character varying, 'verre'::character varying, 'metal'::character varying, 'nacre'::character varying]::text[])", name: "users_dice_finish_known"
     t.check_constraint "theme_preference::text = ANY (ARRAY['system'::character varying, 'light'::character varying, 'dark'::character varying]::text[])", name: "users_theme_preference_known"
   end
 

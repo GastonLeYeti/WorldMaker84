@@ -1,5 +1,5 @@
 # Explicit allow-list of the fields of a dice roll sent to the client (HTTP
-# answer and broadcast event). The author is named by his pseudo only: never an
+# answer and broadcast event). The author is named by his pseudo only (plus the look of his dice, a closed list of names): never an
 # e-mail address, a readable identifier or an internal id of the account.
 class DiceRollProjection
   def self.call(roll)
@@ -7,6 +7,7 @@ class DiceRollProjection
       id: roll.id,
       mode: roll.mode,
       author: roll.user.pseudo,
+      author_dice_style: { color: roll.user.dice_color, finish: roll.user.dice_finish },
       composition: roll.composition,
       modifier: roll.modifier,
       advantage: roll.advantage,
