@@ -25,9 +25,10 @@ RSpec.describe "Map state projections", :party_channel do
       expect(projected.keys - PartyChannelHelpers::TABLE_MAP_KEYS).to be_empty
     end
 
-    it "carries the width, the height and the cells of the grid" do
-      expect(normalized_map(projected).slice("width", "height", "cells"))
-        .to eq("width" => 5, "height" => 3, "cells" => map.cells.map { |row| row.map(&:to_s) })
+    it "carries the width, the height and one entry per cell, empty while never seen (fog of war)" do
+      expect(projected.slice("width", "height")).to eq("width" => 5, "height" => 3)
+      expect(projected.fetch("cells").map(&:size)).to eq([ 5, 5, 5 ])
+      expect(projected.fetch("cells").flatten.compact).to be_empty
     end
 
     it "never carries a model internal (id, party, timestamps)" do

@@ -103,11 +103,11 @@ RSpec.describe "Party channel", :party_channel, type: :channel do
       expect(keys).to include(*PartyChannelHelpers::REQUIRED_TABLE_MAP_KEYS)
     end
 
-    it "carries the grid of the map (fog comes with a later ticket)" do
-      received = normalized_map(initial_states.first["map"])
+    it "carries the size of the grid, but no cell kind while no pawn of an online player sees it (fog of war)" do
+      received = deep_stringify(initial_states.first["map"])
 
-      expect(received.slice("width", "height", "cells"))
-        .to eq("width" => 5, "height" => 3, "cells" => map.cells.map { |row| row.map(&:to_s) })
+      expect(received.slice("width", "height")).to eq("width" => 5, "height" => 3)
+      expect(received.fetch("cells").flatten.compact).to be_empty
     end
 
     it "streams the player from the table stream only, never from the game master stream" do

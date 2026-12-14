@@ -298,6 +298,15 @@ RSpec.describe "Editing the map of a party (server side of the editor)", :map_ed
            "modification" do
     let!(:map) { twenty_by_twenty(published: true) }
 
+    # The player is online with a pawn in sight of the edited cell, so that
+    # the fog of war shows it to the table; the setup broadcasts are forgotten.
+    before do
+      character = create(:character, party: party, user: player)
+      create(:token_position, map_state: map, character: character, x: 2, y: 2)
+      PartyPresence.register(party_id: party.id, kind: "party", user_id: player.id)
+      ActionCable.server.pubsub.clear
+    end
+
     before { sign_in_through_form(game_master) }
 
     it "broadcasts exactly one map_updated message on the table stream" do

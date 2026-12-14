@@ -56,6 +56,8 @@ RSpec.describe "TV screen live broadcasts", :tv_screen, type: :request do
     let(:pawn) { map_and_pawns[1][0] }
 
     before do
+      # Online, the player keeps his pawn in sight through the fog of war.
+      PartyPresence.register(party_id: party.id, kind: "party", user_id: player.id)
       sign_in_through_form(player)
       ActionCable.server.pubsub.clear
     end
@@ -82,6 +84,7 @@ RSpec.describe "TV screen live broadcasts", :tv_screen, type: :request do
     let!(:pawn) { create(:token_position, map_state: map, character: character, x: 1, y: 1) }
 
     it "is broadcast on the screen stream with the table map and the pawns, without start point" do
+      PartyPresence.register(party_id: party.id, kind: "party", user_id: player.id)
       sign_in_through_form(gm)
       ActionCable.server.pubsub.clear
       send_json(:post, "/parties/#{party.id}/map/publish")

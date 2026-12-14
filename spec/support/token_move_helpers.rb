@@ -27,8 +27,9 @@
 # - a refused move changes nothing in the database and broadcasts nothing;
 # - an accepted move answers 2xx, updates x and y in the database, then
 #   broadcasts `{ "event" => "token_moved", "token_id" => <pawn id>, "x" => x,
-#   "y" => y }` on "party:<id>:gm" AND on "party:<id>:table" (the fog filter of
-#   the table comes with the fog ticket). The message only holds keys from
+#   "y" => y }` on "party:<id>:gm" AND, when the pawn stands in sight after
+#   the move, on "party:<id>:table" (fog of war:
+#   spec/support/fog_of_war_helpers.rb). The message only holds keys from
 #   MOVE_MESSAGE_KEYS (allow-list), never an e-mail; nothing is broadcast on
 #   a stream of another party.
 #

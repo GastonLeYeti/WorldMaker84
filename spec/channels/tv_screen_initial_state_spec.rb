@@ -57,8 +57,10 @@ RSpec.describe "TV screen initial state", :tv_screen, type: :request do
       expect(initial_state.fetch("map").keys & %w[start_points start_point]).to be_empty
     end
 
-    it "carries every pawn of the published map with id, cell and character name only" do
-      _, pawns = published_map_with_pawns(party, [ player, create(:user) ])
+    it "carries every pawn in sight of the online players with id, cell and character name only" do
+      teammate = create(:user)
+      _, pawns = published_map_with_pawns(party, [ player, teammate ])
+      PartyPresence.register(party_id: party.id, kind: "party", user_id: player.id)
       subscribe_screen(link_for(party, gm))
 
       tokens = initial_state.fetch("tokens")

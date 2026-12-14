@@ -25,6 +25,12 @@ RSpec.describe "Moving a pawn", :token_move, type: :request do
 
   around { |example| with_forgery_protection { example.run } }
 
+  # Both players are online, so that their pawns stand in sight of the table
+  # through the fog of war (spec/support/fog_of_war_helpers.rb).
+  before do
+    [ player_a, player_b ].each { |user| PartyPresence.register(party_id: party.id, kind: "party", user_id: user.id) }
+  end
+
   def expect_unchanged(pawn, cell) = expect(cell_of(pawn)).to eq(cell)
 
   def expect_nothing_broadcast = expect(all_broadcasts).to be_empty

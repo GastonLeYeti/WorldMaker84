@@ -10,10 +10,11 @@
 #   { "event" => "initial_state",
 #     "party"  => { "name" => String, "mode" => "exploration" },
 #     "map"    => TableProjection.map_state(map),             # only when published
-#     "tokens" => [ { "id", "x", "y", "label" }, ... ],       # only when published
+#     "tokens" => [ { "id", "x", "y", "label" }, ... ],       # only when published, in sight only
 #     "rolls"  => [ <roll event>, ... ] }                     # 10 latest, oldest first
 # `map` and `tokens` are ABSENT (no key at all) while no map is published.
 # A pawn holds exactly id, x, y and label (the character name); never `mine`.
+# The map and the pawns go through the fog of war (spec/support/fog_of_war_helpers.rb).
 # A roll event holds keys from ROLL_KEYS only (same shape as DiceRollProjection).
 #
 # On "tv:party:<id>:screen", after the change is saved (and only while a usable

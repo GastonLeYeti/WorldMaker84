@@ -23,8 +23,9 @@ require "json"
 #   `x`, `y`, `label` and `mine` (true for the pawn of the sheet of the
 #   subscriber, false otherwise);
 # - `label` is the name of the character of the sheet (Trello GRKN6QQO),
-#   never the pseudo of its account; raw positions (the fog comes with a
-#   later epic).
+#   never the pseudo of its account. The player view only holds the pawns
+#   in sight (fog of war, spec/support/fog_of_war_helpers.rb): the two pawns
+#   of the table stand close enough to see each other.
 # Keys may be strings or symbols.
 RSpec.describe "Party channel: pawns in the initial state", :party_channel, type: :channel do
   GM_TOKEN_KEYS = %w[id x y label].freeze
@@ -39,7 +40,7 @@ RSpec.describe "Party channel: pawns in the initial state", :party_channel, type
   let(:published) { true }
   let!(:map) { detailed_map_for(party, published: published) }
   let!(:pawn_a) { pawn_for(party, map, player_a, id: 900_001, x: 0, y: 1, name: "Ysolde") }
-  let!(:pawn_b) { pawn_for(party, map, player_b, id: 900_002, x: 4, y: 0, name: "Morwen") }
+  let!(:pawn_b) { pawn_for(party, map, player_b, id: 900_002, x: 2, y: 2, name: "Morwen") }
 
   # Party Y with its own map and pawn: never part of the state of the party.
   let!(:other_table) { table_of_three }
@@ -184,7 +185,7 @@ RSpec.describe "Party channel: pawns in the initial state", :party_channel, type
 
     it "gives each pawn its cell and the name of its character as label, never the pseudo of its owner" do
       expect(token_by_id(pawn_a.id)).to include("x" => 0, "y" => 1, "label" => name_of(pawn_a))
-      expect(token_by_id(pawn_b.id)).to include("x" => 4, "y" => 0, "label" => name_of(pawn_b))
+      expect(token_by_id(pawn_b.id)).to include("x" => 2, "y" => 2, "label" => name_of(pawn_b))
       expect(received_tokens.map { |token| token["label"] }).to contain_exactly("Ysolde", "Morwen")
       expect(JSON.generate(received_tokens)).not_to include(pseudo_of(player_a), pseudo_of(player_b))
     end
@@ -220,7 +221,7 @@ RSpec.describe "Party channel: pawns in the initial state", :party_channel, type
         it "receives every pawn of the table with its cell and label" do
           expect(received_tokens).to contain_exactly(
             { "id" => pawn_a.id, "x" => 0, "y" => 1, "label" => name_of(pawn_a) },
-            { "id" => pawn_b.id, "x" => 4, "y" => 0, "label" => name_of(pawn_b) }
+            { "id" => pawn_b.id, "x" => 2, "y" => 2, "label" => name_of(pawn_b) }
           )
         end
 
