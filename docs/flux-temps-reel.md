@@ -33,7 +33,14 @@ La barre de partie montre qui est à la table : un pion plein pour un membre con
 | 3 | Serveur | Si validé : met à jour la position en base, recalcule le champ de vision depuis la nouvelle position (algorithme de type *shadowcasting* sur la grille, tenant compte des murs/obstacles et du rayon de vision du personnage : base 4 cases, +2 avec une compétence « Vision », + bonus ou malus de vision des objets équipés, jamais sous 1 case, plus l'ajustement manuel du MJ — voir [`carte-et-brouillard-de-guerre.md`](carte-et-brouillard-de-guerre.md)), et met à jour l'état partagé des cases déjà explorées de la `Party`. |
 | 4 | Serveur → Clients | Diffuse un état différent par destinataire : position brute pour le MJ, vue filtrée par le brouillard recalculé pour chaque joueur, vue cumulée pour l'écran TV. Rejette et notifie l'émetteur si la demande n'est pas valide, sans modifier l'état partagé. |
 
-Réalisation actuelle (avant brouillard) : la demande est la mutation HTTP `PATCH /parties/:party_id/token_positions/:id` (corps `{x, y}`) ; la case refusée (hors grille, mur, autre pion) renvoie un 422 `{errors}` ; un joueur dont la carte n'est pas publiée reçoit un 404. Le succès diffuse `{ event: "token_moved", token_id, x, y }` sur `party:<id>:gm` et, si la carte est publiée, sur `party:<id>:table` ; avant la publication (déplacement du MJ), seul le flux MJ reçoit le message.
+Réalisation : la demande est la mutation HTTP `PATCH /parties/:party_id/token_positions/:id` (corps `{x, y}`) ; la case refusée (hors grille, mur, autre pion) renvoie un 422 `{errors}` ; un joueur dont la carte n'est pas publiée reçoit un 404. Le succès diffuse `{ event: "token_moved", token_id, x, y }` sur `party:<id>:gm` ; avant la publication (déplacement du MJ), seul le flux MJ reçoit le message.
+
+Une fois la carte publiée, le serveur met à jour l'historique des cases vues (`PartyVision`, verrou de ligne) puis diffuse sur `party:<id>:table` et sur l'écran TV :
+
+- `token_moved`, **seulement si le pion se trouve sur une case actuellement visible** après le déplacement (rien sinon : ni identifiant, ni nom, ni case) ;
+- `{ event: "fog_updated", map, tokens }`, où `map` est la carte filtrée (`width`, `height`, `cells` avec `nil` pour une case jamais vue, `fog`) et `tokens` les seuls pions visibles (`id`, `x`, `y`, `label`, sans `mine` : le flux est partagé). Le client remplace sa carte et ses pions.
+
+Le même `fog_updated` part à chaque changement de présence d'un joueur (arrivée, départ, expiration par `PartyPresence.reap!`), à la publication de la carte et après une modification de la carte publiée. `map_updated` et `map_published` portent eux aussi la carte filtrée. Le flux MJ ne reçoit jamais de `fog_updated` : il garde la carte entière et les positions brutes.
 
 ## 3. Lancer de dés
 

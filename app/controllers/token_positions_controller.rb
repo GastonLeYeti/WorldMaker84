@@ -39,13 +39,23 @@ class TokenPositionsController < ApplicationController
 
   def move_message(token) = { event: "token_moved", token_id: token.id, x: token.x, y: token.y }
 
-  # Raw position on the game master stream; the table gets it only when the
-  # map is published (the fog filter comes with the fog ticket).
+  # Raw position on the game master stream. The table and the screen get the
+  # new fog (the vision may have changed) and, when the pawn stands on a visible
+  # cell, its move; nothing about a pawn out of sight.
   def broadcast_move(token)
     ActionCable.server.broadcast(PartyChannel.stream_name(party.id, :gm), move_message(token))
-    return unless token.map_state.published?
+    map = token.map_state
+    return unless map.published?
+
+    visible = PartyVision.refresh_history(map)
+    broadcast_move_to_table(token, visible)
+    PartyVision.broadcast_fog(map, visible)
+  end
+
+  def broadcast_move_to_table(token, visible)
+    return unless visible.include?([ token.x, token.y ])
 
     ActionCable.server.broadcast(PartyChannel.stream_name(party.id, :table), move_message(token))
-    TvScreenBroadcast.call(party.id) { TvProjection.token_moved(token) }
+    TvScreenBroadcast.call(party.id) { TvProjection.token_moved(token, visible: visible) }
   end
 end

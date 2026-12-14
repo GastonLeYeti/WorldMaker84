@@ -13,8 +13,8 @@ const LEGEND_CELLS = [
 // Bottom left panel of the table: the mode of the game, what the server says
 // about the fog, and (game master only) the publication of the map. The mode is
 // shown, never switched from here: Exploration is the only one available, and
-// the combat segment says so. The fog is not served yet: an honest neutral
-// state, no invented figure.
+// the combat segment says so. The vision note only says who sees what: the
+// fog itself is drawn by the map canvas.
 export function MapContextPanel({ partyId, role, mapPublished, labels }) {
   const hud = labels.hud
   return (

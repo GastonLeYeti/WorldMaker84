@@ -18,16 +18,21 @@ class TvProjection
 
   # Map and pawns, as sent on publication and on every edit of a published map.
   def self.map_payload(map)
-    { map: TableProjection.map_state(map), tokens: tokens(map) }
+    visible = PartyVision.visible_cells(map)
+    { map: TableProjection.map_state(map, visible: visible), tokens: tokens(map, visible: visible) }
   end
 
-  def self.tokens(map)
-    map.token_positions.includes(:character).order(:id).map do |pawn|
+  # The pawns standing on a visible cell: the screen sees what a player sees.
+  def self.tokens(map, visible: PartyVision.visible_cells(map))
+    TableProjection.visible_pawns(map, visible).map do |pawn|
       { id: pawn.id, x: pawn.x, y: pawn.y, label: pawn.character.name }
     end
   end
 
-  def self.token_moved(token)
+  # Nil when the pawn does not stand on a visible cell (nothing to tell).
+  def self.token_moved(token, visible: PartyVision.visible_cells(token.map_state))
+    return nil unless visible.include?([ token.x, token.y ])
+
     { event: "token_moved", token_id: token.id, x: token.x, y: token.y }
   end
 

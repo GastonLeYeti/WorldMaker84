@@ -55,6 +55,14 @@ Cet historique des cases explorées est **partagé au niveau de la partie** et n
 
 Le MJ ne subit aucun brouillard : il dispose d'une vision complète de la carte en permanence.
 
+### Réalisation
+
+- **[TRANCHÉ]** **Ce qui bloque la vue.** Seuls les murs (`wall`) bloquent la vue, comme ils sont seuls à bloquer le déplacement. Terrain, ville et bâtiment sont décoratifs et ne bloquent pas la vue.
+- **Calcul serveur exclusif.** À chaque déplacement accepté d'un pion, à chaque arrivée ou départ d'un joueur sur le canal de la partie et à la publication de la carte, le serveur calcule le champ de vision de chaque pion dont le joueur est en ligne (`Fog::SymmetricShadowcasting`, rayon de `Rules::VisionRadius`), en fait l'union, puis diffuse l'état filtré. Le MJ et l'écran TV ne contribuent pas à la vision ; le pion d'un joueur hors ligne ne voit rien.
+- **Historique.** Les cases déjà vues sont stockées dans `map_states.seen_cells`, un bitmap (un bit par case, `y × largeur + x`) propre à la partie. Il ne fait que croître : la mise à jour fusionne les cases visibles sous verrou de ligne (`PartyVision`), si bien que deux déplacements simultanés n'effacent jamais une case vue. Un changement de dimensions de la carte le remet à zéro.
+- **Carte filtrée (joueurs et TV).** `TableProjection.map_state` renvoie `{ width, height, cells, fog }` : `fog[y][x]` vaut `unseen`, `seen` ou `visible`, et `cells[y][x]` porte le type de la case sans exception sauf `nil` pour une case jamais vue (ni terrain, ni mur, ni point de départ). Les pions ne sont transmis que sur une case actuellement visible, à tous les niveaux de profondeur d'un message.
+- **Affichage.** Une case jamais vue est un brouillard opaque, une case déjà vue est grisée, une case visible est nue ; les couleurs viennent des rôles `--c-fog-unseen` et `--c-fog-seen` de `tokens.css`, en clair et en sombre. Les trois états sont aussi donnés aux technologies d'assistance (description de la carte : nombre de cases par état).
+
 ## Rayon de vision
 
 **[TRANCHÉ]** Le rayon de vision d'un personnage, en cases, est calculé par le serveur :

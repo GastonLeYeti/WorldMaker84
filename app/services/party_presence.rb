@@ -18,7 +18,7 @@ class PartyPresence
       key = SecureRandom.uuid
       changed = !online?(party_id, kind, user_id)
       ChannelPresence.create!(party_id: party_id, user_id: user_id, kind: kind, connection_key: key, expires_at: TTL.from_now)
-      broadcast(party_id) if changed
+      broadcast(party_id, kind) if changed
       key
     end
 
@@ -29,7 +29,7 @@ class PartyPresence
       return if row.nil?
 
       row.destroy!
-      broadcast(row.party_id) unless online?(row.party_id, row.kind, row.user_id)
+      broadcast(row.party_id, row.kind) unless online?(row.party_id, row.kind, row.user_id)
     end
 
     # Pushes the expiry of a subscription forward. A row already reaped (the
@@ -39,7 +39,7 @@ class PartyPresence
 
       changed = !online?(party_id, kind, user_id)
       ChannelPresence.create!(party_id: party_id, user_id: user_id, kind: kind, connection_key: key, expires_at: TTL.from_now)
-      broadcast(party_id) if changed
+      broadcast(party_id, kind) if changed
     end
 
     # Deletes the expired rows and broadcasts for each party where a member or
@@ -50,7 +50,8 @@ class PartyPresence
 
       # Re-checks the expiry in the delete itself: a row touched meanwhile stays.
       ChannelPresence.expired.where(id: expired.map(&:id)).delete_all
-      expired.reject { |row| online?(row.party_id, row.kind, row.user_id) }.map(&:party_id).uniq.each { |id| broadcast(id) }
+      expired.reject { |row| online?(row.party_id, row.kind, row.user_id) }.map { |row| [ row.party_id, row.kind ] }.uniq
+             .each { |party_id, kind| broadcast(party_id, kind) }
     end
 
     # Presence of the party as the subscriber of +audience+ (:gm or :table) may
@@ -83,10 +84,13 @@ class PartyPresence
       { "pseudo" => user.pseudo, "role" => membership.role, "online" => online, "dice_style" => { "color" => user.dice_color, "finish" => user.dice_finish } }
     end
 
-    def broadcast(party_id)
+    # Tells both streams who is online. A member coming or going also changes
+    # what the party sees: the fog is recomputed and sent (see PartyVision).
+    def broadcast(party_id, kind)
       %i[table gm].each do |audience|
         ActionCable.server.broadcast(PartyChannel.stream_name(party_id, audience), { "event" => "presence_changed" }.merge(snapshot(party_id, audience)))
       end
+      PartyVision.recompute_party(party_id) if kind == "party"
     end
   end
 end

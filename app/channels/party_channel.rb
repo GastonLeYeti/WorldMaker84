@@ -46,12 +46,14 @@ class PartyChannel < ApplicationCable::Channel
     state = { event: "initial_state", map: nil, presence: PartyPresence.snapshot(membership.party_id, membership.gm? ? :gm : :table) }
     return state if map.nil? || !(membership.gm? || map.published?)
 
-    state.merge(map: projection_for(membership).map_state(map), tokens: tokens_for(membership, map))
+    state.merge(membership.gm? ? gm_map(map) : table_map(map))
   end
 
-  def projection_for(membership) = membership.gm? ? GmProjection : TableProjection
+  def gm_map(map) = { map: GmProjection.map_state(map), tokens: GmProjection.tokens(map) }
 
-  def tokens_for(membership, map)
-    membership.gm? ? GmProjection.tokens(map) : TableProjection.tokens(map, current_user)
+  # The fog is computed once for the map and the pawns of the player.
+  def table_map(map)
+    visible = PartyVision.visible_cells(map)
+    { map: TableProjection.map_state(map, visible: visible), tokens: TableProjection.tokens(map, current_user, visible: visible) }
   end
 end

@@ -1033,6 +1033,7 @@ fr:
         token_cell: "%{label} : colonne %{x}, ligne %{y}"
         move_hint: "Flèches du clavier : déplacer le pion d'une case."
         move_refused: "Déplacement refusé."
+        fog_summary: "%{visible} cases visibles, %{seen} cases déjà vues, %{unseen} cases jamais vues"
         empty: "Aucune carte n'est affichée pour le moment."
         publication:
           action: "Publier aux joueurs"
@@ -1047,7 +1048,7 @@ fr:
           combat: "Combat"
           combat_unavailable: "Le combat n'est pas encore disponible."
           vision: "Vision"
-          vision_unavailable: "Le brouillard de guerre n'est pas encore calculé par le serveur."
+          vision_unavailable: "Le serveur calcule la vue des joueurs connectés. Le MJ voit toute la carte."
           actions: "Actions"
           selection_title: "Pions"
           selection_empty: "Aucun pion sur la carte."

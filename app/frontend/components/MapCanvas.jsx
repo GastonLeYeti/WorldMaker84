@@ -27,6 +27,8 @@ function readPalette() {
     success: cssToken("--c-success"),
     fontUi: cssToken("--f") || "sans-serif",
     fontSize: parseInt(cssToken("--t1"), 10) || 13,
+    fogSeen: cssToken("--c-fog-seen"),
+    fogUnseen: cssToken("--c-fog-unseen"),
     cells: Object.fromEntries(Object.entries(CELL_FILLS).map(([kind, { token }]) => [kind, cssToken(token)])),
   }
 }
@@ -63,6 +65,32 @@ function CellNodes({ map, cell, palette }) {
           width={cell}
           height={cell}
           fill={palette.cells[kind]}
+          listening={false}
+        />,
+      )
+    })
+  })
+  return nodes
+}
+
+// Fog of war of a player map: one node per cell that is not currently visible,
+// opaque when never seen ("fog-unseen"), greyed when seen ("fog-seen"). The
+// states come from the server (map.fog); nothing is computed here.
+function FogNodes({ map, cell, palette }) {
+  const nodes = []
+  map.fog.forEach((row, y) => {
+    row.forEach((state, x) => {
+      if (state === "visible") return
+      const unseen = state === "unseen"
+      nodes.push(
+        <Rect
+          key={`fog-${x}-${y}`}
+          name={unseen ? "fog-unseen" : "fog-seen"}
+          x={x * cell}
+          y={y * cell}
+          width={cell}
+          height={cell}
+          fill={unseen ? palette.fogUnseen : palette.fogSeen}
           listening={false}
         />,
       )
@@ -174,6 +202,7 @@ export default function MapCanvas({ map, tokens, cell, role, onDrop, labelSize, 
         <Rect width={width} height={height} fill={palette.surface} listening={false} />
         <CellNodes map={map} cell={cell} palette={palette} />
         <GridLines width={map.width} height={map.height} cell={cell} stroke={palette.hairline} />
+        {map.fog && <FogNodes map={map} cell={cell} palette={palette} />}
         {(map.start_points ?? []).map(([x, y]) => (
           <Circle
             key={`start-${x}-${y}`}

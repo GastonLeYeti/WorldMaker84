@@ -7,7 +7,7 @@ Un client supplémentaire, **sans compte utilisateur associé**, peut rejoindre 
 ## Règles fonctionnelles
 
 - Authentifié par un **lien secret** propre à la `Party` (pas de connexion à un compte) — voir [`flux-temps-reel.md`](flux-temps-reel.md), flux 1 et flux 7.
-- Reprend la **vue joueurs** de la carte : brouillard de guerre cumulé de la `Party` (voir [`carte-et-brouillard-de-guerre.md`](carte-et-brouillard-de-guerre.md)). **[TRANCHÉ]** Cette vue est une union de la vision de tous les personnages joueurs connectés — la TV n'a pas de règle d'affichage spécifique, elle applique exactement la même logique que l'écran de n'importe quel joueur.
+- Reprend la **vue joueurs** de la carte : brouillard de guerre cumulé de la `Party` (voir [`carte-et-brouillard-de-guerre.md`](carte-et-brouillard-de-guerre.md)). **[TRANCHÉ]** Cette vue est une union de la vision de tous les personnages joueurs connectés — la TV n'a pas de règle d'affichage spécifique, elle applique exactement la même logique que l'écran de n'importe quel joueur. Le serveur ne lui envoie que la carte filtrée (`width`, `height`, `cells` avec `nil` pour une case jamais vue, `fog`) et les pions sur une case actuellement visible ; l'événement `fog_updated` remplace la carte et les pions de l'écran, et `token_moved` ne lui parvient que pour un pion visible. Le brouillard est dessiné comme sur l'écran d'un joueur : opaque sur une case jamais vue, grisé sur une case déjà vue.
 - **N'affiche ni fiche de personnage, ni information réservée au MJ.** **[TRANCHÉ]** La TV n'affiche **aucun PV et aucun état de personnage** (ni « Blessé », ni « Critique », ni « À terre »). Elle affiche :
   - la carte publique ;
   - les pions ;

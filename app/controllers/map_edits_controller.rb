@@ -35,5 +35,6 @@ class MapEditsController < ApplicationController
     ActionCable.server.broadcast(PartyChannel.stream_name(party.id, :table),
                                  { event: "map_updated", map: TableProjection.map_state(map) })
     TvScreenBroadcast.call(party.id) { TvProjection.map_payload(map).merge(event: "map_updated") }
+    PartyVision.recompute_and_broadcast(map)
   end
 end

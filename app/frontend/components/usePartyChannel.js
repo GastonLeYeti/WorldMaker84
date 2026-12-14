@@ -1,14 +1,24 @@
 import { useEffect, useReducer, useRef } from "react"
 import { createConsumer } from "@rails/actioncable"
 
-const INITIAL = { map: null, tokens: [], ready: false }
+const INITIAL = { map: null, tokens: [], ready: false, mineIds: [] }
+
+// Ids of the pawns the server flagged as the user's own.
+const ownIds = (tokens) => tokens.filter((token) => token.mine === true).map((token) => token.id)
 
 // State of the map as the server tells it. The browser holds no rule: it
 // stores what the channel sends and nothing else.
 function reduce(state, data) {
   switch (data?.event) {
     case "initial_state":
-      return { map: data.map ?? null, tokens: data.tokens ?? [], ready: true }
+      return { map: data.map ?? null, tokens: data.tokens ?? [], ready: true, mineIds: ownIds(data.tokens ?? []) }
+    case "fog_updated":
+      // The shared state holds no `mine`: the pawns the user owns are remembered.
+      return {
+        ...state,
+        map: data.map ?? null,
+        tokens: (data.tokens ?? []).map((token) => ({ ...token, mine: state.mineIds.includes(token.id) })),
+      }
     case "token_moved":
       return { ...state, tokens: state.tokens.map((t) => (t.id === data.token_id ? { ...t, x: data.x, y: data.y } : t)) }
     case "map_updated":
