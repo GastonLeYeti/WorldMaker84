@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -117,6 +117,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
     t.check_constraint "rarity::text = ANY (ARRAY['common'::character varying, 'uncommon'::character varying, 'rare'::character varying, 'epic'::character varying, 'legendary'::character varying]::text[])", name: "creatures_rarity_known"
     t.check_constraint "strength >= 1 AND strength <= 30", name: "creatures_strength_range"
     t.check_constraint "wisdom >= 1 AND wisdom <= 30", name: "creatures_wisdom_range"
+  end
+
+  create_table "dice_rolls", force: :cascade do |t|
+    t.bigint "party_id", null: false
+    t.bigint "user_id", null: false
+    t.string "mode", null: false
+    t.jsonb "composition", null: false
+    t.integer "modifier", default: 0, null: false
+    t.string "advantage", default: "none", null: false
+    t.integer "advantage_sides"
+    t.jsonb "dice", null: false
+    t.integer "total", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["party_id", "created_at", "id"], name: "index_dice_rolls_on_party_and_chronology"
+    t.index ["party_id"], name: "index_dice_rolls_on_party_id"
+    t.index ["user_id"], name: "index_dice_rolls_on_user_id"
+    t.check_constraint "advantage::text = ANY (ARRAY['none'::character varying, 'advantage'::character varying, 'disadvantage'::character varying]::text[])", name: "dice_rolls_advantage_known"
+    t.check_constraint "jsonb_typeof(composition) = 'array'::text AND jsonb_typeof(dice) = 'array'::text", name: "dice_rolls_json_arrays"
+    t.check_constraint "mode::text = ANY (ARRAY['virtual'::character varying, 'physical'::character varying]::text[])", name: "dice_rolls_mode_known"
   end
 
   create_table "game_session_attendances", force: :cascade do |t|
@@ -356,6 +376,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_100000) do
   add_foreign_key "characters", "users", on_delete: :restrict
   add_foreign_key "creatures", "universes", column: "source_universe_id", on_delete: :restrict
   add_foreign_key "creatures", "universes", on_delete: :restrict
+  add_foreign_key "dice_rolls", "parties", on_delete: :restrict
+  add_foreign_key "dice_rolls", "users", on_delete: :restrict
   add_foreign_key "game_session_attendances", "game_sessions", on_delete: :cascade
   add_foreign_key "game_session_attendances", "party_memberships", on_delete: :restrict
   add_foreign_key "game_session_response_tokens", "game_sessions", on_delete: :cascade
