@@ -84,8 +84,8 @@ RSpec.describe "Dice roll broadcast", :dice_roll_action, type: :request do
     it "only holds the allowed keys, the required ones included" do
       event = roll_events(table_stream_of(party)).last
 
-      expect(event.keys - ROLL_EVENT_KEYS).to be_empty
-      expect(REQUIRED_ROLL_EVENT_KEYS - event.keys).to be_empty
+      expect(event.keys - DiceRollActionHelpers::ROLL_EVENT_KEYS).to be_empty
+      expect(DiceRollActionHelpers::REQUIRED_ROLL_EVENT_KEYS - event.keys).to be_empty
     end
 
     it "is saved before it is broadcast and never reaches the streams of another party" do
