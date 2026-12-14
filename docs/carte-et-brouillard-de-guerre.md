@@ -61,7 +61,9 @@ Le MJ ne subit aucun brouillard : il dispose d'une vision complète de la carte 
 
 - **rayon de base : 4 cases** ;
 - **+2 cases, une seule fois**, si le personnage possède une compétence « Vision », quelle qu'en soit l'origine
-  (raciale, de métier ou bonus) — deux compétences « Vision » ne donnent pas +4 ;
+  (raciale, de métier ou bonus) — deux compétences « Vision » ne donnent pas +4. La compétence est reconnue par son
+  nom, jamais par son identifiant en base ; la comparaison ignore la casse, les espaces de bord et les accents
+  (« vision », « Vision » et «  VISION » comptent ; « Vision nocturne » ne compte pas) ;
 - **+ la somme des bonus de vision de tous les objets équipés** : chaque objet de l'arsenal porte un bonus de vision
   réglé par le MJ, positif ou négatif (un malus est permis) — voir [`armes-et-inventaire.md`](armes-et-inventaire.md) ;
 - le résultat **ne descend jamais sous 1 case**.
