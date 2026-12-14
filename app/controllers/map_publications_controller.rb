@@ -26,5 +26,6 @@ class MapPublicationsController < ApplicationController
   def broadcast_publication(map)
     ActionCable.server.broadcast(PartyChannel.stream_name(party.id, :table),
                                  { event: "map_published", map: TableProjection.map_state(map) })
+    TvScreenBroadcast.call(party.id) { TvProjection.map_payload(map).merge(event: "map_published") }
   end
 end

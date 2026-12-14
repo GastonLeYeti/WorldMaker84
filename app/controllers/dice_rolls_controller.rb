@@ -53,5 +53,6 @@ class DiceRollsController < ApplicationController
 
   def broadcast(event)
     %i[gm table].each { |audience| ActionCable.server.broadcast(PartyChannel.stream_name(party.id, audience), event) }
+    TvScreenBroadcast.call(party.id) { event }
   end
 end

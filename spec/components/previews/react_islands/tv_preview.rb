@@ -56,7 +56,12 @@ module ReactIslands
     end
 
     def screen_props
-      { partyId: Samples::PARTY_ID, labels: { ending_soon: I18n.t("tv_screens.ending_soon") } }
+      { partyId: Samples::PARTY_ID, labels: screen_labels }
+    end
+
+    def screen_labels
+      { ending_soon: I18n.t("tv_screens.ending_soon"), waiting: I18n.t("tv_screens.waiting"),
+        stage: I18n.t("tv_screens.stage"), header: I18n.t("library_tv.header").to_h, dice: I18n.t("library_dice").to_h }
     end
   end
 end

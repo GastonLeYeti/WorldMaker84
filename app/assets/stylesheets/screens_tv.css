@@ -14,7 +14,7 @@
     z-index: 1;
     min-height: 100vh;
     display: grid;
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto 1fr;
     gap: var(--s5);
     padding: var(--s6);
     font-size: var(--t4);
@@ -48,6 +48,12 @@
   .tv-page__title {
     font-size: var(--t5);
     font-weight: 600;
+  }
+
+  .tv-page__island {
+    display: grid;
+    align-content: start;
+    gap: var(--s5);
   }
 
   /* The table: waits for what the server will send. Nothing is invented here. */

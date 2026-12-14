@@ -25,6 +25,14 @@
     font-size: var(--t4);
   }
 
+  /* Public map of the screen: centred, read only. */
+  .tv-map {
+    display: grid;
+    place-items: center;
+    padding: var(--s4);
+    overflow: hidden;
+  }
+
   /* TV bands: the same lists as the table, in large print. */
   .tv-band {
     display: grid;

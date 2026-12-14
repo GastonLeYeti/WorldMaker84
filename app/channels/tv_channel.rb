@@ -20,6 +20,7 @@ class TvChannel < ApplicationCable::Channel
       stream_from self.class.screen_stream(party_id)
       @presence = { party_id: party_id.to_i, kind: "tv" }
       @presence_key = PartyPresence.register(**@presence)
+      transmit(TvProjection.initial_state(Party.find(party_id)))
     elsif game_master_of?(party_id)
       stream_from self.class.game_master_stream(party_id)
     else
