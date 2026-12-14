@@ -134,7 +134,7 @@ export default function DicePopup({ labels, onRoll, players = [], history = [], 
             </div>
             <div className="dice-popup__side">
               <SoundToggle labels={labels} onChange={setSoundOn} />
-              <PlayerDiceKey players={players} labels={labels} />
+              {players.length > 0 && <PlayerDiceKey players={players} labels={labels} />}
               <RollHistory entries={listed} labels={labels} />
             </div>
           </div>
