@@ -988,6 +988,9 @@ fr:
           one: "%{count} membre"
           other: "%{count} membres"
         own: "Vous"
+      pitch:
+        title: "Pitch"
+        published_on: "Publié le"
   map_tabs:
     show:
       title: "Carte — %{name}"
