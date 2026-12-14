@@ -48,7 +48,8 @@ class PartyPresence
       expired = ChannelPresence.expired.to_a
       return if expired.empty?
 
-      ChannelPresence.where(id: expired.map(&:id)).delete_all
+      # Re-checks the expiry in the delete itself: a row touched meanwhile stays.
+      ChannelPresence.expired.where(id: expired.map(&:id)).delete_all
       expired.reject { |row| online?(row.party_id, row.kind, row.user_id) }.map(&:party_id).uniq.each { |id| broadcast(id) }
     end
 
