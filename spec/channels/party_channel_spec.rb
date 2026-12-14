@@ -92,7 +92,7 @@ RSpec.describe "Party channel", :party_channel, type: :channel do
     end
 
     it "carries the player view of the map (TableProjection), never the game master one" do
-      expect(initial_states.first.keys).to contain_exactly("event", "map", "tokens")
+      expect(initial_states.first.keys).to contain_exactly("event", "map", "presence", "tokens")
       expect(initial_states.first["map"]).to eq(deep_stringify(TableProjection.map_state(map.reload)))
     end
 
@@ -158,17 +158,20 @@ RSpec.describe "Party channel", :party_channel, type: :channel do
       subscribe_as(game_master, party_without_map.id)
 
       expect(subscription).to be_confirmed
-      expect(initial_states.last).to eq("event" => "initial_state", "map" => nil)
+      expect(initial_states.last.except("presence")).to eq("event" => "initial_state", "map" => nil)
     end
   end
 
   describe "the initial state is sent to the subscriber only" do
     it "is transmitted, not broadcast to the streams of the party" do
-      before_broadcasts = broadcasts_count
+      # Opening the subscription may broadcast the presence change of the
+      # table, but never the initial state itself.
+      subscribe_as(player, party.id)
+      subscribe_as(gm, party.id)
 
-      expect { subscribe_as(player, party.id) }.not_to have_broadcasted_to(table_stream(party))
-      expect { subscribe_as(gm, party.id) }.not_to have_broadcasted_to(gm_stream(party))
-      expect(broadcasts_count).to eq(before_broadcasts)
+      streams = [ table_stream(party), gm_stream(party) ]
+      sent = streams.flat_map { |stream| broadcasts(stream).map { |raw| JSON.parse(raw)["event"] } }
+      expect(sent).not_to include("initial_state")
     end
   end
 

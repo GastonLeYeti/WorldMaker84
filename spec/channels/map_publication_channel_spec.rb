@@ -34,7 +34,7 @@ RSpec.describe "Party channel and map publication", :party_channel, type: :chann
 
       expect(subscription).to be_confirmed
       expect(initial_states.size).to eq(1)
-      expect(initial_states.first).to eq("event" => "initial_state", "map" => nil)
+      expect(initial_states.first.except("presence")).to eq("event" => "initial_state", "map" => nil)
     end
 
     it "sends the player no dimension, cell, start point nor pawn in any message" do
