@@ -184,8 +184,9 @@ RSpec.describe "Rules::VisionRadius" do
            "accepted from a request (bin/rails routes and permitted parameters), then no route nor permitted " \
            "parameter lets the client set the computed radius" do
     # Names under which a request could carry the computed radius or one of
-    # its parts.
-    forbidden = /\b(vision_radius|radius|skill_bonus|item_bonus|vision_bonus)\b/
+    # its parts. The vision bonus of an item is an armory attribute the game
+    # master may set, not a part of the computed radius: it is not listed.
+    forbidden = /\b(vision_radius|radius|skill_bonus|item_bonus)\b/
 
     it "has no route naming the radius or its parts" do
       paths = Rails.application.routes.routes.map { |route| route.path.spec.to_s }
