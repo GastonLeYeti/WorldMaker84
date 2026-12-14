@@ -40,9 +40,9 @@
 module DiceRollActionHelpers
   include ActionCable::TestHelper
 
-  ROLL_EVENT_KEYS = %w[event id mode author composition modifier advantage advantage_sides dice total critical
+  ROLL_EVENT_KEYS = %w[event id mode author author_dice_style composition modifier advantage advantage_sides dice total critical
                        created_at].freeze
-  REQUIRED_ROLL_EVENT_KEYS = %w[event id mode author composition modifier advantage dice total].freeze
+  REQUIRED_ROLL_EVENT_KEYS = %w[event id mode author author_dice_style composition modifier advantage dice total].freeze
 
   def roll_path(party) = "/parties/#{party.id}/dice_rolls"
   def physical_roll_path(party) = "/parties/#{party.id}/physical_dice_rolls"

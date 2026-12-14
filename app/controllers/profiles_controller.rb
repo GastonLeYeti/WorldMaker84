@@ -5,7 +5,7 @@
 # path or in the accepted parameters, and the readable identifier is never
 # permitted (it is frozen at creation).
 class ProfilesController < ApplicationController
-  NON_CREDENTIAL_PARAMS = %i[pseudo theme_preference].freeze
+  NON_CREDENTIAL_PARAMS = %i[pseudo theme_preference dice_color dice_finish].freeze
   CREDENTIAL_PARAMS = %i[email password password_confirmation current_password].freeze
 
   # Brute force protection of the current password (same budget as DeviseRateLimited):
@@ -62,7 +62,7 @@ class ProfilesController < ApplicationController
   end
 
   # Changing the e-mail or the password requires the current password
-  # (Devise's update_with_password); the pseudo and the theme do not.
+  # (Devise's update_with_password); the pseudo, the theme and the dice style do not.
   def update_account
     if credentials_change?
       current_user.update_with_password(account_params)

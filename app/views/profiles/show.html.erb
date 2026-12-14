@@ -64,6 +64,44 @@
     <% end %>
   <% end %>
 
+  <%= render CardComponent.new(aria: { labelledby: "profile-dice" }, class: "profile__card") do %>
+    <h2 id="profile-dice" class="profile__card-title"><%= t(".dice.title") %></h2>
+    <p class="profile__note"><%= t(".dice.note") %></p>
+    <%= form_with model: current_user, scope: :user, url: profile_path, method: :patch, class: "profile__form dice-pref" do %>
+      <span class="dice-swatch dice-hue--<%= current_user.dice_color_in_database %> dice-pref__preview" data-finish="<%= current_user.dice_finish_in_database %>"
+            role="img" aria-label="<%= t(".dice.preview") %>"></span>
+      <fieldset class="dice-pref__group">
+        <legend><%= t(".dice.color") %></legend>
+        <% User::DICE_COLORS.each do |value| %>
+          <label class="dice-pref__option" for="user_dice_color_<%= value %>">
+            <%= radio_button_tag "user[dice_color]", value, current_user.dice_color_in_database == value, id: "user_dice_color_#{value}" %>
+            <span class="dice-color__chip dice-hue--<%= value %>" aria-hidden="true"></span>
+            <%= t(".dice.colors.#{value}") %>
+          </label>
+        <% end %>
+      </fieldset>
+      <% if errors[:dice_color].any? %>
+        <p class="profile__alert" role="alert"><%= errors.messages_for(:dice_color).to_sentence %></p>
+      <% end %>
+      <fieldset class="dice-pref__group">
+        <legend><%= t(".dice.finish") %></legend>
+        <% User::DICE_FINISHES.each do |value| %>
+          <label class="dice-pref__option" for="user_dice_finish_<%= value %>">
+            <%= radio_button_tag "user[dice_finish]", value, current_user.dice_finish_in_database == value, id: "user_dice_finish_#{value}" %>
+            <span class="dice-swatch dice-hue--<%= current_user.dice_color_in_database %>" data-finish="<%= value %>" aria-hidden="true"></span>
+            <%= t(".dice.finishes.#{value}") %>
+          </label>
+        <% end %>
+      </fieldset>
+      <% if errors[:dice_finish].any? %>
+        <p class="profile__alert" role="alert"><%= errors.messages_for(:dice_finish).to_sentence %></p>
+      <% end %>
+      <div class="profile__actions">
+        <%= render ButtonComponent.new(type: "submit").with_content(t(".dice.save")) %>
+      </div>
+    <% end %>
+  <% end %>
+
   <%= render CardComponent.new(aria: { labelledby: "profile-email" }, class: "profile__card") do %>
     <h2 id="profile-email" class="profile__card-title"><%= t(".email_title") %></h2>
     <%= form_with model: current_user, scope: :user, url: profile_path, method: :patch, class: "profile__form" do %>
