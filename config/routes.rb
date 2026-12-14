@@ -120,7 +120,8 @@ Rails.application.routes.draw do
 
     # Dice rolls of the table, any member: virtual roll (thrown by the server)
     # and entry of a physical roll. Both are saved, then broadcast.
-    post "dice_rolls", to: "dice_rolls#create", as: :dice_rolls
+    get "dice_rolls", to: "dice_rolls#index", as: :dice_rolls
+    post "dice_rolls", to: "dice_rolls#create"
     post "physical_dice_rolls", to: "physical_dice_rolls#create", as: :physical_dice_rolls
 
     get "partie-mj", to: "gm_party_tabs#show", as: :gm_party_tab

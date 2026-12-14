@@ -6,6 +6,23 @@
 class DiceRollsController < ApplicationController
   include PartyScoped
 
+  HISTORY_SIZE = 20
+  RATE_LIMIT = 20
+
+  # Both creation actions (virtual roll, physical entry) share one counter per
+  # account: 20 rolls a minute. The refusal comes before any draw or save.
+  rate_limit to: RATE_LIMIT, within: 1.minute, only: :create, scope: :dice_rolls,
+             by: -> { current_user.id }, with: -> { render_rate_limited }
+
+  # GET /parties/:party_id/dice_rolls
+  # The latest rolls of the party, oldest first, as the broadcast events.
+  def index
+    authorize DiceRoll.new(party: party), :show?
+    rolls = policy_scope(DiceRoll).where(party_id: party.id).includes(:user)
+                                  .order(created_at: :desc, id: :desc).limit(HISTORY_SIZE).reverse
+    render json: rolls.map { |roll| DiceRollProjection.call(roll) }
+  end
+
   # POST /parties/:party_id/dice_rolls
   #   { composition: [{ sides, count }], modifier, advantage, advantage_sides }
   def create
@@ -19,6 +36,10 @@ class DiceRollsController < ApplicationController
   end
 
   private
+
+  def render_rate_limited
+    render json: { errors: [ I18n.t("dice_roll_creation.errors.rate_limited") ] }, status: :too_many_requests
+  end
 
   def creation = DiceRollCreation.new(party: party, user: current_user)
 
