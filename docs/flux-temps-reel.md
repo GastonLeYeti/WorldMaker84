@@ -29,10 +29,10 @@ Réalisation actuelle (avant brouillard) : la demande est la mutation HTTP `PATC
 
 | # | Émetteur → Récepteur | Contenu / effet |
 |---|---|---|
-| 1 | Client → Serveur | Émet une demande de lancer : composition (types et nombre de dés, lancer mixte possible, 10 dés au maximum), modificateurs (bonus/malus, avantage/désavantage sur le type de dé désigné), et indication du mode — lancer virtuel ou saisie d'un résultat physique. |
-| 2 | Serveur | Lancer virtuel : génère les résultats aléatoires et calcule la somme avec les modificateurs. Lancer physique : enregistre directement le résultat saisi par l'utilisateur, sans recalcul, mais avec les mêmes modificateurs appliqués si pertinent. |
+| 1 | Client → Serveur | Demande de lancer par **requête HTTP** (CSRF, Pundit, membres de la partie uniquement ; jamais par le WebSocket) : `POST /parties/:party_id/dice_rolls` (lancer virtuel : composition, modificateur, avantage/désavantage sur un type de dé de la composition) ou `POST /parties/:party_id/physical_dice_rolls` (saisie physique : dés et valeurs lues, modificateur). La composition compte 10 dés au maximum, second jet de l'avantage compris ; au-delà, ou pour une valeur hors plage, le serveur répond 422 avec des messages en français, sans tirage ni écriture. |
+| 2 | Serveur | Lancer virtuel : tire les dés par le moteur de règles (aucun résultat n'est accepté du client) et calcule le total avec le modificateur. Saisie physique : valide chaque valeur dans la plage de son dé, déduit la composition et calcule le total. Dans les deux cas le critique (20 ou 1 naturel du d20 conservé) est calculé par le serveur. |
 | 3 | Serveur | Persiste l'entrée dans l'historique de la partie (auteur, composition, résultat, mode, horodatage). |
-| 4 | Serveur → Clients | Diffuse le résultat à l'ensemble des participants connectés au canal de la `Party`, pour déclencher une animation synchronisée chez tous les clients (lancer virtuel) ou un simple ajout à l'historique visible (lancer physique). |
+| 4 | Serveur → Clients | Diffuse l'événement `{ event: "dice_rolled", id, mode, author, composition, modifier, advantage, advantage_sides, dice, total, critical, created_at }` sur les flux `party:<id>:gm` et `party:<id>:table` (`author` est le pseudo, jamais l'e-mail). Le canal reste en réception seule : seul l'appel HTTP crée un lancer. |
 
 ## 4. Création et génération asynchrone d'une partie
 

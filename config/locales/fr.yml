@@ -687,6 +687,16 @@ fr:
     invalid:
       heading: "Lien de réponse invalide"
       body: "Ce lien ne permet plus de répondre : il a peut-être déjà servi ou expiré. Répondez depuis l'application."
+  dice_roll_creation:
+    errors:
+      composition: "La composition doit lister des dés d4, d6, d8, d10, d12 ou d20, en nombre entier au moins égal à 1."
+      modifier: "Le modificateur doit être un nombre entier."
+      advantage: "L'avantage doit être « aucun », « avantage » ou « désavantage »."
+      advantage_sides: "L'avantage doit porter sur un type de dé présent dans le lancer."
+      too_many_dice: "Un lancer compte %{max} dés au maximum, second jet de l'avantage compris."
+      no_dice: "Indiquez au moins un dé."
+      die: "Chaque dé doit être un d4, d6, d8, d10, d12 ou d20."
+      value: "Chaque valeur doit être un nombre entier compris entre 1 et le nombre de faces du dé."
   attendances:
     errors:
       invalid_status: "La réponse doit être présent, peut-être ou absent."
