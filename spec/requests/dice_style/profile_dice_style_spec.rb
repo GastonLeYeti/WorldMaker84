@@ -19,8 +19,9 @@ RSpec.describe "Profile dice style", type: :request do
                                      user: { email: user.email, password: valid_password } }
   end
 
-  def patch_profile(params, token: nil)
-    token ||= csrf_token_from(profile_path)
+  def patch_profile(params = {}, token: nil, **rest)
+    params = params.merge(rest)
+    token ||= csrf_token_from(profile_path, action: profile_path)
     patch profile_path, params: params.merge(authenticity_token: token)
   end
 
@@ -90,7 +91,7 @@ RSpec.describe "Profile dice style", type: :request do
       patch_profile(user: { dice_color: "pink" })
 
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response.body).to include(I18n.t("errors.messages.inclusion"))
+      expect(response.body).to include(ERB::Util.html_escape(I18n.t("errors.messages.inclusion")))
       expect(response.body).not_to include("translation missing")
       expect(account.reload.dice_color).to eq("accent")
     end
@@ -99,7 +100,7 @@ RSpec.describe "Profile dice style", type: :request do
       patch_profile(user: { dice_finish: "chrome" })
 
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response.body).to include(I18n.t("errors.messages.inclusion"))
+      expect(response.body).to include(ERB::Util.html_escape(I18n.t("errors.messages.inclusion")))
       expect(account.reload.dice_finish).to eq("mat")
     end
   end
