@@ -214,6 +214,18 @@ fr:
               invalid: "doit appartenir à l'univers de la partie."
             bonus_skill:
               already_acquired: "est déjà acquise par la race ou le métier."
+        dice_roll:
+          attributes:
+            composition:
+              invalid: "doit lister des dés d4, d6, d8, d10, d12 ou d20, en nombre au moins égal à 1."
+            dice:
+              invalid: "contient un dé invalide."
+              too_many: "ne peut pas contenir plus de %{count} dés, second jet de l'avantage compris."
+              mismatch: "ne correspond pas à la composition du lancer."
+            advantage:
+              invalid: "est incohérent avec les dés lancés."
+            total:
+              invalid: "doit être la somme des dés gardés et du modificateur."
         token_position:
           attributes:
             base:
