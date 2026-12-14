@@ -775,6 +775,9 @@ fr:
       other: "%{count} parties"
     empty: "Aucune partie fermée pour le moment. Les parties que vous fermez, ou que votre MJ ferme, sont archivées ici en lecture seule."
     closed_on: "Fermée le %{date}"
+  token_positions:
+    errors:
+      cell_not_visible: "Ce déplacement n'est pas possible."
   maps:
     publish:
       success: "La carte est publiée aux joueurs."

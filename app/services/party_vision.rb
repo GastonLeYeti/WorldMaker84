@@ -11,12 +11,13 @@ class PartyVision
   class << self
     # Set of the [x, y] cells currently visible on +map+.
     def visible_cells(map)
-      sources = online_pawns(map).map do |pawn|
-        { origin: [ pawn.x, pawn.y ], radius: Rules::VisionRadius.call(character: pawn.character).radius }
-      end
-      return Set.new if sources.empty?
+      field_of_view(map, online_pawns(map))
+    end
 
-      Fog::SymmetricShadowcasting.visible_union(grid: Fog::CellsGrid.new(map.cells), sources: sources)
+    # Cells in the field of view of +pawn+ alone (what its player sees as soon
+    # as he is online), online or not.
+    def pawn_view(map, pawn)
+      field_of_view(map, [ pawn ])
     end
 
     # State of a cell for the table: "visible", "seen" or "unseen".
@@ -61,15 +62,34 @@ class PartyVision
     # that two simultaneous moves never erase a cell seen by the other.
     # Reloads +map+ with the stored history and returns the visible cells.
     def refresh_history(map)
-      visible = visible_cells(map)
+      visible = nil
       map.with_lock do
+        # Computed on the map as reloaded by the lock: a resize meanwhile
+        # can never shift the bits of the history.
+        visible = visible_cells(map)
         merged = Fog::SeenBitmap.merge(map.seen_cells, width: map.width, height: map.height, cells: visible)
         map.update_columns(seen_cells: merged) unless merged == map.seen_cells
       end
       visible
     end
 
+    # What the table and the screen can see of +map+: visible cells, seen
+    # cells and visible pawns. Two equal signatures need no new broadcast.
+    def signature(map, visible = visible_cells(map))
+      [ visible, map.seen_cells, TableProjection.visible_pawns(map, visible).map { |pawn| [ pawn.id, pawn.x, pawn.y ] } ]
+    end
+
     private
+
+    # Union of the fields of view of +pawns+ on the cells of +map+.
+    def field_of_view(map, pawns)
+      sources = pawns.map do |pawn|
+        { origin: [ pawn.x, pawn.y ], radius: Rules::VisionRadius.call(character: pawn.character).radius }
+      end
+      return Set.new if sources.empty?
+
+      Fog::SymmetricShadowcasting.visible_union(grid: Fog::CellsGrid.new(map.cells), sources: sources)
+    end
 
     # Pawns of the players online on the party channel.
     def online_pawns(map)
