@@ -40,4 +40,7 @@ module DiceRollHelpers
   def accepted?(attributes) = DiceRoll.new(attributes).save && DiceRoll.exists?
 end
 
-RSpec.configure { |config| config.include DiceRollHelpers, type: :dice_roll_model }
+RSpec.configure do |config|
+  config.include DiceRollHelpers, type: :dice_roll_model
+  config.include ActiveSupport::Testing::TimeHelpers, type: :dice_roll_model
+end
