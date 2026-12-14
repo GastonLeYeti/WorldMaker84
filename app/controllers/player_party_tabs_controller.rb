@@ -13,9 +13,18 @@ class PlayerPartyTabsController < PartyShellController
 
   def show
     @members = members
+    @pitch = published_pitch
   end
 
   private
+
+  # Published version of the pitch, served by the player projection only (never
+  # the draft of the game master); nil, hence no block, until it is published
+  # with a text.
+  def published_pitch
+    pitch = TableProjection.pitch(party)
+    pitch if pitch && pitch[:text].present?
+  end
 
   # The game master has their own Partie tab; this page is the player's. Runs
   # after the scoped party loading (PartyScoped), so only the game master of

@@ -11,6 +11,17 @@
 
   <%# Slots of the tickets still to ship (next session and attendance answer, planning epic): rendered only once their content exists. %>
 
+  <%# Placement: right under the header, before the members: the story of the party comes first. Absent until the game master publishes a non-empty version, so that nothing betrays its existence. %>
+  <% if @pitch %>
+    <%= render CardComponent.new(aria: { labelledby: "party-tab-pitch-title" }) do %>
+      <div class="party-tab__section-head">
+        <h2 id="party-tab-pitch-title" class="party-tab__section-title"><%= t(".pitch.title") %></h2>
+        <p class="party-tab__count ds-tabular"><%= t(".pitch.published_on") %> <time datetime="<%= @pitch[:published_at] %>"><%= l(Time.iso8601(@pitch[:published_at]).to_date) %></time></p>
+      </div>
+      <p class="party-tab__pitch-published"><%= @pitch[:text] %></p>
+    <% end %>
+  <% end %>
+
   <%= render CardComponent.new(aria: { labelledby: "party-tab-members-title" }) do %>
     <div class="party-tab__section-head">
       <h2 id="party-tab-members-title" class="party-tab__section-title"><%= t(".members.title") %></h2>
