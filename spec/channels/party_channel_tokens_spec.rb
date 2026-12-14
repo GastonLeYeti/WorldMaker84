@@ -230,7 +230,9 @@ RSpec.describe "Party channel: pawns in the initial state", :party_channel, type
         end
 
         it "keeps the game master view of the map next to the pawns" do
-          expect(serialized_initial_state.keys).to contain_exactly("event", "map", "presence", "tokens")
+          # fog_memory and vision: the settings of the fog of the game master
+          # (spec/support/fog_gm_controls_helpers.rb).
+          expect(serialized_initial_state.keys).to contain_exactly("event", "map", "presence", "tokens", "fog_memory", "vision")
           expect(serialized_initial_state["map"]).to eq(JSON.parse(JSON.generate(GmProjection.map_state(map.reload))))
         end
       end
