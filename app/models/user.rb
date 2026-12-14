@@ -8,6 +8,9 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable, :lockable
 
   THEME_PREFERENCES = %w[system light dark].freeze
+  # Look of the account's dice, seen by the whole table (same lists as diceStyle.js).
+  DICE_COLORS = %w[accent graphite ivory forest midnight blood amber violet].freeze
+  DICE_FINISHES = %w[mat verre metal nacre].freeze
 
   has_many :party_memberships, dependent: :restrict_with_error
   has_many :notification_preferences, dependent: :delete_all
@@ -16,6 +19,8 @@ class User < ApplicationRecord
 
   validates :pseudo, presence: true
   validates :theme_preference, inclusion: { in: THEME_PREFERENCES }
+  validates :dice_color, inclusion: { in: DICE_COLORS }
+  validates :dice_finish, inclusion: { in: DICE_FINISHES }
 
   # Value of <html data-theme> for this account: the stored choice (never an
   # unsaved or refused value), nil with "system" so that the colour scheme of the

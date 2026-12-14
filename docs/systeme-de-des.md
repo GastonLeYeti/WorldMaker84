@@ -50,3 +50,5 @@ Ce mécanisme est décrit plus en détail dans [`univers-et-referentiels.md`](un
 - **Couleur** : une parmi 8 teintes nommées.
 - **Finition** : mat, verre, métal ou nacré.
 - Par défaut : la teinte accent, en finition mat.
+- Stockage : `users.dice_color` (`accent`, `graphite`, `ivory`, `forest`, `midnight`, `blood`, `amber`, `violet`) et `users.dice_finish` (`mat`, `verre`, `metal`, `nacre`), colonnes non nulles avec contrainte `CHECK` et validation du modèle, alignées sur `diceStyle.js`.
+- Chaque lancer diffusé ou renvoyé porte `author_dice_style: { color, finish }`, lu sur le compte de l'auteur (liste blanche de `DiceRollProjection`).
