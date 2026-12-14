@@ -60,7 +60,10 @@ module PartyPresenceHelpers
 
   # A usable TV link of +party+, and a TvChannel instance subscribed with it.
   def open_screen(party)
-    link = TvLink.create!(party: party, secret_digest: TvLink.digest_of(TvLink.generate_secret), expires_at: 12.hours.from_now)
+    # A party has at most one unrevoked link: a second screen reuses it.
+    link = TvLink.find_by(party: party, revoked_at: nil) ||
+           TvLink.create!(party: party, secret_digest: TvLink.digest_of(TvLink.generate_secret),
+                          expires_at: 12.hours.from_now)
     with_channel(TvChannel) do
       stub_connection current_user: nil, tv_link: link
       subscribe(party_id: party.id)
