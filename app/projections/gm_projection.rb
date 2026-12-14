@@ -16,6 +16,20 @@ class GmProjection
     end
   end
 
+  # Breakdown of the vision radius of every character of the party, by id:
+  # base, skill bonus, item bonus, manual adjustment and final radius. Game
+  # master only: the adjustment never reaches the table nor the TV.
+  def self.vision(party)
+    party.characters.includes(:race, :job, :bonus_skill).order(:id).map { |character| vision_entry(character) }
+  end
+
+  # Breakdown of the vision radius of one character (see .vision).
+  def self.vision_entry(character)
+    result = Rules::VisionRadius.call(character: character)
+    { id: character.id, name: character.name, base: result.base, skill: result.skill_bonus,
+      items: result.item_bonus, adjustment: result.adjustment, total: result.radius }
+  end
+
   # Pitch data of the game master: his draft, the published version and its
   # date (nil when never published), and the publication state:
   # "never_published", "up_to_date" (the published version equals the draft)

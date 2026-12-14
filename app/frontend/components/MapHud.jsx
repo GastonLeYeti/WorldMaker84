@@ -1,5 +1,6 @@
 import CombatModeToggle from "./combat/CombatModeToggle"
 import MapZoomControl from "./combat/MapZoomControl"
+import MapFogControls from "./MapFogControls"
 import MapPublication from "./MapPublication"
 
 // Cells drawn on the map, in the order of the legend: [label key, swatch class].
@@ -11,11 +12,11 @@ const LEGEND_CELLS = [
 ]
 
 // Bottom left panel of the table: the mode of the game, what the server says
-// about the fog, and (game master only) the publication of the map. The mode is
+// about the fog, and (game master only) the publication of the map and the settings of the fog. The mode is
 // shown, never switched from here: Exploration is the only one available, and
 // the combat segment says so. The vision note only says who sees what: the
 // fog itself is drawn by the map canvas.
-export function MapContextPanel({ partyId, role, mapPublished, labels }) {
+export function MapContextPanel({ partyId, role, mapPublished, labels, fog }) {
   const hud = labels.hud
   return (
     <section className="map-hud__panel map-hud__context ds-plane ds-e2" aria-labelledby="map-hud-context-title">
@@ -29,6 +30,11 @@ export function MapContextPanel({ partyId, role, mapPublished, labels }) {
         <span className="map-hud__label">{hud.vision}</span>
         <p className="map-hud__note">{hud.vision_unavailable}</p>
       </div>
+      {role === "gm" && labels.fog_controls && fog && (
+        <div className="map-hud__block map-hud__block--fog">
+          <MapFogControls partyId={partyId} memory={fog.memory} vision={fog.vision} labels={labels.fog_controls} onMemory={fog.onMemory} onVision={fog.onVision} />
+        </div>
+      )}
       {role === "gm" && labels.publication && (
         <div className="map-hud__block">
           <span className="map-hud__label">{hud.actions}</span>

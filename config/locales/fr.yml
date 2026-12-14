@@ -1059,6 +1059,17 @@ fr:
           zoom_in: "Agrandir la carte"
           zoom_out: "Réduire la carte"
           zoom_level: "%{percent} %"
+        fog_controls:
+          memory: "Mémoire du brouillard"
+          vision_title: "Rayons de vision"
+          base: "Base"
+          skill: "Compétence"
+          items: "Objets"
+          adjustment: "Ajustement du MJ"
+          total: "Rayon"
+          increase: "Augmenter la vision de %{name}"
+          decrease: "Réduire la vision de %{name}"
+          failed: "Le réglage n'a pas été enregistré. Réessayez."
         legend:
           title: "Légende"
           terrain: "Terrain"

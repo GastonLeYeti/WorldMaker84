@@ -7,6 +7,7 @@ class MapStatePolicy < ApplicationPolicy
   def update? = game_master?
   def destroy? = game_master?
   def publish? = game_master?
+  def switch_fog_memory? = game_master?
 
   # Maps of the parties the user leads; nothing for a visitor.
   class Scope < ApplicationPolicy::Scope

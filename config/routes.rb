@@ -102,6 +102,11 @@ Rails.application.routes.draw do
     resources :token_positions, only: :update
     post "map/publish", to: "map_publications#create", as: :publish_party_map
 
+    # Settings of the fog of war, game master only: memory on or off, manual
+    # adjustment of the vision radius of a character.
+    patch "map/fog_memory", to: "fog_memories#update", as: :party_fog_memory
+    patch "characters/:id/vision_adjustment", to: "vision_adjustments#update", as: :character_vision_adjustment
+
     # Server-side computation of a sheet's characteristics, nothing saved.
     post "character_preview", to: "character_previews#create", as: :character_preview
 

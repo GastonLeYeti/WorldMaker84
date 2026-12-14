@@ -15,9 +15,10 @@ class MapTabsController < PartyShellController
   private
 
   # Texts of the island; the generation screen is the game master's alone, so
-  # its texts are never handed to a player.
+  # its texts, like those of the settings of the fog, are never handed to a
+  # player.
   def island_labels
     labels = I18n.t("map_tabs.show.island").to_h
-    current_party_role.to_s == "gm" ? labels : labels.except(:generation)
+    current_party_role.to_s == "gm" ? labels : labels.except(:generation, :fog_controls)
   end
 end

@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef } from "react"
 import { createConsumer } from "@rails/actioncable"
 
-const INITIAL = { map: null, tokens: [], ready: false, mineIds: [] }
+const INITIAL = { map: null, tokens: [], ready: false, mineIds: [], fogMemory: true, vision: [] }
 
 // Ids of the pawns the server flagged as the user's own.
 const ownIds = (tokens) => tokens.filter((token) => token.mine === true).map((token) => token.id)
@@ -11,7 +11,20 @@ const ownIds = (tokens) => tokens.filter((token) => token.mine === true).map((to
 function reduce(state, data) {
   switch (data?.event) {
     case "initial_state":
-      return { map: data.map ?? null, tokens: data.tokens ?? [], ready: true, mineIds: ownIds(data.tokens ?? []) }
+      return {
+        map: data.map ?? null,
+        tokens: data.tokens ?? [],
+        ready: true,
+        mineIds: ownIds(data.tokens ?? []),
+        fogMemory: data.fog_memory !== false,
+        vision: data.vision ?? [],
+      }
+    // Answers of the server to the settings of the game master (HTTP), same
+    // shape as the answers: the state shows what the server accepted.
+    case "fog_memory_set":
+      return { ...state, fogMemory: data.fog_memory }
+    case "vision_updated":
+      return { ...state, vision: state.vision.map((entry) => (entry.id === data.vision.id ? data.vision : entry)) }
     case "fog_updated":
       // The shared state holds no `mine`: the pawns the user owns are remembered.
       return {

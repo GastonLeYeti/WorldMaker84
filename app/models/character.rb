@@ -16,6 +16,7 @@ class Character < ApplicationRecord
 
   normalizes :name, with: ->(name) { name.strip }
   validates :name, presence: true, length: { maximum: NAME_MAX_LENGTH }
+  validates :vision_adjustment, numericality: { only_integer: true, in: -10..10 }
   validates :user_id, uniqueness: { scope: :party_id }
   validates(*POINT_COLUMNS, numericality: { only_integer: true, greater_than_or_equal_to: 0 })
   validate :points_total_is_six

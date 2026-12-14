@@ -58,7 +58,7 @@ function FogSummary({ id, map, template }) {
 // is a PATCH over HTTP; the island never writes on the WebSocket and
 // computes no rule: the server accepts or refuses, and says why.
 export default function MapIsland({ partyId, role, labels, createCable, mapPublished }) {
-  const { map, tokens, ready, applyMove, refresh } = usePartyChannel(partyId, role, createCable)
+  const { map, tokens, ready, fogMemory, vision, applyMove, refresh } = usePartyChannel(partyId, role, createCable)
   const [refusal, setRefusal] = useState("")
   const [zoomIndex, setZoomIndex] = useState(ZOOM_STEPS.indexOf(1))
   const frame = useRef(null)
@@ -132,7 +132,18 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
         <FogSummary id={fogSummaryId} map={map} template={labels.fog_summary} />
         <div className="map-hud">
           {canvas}
-          {map && <MapContextPanel partyId={partyId} role={role} mapPublished={mapPublished} labels={labels} />}
+          {map && <MapContextPanel
+              partyId={partyId}
+              role={role}
+              mapPublished={mapPublished}
+              labels={labels}
+              fog={{
+                memory: fogMemory,
+                vision,
+                onMemory: (value) => applyMove({ event: "fog_memory_set", fog_memory: value }),
+                onVision: (entry) => applyMove({ event: "vision_updated", vision: entry }),
+              }}
+            />}
           {map && (
             <MapSelectionPanel count={tokens.length} labels={labels}>
               <MapTokenList tokens={tokens} role={role} labels={labels} onMove={move} />
