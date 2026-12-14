@@ -5,6 +5,10 @@
     <turbo-frame id="<%= TabRailComponent::CONTENT_FRAME %>" class="ds-shell__content">
       <%= yield %>
     </turbo-frame>
+    <%# Dice popup: outside the frame, so that it survives a change of tab; opened by the bar button. %>
+    <div data-island="dice" data-island-props="<%= { partyId: party.id, labels: t("library_dice").to_h }.to_json %>"></div>
+    <%# The one load of the island entry for every tab of the party; a tab opened in the frame is mounted on turbo:frame-load. %>
+    <%= vite_javascript_tag "application" %>
   </div>
 <% end %>
 <%= render template: "layouts/application" %>

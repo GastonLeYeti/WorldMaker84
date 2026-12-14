@@ -431,6 +431,11 @@
     width: min(1240px, calc(100vw - 32px));
   }
 
+  /* In a party page the trigger is the "Dés" button of the party bar. */
+  [data-island="dice"] .dice-popup__trigger {
+    display: none;
+  }
+
   .dice-popup__head {
     display: flex;
     align-items: center;

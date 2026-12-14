@@ -718,6 +718,7 @@ fr:
       no_dice: "Indiquez au moins un dé."
       die: "Chaque dé doit être un d4, d6, d8, d10, d12 ou d20."
       value: "Chaque valeur doit être un nombre entier compris entre 1 et le nombre de faces du dé."
+      rate_limited: "Trop de lancers : patientez une minute."
   attendances:
     errors:
       invalid_status: "La réponse doit être présent, peut-être ou absent."
@@ -1094,6 +1095,7 @@ fr:
   party_bar:
     back: "Parties"
     table_screen: "Écran de table"
+    dice: "Dés"
   library_dice:
     colors:
       accent: "Magenta"

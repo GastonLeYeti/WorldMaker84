@@ -13,11 +13,17 @@ import { enableSound } from "./diceSound"
 import { compositionSize, resolveAdvType, resolveMode, throwLayout } from "./diceRules"
 import { readSoundPreference } from "./soundPreference"
 
+// True when the visitor asks for no animation.
+const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true
+
 // Dice popup: composition, advantage by type, modifier, virtual or physical
 // roll, 3D tray, result, history and the key of the players' dice, in the
 // modal e3 <dialog> (focus trapped and Escape handled by the browser). The
-// server rolls: +onRoll(request)+ resolves with the roll it decided.
-export default function DicePopup({ labels, onRoll, players = [], history = [], initialCounts = { d20: 1 }, modifierBounds = {}, startOpen = false }) {
+// server rolls: +onRoll(request)+ resolves with the roll it decided, or rejects; an error
+// flagged `refusal` carries the server's own message, shown as is.
+// +history+ (newest first) may grow after the mount; +openRequests+ opens the
+// popup each time it increases (the trigger lives elsewhere in the page).
+export default function DicePopup({ labels, onRoll, players = [], history = [], initialCounts = { d20: 1 }, modifierBounds = {}, startOpen = false, openRequests = 0 }) {
   const text = labels.popup
   const id = useId()
   const dialogRef = useRef(null)
@@ -30,7 +36,7 @@ export default function DicePopup({ labels, onRoll, players = [], history = [], 
   const [soundOn, setSoundOn] = useState(readSoundPreference)
   const [roll, setRoll] = useState(null)
   const [result, setResult] = useState(null)
-  const [entries, setEntries] = useState(history)
+  const [own, setOwn] = useState([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const [lastRequest, setLastRequest] = useState(null)
@@ -40,6 +46,13 @@ export default function DicePopup({ labels, onRoll, players = [], history = [], 
     if (open && !dialog.open) dialog.showModal()
     if (!open && dialog.open) dialog.close()
   }, [open])
+
+  // A new request of the page opens the popup (state adjusted during render).
+  const [seenRequests, setSeenRequests] = useState(openRequests)
+  if (openRequests !== seenRequests) {
+    setSeenRequests(openRequests)
+    setOpen(true)
+  }
 
   const change = (next) => {
     const nextMode = resolveMode(next, mode)
@@ -51,7 +64,7 @@ export default function DicePopup({ labels, onRoll, players = [], history = [], 
   const settle = (settled) => {
     setBusy(false)
     setResult(settled)
-    setEntries((list) => (list.some((e) => e.id === settled.id) ? list : [{ id: settled.id, who: settled.who, kind: settled.kind, result: settled }, ...list]))
+    setOwn((list) => (list.some((e) => e.id === settled.id) ? list : [{ id: settled.id, who: settled.who, kind: settled.kind, result: settled }, ...list]))
   }
 
   const send = async (request) => {
@@ -62,20 +75,25 @@ export default function DicePopup({ labels, onRoll, players = [], history = [], 
     if (soundOn) enableSound()
     try {
       const response = await onRoll(request)
-      if (request.kind === "physical") { setRoll(null); settle({ ...response, kind: "physical" }) } else setRoll({ ...response, kind: "virtual" })
-    } catch {
+      if (request.kind === "physical" || prefersReducedMotion()) { setRoll(null); settle({ ...response, kind: request.kind }) } else setRoll({ ...response, kind: "virtual" })
+    } catch (failure) {
       setBusy(false)
-      setError(text.error)
+      setError(failure?.refusal && failure.message ? failure.message : text.error)
     }
   }
 
+  // The history of the table, plus the rolls settled here that it does not hold yet.
+  const known = new Set(history.map((entry) => entry.id))
+  const entries = [...own.filter((entry) => !known.has(entry.id)), ...history]
+  // The roll being animated stays out of the history until its result is read.
+  const listed = roll && !result ? entries.filter((entry) => entry.id !== roll.id) : entries
   const request = { kind, counts, mode, advType: resolveAdvType(counts, advType), modifier }
   const physicalTypes = throwLayout(counts, "normal", advType).types
   const kindOptions = [["virtual", text.virtual], ["physical", text.physical]]
 
   return (
     <>
-      <button type="button" className="ds-button ds-button--primary" onClick={() => setOpen(true)}>{text.open}</button>
+      <button type="button" className="ds-button ds-button--primary dice-popup__trigger" onClick={() => setOpen(true)}>{text.open}</button>
       <dialog ref={dialogRef} className="ds-popup dice-popup" aria-labelledby={`${id}-title`} aria-modal="true" onClose={() => setOpen(false)}>
         <div className="dice-popup__head">
           <h2 id={`${id}-title`} className="ds-popup__title">{text.title}</h2>
@@ -116,8 +134,8 @@ export default function DicePopup({ labels, onRoll, players = [], history = [], 
             </div>
             <div className="dice-popup__side">
               <SoundToggle labels={labels} onChange={setSoundOn} />
-              <PlayerDiceKey players={players} labels={labels} />
-              <RollHistory entries={entries} labels={labels} />
+              {players.length > 0 && <PlayerDiceKey players={players} labels={labels} />}
+              <RollHistory entries={listed} labels={labels} />
             </div>
           </div>
         )}

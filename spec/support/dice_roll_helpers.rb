@@ -43,4 +43,5 @@ end
 RSpec.configure do |config|
   config.include DiceRollHelpers, type: :dice_roll_model
   config.include ActiveSupport::Testing::TimeHelpers, type: :dice_roll_model
+  config.include ActiveSupport::Testing::TimeHelpers, :dice_roll_action
 end

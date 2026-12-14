@@ -12,12 +12,17 @@
   </div>
   <span class="ds-party-bar__separator" aria-hidden="true"></span>
   <%= render TabRailComponent.new(role: role, party: party, active: active, combat_mode: combat_mode) %>
-  <% if table_screen_path %>
-    <div class="ds-party-bar__tools">
+  <div class="ds-party-bar__tools">
+    <% if table_screen_path %>
       <%= link_to table_screen_path, class: "ds-button ds-button--secondary" do %>
         <%= render IconComponent.new(name: :tv) %>
         <%= t("party_bar.table_screen") %>
       <% end %>
-    </div>
-  <% end %>
+    <% end %>
+    <%# Opens the dice popup of the page (React island, mounted by the party shell). %>
+    <button type="button" class="ds-button ds-button--secondary" data-dice-open>
+      <%= render IconComponent.new(name: :dice) %>
+      <%= t("party_bar.dice") %>
+    </button>
+  </div>
 </header>

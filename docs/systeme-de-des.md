@@ -11,6 +11,8 @@ Deux modes de saisie coexistent dans le **même historique** de partie :
 
 **[TRANCHÉ]** Un lancer compte **10 dés au maximum**, en lancer virtuel comme en saisie d'un lancer physique. C'est une règle de jeu, pas une simple limite technique : le serveur refuse un lancer de plus de 10 dés, même par requête forgée.
 
+**[TRANCHÉ]** Un compte fait au plus **20 lancers par minute**, lancers virtuels et saisies physiques confondus. Au-delà, le serveur répond 429 avec un message en français, sans tirage ni écriture.
+
 **[TRANCHÉ]** **Lancer mixte** : un lancer combine plusieurs types de dés (par exemple 1d20 + 2d6), dans la limite de 10 dés au total.
 
 **[TRANCHÉ]** **Lancer mixte** : un lancer combine plusieurs types de dés (d4, d6, d8, d10, d12, d20), par exemple 1d20 + 2d6, dans la limite de 10.
@@ -42,6 +44,8 @@ Ce mécanisme est décrit plus en détail dans [`univers-et-referentiels.md`](un
 ## Rendu 3D
 
 **[TRANCHÉ]** Les dés sont animés en 3D (three.js et cannon-es) dans une popup. La valeur vient du serveur : le client ne fait qu'animer le dé jusqu'à cette valeur, qui s'affiche au-dessus du dé. Sous `prefers-reduced-motion`, le résultat s'affiche directement, sans animation.
+
+**[TRANCHÉ]** La popup est montée dans le shell de partie, donc présente sur chaque onglet, pour le MJ comme pour les joueurs. Le bouton « Dés » de la barre de partie l'ouvre ; elle charge l'historique de la partie à l'ouverture de la page puis suit les lancers de la table en temps réel (voir `flux-temps-reel.md`, section 3).
 
 ## Apparence des dés par joueur
 
