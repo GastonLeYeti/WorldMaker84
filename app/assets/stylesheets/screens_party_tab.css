@@ -462,4 +462,14 @@
   .pitch-publication__alert:not(:empty) {
     margin-bottom: 12px;
   }
+
+  /* Published pitch: free text, line breaks kept, long words wrapped. */
+  .party-tab__pitch-published {
+    max-width: 65ch;
+    margin: 0;
+    color: var(--c-ink);
+    font-size: var(--t2);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
 }
