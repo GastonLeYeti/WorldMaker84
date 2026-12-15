@@ -212,13 +212,16 @@ describe("TV screen data: turn order beside the map", () => {
     return view
   }
 
-  it("lists the names and the order the server sent, never the hit points", () => {
+  it("lists the names and the order the server sent, never the scores nor the hit points", () => {
     const { container } = setupWithOrder(initial({ initiative: order }))
 
     const band = container.querySelector(".tv-screen__side .initiative-order")
     expect(band.textContent).toContain("Maëlle")
     expect(band.textContent).toContain("Loup des brumes")
     expect(band.textContent).not.toContain("18")
+    expect(band.textContent).not.toContain("17")
+    expect(band.textContent).not.toContain("14")
+    expect(band.querySelector(".initiative-order__total")).toBeNull()
     expect(container.querySelector(".tv-screen__side--ordered")).not.toBeNull()
   })
 
