@@ -41,7 +41,7 @@ const labels = {
   publication: { action: "Publier aux joueurs", consequence: "Visible.", unpublished: "Non publiée", published: "Publiée", failed: "Échec" },
   legend: { title: "Légende", terrain: "Terrain", wall: "Mur", city: "Ville", building: "Bâtiment", start_point: "Point de départ" },
   hud: {
-    context_title: "Table",
+    context_title: "Partie",
     mode: "Mode de jeu",
     exploration: "Exploration",
     combat: "Combat",

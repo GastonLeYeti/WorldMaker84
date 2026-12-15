@@ -40,16 +40,16 @@ RSpec.describe "Join party screen: audit", type: :request do
     it "shows the labels of the planche, each one present in fr.yml" do
       text = apostrophes(plain_text(audited_doc))
 
-      [ "Rejoindre une partie", "J’ai un code", "Code de table", "Invitations reçues", "Vos parties" ].each do |label|
+      [ "Rejoindre une partie", "J’ai un code", "Code de partie", "Invitations reçues", "Vos parties" ].each do |label|
         expect(text).to include(apostrophes(label))
         expect(in_locales?(label)).to be(true), "« #{label} » is not in fr.yml"
       end
     end
 
-    it "ties the code field to its label « Code de table »" do
+    it "ties the code field to its label « Code de partie »" do
       doc = audited_doc
 
-      expect(accessible_name(doc, code_input(doc))).to eq("Code de table")
+      expect(accessible_name(doc, code_input(doc))).to eq("Code de partie")
     end
 
     it "links « Vos parties » back to the dashboard" do

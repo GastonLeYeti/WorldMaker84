@@ -16,7 +16,7 @@ Canal `PartyChannel` (paramètre `party_id`), en réception seule, sans aucune a
 
 ### Présence des membres et de l'écran TV **[TRANCHÉ]**
 
-La barre de partie montre qui est à la table : un pion plein pour un membre connecté, en pointillés pour un membre hors ligne ; le MJ voit en plus « TV connectée ». La présence se déduit des abonnements ouverts, côté serveur :
+La barre de partie montre qui est dans la partie : un pion plein pour un membre connecté, en pointillés pour un membre hors ligne ; le MJ voit en plus « TV connectée ». La présence se déduit des abonnements ouverts, côté serveur :
 
 - Chaque abonnement accepté à `PartyChannel` (un par onglet) et chaque abonnement d'un écran TV à `TvChannel` enregistre une ligne `ChannelPresence` (`party_id`, `user_id` nul pour un écran, `kind` `party` ou `tv`, `connection_key` unique, `expires_at`), avant l'envoi de l'état initial ; la fermeture de l'abonnement la supprime. Le MJ qui s'abonne au flux MJ de `TvChannel` et un abonnement rejeté n'en créent aucune. La base est partagée par tous les processus serveur ; `PartyPresence` (`app/services`) est le seul point de lecture et d'écriture.
 - Une ligne ne compte que tant que `expires_at` est dans le futur. Chaque canal la rafraîchit toutes les `TOUCH_EVERY` (30 s) par un minuteur serveur (`periodically`), jamais par une action du client : les canaux restent en réception seule. Une ligne laissée par un processus arrêté brutalement cesse de compter après `TTL` (90 s) ; `PresenceReaperJob` (toutes les minutes, `config/recurring.yml`) la supprime et diffuse le changement.
@@ -40,7 +40,7 @@ Pour un joueur, la demande vers une case de la grille qui n'est pas actuellement
 Une fois la carte publiée, le serveur met à jour l'historique des cases vues (`PartyVision`, verrou de ligne) puis diffuse sur `party:<id>:table` et sur l'écran TV :
 
 - `token_moved`, **seulement si le pion se trouve sur une case actuellement visible** après le déplacement (rien sinon : ni identifiant, ni nom, ni case) ;
-- `{ event: "fog_updated", map, tokens }`, envoyé seulement si ce que la table voit a changé (cases visibles, cases vues ou pions visibles : un pion caché qui bouge ne produit aucune diffusion), où `map` est la carte filtrée (`width`, `height`, `cells` avec `nil` pour une case jamais vue, `fog`) et `tokens` les seuls pions visibles (`id`, `x`, `y`, `label`, sans `mine` : le flux est partagé). Le client remplace sa carte et ses pions.
+- `{ event: "fog_updated", map, tokens }`, envoyé seulement si ce que les joueurs voient a changé (cases visibles, cases vues ou pions visibles : un pion caché qui bouge ne produit aucune diffusion), où `map` est la carte filtrée (`width`, `height`, `cells` avec `nil` pour une case jamais vue, `fog`) et `tokens` les seuls pions visibles (`id`, `x`, `y`, `label`, sans `mine` : le flux est partagé). Le client remplace sa carte et ses pions.
 
 Le même `fog_updated` part à chaque changement de présence d'un joueur (arrivée, départ, expiration par `PartyPresence.reap!`), à la publication de la carte et après une modification de la carte publiée. `map_updated` et `map_published` portent eux aussi la carte filtrée. Le flux MJ ne reçoit jamais de `fog_updated` : il garde la carte entière et les positions brutes.
 
@@ -63,7 +63,7 @@ Le même `fog_updated` part à chaque changement de présence d'un joueur (arriv
 | 3 | Serveur (job asynchrone) | Un job est mis en file : appel au service de génération IA pour produire la bible narrative (10 à 20 pages) à partir du Pitch, puis génération de la carte, des PNJ (générés à part par l'IA, 10 / 30 / 50 selon la taille choisie) et peuplement : pour chaque section (armes, créatures…), un nombre X d'éléments propre à la section, tirés du référentiel de l'`Universe` avec une pondération par la rareté et copiées dans la partie (voir [`parties-et-generation.md`](parties-et-generation.md), « Taille de partie et peuplement »). |
 | 4 | Serveur → MJ | À l'issue du job (succès ou échec), le statut de la `Party` est mis à jour et un événement est diffusé sur le canal personnel du MJ pour notification en temps réel, sans qu'il ait besoin de rafraîchir la page. En cas d'échec, le MJ doit pouvoir relancer la génération. Le job ne modifie que les parties encore « en génération » (une partie annulée ou déjà réglée est ignorée sans erreur ni diffusion). L'événement est `{ event: "generation_ready" \| "generation_failed", party_id }` sur `PartyGenerationChannel`, flux personnel du MJ en réception seule. |
 
-> **[TRANCHÉ]** L'écran d'atterrissage après l'étape 2 est l'**onglet Partie** de la nouvelle table,
+> **[TRANCHÉ]** L'écran d'atterrissage après l'étape 2 est l'**onglet Partie** de la nouvelle partie,
 > au statut « en génération », et non la carte : c'est là que la progression par lot (bible, carte, PNJ, armes,
 > créatures) est visible et que la relance est offerte. Voir [`parcours-et-ecrans.md`](parcours-et-ecrans.md).
 > Le job diffuse une progression intermédiaire, lot par lot, et pas seulement un état final.
@@ -83,7 +83,7 @@ Le même `fog_updated` part à chaque changement de présence d'un joueur (arriv
 
 > **[TRANCHÉ]** L'étape 4 redirige vers un **écran de création de fiche en quatre
 > étapes** — race, métier, répartition des 6 points, compétence bonus dans le pool commun (voir
-> [`fiche-personnage.md`](fiche-personnage.md)) — et non vers la table. Tant que la fiche n'est pas créée, la table
+> [`fiche-personnage.md`](fiche-personnage.md)) — et non vers la partie. Tant que la fiche n'est pas créée, la partie
 > apparaît au tableau de bord du joueur avec l'état « invitation acceptée, fiche à créer ». La validation finale de
 > la fiche est contrôlée côté serveur (total de 6 points, compétence bonus appartenant au pool).
 
@@ -99,7 +99,7 @@ Voir la spécification complète dans [`planning-et-seances.md`](planning-et-sea
 | 4 | Serveur → Clients | Diffuse la nouvelle séance sur le canal de la `Party` et sur le canal personnel de chaque membre, pour que le planning et l'onglet Partie se mettent à jour sans rechargement. |
 | 5 | Joueur → Serveur | Répond présent / peut-être / absent, **depuis l'application ou depuis un lien de l'e-mail** (jeton signé à portée limitée, sans ouverture de session). |
 | 6 | Serveur | Enregistre ou met à jour la `GameSessionAttendance` du membre. Une réponse par jeton est idempotente : un lien consommé deux fois n'enregistre qu'une réponse. |
-| 7 | Serveur → Clients | Diffuse le décompte mis à jour à la table, et le détail nominatif (MJ et joueurs), une seule fois, après validation de la transaction d'enregistrement (réalisation : `PlanningChannel`, voir ci-dessous). Notifie le MJ par e-mail (un envoi asynchrone par réponse enregistrée ou modifiée, jamais pour une réponse inchangée ou celle du MJ) si la catégorie « réponse d'un joueur » est activée chez lui. |
+| 7 | Serveur → Clients | Diffuse le décompte mis à jour à la partie, et le détail nominatif (MJ et joueurs), une seule fois, après validation de la transaction d'enregistrement (réalisation : `PlanningChannel`, voir ci-dessous). Notifie le MJ par e-mail (un envoi asynchrone par réponse enregistrée ou modifiée, jamais pour une réponse inchangée ou celle du MJ) si la catégorie « réponse d'un joueur » est activée chez lui. |
 | 8 | MJ → Serveur | Modifie ou annule la séance. Un changement de date **réinitialise toutes les réponses**, reprogramme les rappels et redéclenche l'envoi ; une annulation **supprime les jobs programmés** — aucun e-mail ne doit partir après coup. |
 
 > **[TRANCHÉ]** Réalisation de l'étape 7 : canal dédié `PlanningChannel` (paramètre `party_id`), réservé aux

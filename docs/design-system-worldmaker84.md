@@ -167,7 +167,7 @@ Parkinsans, auto-hébergée (licence SIL OFL, `app/assets/fonts/LICENSE-parkinsa
 - **Badge de rareté** (`RarityBadgeComponent`) : commun, peu commun, rare, épique, légendaire. Une teinte par niveau (`--rarity-*`, deux thèmes), toujours accompagnée du mot et d'un pictogramme de forme distincte.
 - **Confirmation d'une action définitive** (`ConfirmPopupComponent`) : bouton danger et popup e3, un seul composant pour annuler, supprimer et fermer une partie (textes sous `parties.<action>`). Variantes : liste de conséquences et saisie du nom de la partie (fermeture). Le serveur décide, la popup affiche son refus dans une région `role="alert"`.
 - **Chip et badge de statut** : vocabulaire de tons commun (`neutral`, `accent`, `success`, `warning`, `danger`). Chip = catégorie ou étiquette ; badge de statut = état.
-- **HUD de la table** (`MapHud.jsx`) : la carte plein cadre est la scène ; trois plans de verre la survolent. En bas à gauche, mode de jeu (Exploration choisi, Combat désactivé avec sa raison écrite), vision (état neutre tant que le serveur n'envoie pas le brouillard) et publication (MJ) ; à droite, les pions ; en bas à droite, légende des cases et zoom d'affichage (réglage local du navigateur, aucune donnée).
+- **HUD de la partie** (`MapHud.jsx`) : la carte plein cadre est la scène ; trois plans de verre la survolent. En bas à gauche, mode de jeu (Exploration choisi, Combat désactivé avec sa raison écrite), vision (état neutre tant que le serveur n'envoie pas le brouillard) et publication (MJ) ; à droite, les pions ; en bas à droite, légende des cases et zoom d'affichage (réglage local du navigateur, aucune donnée).
 - **Panneau d'accès** (`AccessPanelComponent`) : visuel décoratif de carte à gauche, carte d'accès à droite (onglets Se connecter / Créer un compte).
 - **Aperçu d'e-mail** et **fiche** : posés sur des plans, aucun papier distinct.
 
@@ -175,7 +175,7 @@ Parkinsans, auto-hébergée (licence SIL OFL, `app/assets/fonts/LICENSE-parkinsa
 
 `PartyBarComponent`, plan e1 persistant en haut de chaque page d'une partie : retour vers « Parties », nom de la partie avec son
 statut en seconde ligne, onglets selon le rôle (groupe « Jouer », puis « Préparer » pour le MJ, séparés par un filet), et à droite
-« Écran de table » (MJ). Le Combat est un mode de la Carte et les Dés une action globale, pas des onglets de plus.
+« Écran de jeu » (MJ). Le Combat est un mode de la Carte et les Dés une action globale, pas des onglets de plus.
 **[TRANCHÉ]** La barre ne se replie jamais : sur la carte en plein écran, elle reste un plan e1.
 
 ### Fiche, inventaire, référentiels
@@ -194,7 +194,7 @@ fournit chaque chiffre et chaque état ; aucun composant ne calcule une règle.
 - **Ligne de compétence** (`SkillRowComponent`) : badge d'origine Raciale / Métier / Bonus ; dans le pool en lecture seule, qui l'a prise ou « Aucune fiche ». **Badge du pool** (`ReadOnlyPoolBadgeComponent`) : « Pool commun · lecture seule ».
 - **Badge de restriction** (`RestrictionBadgeComponent`) : « Libre », les noms (deux au plus), un décompte ou « Races · Métiers ». Le nom accessible commence par le texte visible, puis énonce la règle complète, en OU : remplir l'une des deux conditions suffit.
 - **Ligne d'objet** (`InventoryItemRowComponent`) : équipé ou dans le sac, sans emplacement, poids ni niveau. « Équiper » est remplacé par le motif écrit quand la restriction l'interdit (décision du serveur). **Statut du porteur** (`BearerStatusComponent`) : simple signalement, sans conséquence automatique.
-- **Fiches de la table** (`SheetBrowserComponent` = `SheetListComponent` + `SheetCarouselComponent`) : liste compacte par défaut, pour surveiller les PV ; bascule vers le carrousel mémorisée localement par navigateur (`localStorage`, aucune donnée serveur).
+- **Fiches de la partie** (`SheetBrowserComponent` = `SheetListComponent` + `SheetCarouselComponent`) : liste compacte par défaut, pour surveiller les PV ; bascule vers le carrousel mémorisée localement par navigateur (`localStorage`, aucune donnée serveur).
 - **Tableau de référentiel** (`ReferentialTableComponent`) : colonnes triables (liens, `aria-sort`), modificateurs en chips, usage, éditeur de l'entrée sélectionnée sous la liste. **Suppression bloquée** (`BlockedDeletionComponent`) : bouton éteint et motif écrit ; l'usage compté est celui de la partie courante, jamais un décompte de la plateforme.
 - **Éditeur de modificateurs** (`ModifierEditorComponent`) : six champs distincts, erreurs par champ, et l'avertissement « N fiches seront recalculées » avant l'enregistrement d'une entrée déjà utilisée.
 - **Groupe de doublons** (`DuplicateGroupComponent`) : « Fusionnés » ou « Conservés côte à côte » ; le badge d'origine distingue les copies, et le MJ peut renommer une copie dans l'univers de la partie.
@@ -223,7 +223,7 @@ Composants de l'écran TV (React, île `tv_screen`) et de la présence, catalogu
 - **Écran TV** : lecture stricte, sans aucun contrôle, texte d'au moins 24 px (`--t4`). `TvHeader` (nom de la partie, mode Combat ou Exploration écrit), `TvInitiativeBand` (`InitiativeOrder size="tv"` : noms et ordre seulement, jamais de PV ni d'état, même si le serveur en envoyait), `TvRollBand` (`RollHistory size="tv"` : le total, jamais la Défense ni le verdict), `TvExpiryBanner` (« Fin du mode TV dans 1 h » dans une région `role="status"` toujours présente ; lien introuvable ou expiré, sans trace de la partie).
 - **Lien TV du MJ** : variantes Lookbook de `TvModeBlock` (actif, expire bientôt, coupé, copié), pilotées par ses vrais boutons sur un serveur factice.
 - **Présence** (`PresenceStackComponent`, barre de partie) : un pion par joueur (`PawnComponent`, forme et initiale), plein si connecté, en pointillé si hors ligne, avec l'état écrit pour les aides techniques. « TV connectée » n'apparaît que pour le MJ. La présence vient du serveur ; le composant n'en calcule rien.
-- **Réponse à une séance** (`PresenceResponse`) : Oui, Non, Peut-être en `aria-pressed` (`Segmented`) et décompte écrit des réponses de la table ; aucune relance du MJ.
+- **Réponse à une séance** (`PresenceResponse`) : Oui, Non, Peut-être en `aria-pressed` (`Segmented`) et décompte écrit des réponses de la partie ; aucune relance du MJ.
 - **Génération** (`GenerationProgressComponent`) : une ligne par lot (bible, carte, peuplement), statut écrit (En cours, Terminé, Échec) et bouton « Relancer » nommé par le lot, seulement sur un lot en échec. Vide, chargement et erreur reprennent les composants d'états communs.
 - **À faire du tableau de bord** (`DashboardTodoComponent`) : invitations en attente, « Créer votre fiche » par partie rejointe sans fiche, « Répondre à la séance » par séance proposée sans réponse et, pour le MJ, génération en échec à « Relancer » ; état vide commun.
 
@@ -245,7 +245,7 @@ Composants React de `app/frontend/components/dice/`, aperçus dans Lookbook (« 
 | Pages hors partie (accès, tableau de bord, création, planning, profil) | 1440 × 900, colonne max 1120 ; tableau de bord et création : 1320 en deux colonnes (contenu · colonne latérale de 360 px) | `--s4` à `--s7` |
 | Page de partie | barre de partie e1 puis contenu, colonne max 1280 | `--s4` |
 | Tablette (plus petit gabarit) | 1024 × 768 | `--s4` |
-| Écran de table (TV) | 1280 × 720, aucun contrôle, texte ≥ 24 px, lisible à 3 m | centré |
+| Écran de jeu (TV) | 1280 × 720, aucun contrôle, texte ≥ 24 px, lisible à 3 m | centré |
 
 En-tête de page : eyebrow, titre, sous-titre à gauche, actions à droite. Grilles `gap: var(--s5)`. Les pages hors partie
 partagent un en-tête commun (plan e1) : marque, navigation (Parties · Planning), identifiant, déconnexion.
@@ -262,14 +262,14 @@ Combat comme mode de la Carte ; Dés comme action globale ; vocabulaire « Parti
    « en génération » (flux 4 du cahier des charges) ; l'onglet Partie est le seul endroit qui montre la progression par lot
    et qui porte la relance en cas d'échec.
 2. **La carte se crée en trois temps** : génération paramétrée (ou grille vide), puis éditeur, puis publication explicite. **[TRANCHÉ]**
-3. **Une invitation acceptée mène à la création de fiche**, pas directement à la table.
+3. **Une invitation acceptée mène à la création de fiche**, pas directement à la partie.
 4. **Brouillard collectif, rencontres collectives.** **[TRANCHÉ]** La vision est unifiée (union des joueurs connectés) et
-   la liste des PNJ rencontrés est commune à toute la table.
+   la liste des PNJ rencontrés est commune à toute la partie.
 5. **Suppression bloquée rendue visible** : bouton éteint et motif écrit, plutôt qu'une erreur au clic.
 6. **Mode TV par un lien secret, propre à la partie**, ouvert depuis l'onglet Partie du MJ (plus de code d'appairage) — voir [`vue-tv.md`](vue-tv.md).
 7. **Le composant Dés est une popup**, jamais une page ; l'historique vit dans l'onglet Dés.
 8. **L'onglet Combat est désactivé, pas masqué**, hors mode combat.
-9. **Le planning est une page à part, pas un onglet de partie**, parce qu'il agrège plusieurs tables : il ne peut
+9. **Le planning est une page à part, pas un onglet de partie**, parce qu'il agrège plusieurs parties : il ne peut
    pas vivre dans le shell d'une partie donnée.
 10. **Le MJ propose, les joueurs répondent** — pas de sondage multi-dates. L'interface reflète cette asymétrie :
     boutons de réponse côté joueur, décompte des réponses côté MJ (qui ne reçoit pas de relance).
@@ -286,8 +286,8 @@ Combat comme mode de la Carte ; Dés comme action globale ; vocabulaire « Parti
     accessible. Un porteur qui ne remplit plus la restriction est **signalé**, sans conséquence automatique : le MJ
     décide. **[TRANCHÉ]**
 15. **Le pool global se montre, il ne s'édite pas depuis un univers.** **[TRANCHÉ]** Un MJ ne peut pas modifier une
-    liste partagée par toutes les tables ; l'écran l'annonce par un badge « lecture seule » plutôt que par des
-    boutons éteints. Seul l'usage **dans la table courante** est affiché, jamais un décompte plateforme — le pool
+    liste partagée par toutes les parties ; l'écran l'annonce par un badge « lecture seule » plutôt que par des
+    boutons éteints. Seul l'usage **dans la partie courante** est affiché, jamais un décompte plateforme — le pool
     est figé en V1, éditable par personne.
 16. **La bible se lit à deux niveaux** : le livret d'univers côté joueur (onglet Bible, chapitres révélés par le MJ)
     et le guide du MJ, qui n'apparaît sur aucun écran joueur. La carte de génération de l'onglet Partie annonce les
@@ -299,9 +299,9 @@ Combat comme mode de la Carte ; Dés comme action globale ; vocabulaire « Parti
 ## 8. Données de référence des maquettes
 
 Compte : **Gaston** `#GAN-1234` (format : 2 premières lettres du pseudo + dernière lettre + 4 chiffres, figé à l'inscription).
-Tables MJ : *Les Cendres de Valmorne* (prête, 5/10, TV appairée, code `7QR2`, séance le samedi 26 septembre),
+Parties menées : *Les Cendres de Valmorne* (prête, 5/10, TV appairée, code `7QR2`, séance le samedi 26 septembre),
 *Sous les Racines d'Ombrelieu* (en génération), *Le Pacte du Sel* (échec).
-Tables jouées : *La Marche des Neuf Portes* (MJ Ambre `#AME-5678`, personnage Tamsin, Humaine rôdeuse, séance le mardi 22 septembre),
+Parties jouées : *La Marche des Neuf Portes* (MJ Ambre `#AME-5678`, personnage Tamsin, Humaine rôdeuse, séance le mardi 22 septembre),
 *Le Chant des Carrières* (MJ Rhoswen `#RHN-9012`, fiche à créer, séance le mercredi 30 septembre).
 Joueurs de Valmorne : Nessa `#NEA-5678`, Kaelen `#KAN-2244`, Orhil `#ORL-8830`, Braise `#BRE-1907`, Sylve `#SYE-7710`.
 Univers Valmorne : 7 races, 9 métiers, 12 armes, 18 créatures (les compétences viennent du pool commun) ; grille 40 × 30 ;

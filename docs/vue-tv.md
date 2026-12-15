@@ -15,7 +15,7 @@ Un client supplémentaire, **sans compte utilisateur associé**, peut rejoindre 
 - Rejoint le même canal temps réel que le MJ et les joueurs, pour une mise à jour instantanée des déplacements et de l'état de la carte.
 - Tant qu'au moins un écran est abonné au canal et que son lien est utilisable, le MJ voit « TV connectée » dans la barre de partie ; un joueur ne le voit jamais. Cette présence est suivie côté serveur (abonnement rafraîchi par un minuteur, expiration au bout de 90 s) — voir [`flux-temps-reel.md`](flux-temps-reel.md), flux 1.
 - **[OBLIGATOIRE]** L'écran TV n'expose **aucun contrôle** : ni bouton, ni lien, ni saisie. Il est en lecture stricte, pour qu'une manipulation accidentelle sur l'écran de la pièce ne puisse rien modifier.
-- **[OBLIGATOIRE]** La vue TV réserve un bandeau à l'historique groupé des derniers lancers de dés de la table, pour que le résultat d'un jet soit lisible de loin.
+- **[OBLIGATOIRE]** La vue TV réserve un bandeau à l'historique groupé des derniers lancers de dés de la partie, pour que le résultat d'un jet soit lisible de loin.
 
 ## Lien du mode TV **[TRANCHÉ]**
 

@@ -23,7 +23,7 @@ L'application se divise en deux zones :
   Navigation classique en pleine page, en-tête commun.
 - **Dans une partie (« le shell »)** — une fois une partie ouverte, l'interface est un shell persistant dont la
   **barre de partie** reste en haut de chaque page : retour vers « Parties », nom de la partie avec son statut en
-  seconde ligne, onglets à **libellés visibles** (nom accessible de l'onglet), et à droite « Écran de table ».
+  seconde ligne, onglets à **libellés visibles** (nom accessible de l'onglet), et à droite « Écran de jeu ».
   Le téléphone n'est pas une cible : le plus petit gabarit est la tablette 1024 × 768.
 
 L'information s'organise en Univers → Partie → Séance. Le vocabulaire est « Partie » (jamais « table » pour
@@ -62,7 +62,7 @@ exploration / combat se fait depuis la Carte.
 | Connexion | Non connecté | Onglet « Se connecter » de la carte d'accès ; redirection vers le tableau de bord |
 | Mot de passe oublié | Non connecté | Étape de la carte d'accès, sans quitter la page ; réinitialisation par lien ; message identique que l'adresse existe ou non |
 | Profil | Connecté | Identité, identifiant lisible à copier, historique des parties, **réglages de notifications**, suppression du compte |
-| Planning | Connecté | Calendrier et séances à venir de toutes les tables — voir [`planning-et-seances.md`](planning-et-seances.md) |
+| Planning | Connecté | Calendrier et séances à venir de toutes les parties — voir [`planning-et-seances.md`](planning-et-seances.md) |
 | Proposer une séance | MJ | Popup de proposition, avec aperçu de l'e-mail envoyé |
 
 **Carte d'accès [TRANCHÉ].** L'accueil porte une **seule carte d'accès** (`AccessCardComponent`) avec deux
@@ -90,16 +90,16 @@ Sur écran étroit : titre, chapeau, lien, carte d'accès, puis les tuiles en un
 sont masqués. L'accueil suit le thème de l'appareil et ne pose jamais `data-theme`. Les textes de la carte d'accès
 parlent de « partie », jamais de « table » au sens de partie.
 
-### Parcours 1 — Le MJ crée sa table
+### Parcours 1 — Le MJ crée sa partie
 
 | Écran | Rôle dans le parcours |
 |---|---|
-| Tableau de bord | Deux listes distinctes : « Vous menez » et « Vous jouez ». Point d'entrée vers chaque table |
-| Création 1 — Univers | Trois points de départ : les **8 univers officiels** (6 races chacun), l'**univers vierge**, ou **composer un univers**. Le choix d'un univers officiel affiche que son référentiel sera copié dans un univers propre à la table |
+| Tableau de bord | Deux listes distinctes : « Vous menez » et « Vous jouez ». Point d'entrée vers chaque partie |
+| Création 1 — Univers | Trois points de départ : les **8 univers officiels** (6 races chacun), l'**univers vierge**, ou **composer un univers**. Le choix d'un univers officiel affiche que son référentiel sera copié dans un univers propre à la partie |
 | Création 1 bis — Composer un univers (multivers) | Voir le détail ci-dessous |
 | Création 2 — Joueurs | **[TRANCHÉ]** Simple liste d'invités préparée par le MJ, jusqu'à 10 joueurs ; **aucune invitation n'est envoyée à la création** — le MJ les envoie ensuite depuis l'onglet Partie (par identifiant lisible ou code de partie partageable) |
 | Création 3 bis — Peupler | **Inséré uniquement si l'univers choisi est vierge** : races, métiers, armurerie, créatures. Plus de compétences à créer — un encart indique que le pool commun est déjà disponible. Chaque race se crée avec ses six modificateurs et sa compétence raciale |
-| Création 3 — Calibrage | Nom de la table, **Pitch** (texte libre, peut rester vide, source de la bible de 10 à 20 pages, modifiable ensuite sans relancer la génération), taille petite / moyenne / grande (**10 / 30 / 50 PNJ** générés à part par l'IA), nombre **X** d'éléments tirés **par section** du référentiel (armes, créatures… ; de 0 à « tout », 50 par défaut), récapitulatif — voir [`parties-et-generation.md`](parties-et-generation.md), « Taille de partie et peuplement » |
+| Création 3 — Calibrage | Nom de la partie, **Pitch** (texte libre, peut rester vide, source de la bible de 10 à 20 pages, modifiable ensuite sans relancer la génération), taille petite / moyenne / grande (**10 / 30 / 50 PNJ** générés à part par l'IA), nombre **X** d'éléments tirés **par section** du référentiel (armes, créatures… ; de 0 à « tout », 50 par défaut), récapitulatif — voir [`parties-et-generation.md`](parties-et-generation.md), « Taille de partie et peuplement » |
 | Onglet Partie (MJ) | **Écran d'atterrissage après création** : statut de génération détaillé par lot (la bible y est un « livret d'univers 14 p. + guide du MJ 6 p., depuis votre Pitch »), relance en cas d'échec, joueurs et invitations (envoi des invitations préparées à l'étape Joueurs), mode TV (ouvrir, copier le lien, couper, régénérer, prolonger), séances, suppression. **[TRANCHÉ]** Le bloc « Pitch » permet de **publier** le Pitch aux joueurs puis de le **republier** après modification, et indique s'il n'a jamais été publié, s'il est publié à jour (avec la date) ou si le brouillon diffère de la version publiée ; la publication est définitive (aucune dépublication) |
 
 **Écart assumé par rapport au cahier initial** : la validation de la création n'ouvre pas la carte mais l'onglet
@@ -147,9 +147,9 @@ race ou leur métier, et la compétence bonus vient du pool commun. Le pied de p
 | Rejoindre une partie | Deux entrées coexistantes : code de partie, ou invitations reçues à accepter |
 | Création de la fiche personnage | **4 étapes séquentielles**, détaillées ci-dessous |
 | Onglet Ma fiche | Caractéristiques et modificateurs, **trois compétences avec leur origine** (Raciale · Métier · Bonus), PV, défense, inventaire équipé / sac. Un objet hors restriction reste dans le sac sans action « Équiper », avec son motif ; niveau et poids retirés |
-| Onglet Partie (joueur) | Membres de la table, prochaine séance et réponse de présence, rôle, quitter la partie. **[TRANCHÉ]** Le Pitch n'y apparaît que dans sa **version publiée** par le MJ (jamais le brouillon) ; tant que le MJ n'a jamais publié, rien du Pitch n'est transmis. **[TRANCHÉ]** Un MJ de la partie qui ouvre cette URL est redirigé vers son onglet Partie ; un MJ d'une autre table, comme tout étranger, reçoit la page « introuvable » |
+| Onglet Partie (joueur) | Membres de la partie, prochaine séance et réponse de présence, rôle, quitter la partie. **[TRANCHÉ]** Le Pitch n'y apparaît que dans sa **version publiée** par le MJ (jamais le brouillon) ; tant que le MJ n'a jamais publié, rien du Pitch n'est transmis. **[TRANCHÉ]** Un MJ de la partie qui ouvre cette URL est redirigé vers son onglet Partie ; un MJ d'une autre partie, comme tout étranger, reçoit la page « introuvable » |
 | Onglet Bible | Lecture seule du **Livret d'univers** (14 pages dans la maquette, généré à partir du Pitch du MJ) ; chapitres verrouillés tant que le MJ ne les révèle pas (**[TRANCHÉ]** : révélation chapitre par chapitre par le MJ). Une mention discrète « Texte généré à partir du Pitch, relu par le MJ » figure sur le Livret d'univers (**[TRANCHÉ]**). Le **Guide du MJ**, deuxième livret issu de la même génération, ne quitte pas le MJ et n'apparaît sur aucun écran joueur — voir [`parties-et-generation.md`](parties-et-generation.md) |
-| Onglet PNJ rencontrés | **[TRANCHÉ]** Liste **collective, commune à toute la table** : un PNJ révélé par la vision unifiée y entre pour tous les joueurs ; avec notes personnelles |
+| Onglet PNJ rencontrés | **[TRANCHÉ]** Liste **collective, commune à toute la partie** : un PNJ révélé par la vision unifiée y entre pour tous les joueurs ; avec notes personnelles |
 
 **Manque comblé** : le cahier initial décrit au flux 5 que l'acceptation d'une invitation « initie la création de
 sa fiche de personnage », sans qu'aucun écran ne porte cette étape. Elle est désormais maquettée et le tableau de
@@ -175,7 +175,7 @@ fiche » n'apparaît qu'une fois la compétence bonus choisie.
 
 | Écran | Rôle dans le parcours |
 |---|---|
-| Carte — générer ou grille vide | État initial d'une table sans carte : réglages de génération (dimensions, ambiance, villes ≤ 2, densité d'obstacles) et aperçu du tirage, ou grille vierge |
+| Carte — générer ou grille vide | État initial d'une partie sans carte : réglages de génération (dimensions, ambiance, villes ≤ 2, densité d'obstacles) et aperçu du tirage, ou grille vierge |
 | Carte — éditeur | Palette d'outils (terrains, mur, ville, bâtiment, point de départ, gomme), annuler / rétablir, bascule du brouillard mémorisé, propriétés de l'élément sélectionné, **publication explicite aux joueurs** |
 | Carte — MJ, exploration | Vision totale, rayon de vision par joueur avec forçage manuel, révélation de zone, entrée dans les villes |
 | Carte — MJ, combat | Même carte, même en-tête : initiative, économie d'actions, zones ciblée et d'effet, ligne de vue bloquée |
@@ -190,7 +190,7 @@ publier — avec un statut « non publié » tant que la carte n'est pas ouverte
 
 | Écran | Rôle dans le parcours |
 |---|---|
-| Onglet Fiches | Vue consolidée des fiches de la table, en **liste compacte par défaut** pour surveiller les PV, ou en carrousel ; le choix est mémorisé localement par navigateur (**[TRANCHÉ]**). Le détail affiche les **trois compétences avec leur origine**. Colonne et case « Vision » à la place du niveau, poids retirés du sac, modificateurs recalculés |
+| Onglet Fiches | Vue consolidée des fiches de la partie, en **liste compacte par défaut** pour surveiller les PV, ou en carrousel ; le choix est mémorisé localement par navigateur (**[TRANCHÉ]**). Le détail affiche les **trois compétences avec leur origine**. Colonne et case « Vision » à la place du niveau, poids retirés du sac, modificateurs recalculés |
 | Onglet PNJ | PNJ et créatures générés, attitude, révélation aux joueurs, placement sur la carte, création manuelle |
 | Onglet Armes | Armurerie de l'univers, table triable, attribution à une fiche ; colonne « Restriction » avec un badge compact par arme, et panneau d'édition des **races autorisées** et **métiers autorisés** — voir ci-dessous |
 | Onglet Univers | Référentiels ; **la suppression d'un élément utilisé par une fiche est bloquée, avec le motif écrit**. Vues Races et Métiers en édition ; **vue Compétences en lecture seule** — voir ci-dessous |
@@ -207,8 +207,8 @@ leurs onglets). Les vues Races et Métiers partagent un gabarit :
   reflètent en direct dans la ligne de la liste.
 
 **Vue Compétences**, alignée sur le pool global : les 20 compétences du pool en deux colonnes, avec pour chacune le
-personnage **de cette table** qui l'a prise en bonus (ou « Aucune fiche »). Un badge « Pool commun · lecture seule »
-remplace les boutons d'ajout et d'import ; une phrase explique que modifier le pool toucherait toutes les tables,
+personnage **de cette partie** qui l'a prise en bonus (ou « Aucune fiche »). Un badge « Pool commun · lecture seule »
+remplace les boutons d'ajout et d'import ; une phrase explique que modifier le pool toucherait toutes les parties,
 et que les compétences raciales et de métier s'éditent dans Races et Métiers. **[TRANCHÉ]** Le pool est figé en V1
 et éditable par personne — l'écran est donc définitif sur ce point.
 
@@ -244,7 +244,7 @@ et éditable par personne — l'écran est donc définitif sur ce point.
 ## Choix d'interface réutilisables
 
 - **Deux entrées symétriques ne doivent pas avoir de hiérarchie visuelle différente.** Sur le tableau de bord,
-  « Créer une partie » et « Rejoindre une partie » sont deux portes vers une table par des rôles opposés :
+  « Créer une partie » et « Rejoindre une partie » sont deux portes vers une partie par des rôles opposés :
   même taille, même forme, seul le remplissage les distingue.
 - **Une liste ne doit pas supposer la taille de l'écran.** Les fiches consolidées s'ouvrent en liste compacte,
   bonne pour surveiller des points de vie en combat ; le carrousel, bon pour consulter, reste disponible.
@@ -269,7 +269,7 @@ et éditable par personne — l'écran est donc définitif sur ce point.
 (anatomie du rail, les 4 étapes de création de fiche) —, toutes en français, dont l'essentiel est navigable et
 interactif (sélections, carrousel, réponses de présence, outils de l'éditeur, lancer de dés, création de fiche en
 4 étapes, composition multivers, édition des races, métiers et restrictions). Les données affichées sont cohérentes
-d'un écran à l'autre : même compte, mêmes tables, mêmes joueurs, mêmes identifiants lisibles, mêmes races, métiers
+d'un écran à l'autre : même compte, mêmes parties, mêmes joueurs, mêmes identifiants lisibles, mêmes races, métiers
 et compétences pour chaque personnage, et des caractéristiques qui respectent toutes la formule
 base 10 + race + métier + 6 points, reprises à l'identique dans les fiches, les jets de dés et l'historique.
 

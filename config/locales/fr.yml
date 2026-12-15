@@ -66,7 +66,7 @@ fr:
           at_gm_home: "Chez le MJ"
           other: "Autre lieu"
         location_details: "Précision du lieu"
-        message: "Message à la table"
+        message: "Message aux joueurs"
       game_session_attendance:
         game_session: "Séance"
         party_membership: "Membre"
@@ -520,7 +520,7 @@ fr:
     show:
       title: "Votre profil"
       eyebrow: "Compte"
-      intro: "Un seul compte, des rôles par table. L'identifiant est ce que les MJ saisissent pour vous inviter."
+      intro: "Un seul compte, des rôles par partie. L'identifiant est ce que les MJ saisissent pour vous inviter."
       identity: "Identité"
       theme:
         title: "Apparence"
@@ -567,7 +567,7 @@ fr:
       save: "Enregistrer"
       deletion:
         title: "Supprimer le compte"
-        consequences: "Votre adresse e-mail, votre pseudo et votre mot de passe sont effacés et vous ne pourrez plus vous connecter. Aux tables où vous jouez, votre place reste, au nom de « Compte supprimé » ; votre identifiant ne sera jamais réattribué. Cette action est définitive."
+        consequences: "Votre adresse e-mail, votre pseudo et votre mot de passe sont effacés et vous ne pourrez plus vous connecter. Dans les parties où vous jouez, votre place reste, au nom de « Compte supprimé » ; votre identifiant ne sera jamais réattribué. Cette action est définitive."
         blocked: "Vous menez encore au moins une partie qui n'est pas fermée : fermez d'abord la ou les parties que vous menez, puis revenez supprimer votre compte."
         label: "Saisissez « supprimer » pour confirmer"
         hint: "En minuscules, sans espace."
@@ -607,7 +607,7 @@ fr:
         answer_maybe: "Peut-être"
         answer_absent: "Absent"
         answer_saved: "Réponse enregistrée"
-        members_title: "Réponses de la table"
+        members_title: "Réponses du groupe"
         status_present: "Présent"
         status_maybe: "Peut-être"
         status_absent: "Absent"
@@ -802,14 +802,14 @@ fr:
       continue_needs_universe: "Choisissez un univers pour continuer."
       continue_unavailable: "Cette étape n'est pas encore disponible."
       pending: "Cette étape n'est pas encore disponible."
-      copy_note: "%{name} : son référentiel sera copié dans un univers propre à cette table. Le modèle officiel n'est jamais modifié."
+      copy_note: "%{name} : son référentiel sera copié dans un univers propre à cette partie. Le modèle officiel n'est jamais modifié."
       steps:
         step_1:
           title: "Dans quel univers ?"
           intro: "L'univers fournit les races, les métiers et l'armurerie que les fiches utiliseront."
         step_2:
           title: "Joueurs"
-          intro: "Préparez la liste des joueurs invités à cette table."
+          intro: "Préparez la liste des joueurs invités à cette partie."
         step_3:
           title: "Calibrage"
           intro: "Réglez la taille de la partie et le contenu à générer."
@@ -898,7 +898,7 @@ fr:
         no_free_cell: "La carte n'est pas enregistrée : il n'y a pas assez de place pour poser le pion de chaque fiche. Libérez de la place (agrandissez la carte ou réduisez les murs) puis réessayez."
     pitch:
       success: "Le pitch est enregistré. La bible n'a pas été régénérée."
-      published: "Le pitch est publié : les joueurs de la table voient cette version."
+      published: "Le pitch est publié : les joueurs de la partie voient cette version."
       errors:
         too_long: "Le pitch dépasse la taille maximale autorisée : il n'a pas été enregistré, raccourcissez-le puis réessayez."
   pitch_publication:
@@ -941,7 +941,7 @@ fr:
       status_label: "Génération du monde"
       sensitive:
         title: "Actions sensibles"
-        close: "Fermer la partie archive la table pour tous ses membres, définitivement."
+        close: "Cette action archive la partie pour tous ses membres, définitivement."
         cancel: "Annuler la partie la supprime pour tous ses membres, définitivement, tant que la génération n'est pas terminée."
         delete: "Supprimer la partie en échec la supprime pour tous ses membres, définitivement, sans archive."
       members:
@@ -993,11 +993,11 @@ fr:
     show:
       title: "Rejoindre une partie"
       eyebrow: "Parcours joueur"
-      intro: "Saisissez le code de la table, ou répondez à une invitation reçue."
+      intro: "Saisissez le code de la partie, ou répondez à une invitation reçue."
       back: "Vos parties"
       code:
         title: "J'ai un code"
-        label: "Code de table"
+        label: "Code de partie"
         hint: "Le MJ vous a transmis ce code."
         submit: "Rejoindre la partie"
       invitations:
@@ -1006,8 +1006,8 @@ fr:
         game_master: "MJ %{pseudo}, %{readable_id}"
         accept: "Accepter"
         decline: "Refuser"
-        accept_label: "Accepter l'invitation à la table %{party}"
-        decline_label: "Refuser l'invitation à la table %{party}"
+        accept_label: "Accepter l'invitation à la partie %{party}"
+        decline_label: "Refuser l'invitation à la partie %{party}"
   party_pitches:
     edit:
       title: "Pitch : %{name}"
@@ -1049,7 +1049,7 @@ fr:
           published: "Publiée"
           failed: "La publication a échoué. Réessayez."
         hud:
-          context_title: "Table"
+          context_title: "Partie"
           mode: "Mode de jeu"
           exploration: "Exploration"
           combat: "Combat"
@@ -1113,7 +1113,7 @@ fr:
           request_failed: "La demande n’a pas abouti. Réessayez dans un instant."
   party_bar:
     back: "Parties"
-    table_screen: "Écran de table"
+    table_screen: "Écran de jeu"
     dice: "Dés"
   library_dice:
     colors:
@@ -1185,7 +1185,7 @@ fr:
       title: "Dés des joueurs"
       you: "vous"
       offline: "hors ligne"
-      empty: "Aucun joueur à la table."
+      empty: "Aucun joueur dans la partie."
       style: "%{color}, %{finish}"
     sound:
       label: "Son des dés"
@@ -1255,7 +1255,7 @@ fr:
       count_no: "Non : %{count}"
       count_maybe: "Peut-être : %{count}"
       count_none: "Sans réponse : %{count}"
-      counts: "Réponses de la table"
+      counts: "Réponses du groupe"
     generation_progress:
       title: "Génération de la partie"
       batches:
@@ -1397,7 +1397,7 @@ fr:
       intro: "Chaque composant de socle dans chacun de ses états. Cette page n'existe pas en production."
       buttons:
         title: "Boutons"
-        primary: "Créer une table"
+        primary: "Créer une partie"
         secondary: "Annuler"
         tertiary: "Voir le détail"
         danger: "Supprimer"
@@ -1423,7 +1423,7 @@ fr:
         switch_disabled: "Option indisponible"
       segmented:
         title: "Segmented"
-        group: "Affichage des tables"
+        group: "Affichage des parties"
         cards: "Cartes"
         list: "Liste"
         map: "Plan"
@@ -1445,7 +1445,7 @@ fr:
         row_one_detail: "5 joueurs sur 10"
         row_two: "Sous les Racines d'Ombrelieu"
         row_two_detail: "Génération en cours"
-        row_action: "Ouvrir la table Les Cendres de Valmorne"
+        row_action: "Ouvrir la partie Les Cendres de Valmorne"
       tab_rail:
         title: "Rail d'onglets"
         intro: "Le rail est ancré en haut à droite d'une partie. Le libellé apparaît au survol et au focus clavier."
@@ -1524,7 +1524,7 @@ fr:
       view_label: "Affichage des fiches"
       list: "Liste"
       carousel: "Carrousel"
-      list_label: "Fiches de la table"
+      list_label: "Fiches de la partie"
       carousel_label: "Carrousel des fiches"
       previous: "Fiche précédente"
       next: "Fiche suivante"

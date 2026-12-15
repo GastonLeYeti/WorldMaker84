@@ -15,6 +15,6 @@ Le lot **Planning des séances** ([`planning-et-seances.md`](planning-et-seances
 - **Intégration de visioconférence.** Le lieu d'une séance est une valeur descriptive (en ligne, chez le MJ, autre lieu) ; l'application ne crée, n'héberge ni ne rejoint aucun salon audio ou vidéo.
 - **Export de calendrier (iCal / .ics) et synchronisation bidirectionnelle** avec Google Agenda, Outlook ou équivalent. Les séances vivent dans l'application et dans les e-mails qu'elle envoie.
 - **Sondage de disponibilité** de type « choisissez parmi trois dates ». Le MJ propose une date, les joueurs répondent — il n'y a pas de négociation multi-dates.
-- **Notifications push mobiles** et messagerie interne entre membres d'une table. Les notifications passent exclusivement par l'e-mail et par le temps réel dans l'application.
+- **Notifications push mobiles** et messagerie interne entre membres d'une partie. Les notifications passent exclusivement par l'e-mail et par le temps réel dans l'application.
 
 Ces quatre points sont additifs et pourront être chiffrés séparément. Les séances récurrentes, en revanche, ne sont pas additives — elles changent la modélisation. **[DIFFÉRÉ]** : elles sont repoussées après la V1 et, en V1, le MJ propose chaque séance (voir [`points-ouverts.md`](points-ouverts.md)).

@@ -12,12 +12,12 @@
 ## Intention
 
 Organiser les séances d'une campagne est aujourd'hui fait hors de l'outil (messagerie de groupe, agenda partagé).
-L'objectif est de ramener cette coordination dans l'application, là où vivent déjà la table et ses membres :
+L'objectif est de ramener cette coordination dans l'application, là où vivent déjà la partie et ses membres :
 
 - le MJ propose une date sur une partie qu'il mène ;
 - chaque joueur de cette partie confirme ou non sa présence ;
 - un e-mail prévient les joueurs à la proposition, puis relance ceux qui n'ont pas répondu ;
-- chaque utilisateur dispose d'une vue unique de ses séances, **toutes tables confondues**, celles qu'il mène
+- chaque utilisateur dispose d'une vue unique de ses séances, **toutes parties confondues**, celles qu'il mène
   comme celles où il joue.
 
 ## Règles fonctionnelles
@@ -26,10 +26,10 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
 
 - **[OBLIGATOIRE]** Seul le MJ d'une `Party` peut y proposer une séance. Un joueur ne peut ni en créer, ni en
   modifier, ni en supprimer une.
-- Une séance porte : une date, une heure de début, une durée indicative, un lieu et un message libre à la table.
+- Une séance porte : une date, une heure de début, une durée indicative, un lieu et un message libre à la partie.
 - Le lieu est un choix parmi trois valeurs — **en ligne**, **chez le MJ**, **autre lieu** (avec texte libre).
   Aucune intégration de visioconférence n'est prévue (voir [`hors-perimetre.md`](hors-perimetre.md)).
-- Une séance peut être proposée sur une partie quel que soit son statut de génération : une table « en génération »
+- Une séance peut être proposée sur une partie quel que soit son statut de génération : une partie « en génération »
   peut déjà avoir une date.
 - Le MJ peut modifier, reporter ou annuler une séance qu'il a proposée ; l'annulation et le report suivent la même règle d'envoi que la proposition (catégorie « notification de séances »). Toute modification de date ou d'heure **réinitialise
   les réponses** des joueurs et déclenche un nouvel envoi.
@@ -44,11 +44,11 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
 - Un joueur peut changer sa réponse tant que la séance n'a pas eu lieu. Après une réponse donnée depuis un lien
   d'e-mail, le changement se fait **depuis l'application** : le jeton du lien suivi est consommé et n'enregistre
   qu'une seule réponse.
-- **[TRANCHÉ]** Chaque membre de la table, MJ et joueurs, voit l'ensemble de qui a répondu quoi : le détail
+- **[TRANCHÉ]** Chaque membre de la partie, MJ et joueurs, voit l'ensemble de qui a répondu quoi : le détail
   nominatif (pseudo, identifiant lisible, état de réponse) et le décompte (« 3 présents sur 6 ») sont servis au MJ
   comme aux joueurs. Jamais d'adresse e-mail.
 - **[OBLIGATOIRE]** Dès qu'une réponse est enregistrée (depuis l'application ou par lien d'e-mail), le serveur
-  diffuse à la table, et à elle seule, le décompte mis à jour et le détail nominatif (pseudo et état de chaque
+  diffuse à la partie, et à elle seule, le décompte mis à jour et le détail nominatif (pseudo et état de chaque
   membre, MJ en tête), calculés avec la règle de la lecture serveur du Planning. Rien n'est diffusé si rien n'a
   été écrit (séance commencée, statut invalide, requête refusée, écriture annulée). Le canal est en diffusion
   seule : une réponse ne s'enregistre jamais par WebSocket.
@@ -74,7 +74,7 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
   un jeton donné n'enregistre qu'une seule réponse. Un membre qui veut revenir sur sa réponse le fait depuis
   l'application, ou depuis le lien d'un envoi ultérieur.
 - Chaque utilisateur règle ses notifications depuis son profil, indépendamment par catégorie :
-  **notification de séances** (séance proposée, annulée ou reportée sur une de mes tables), rappel 24 h avant,
+  **notification de séances** (séance proposée, annulée ou reportée sur une de mes parties), rappel 24 h avant,
   réponse d'un joueur à une séance que je propose, invitation à rejoindre une partie, relance des séances sans réponse.
 - **[TRANCHÉ]** L'e-mail « réponse d'un joueur » prévient le MJ (seul destinataire) à chaque réponse
   effectivement enregistrée ou modifiée, depuis l'application comme depuis un lien d'e-mail ; il n'en part aucun
@@ -106,10 +106,10 @@ Ces règles complètent [`securite.md`](securite.md) et sont **impératives**.
 ## Fuseaux horaires
 
 - **[OBLIGATOIRE]** Les dates et heures de séance sont stockées en UTC et affichées dans le fuseau horaire de
-  chaque utilisateur. Une table dont les membres ne sont pas dans le même pays doit afficher la
+  chaque utilisateur. Une partie dont les membres ne sont pas dans le même pays doit afficher la
   bonne heure locale à chacun.
 - **[TRANCHÉ]** Le fuseau est **stocké sur le compte** : initialisé à l'inscription depuis le navigateur, modifiable dans le Profil. Les heures de séance restent stockées en UTC (`GameSession` ne stocke aucun fuseau). Chaque compte voit les heures dans son propre fuseau, avec l'abréviation de la ville (« 20:30, Paris »).
-  Aucun fuseau de table (celui du MJ) n'est affiché.
+  Aucun fuseau de partie (celui du MJ) n'est affiché.
 
 ## Modèle de données
 
@@ -117,7 +117,7 @@ Deux entités nouvelles, plus un réglage rattaché au compte — voir [`archite
 
 | Entité | Rôle | Relations principales |
 |---|---|---|
-| `GameSession` | Une séance proposée sur une partie : début en UTC (`starts_at`), durée indicative en minutes (`duration_minutes`, strictement positive), lieu (`location` : `online` « en ligne », `at_gm_home` « chez le MJ », `other` « autre lieu »), précision du lieu (`location_details`, texte libre **obligatoire pour « autre lieu » et interdit pour les deux autres**), message libre à la table, réglage de relance du MJ (`follow_up_enabled`, **activé par défaut** : relance des non-répondants 48 h avant), auteur. Les e-mails de séance affichent l'heure dans le fuseau du compte destinataire. Une séance existe quel que soit le statut de génération de la partie | `belongs_to :party` ; `belongs_to :author` (`User`, **le MJ de la partie** : validation) ; `has_many :attendances` (`GameSessionAttendance`) |
+| `GameSession` | Une séance proposée sur une partie : début en UTC (`starts_at`), durée indicative en minutes (`duration_minutes`, strictement positive), lieu (`location` : `online` « en ligne », `at_gm_home` « chez le MJ », `other` « autre lieu »), précision du lieu (`location_details`, texte libre **obligatoire pour « autre lieu » et interdit pour les deux autres**), message libre à la partie, réglage de relance du MJ (`follow_up_enabled`, **activé par défaut** : relance des non-répondants 48 h avant), auteur. Les e-mails de séance affichent l'heure dans le fuseau du compte destinataire. Une séance existe quel que soit le statut de génération de la partie | `belongs_to :party` ; `belongs_to :author` (`User`, **le MJ de la partie** : validation) ; `has_many :attendances` (`GameSessionAttendance`) |
 | `GameSessionAttendance` | Réponse de présence d'un membre à une séance : `status` `present` « présent », `maybe` « peut-être » ou `absent` « absent ». **L'absence d'enregistrement vaut « sans réponse »**, quatrième état jamais confondu avec « absent » (`GameSession#response_status_of(appartenance)` renvoie `nil`) | `belongs_to :game_session, :party_membership` (le membre appartient à la partie de la séance : validation) ; une seule réponse par séance et par membre (index unique) ; supprimées avec leur séance |
 | `NotificationPreference` | Réglage d'envoi d'e-mails d'un compte pour une catégorie : `sessions` « notification de séances » (séance proposée, annulée ou reportée), `reminder_24h` « rappel 24 h avant », `player_response` « réponse d'un joueur », `invitation` « invitation », `follow_up` « relance » (relance automatique 48 h avant) ; `enabled` | `belongs_to :user` ; un réglage par compte et par catégorie (index unique) |
 
@@ -136,8 +136,8 @@ Voir [`parcours-et-ecrans.md`](parcours-et-ecrans.md) pour l'inventaire complet.
 
 | Écran | Rôle | Contenu |
 |---|---|---|
-| **Planning** | Connecté | Page à part, hors partie : calendrier mensuel de toutes les tables et liste des séances à venir, avec réponse directe sur celles où l'on joue et décompte sur celles que l'on mène |
-| **Proposer une séance** | MJ | Popup depuis le planning ou l'onglet Partie : table, date, heure, durée, lieu, message, réglages d'envoi, aperçu de l'e-mail |
+| **Planning** | Connecté | Page à part, hors partie : calendrier mensuel de toutes les parties et liste des séances à venir, avec réponse directe sur celles où l'on joue et décompte sur celles que l'on mène |
+| **Proposer une séance** | MJ | Popup depuis le planning ou l'onglet Partie : partie, date, heure, durée, lieu, message, réglages d'envoi, aperçu de l'e-mail |
 | **Onglet Partie (MJ)** | MJ | Carte « Séances » : prochaine séance, détail des réponses par joueur, relance, proposition |
 | **Onglet Partie (joueur)** | Joueur | Prochaine séance et boutons de réponse ; décompte des présents |
 | **Tableau de bord** | Connecté | Bandeau d'appel à l'action quand une réponse est attendue |
