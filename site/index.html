@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Un monde à vous, une partie connectée · WorldMaker84</title>
+  <meta name="description" content="WorldMaker84 connecte votre partie de jeu de rôle : univers, carte à brouillard, fiches, dés 3D ou physiques, combat, écran TV, planning.">
+  <meta property="og:title" content="WorldMaker84. Un monde à vous, une partie connectée.">
+  <meta property="og:description" content="WorldMaker84 connecte votre partie de jeu de rôle : univers, carte à brouillard, fiches, dés 3D ou physiques, combat, écran TV, planning.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/scene.css">
+  <link rel="stylesheet" href="assets/showcase.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="v-skip" href="#contenu">Aller au contenu</a>
+<header class="sc-header ds-plane ds-e1">
+  <a class="sc-wordmark" href="#haut" aria-label="WorldMaker84">
+    <svg class="sc-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon class="sc-mark__hex" points="12,0 24,6.5 24,17.5 12,24 0,17.5 0,6.5" /><path class="sc-mark__peak" d="M12 6.6 17.1 15H6.9Z" /></svg>
+    <span>WorldMaker<span class="sc-accent">84</span></span>
+  </a>
+  <nav class="v-tabs" aria-label="Fonctionnalités"><div class="v-tabs__group" role="group" aria-label="Préparer"><span class="v-tabs__label" aria-hidden="true">Préparer</span><a class="v-tab sc-hue-partie" href="#partie">Partie</a><a class="v-tab sc-hue-univers" href="#univers">Univers</a><a class="v-tab sc-hue-pnj" href="#pnj">PNJ</a></div><div class="v-tabs__group" role="group" aria-label="Rejoindre"><span class="v-tabs__label" aria-hidden="true">Rejoindre</span><a class="v-tab sc-hue-fiche" href="#fiche">Fiche</a><a class="v-tab sc-hue-planning" href="#planning">Planning</a></div><div class="v-tabs__group" role="group" aria-label="Jouer"><span class="v-tabs__label" aria-hidden="true">Jouer</span><a class="v-tab sc-hue-tv" href="#tv">Écran TV</a><a class="v-tab sc-hue-carte" href="#carte">Carte</a><a class="v-tab sc-hue-des" href="#des">Dés</a><a class="v-tab sc-hue-combat" href="#combat">Combat</a></div></nav>
+  <a class="ds-button ds-button--secondary v-header__cta" href="https://github.com/GastonLeYeti/WorldMaker84">Suivre le projet</a>
+</header>
+<main id="contenu">
+<section class="v-hero" id="haut" aria-labelledby="v-title">
+  <div class="sc-pitch">
+    <p class="ds-eyebrow">Jeu de rôle connecté</p>
+    <h1 id="v-title" class="sc-title ds-display">Un monde à vous, une partie connectée.</h1>
+    <p class="sc-lead">Le maître du jeu (MJ) bâtit l’univers, chaque joueur crée son personnage. Une TV au milieu de la pièce, une tablette ou un ordinateur par joueur : on joue ensemble, sur place ou en ligne.</p>
+    <p class="v-hero__actions">
+      <a class="ds-button ds-button--primary" href="https://github.com/GastonLeYeti/WorldMaker84">Suivre le projet</a>
+      <a class="sc-link" href="#soiree">Tout découvrir</a>
+    </p>
+  </div>
+  <div class="sc-stage" aria-hidden="true">
+    <div class="sc-table">
+      <div class="sc-tv"><div class="sc-tv__screen"><canvas class="sc-fog" data-fog="animate" aria-hidden="true"></canvas></div></div>
+      <div class="sc-device sc-device--mj ds-plane ds-e2"><picture><source media="(prefers-color-scheme: dark)" srcset="images/initiative-valmorne-sombre.webp"><img src="images/initiative-valmorne-clair.webp" alt="" loading="eager"></picture></div>
+      <div class="sc-device sc-device--a ds-plane ds-e2"><picture><source media="(prefers-color-scheme: dark)" srcset="images/vitals-maelle-sombre.webp"><img src="images/vitals-maelle-clair.webp" alt="" loading="eager"></picture></div>
+      <div class="sc-device sc-device--b ds-plane ds-e3"><div class="sc-results">
+        <div class="sc-result sc-result--a"><picture><source media="(prefers-color-scheme: dark)" srcset="images/resultat-maelle-sombre.webp"><img src="images/resultat-maelle-clair.webp" alt="" loading="eager"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="images/touche-sombre.webp"><img src="images/touche-clair.webp" alt="" loading="eager"></picture></div>
+        <div class="sc-result sc-result--b"><picture><source media="(prefers-color-scheme: dark)" srcset="images/resultat-oren-sombre.webp"><img src="images/resultat-oren-clair.webp" alt="" loading="eager"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="images/touche-sombre.webp"><img src="images/touche-clair.webp" alt="" loading="eager"></picture></div>
+      </div></div>
+    </div>
+    <canvas class="sc-dice3d sc-dice3d--a" data-dice-canvas="a" aria-hidden="true"></canvas>
+    <canvas class="sc-dice3d sc-dice3d--b" data-dice-canvas="b" aria-hidden="true"></canvas>
+    <div class="sc-dice-rest sc-dice-rest--a" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="images/des-fin-maelle-sombre.webp"><img src="images/des-fin-maelle-clair.webp" alt="" loading="eager"></picture></div>
+    <div class="sc-dice-rest sc-dice-rest--b" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="images/des-fin-oren-sombre.webp"><img src="images/des-fin-oren-clair.webp" alt="" loading="eager"></picture></div>
+  </div>
+</section>
+<section class="v-feature sc-hue-soiree v-feature--wide" id="soiree" aria-labelledby="t-soiree">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Une partie, vue de la pièce</p>
+    <h2 id="t-soiree" class="v-h2">Une soirée, du premier pion au dernier dé</h2>
+    <p class="v-feature__lead">Une partie des Cendres de Valmorne, un soir, avec quatre joueurs. Voici ce que WorldMaker84 ajoute à la table, sans lui retirer son plateau ni ses dés.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-scene" role="img" aria-label="Une TV affiche une carte de forêt en partie éclairée, avec quatre pions ; une tablette montre un lancer de dés."><div class="sc-tv"><div class="sc-tv__screen"><canvas class="sc-fog" data-fog="final" aria-hidden="true"></canvas></div></div><div class="v-scene__tablet ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readout-sombre.webp"><img src="images/readout-clair.webp" alt="" loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body v-how__body--timeline"><h3 class="v-how__title">Comment ça marche</h3><p><strong>20 h 30.</strong> Le MJ ouvre l’écran de jeu sur la TV posée au milieu de la pièce. Maëlle, Oren, Selka et Brann ouvrent leur tablette : leurs pions s’allument en haut de l’écran.</p>
+<p><strong>La carte se dévoile.</strong> Maëlle avance dans la forêt. Les cases s’éclairent sur la TV et sur toutes les tablettes, en même temps.</p>
+<p><strong>Les dés.</strong> Oren lance ses vrais dés sur la table et saisit son résultat, 17. Le total apparaît dans le bandeau de la TV, lisible depuis le canapé.</p>
+<p><strong>Le combat.</strong> Un Loup des brumes surgit. Le MJ lance le combat. Maëlle et Oren lancent chacun leur d20 : 16 et 15 contre une défense de 14, les deux attaques touchent.</p>
+<p><strong>Et en ligne ?</strong> Même soirée, chacun chez soi : le MJ copie le lien de l’écran TV, tout le monde regarde la même carte. Gardez votre appel vocal habituel : WorldMaker84 s’occupe du reste.</p></div></div>
+</section>
+<div class="v-chapter"><span class="v-chapter__n" aria-hidden="true">I</span><h2 class="v-chapter__title">Préparer</h2></div>
+<section class="v-feature sc-hue-partie v-feature--flip" id="partie" aria-labelledby="t-partie">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Partie · Pour le MJ</p>
+    <h2 id="t-partie" class="v-h2">Votre partie se prépare en trois étapes</h2>
+    <p class="v-feature__lead">Un univers, une liste d’invités, un Pitch. Ensuite, la génération prépare le reste en arrière-plan pendant que vous invitez vos joueurs.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-planche"><div class="v-planche__main ds-plane ds-e1"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cat-generation-sombre.webp"><img class="v-dual" src="images/cat-generation-clair.webp" alt="Le suivi de génération d’une partie : livrets terminés, carte en cours, peuplement en attente, avec un bouton de relance." loading="lazy"></picture></div><div class="v-planche__over ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cat-pitch-sombre.webp"><img class="v-top" src="images/cat-pitch-clair.webp" alt="Le bloc Pitch d’une partie : texte publié aux joueurs, bouton Republier et étape 3 sur 3 du parcours de création." loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Trois étapes.</strong> Vous choisissez l’univers, dressez la liste de vos invités (jusqu’à 10 joueurs, plus vous), puis réglez la partie : son nom, sa taille (10, 30 ou 50 personnages non joueurs, les PNJ) et votre Pitch, de quelques lignes à plusieurs pages.</p>
+<p><strong>La génération.</strong> En arrière-plan, WorldMaker84 prépare deux livrets (le monde, lisible par les joueurs ; le guide du MJ, pour vous seul), une carte avec ses villes, les PNJ, et des armes et créatures tirées de l’univers. Les textes sont générés à partir de votre Pitch, relus par le MJ.</p>
+<p><strong>Vos invitations.</strong> Rien ne part tout seul : vous les envoyez depuis l’onglet Partie, par identifiant (du type #XYZ-1234) ou avec un code de partie.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Vous partez du far-west et écrivez dans le Pitch : « des zombies hantent le désert ». Le livret en tient compte. Vous le révélez chapitre par chapitre, au fil de la campagne.</p></div><ul class="v-points"><li><strong>Trois étapes</strong> Univers, joueurs, Pitch : la partie existe à la fin.</li><li><strong>Génération</strong> Livrets, carte, PNJ et créatures, sans attendre.</li><li><strong>Pitch libre</strong> Écrivez ce que vous voulez, aucun genre imposé.</li></ul></div>
+</section>
+<section class="v-feature sc-hue-secrets v-feature--sub v-feature--wide" id="secrets" aria-labelledby="t-secrets">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Partie · Pour tout le monde</p>
+    <h2 id="t-secrets" class="v-h2">Chacun voit ce qui lui revient</h2>
+    <p class="v-feature__lead">Le guide du MJ ne quitte jamais le MJ. Le reste, créatures, chapitres, carte cachée, n’arrive aux joueurs qu’au moment où le MJ le décide.</p>
+  </div>
+  <div class="v-feature__visual"><div class="v-roles ds-plane ds-e2"><table class="v-roles__table">
+<caption class="ds-visually-hidden">Ce que voit chacun dans la partie : MJ, joueur et écran TV</caption>
+<thead><tr><td></td><th scope="col">MJ</th><th scope="col">Joueur</th><th scope="col">Écran TV</th></tr></thead><tbody>
+<tr><th scope="row">Carte</th><td>Entière, sans brouillard</td><td>Trois états de brouillard</td><td>Brouillard commun</td></tr>
+<tr><th scope="row">Fiches</th><td>Toutes</td><td>La sienne</td><td>Aucune</td></tr>
+<tr><th scope="row">Points de vie</th><td>Tous</td><td>Les siens</td><td>Jamais</td></tr>
+<tr><th scope="row">Livrets</th><td>Livret et guide</td><td>Chapitres révélés</td><td>Jamais</td></tr>
+<tr><th scope="row">Dés</th><td>Toute la partie</td><td>Toute la partie</td><td>Bandeau en grand</td></tr>
+</tbody></table></div></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Le rôle dépend de la partie.</strong> Vous menez celle du mardi, vous jouez dans celle du jeudi : le rôle n’est jamais attaché au compte.</p>
+<p><strong>Ce qui n’est pas pour vous n’est pas envoyé.</strong> Le serveur ne transmet à un joueur que ce qu’il a le droit de voir ; rien n’est simplement masqué à l’écran.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Le Gardien de cendre se cache dans une salle. Sur l’écran du MJ, il est là. Sur celui des joueurs, il n’existe pas encore.</p>
+<p><strong>Votre e-mail reste le vôtre.</strong> Personne d’autre ne le voit : on se reconnaît à son pseudo et à son identifiant lisible.</p>
+<p><strong>La fin de partie.</strong> Le MJ ferme la partie en ressaisissant son nom. Elle passe aux archives : toute la carte se dévoile pour tous, en lecture seule.</p></div></div>
+</section>
+<section class="v-feature sc-hue-univers v-feature--flip" id="univers" aria-labelledby="t-univers">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Univers · Pour le MJ</p>
+    <h2 id="t-univers" class="v-h2">Huit mondes, un vierge, ou le vôtre</h2>
+    <p class="v-feature__lead">Huit univers prêts à jouer, un univers vierge, ou votre assemblage de plusieurs mondes. Le moteur de règles est le même partout.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-planche"><div class="v-planche__main ds-plane ds-e1"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cat-univers-choix-sombre.webp"><img class="v-dual" src="images/cat-univers-choix-clair.webp" alt="Le choix d’un univers : huit cartes officielles, un univers vierge en pointillé, l’une des cartes sélectionnée." loading="lazy"></picture></div><div class="v-planche__over ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cat-multivers-doublons-sombre.webp"><img class="v-dual" src="images/cat-multivers-doublons-clair.webp" alt="Deux entrées nommées Humain côte à côte, chacune avec le badge de son univers d’origine." loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Trois points de départ.</strong> Un univers officiel (fantasy médiévale, far-west, cyberpunk, post-apocalyptique, piraterie, horreur gothique, space opera, urban fantasy) avec ses 6 races, ses métiers, son arsenal et son bestiaire. Un univers vierge. Ou un multivers. Le contenu est copié pour votre partie : vous le modifiez sans toucher aux autres.</p>
+<p><strong>Le multivers.</strong> Vous piochez élément par élément. Deux entrées de même nom et identiques fusionnent ; si elles diffèrent (deux « Couteau »), elles restent côte à côte, avec un badge d’origine.</p>
+<p><strong>Un moteur fixe.</strong> d20 plus un modificateur, six caractéristiques, 20 compétences communes : vos joueurs apprennent les règles une seule fois.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Une race de la fantasy, un métier de la piraterie, une arme du far-west : votre Valmorne est un mélange. Un élément déjà porté par une fiche ne peut pas être supprimé, et l’écran dit pourquoi.</p></div><ul class="v-points"><li><strong>Huit univers</strong> Six races chacun, prêts à jouer.</li><li><strong>Multivers</strong> Piochez élément par élément, doublons résolus.</li><li><strong>Univers vierge</strong> Deux races et un métier suffisent pour commencer.</li></ul></div>
+</section>
+<section class="v-feature sc-hue-pnj" id="pnj" aria-labelledby="t-pnj">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">PNJ · Pour le MJ</p>
+    <h2 id="t-pnj" class="v-h2">Créatures et PNJ attendent votre signal</h2>
+    <p class="v-feature__lead">Le bestiaire et les personnages non joueurs restent dans les coulisses. Vous décidez quand ils entrent en scène, et où.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-planche"><div class="v-planche__main ds-plane ds-e1"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cat-creature-sombre.webp"><img class="v-dual" src="images/cat-creature-clair.webp" alt="Trois créatures du MJ : un Loup des brumes, un Dragonnet et un Gardien de cendre marqué Caché des joueurs." loading="lazy"></picture></div><div class="v-planche__over ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cat-pnj-rencontres-sombre.webp"><img class="v-dual" src="images/cat-pnj-rencontres-clair.webp" alt="La liste des PNJ rencontrés d’un joueur : Maître Orwen et Sœur Vael, avec un champ de notes." loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Les créatures.</strong> Chacune a six caractéristiques, des points de vie, un comportement en quelques lignes et une rareté. La génération en tire le nombre que vous réglez, plus souvent communes que légendaires, et les copie dans votre partie : modifiez-les librement.</p>
+<p><strong>Les PNJ.</strong> 10, 30 ou 50 selon la taille de la partie, chacun avec une attitude. Vous pouvez en créer à la main.</p>
+<p><strong>La mise en scène.</strong> Créatures et PNJ restent invisibles des joueurs. Vous les placez vous-même sur la carte.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Maître Orwen entre dans la vision du groupe : il rejoint la liste « PNJ rencontrés », commune à tous les joueurs, où chacun ajoute ses notes. Le Gardien de cendre reste caché, « Cachée des joueurs » en pointillé bleu lune sur l’écran du MJ.</p></div><ul class="v-points"><li><strong>Bestiaire</strong> Tirage selon la rareté, copies modifiables.</li><li><strong>PNJ générés</strong> 10, 30 ou 50, et vos créations à la main.</li><li><strong>PNJ rencontrés</strong> Liste commune, avec des notes personnelles.</li></ul></div>
+</section>
+<div class="v-chapter"><span class="v-chapter__n" aria-hidden="true">II</span><h2 class="v-chapter__title">Rejoindre</h2></div>
+<section class="v-feature sc-hue-fiche v-feature--flip" id="fiche" aria-labelledby="t-fiche">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Fiche · Pour les joueurs</p>
+    <h2 id="t-fiche" class="v-h2">Une fiche qui se construit en direct</h2>
+    <p class="v-feature__lead">Quatre étapes pour créer un personnage : race, métier, six points à répartir, une compétence bonus. L’aperçu se met à jour à chaque choix.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-planche"><div class="v-planche__main ds-plane ds-e1"><picture><source media="(prefers-color-scheme: dark)" srcset="images/apercu-sombre.webp"><img src="images/apercu-clair.webp" alt="La création d’une fiche : la Force d’Oren décomposée en base, race, métier et points, avec l’aperçu de la fiche à droite." loading="lazy"></picture></div><div class="v-planche__over ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/vitals-sombre.webp"><img src="images/vitals-clair.webp" alt="La fiche d’Oren : trois compétences étiquetées raciale, métier et bonus, points de vie et défense." loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Les quatre étapes.</strong> Le joueur choisit une race, puis un métier, indépendamment de la race. Il répartit six points entre les six caractéristiques, prend une compétence bonus dans la liste commune de 20, puis nomme son personnage.</p>
+<p><strong>Des chiffres lisibles.</strong> Chaque caractéristique montre d’où elle vient : base 10, plus la race, plus le métier, plus ses points. Les points de vie et la défense se calculent tout seuls.</p>
+<p><strong>Trois compétences.</strong> Raciale, de métier, bonus : chacune ajoute 2 au d20 quand elle s’applique. Si race et métier donnent la même, le joueur en choisit une seconde.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Oren, Nain forgeron : le métier de Forgeron apporte Force +3 et Dextérité −1, et une capacité propre dont le MJ arbitre l’effet. Oren place ses six points, prend Perception en bonus.</p>
+<p><strong>Côté MJ.</strong> Toutes les fiches s’affichent en liste compacte : les points de vie d’un coup d’œil.</p></div><ul class="v-points"><li><strong>Quatre étapes</strong> Race, métier, points, compétence bonus.</li><li><strong>Chiffres décomposés</strong> Base, race, métier, points : on voit tout.</li><li><strong>Calculé pour vous</strong> Points de vie et défense, sans recompter.</li></ul></div>
+</section>
+<section class="v-feature sc-hue-armes v-feature--sub" id="armes" aria-labelledby="t-armes">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Fiche · Inventaire</p>
+    <h2 id="t-armes" class="v-h2">Un arsenal, et qui a le droit de s’en servir</h2>
+    <p class="v-feature__lead">Chaque objet dit qui peut l’équiper. Le joueur équipe ce que sa race ou son métier autorise et voit pourquoi le reste demeure dans le sac.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-planche"><div class="v-planche__main ds-plane ds-e1"><picture><source media="(prefers-color-scheme: dark)" srcset="images/arsenal-sombre.webp"><img src="images/arsenal-clair.webp" alt="L’arsenal du MJ : une table d’armes avec rareté, dégâts et badge de restriction, dont la Lame elfique, rare." loading="lazy"></picture></div><div class="v-planche__over ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cat-inventaire-sombre.webp"><img class="v-dual" src="images/cat-inventaire-clair.webp" alt="Le sac de Selka : la Lame elfique n’a pas de bouton Équiper et affiche son motif de restriction." loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>L’arsenal.</strong> Le MJ règle chaque objet : genre (corps à corps, tir, lancer, explosif, pouvoir), dégâts (1d8, 2d6+1), portée en cases, rareté de commun à légendaire, valeur d’armure, bonus de vision. Il l’attribue à une fiche, ou en crée un sur mesure.</p>
+<p><strong>Qui peut l’équiper.</strong> Une règle en « ou » : la race ou le métier du personnage doit figurer dans la restriction de l’objet.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> La Lame elfique est réservée aux Elfes et aux Rôdeurs. Maëlle, Elfe, l’équipe quel que soit son métier. Selka la garde dans son sac, avec la mention « Non équipable : réservée à la race Elfe et au métier Rôdeur ».</p>
+<p><strong>Le sac.</strong> Autant d’objets qu’on veut, plusieurs équipés à la fois. Les armures équipées s’additionnent pour la défense. Un heaume peut réduire la vue : le rayon de vision rétrécit d’autant.</p></div><ul class="v-points"><li><strong>Restrictions</strong> Race ou métier : une règle en « ou ».</li><li><strong>Raretés</strong> De commun à légendaire, mot, teinte et icône.</li><li><strong>Sac et équipement</strong> Plusieurs objets équipés, armures cumulées.</li></ul></div>
+</section>
+<section class="v-feature sc-hue-planning v-feature--flip" id="planning" aria-labelledby="t-planning">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Planning · MJ et joueurs</p>
+    <h2 id="t-planning" class="v-h2">Une date fixée une fois, pour tout le groupe</h2>
+    <p class="v-feature__lead">Le MJ propose une date, chacun répond d’un clic, les rappels partent seuls. Chacun voit l’heure dans son propre fuseau horaire.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-planche"><div class="v-planche__main ds-plane ds-e1"><picture><source media="(prefers-color-scheme: dark)" srcset="images/planning-sombre.webp"><img src="images/planning-clair.webp" alt="Le planning : un calendrier du mois avec des séances de plusieurs parties et la liste des séances à venir avec réponses." loading="lazy"></picture></div><div class="v-planche__over ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/reponses-sombre.webp"><img src="images/reponses-clair.webp" alt="Le détail d’une séance côté MJ : trois présents, un peut-être, un absent et un sans réponse, avec leurs pions." loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Proposer.</strong> Le MJ choisit date, heure, durée, lieu (en ligne, chez le MJ, autre lieu) et un message. Il voit l’aperçu de l’e-mail avant l’envoi.</p>
+<p><strong>Répondre.</strong> Présent, peut-être ou absent ; « sans réponse » reste un quatrième état. Tout le groupe voit qui a répondu quoi (« 3 présents sur 6 »), jamais les e-mails. L’e-mail porte deux boutons, « Je serai là » et « Je ne peux pas » : un clic, sans mot de passe, à usage unique.</p>
+<p><strong>Les rappels.</strong> Relance 48 h avant pour qui n’a pas répondu, rappel 24 h avant pour tous. Si la date change, les réponses repartent à zéro ; si la séance est annulée, un e-mail l’annonce et plus rien ne part. Le MJ est prévenu à chaque réponse.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Le MJ propose samedi, 20 h 30. Maëlle lit « 20 h 30, Paris », Brann « 14 h 30, Montréal ». Brann répond depuis l’e-mail, sans se connecter.</p>
+<p><strong>Toutes vos parties.</strong> Un calendrier mensuel regroupe les séances que vous menez et celles où vous jouez ; le tableau de bord indique les réponses attendues. Les e-mails se règlent par catégorie dans le profil.</p></div><ul class="v-points"><li><strong>Réponse en un clic</strong> Depuis l’e-mail, sans connexion.</li><li><strong>Rappels automatiques</strong> Relance à 48 h, rappel à 24 h.</li><li><strong>Fuseaux horaires</strong> Chacun voit l’heure de chez lui.</li></ul></div>
+</section>
+<div class="v-chapter"><span class="v-chapter__n" aria-hidden="true">III</span><h2 class="v-chapter__title">Jouer</h2></div>
+<section class="v-feature sc-hue-tv v-feature--wide" id="tv" aria-labelledby="t-tv">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Écran TV · Pour la pièce</p>
+    <h2 id="t-tv" class="v-h2">Un écran pour toute la pièce</h2>
+    <p class="v-feature__lead">Le MJ ouvre l’écran de jeu sur la TV avec un lien secret. Carte, pions, derniers lancers : lisibles de loin, sans compte ni bouton.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-tvframe" role="img" aria-label="L’écran TV de la partie : carte en brouillard, pions nommés, ordre d’initiative et bandeau des derniers lancers."><div class="sc-tv"><div class="sc-tv__screen"><canvas class="sc-fog" data-fog="final" aria-hidden="true"></canvas><div class="v-tvframe__header"><picture><source media="(prefers-color-scheme: dark)" srcset="images/tvheader-sombre.webp"><img src="images/tvheader-clair.webp" alt="" loading="lazy"></picture></div><div class="v-tvframe__init"><picture><source media="(prefers-color-scheme: dark)" srcset="images/tvinit-sombre.webp"><img src="images/tvinit-clair.webp" alt="" loading="lazy"></picture></div><div class="v-tvframe__band"><picture><source media="(prefers-color-scheme: dark)" srcset="images/tvrolls-sombre.webp"><img src="images/tvrolls-clair.webp" alt="" loading="lazy"></picture></div></div></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Ce qu’on y voit.</strong> La carte publique avec le même brouillard que les joueurs, les pions, un bandeau des derniers lancers en grands caractères et, en combat, l’ordre d’initiative.</p>
+<p><strong>Ce qu’on n’y voit jamais.</strong> Fiches, points de vie, états, secrets du MJ. Aucun bouton, aucun champ : un coup de coude ne change rien.</p>
+<p><strong>Le lien.</strong> Depuis l’onglet Partie, le MJ ouvre l’écran sur la TV de la pièce, ou copie le lien pour un autre appareil. Un seul lien est actif : le MJ peut le couper ou en générer un nouveau. Il dure 12 heures ; une heure avant la fin, une alerte propose de le prolonger de 6 heures.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Avant la séance, le MJ ouvre le lien sur la TV du salon. Dans la barre de partie, il voit « TV connectée » ; les joueurs ne le voient pas. Le lien ne mène qu’à cette partie, ne sert qu’à regarder, et cesse de fonctionner à la fermeture de la partie.</p></div><ul class="v-points"><li><strong>Lien secret</strong> Pas de compte, pas d’appairage.</li><li><strong>Lecture seule</strong> Aucun contrôle, rien à modifier par erreur.</li><li><strong>Lisible de loin</strong> Grands caractères, bandeau des lancers.</li></ul></div>
+</section>
+<section class="v-feature sc-hue-carte v-feature--flip" id="carte" aria-labelledby="t-carte">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Carte · MJ et joueurs</p>
+    <h2 id="t-carte" class="v-h2">Une carte à vous, publiée quand vous voulez</h2>
+    <p class="v-feature__lead">Générez une carte, retouchez-la dans l’éditeur, publiez-la quand vous êtes prêt. Les joueurs déplacent leur pion, le MJ déplace tout.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-planche"><div class="v-planche__main ds-plane ds-e1"><picture><source media="(prefers-color-scheme: dark)" srcset="images/carte-mj-sombre.webp"><img src="images/carte-mj-clair.webp" alt="L’éditeur de carte : une grille avec un donjon et une forêt, et la palette d’outils terrain, mur, ville, bâtiment, gomme." loading="lazy"></picture></div><div class="v-planche__over ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/presence-sombre.webp"><img src="images/presence-clair.webp" alt="Les pions de la partie en haut de l’écran : trois joueurs connectés en plein, un hors ligne en pointillé." loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Générer.</strong> La création de la partie en prépare une. Vous pouvez en tirer une autre : dimensions (jusqu’à 100 × 100 cases ; 30 × 20, 40 × 30 et 60 × 40 sont prêtes), ambiance (forêt, souterrain, côte, cité, ruines), villes, densité d’obstacles. Ou partir d’une grille vide.</p>
+<p><strong>Retoucher.</strong> Terrains, murs, villes, bâtiments, point de départ, gomme, annuler et rétablir. Vous voyez tout, sans brouillard.</p>
+<p><strong>Publier.</strong> Tant que vous n’avez pas publié, ni les joueurs ni l’écran TV ne voient la carte. Ensuite, chacun déplace son pion ; une case ne porte qu’un pion.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Vous posez un mur autour du donjon, le point de départ à l’orée de la forêt, vous publiez : Maëlle, Oren, Selka et Brann apparaissent. En haut de l’écran, leurs pions sont pleins s’ils sont connectés, en pointillé sinon.</p></div><ul class="v-points"><li><strong>Trois formats</strong> 30 × 20, 40 × 30, 60 × 40, ou sur mesure.</li><li><strong>Cinq ambiances</strong> Forêt, souterrain, côte, cité, ruines.</li><li><strong>Publication</strong> Rien n’est visible avant votre feu vert.</li></ul></div>
+</section>
+<section class="v-feature sc-hue-brouillard v-feature--sub v-feature--wide" id="brouillard" aria-labelledby="t-brouillard">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Carte · Brouillard de guerre</p>
+    <h2 id="t-brouillard" class="v-h2">Le brouillard se lève pour tout le groupe</h2>
+    <p class="v-feature__lead">Chaque case est jamais vue, déjà vue ou visible. La vision des joueurs connectés s’additionne : ce que l’un découvre, tous le voient.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-compare ds-plane ds-e2" role="group" aria-label="La même carte vue par le MJ, entière, et par un joueur, avec trois états de brouillard autour des pions.">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="images/carte-mj-sombre.webp"><img class="v-compare__img" src="images/carte-mj-clair.webp" alt="" loading="lazy"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="images/carte-joueur-sombre.webp"><img class="v-compare__img v-compare__img--top" src="images/carte-joueur-clair.webp" alt="" loading="lazy"></picture>
+  <span class="v-compare__handle" aria-hidden="true"></span>
+  <span class="v-compare__tag v-compare__tag--a" aria-hidden="true">Vue du MJ</span>
+  <span class="v-compare__tag v-compare__tag--b" aria-hidden="true">Vue du joueur</span>
+  <label class="ds-visually-hidden" for="v-split">Comparer la vue du MJ et celle du joueur</label>
+  <input class="v-compare__range" id="v-split" type="range" min="0" max="100" value="50">
+</figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Trois états.</strong> Brouillard opaque ; case grisée (on se souvient des lieux, pas de ce qui s’y passe) ; case visible. La mémoire est commune à la partie, et le MJ peut la désactiver.</p>
+<p><strong>La vision.</strong> Les murs bloquent la vue. Rayon de base : 4 cases, +2 avec la compétence Vision, plus ou moins selon l’équipement, 1 au minimum. Le MJ ajuste le rayon d’un joueur pour une scène.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Maëlle s’enfonce dans la forêt, Oren reste au village : la carte s’éclaire autour des deux, sur la TV comme sur les tablettes. Quand Maëlle se déconnecte, sa zone redevient grisée.</p>
+<p><strong>Impossible de tricher.</strong> Le serveur n’envoie à un joueur que les cases visibles : même en regardant le trafic réseau, la carte cachée n’y est pas. Un joueur ne peut pas non plus déplacer son pion vers une case qu’il ne voit pas. Le MJ, lui, ne subit jamais de brouillard.</p></div><ul class="v-points"><li><strong>Trois états</strong> Jamais vue, déjà vue, visible.</li><li><strong>Vision commune</strong> Tous les joueurs connectés éclairent la carte.</li><li><strong>Rayon réglable</strong> 4 cases de base, ajusté par le MJ.</li></ul></div>
+</section>
+<section class="v-feature sc-hue-des v-feature--flip" id="des" aria-labelledby="t-des">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Dés · Pour tout le monde</p>
+    <h2 id="t-des" class="v-h2">Des dés qui roulent, sur la table ou à l’écran</h2>
+    <p class="v-feature__lead">Lancez en 3D à l’écran, ou lancez sur la table et saisissez le résultat. Tout arrive dans le même historique, vu de toute la partie.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-planche"><div class="v-planche__main ds-plane ds-e1"><picture><source media="(prefers-color-scheme: dark)" srcset="images/des-finitions-sombre.webp"><img src="images/des-finitions-clair.webp" alt="Quatre joueurs lancent des dés de teintes et de finitions différentes : mat, verre, métal et nacré." loading="lazy"></picture></div><div class="v-planche__over ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readout-sombre.webp"><img src="images/readout-clair.webp" alt="Deux lancers de d20 : Maëlle 13 plus 3, soit 16, Oren 12 plus 3, soit 15, tous deux Touché contre une défense de 14." loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Le lancer.</strong> Un bouton « Dés » ouvre une fenêtre sur l’écran en cours : d4 à d20, mélangés (1d20 + 2d6), dix dés au plus. On ajoute son modificateur ; le total s’affiche.</p>
+<p><strong>Avantage, désavantage.</strong> Un dé du type choisi est lancé deux fois : on garde le meilleur ou le pire. Un 20 naturel est une réussite critique, un 1 un échec critique, écrits en toutes lettres.</p>
+<p><strong>Sur la table.</strong> Oren préfère ses dés en métal : il les lance et tape son résultat. Même historique, même bandeau sur la TV.</p>
+<p><strong>Le verdict.</strong> Si le total atteint la défense de la cible : « Touché ». Le MJ le voit, le joueur seulement si la défense lui est visible, la TV jamais.</p>
+<p><strong>Vos dés.</strong> Chaque joueur règle la couleur (8 teintes) et la finition (mat, verre, métal, nacré) de ses dés, et toute la partie la voit.</p>
+<p><strong>Équitable.</strong> Le résultat est tiré par le serveur, pas par l’appareil.</p></div><ul class="v-points"><li><strong>3D ou physiques</strong> Les deux entrent dans le même historique.</li><li><strong>Lancers mixtes</strong> Jusqu’à dix dés, avantage, désavantage.</li><li><strong>Vos dés, votre style</strong> Huit teintes, quatre finitions.</li></ul></div>
+</section>
+<section class="v-feature sc-hue-combat" id="combat" aria-labelledby="t-combat">
+  <div class="v-feature__head">
+    <p class="v-feature__eyebrow">Combat · MJ et joueurs</p>
+    <h2 id="t-combat" class="v-h2">Un combat au tour par tour, sur la carte</h2>
+    <p class="v-feature__lead">Le MJ déclenche le combat quand l’histoire le demande. Initiative, actions, déplacements et portées s’appliquent sur la carte de la partie.</p>
+  </div>
+  <div class="v-feature__visual"><figure class="v-planche"><div class="v-planche__main ds-plane ds-e1"><picture><source media="(prefers-color-scheme: dark)" srcset="images/initiative-sombre.webp"><img src="images/initiative-clair.webp" alt="L’ordre d’initiative du MJ au deuxième tour : Maëlle, le Loup des brumes, Oren, Selka et Brann, le personnage actif en tête." loading="lazy"></picture></div><div class="v-planche__over ds-plane ds-e3"><picture><source media="(prefers-color-scheme: dark)" srcset="images/actions-sombre.webp"><img src="images/actions-clair.webp" alt="Les actions d’un tour : une action utilisée, une action bonus et une réaction disponibles, déplacement à 2 sur 6 cases." loading="lazy"></picture></div></figure></div>
+  <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Le déclenchement.</strong> Le groupe arrive au contact d’une créature, ou un ennemi visible passe à portée d’une arme à distance : le MJ lance le combat à la main. Seuls ceux au contact ou à portée y entrent ; des renforts peuvent rejoindre.</p>
+<p><strong>L’ordre.</strong> Initiative : d20 plus la Dextérité. À égalité, la plus haute Dextérité passe d’abord, sinon le MJ tranche.</p>
+<p><strong>Un tour.</strong> Une action, une action bonus, une réaction, et 6 cases de déplacement (1,5 m chacune), affichées « 2 / 6 cases ».</p>
+<p><strong>Les portées.</strong> Une arme ciblée exige de voir l’ennemi ; une arme de zone (boule de feu, grenade) vise une case, même sans le voir. Une grenade lancée dans le noir ne révèle pas la case aux joueurs : le MJ raconte à voix haute.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Maëlle et Oren attaquent le Loup des brumes. Chacun lance son d20 plus un modificateur : 13 + 3 = 16 et 12 + 3 = 15, contre une défense de 14. Les deux touchent, sans critique. Le loup combat avec ses propres caractéristiques et points de vie.</p>
+<p><strong>La santé.</strong> Blessé à 50 % des points de vie, Critique à 25 %, À terre à 0. Chaque joueur voit l’état de son personnage, le MJ celui de tous, la TV aucun.</p></div><ul class="v-points"><li><strong>Initiative</strong> D20 plus Dextérité, calculée pour vous.</li><li><strong>Trois actions</strong> Action, action bonus, réaction.</li><li><strong>Ciblée ou de zone</strong> Chaque arme a son type de portée.</li></ul></div>
+</section>
+<section class="v-cta ds-plane ds-e2" id="suivre" aria-labelledby="t-suivre">
+  <h2 id="t-suivre" class="v-h2">Tout, au même endroit</h2>
+  <p>Le code de WorldMaker84 est public, avec toute sa documentation.</p>
+  <a class="ds-button ds-button--primary" href="https://github.com/GastonLeYeti/WorldMaker84">Suivre le projet</a>
+</section></main>
+<footer class="sc-footer">
+  <p>WorldMaker84, le jeu de rôle connecté, sur table ou en ligne.</p>
+  <p class="sc-footer__links"><a href="https://github.com/GastonLeYeti/WorldMaker84">Dépôt</a> <a href="assets/LICENSE-parkinsans.txt">Licence de la police Parkinsans</a></p>
+  <p class="sc-footer__note">Captures réalisées avec des données d’exemple</p>
+</footer>
+</body>
+</html>

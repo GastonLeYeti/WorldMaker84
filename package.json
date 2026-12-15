@@ -5,7 +5,7 @@
   "scripts": {
     "build": "vite build",
     "test": "vitest run",
-    "lint": "eslint app/frontend vite.config.js eslint.config.js"
+    "lint": "eslint app/frontend site vite.config.js eslint.config.js"
   },
   "dependencies": {
     "@rails/actioncable": "^8.1.400",

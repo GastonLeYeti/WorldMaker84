@@ -57,7 +57,7 @@ exploration / combat se fait depuis la Carte.
 
 | Écran | Accès | Rôle dans le parcours |
 |---|---|---|
-| Landing publique | Non connecté | Présentation du produit et **carte d'accès** (voir ci-dessous) : se connecter ou créer un compte |
+| Accueil public | Non connecté | Message du produit, scène de la table connectée et **carte d'accès** (voir ci-dessous) : se connecter ou créer un compte |
 | Inscription | Non connecté | Onglet « Créer un compte » de la carte d'accès : pseudo, e-mail, mot de passe ; aperçu de l'identifiant lisible qui sera généré |
 | Connexion | Non connecté | Onglet « Se connecter » de la carte d'accès ; redirection vers le tableau de bord |
 | Mot de passe oublié | Non connecté | Étape de la carte d'accès, sans quitter la page ; réinitialisation par lien ; message identique que l'adresse existe ou non |
@@ -65,7 +65,7 @@ exploration / combat se fait depuis la Carte.
 | Planning | Connecté | Calendrier et séances à venir de toutes les tables — voir [`planning-et-seances.md`](planning-et-seances.md) |
 | Proposer une séance | MJ | Popup de proposition, avec aperçu de l'e-mail envoyé |
 
-**Carte d'accès [TRANCHÉ].** La landing porte une **seule carte d'accès**, à côté du visuel `AuthVisual`, avec deux
+**Carte d'accès [TRANCHÉ].** L'accueil porte une **seule carte d'accès** (`AccessCardComponent`) avec deux
 onglets **Se connecter / Créer un compte** ; le mot de passe oublié est une étape de la même carte. Il n'y a pas de
 pages séparées pour ces trois parcours côté utilisateur. Les adresses `/users/sign_in` et `/users/sign_up` restent
 valides et affichent la même carte avec l'onglet correspondant : Devise y renvoie un visiteur non connecté, et le
@@ -73,6 +73,22 @@ lien de réinitialisation reçu par e-mail ouvre la carte à l'étape « nouveau
 planches séparées Connexion, Inscription et Mot de passe oublié, qui ne font plus foi pour la structure ; leurs
 champs, textes et règles restent valables. Une fenêtre flottante (popup) n'est pas retenue en V1.
 Un utilisateur connecté voit un bouton « Se déconnecter » (POST) dans l'en-tête commun.
+
+**Écran d'accueil [TRANCHÉ].** Il reprend le message et l'identité de la vitrine publique (voir
+[`environnement-dev.md`](environnement-dev.md), « Vitrine publique ») ; tous ses textes sont dans `home.show` de
+`config/locales/fr.yml`.
+
+| Zone | Contenu |
+|---|---|
+| En-tête (plan e1) | Marque et deux liens : « Découvrir » (la vitrine) et « Accès au compte » (ancre vers la carte). Pas de bouton « Suivre le projet » : l'action de l'accueil est de se connecter |
+| Héros, à gauche | Surtitre, titre « Un monde à vous, une partie connectée. », chapeau, lien « Découvrir toutes les fonctionnalités » |
+| Héros, à droite | La carte d'accès réelle, devant la TV de la table du héros (carte et brouillard à l'état final, voilée) et les deux dés posés ; la scène animée est propre à la vitrine, l'accueil ne charge jamais la 3D |
+| Sous le pli | Neuf tuiles (Partie, Univers, Fiche, PNJ, Carte, Dés, Combat, Écran TV, Planning), chacune teintée comme son onglet de la barre de partie et menant à sa section de la vitrine |
+| Pied | Une phrase de présentation |
+
+Sur écran étroit : titre, chapeau, lien, carte d'accès, puis les tuiles en une colonne ; la TV d'arrière-plan et les dés
+sont masqués. L'accueil suit le thème de l'appareil et ne pose jamais `data-theme`. Les textes de la carte d'accès
+parlent de « partie », jamais de « table » au sens de partie.
 
 ### Parcours 1 — Le MJ crée sa table
 
