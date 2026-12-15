@@ -45,7 +45,7 @@ Ce mécanisme est décrit plus en détail dans [`univers-et-referentiels.md`](un
 
 **[TRANCHÉ]** Les dés sont animés en 3D (three.js et cannon-es) dans une popup. La valeur vient du serveur : le client ne fait qu'animer le dé jusqu'à cette valeur, qui s'affiche au-dessus du dé. Sous `prefers-reduced-motion`, le résultat s'affiche directement, sans animation.
 
-**[TRANCHÉ]** La popup est montée dans le shell de partie, donc présente sur chaque onglet, pour le MJ comme pour les joueurs. Le bouton « Dés » de la barre de partie l'ouvre ; elle charge l'historique de la partie à l'ouverture de la page puis suit les lancers de la table en temps réel (voir `flux-temps-reel.md`, section 3).
+**[TRANCHÉ]** La popup est montée dans le shell de partie, donc présente sur chaque onglet, pour le MJ comme pour les joueurs. Le bouton « Dés » de la barre de partie l'ouvre ; elle charge l'historique de la partie à l'ouverture de la page puis suit les lancers de la partie en temps réel (voir `flux-temps-reel.md`, section 3).
 
 ## Apparence des dés par joueur
 

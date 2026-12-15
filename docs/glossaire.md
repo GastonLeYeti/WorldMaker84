@@ -17,7 +17,7 @@
 - **Identifiant lisible** : identifiant public d'un compte au format `#XYZ-1234`, figé à l'inscription, que les MJ saisissent pour inviter. À distinguer de la clé primaire technique.
 - **Séance** : rendez-vous de jeu proposé par le MJ sur une partie, à une date et une heure données. Entité `Session` du modèle de données — voir [`planning-et-seances.md`](planning-et-seances.md).
 - **Présence** : réponse d'un membre à une séance, parmi présent, peut-être, absent. L'absence de réponse est un quatrième état distinct, jamais confondu avec « absent ».
-- **Planning** : vue personnelle regroupant les séances de toutes les tables d'un utilisateur, celles qu'il mène comme celles où il joue.
+- **Planning** : vue personnelle regroupant les séances de toutes les parties d'un utilisateur, celles qu'il mène comme celles où il joue.
 - **Code de partie** : code partageable permettant de rejoindre une partie sans que le MJ connaisse l'identifiant lisible de l'invité.
 - **Lien du mode TV** : lien secret, valable 12 h et propre à une partie, qui permet à un écran sans compte d'afficher la partie en lecture seule ; le MJ peut le copier, le couper, le régénérer et le prolonger.
 - **Shell** : interface persistante d'une partie ouverte, dont les onglets sont portés par la barre de partie.

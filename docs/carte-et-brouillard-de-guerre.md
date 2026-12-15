@@ -8,7 +8,7 @@ La carte repose sur une **grille carrée** (retenue pour sa simplicité d'implé
 
 **[TRANCHÉ]** L'**étiquette** d'un pion de joueur est le **nom du personnage** de la fiche (30 caractères au plus, voir [`fiche-personnage.md`](fiche-personnage.md)), jamais le pseudo ni l'adresse e-mail du compte.
 
-**[TRANCHÉ]** Déplacement d'un pion : mutation HTTP `PATCH /parties/:party_id/token_positions/:id` (corps `{x, y}`, CSRF, Pundit). Le MJ déplace tout pion de sa table, y compris avant la publication de la carte ; un joueur déplace uniquement le pion de son personnage, et **seulement une fois la carte publiée** : avant la publication, sa demande reçoit un 404 sans motif ni donnée de carte, et rien n'est diffusé. La case doit être dans la grille, ni un mur, ni occupée par un autre pion (422 avec motif) ; aucune limite de distance à ce stade.
+**[TRANCHÉ]** Déplacement d'un pion : mutation HTTP `PATCH /parties/:party_id/token_positions/:id` (corps `{x, y}`, CSRF, Pundit). Le MJ déplace tout pion de sa partie, y compris avant la publication de la carte ; un joueur déplace uniquement le pion de son personnage, et **seulement une fois la carte publiée** : avant la publication, sa demande reçoit un 404 sans motif ni donnée de carte, et rien n'est diffusé. La case doit être dans la grille, ni un mur, ni occupée par un autre pion (422 avec motif) ; aucune limite de distance à ce stade.
 
 **[TRANCHÉ]** Une case ne porte qu'un seul pion : l'unicité est garantie en base par un index unique sur `(map_state_id, x, y)`. Une collision, même concurrente, renvoie un **422** — jamais un 500 ni un 409 — pour le déplacement, la pose initiale des pions, l'enregistrement de la carte et l'éditeur. Une coordonnée mal formée (zéro en tête comme « 08 », ou valeur non entière) renvoie aussi un 422.
 
@@ -24,7 +24,7 @@ La carte repose sur une **grille carrée** (retenue pour sa simplicité d'implé
 
 ## Création et édition de la carte
 
-La génération initiale d'une partie produit une carte, mais une table peut aussi en être dépourvue, et une carte
+La génération initiale d'une partie produit une carte, mais une partie peut aussi en être dépourvue, et une carte
 doit pouvoir être retouchée. Le parcours retenu, en trois temps, est détaillé dans
 [`parties-et-generation.md`](parties-et-generation.md) :
 
@@ -83,9 +83,9 @@ Aucune caractéristique ne module le rayon de vision.
 
 **[OBLIGATOIRE]** Le rayon de vision d'un personnage doit pouvoir être **ajusté manuellement par le MJ**, en plus du calcul automatique ci-dessus — un override du MJ au cas par cas (besoin narratif ponctuel, équipement temporaire, sort de vision, etc.), qui vient s'ajouter au calcul automatique sans le remplacer structurellement.
 
-**[TRANCHÉ]** L'ajustement est un entier de −10 à +10 par personnage (`characters.vision_adjustment`, 0 par défaut, borné aussi par une contrainte CHECK en base), additionné au rayon automatique avant le plancher de 1 case : `max(1, 4 + compétence + objets + ajustement)`. Le MJ le règle dans l'onglet Carte, panneau « Table », avec deux boutons − et + par personnage et le détail du rayon (base, compétence, objets, ajustement, total) ; la requête est `PATCH /parties/:party_id/characters/:id/vision_adjustment` (MJ seul, CSRF, personnage de la partie de l'URL), qui recalcule et diffuse le brouillard d'une carte publiée. L'ajustement et le détail du rayon ne sortent que vers le MJ : jamais côté table ni côté TV.
+**[TRANCHÉ]** L'ajustement est un entier de −10 à +10 par personnage (`characters.vision_adjustment`, 0 par défaut, borné aussi par une contrainte CHECK en base), additionné au rayon automatique avant le plancher de 1 case : `max(1, 4 + compétence + objets + ajustement)`. Le MJ le règle dans l'onglet Carte, panneau « Partie », avec deux boutons − et + par personnage et le détail du rayon (base, compétence, objets, ajustement, total) ; la requête est `PATCH /parties/:party_id/characters/:id/vision_adjustment` (MJ seul, CSRF, personnage de la partie de l'URL), qui recalcule et diffuse le brouillard d'une carte publiée. L'ajustement et le détail du rayon ne sortent que vers le MJ : jamais côté joueurs ni côté TV.
 
-**[TRANCHÉ]** La mémoire du brouillard s'active ou se coupe par un interrupteur du même panneau (`map_states.fog_memory`, activée par défaut ; `PATCH /parties/:party_id/map/fog_memory`, MJ seul, CSRF). Coupée, le brouillard est binaire : aucune case n'est « déjà vue » ni ne porte de type hors de la vue actuelle, pour la table comme pour la TV, et l'historique `seen_cells` n'est ni lu ni enrichi — il reste tel quel et réapparaît à la réactivation (seules les cases vues pendant que la mémoire était active).
+**[TRANCHÉ]** La mémoire du brouillard s'active ou se coupe par un interrupteur du même panneau (`map_states.fog_memory`, activée par défaut ; `PATCH /parties/:party_id/map/fog_memory`, MJ seul, CSRF). Coupée, le brouillard est binaire : aucune case n'est « déjà vue » ni ne porte de type hors de la vue actuelle, pour les joueurs comme pour la TV, et l'historique `seen_cells` n'est ni lu ni enrichi — il reste tel quel et réapparaît à la réactivation (seules les cases vues pendant que la mémoire était active).
 
 ## État « actuellement visible » : une vue unifiée
 
@@ -94,7 +94,7 @@ Aucune caractéristique ne module le rayon de vision.
 Conséquence pratique : chaque écran joueur et l'écran TV appliquent **exactement la même logique de calcul** de brouillard — il n'y a pas de règle d'affichage spécifique à la vue TV (voir [`vue-tv.md`](vue-tv.md)), elle hérite directement de cette vue unifiée.
 
 **[TRANCHÉ]** La liste des **PNJ rencontrés** suit la même règle collective : c'est **une liste commune à toute la
-table**. Un PNJ révélé par la vision unifiée entre dans la liste de tous les joueurs, pas seulement de celui dont le
+partie**. Un PNJ révélé par la vision unifiée entre dans la liste de tous les joueurs, pas seulement de celui dont le
 personnage l'a effectivement vu.
 
 ## Vue MJ, Joueur et TV

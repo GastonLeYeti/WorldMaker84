@@ -63,6 +63,6 @@ portée minimale, durée bornée, aucune élévation possible.
 
 ## Confidentialité des coordonnées
 
-- **[OBLIGATOIRE]** L'adresse e-mail d'un compte n'est jamais communiquée aux autres membres d'une partie, ni affichée dans l'interface, ni présente dans une réponse d'API reçue par un autre membre. Les membres d'une table se reconnaissent par leur pseudo et leur identifiant lisible.
+- **[OBLIGATOIRE]** L'adresse e-mail d'un compte n'est jamais communiquée aux autres membres d'une partie, ni affichée dans l'interface, ni présente dans une réponse d'API reçue par un autre membre. Les membres d'une partie se reconnaissent par leur pseudo et leur identifiant lisible.
 - **[OBLIGATOIRE]** Les e-mails de notification partent d'une adresse de service de la plateforme, sans exposer l'adresse de l'émetteur humain, et sans champ de réponse pointant vers lui.
 - **[OBLIGATOIRE]** Les envois d'e-mails sont soumis à une limitation de débit par partie et par utilisateur, afin que la fonction de relance ne puisse pas servir d'outil de harcèlement ou d'envoi en masse.

@@ -59,7 +59,7 @@ function VisionEntry({ entry, labels, onStep }) {
   )
 }
 
-// Settings of the fog for the game master, in the Table panel: memory of the
+// Settings of the fog for the game master, in the Partie panel: memory of the
 // fog and manual adjustment of the vision radius of each character. Every
 // change is an HTTP request; the control shows the answer of the server, and a
 // refusal keeps the previous value and is announced.

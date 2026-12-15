@@ -26,7 +26,7 @@ Cette exigence s'étend, par cohérence, à toute autre règle déjà marquée *
 |---|---|
 | anonyme | redirection vers la connexion (HTML) ou 401 (JSON) |
 | étranger (sans appartenance) | 404 |
-| joueur d'une autre table | 404 |
+| joueur d'une autre partie | 404 |
 | joueur | succès, ou 404 si `allowed_roles` vaut `:gm_only` |
 | MJ | succès |
 | ressource d'une autre partie, demandée sous l'URL d'une partie accessible | 404 |

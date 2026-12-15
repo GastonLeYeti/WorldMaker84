@@ -48,5 +48,5 @@ Pour le lot « planning des séances », la checklist complète figure dans [`pl
 - Un objet ouvert à « toutes les races » mais réservé à quatre métiers n'est équipable que par ces quatre métiers : l'option « toutes / tous » n'ouvre jamais l'objet à elle seule.
 - Modifier une race copiée depuis un univers officiel ne modifie ni le seed officiel, ni un autre univers issu du même seed.
 - Dans un univers composé, deux éléments de même nom et de contenu identique ne produisent qu'une entrée ; de contenu différent, deux entrées.
-- Un MJ ne voit jamais, dans l'usage d'une compétence du pool, de fiche appartenant à une table dont il n'est pas membre.
+- Un MJ ne voit jamais, dans l'usage d'une compétence du pool, de fiche appartenant à une partie dont il n'est pas membre.
 - La suppression d'une race, d'un métier ou d'un objet utilisé par une fiche est refusée côté serveur, et l'interface l'annonce avant le clic.

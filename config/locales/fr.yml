@@ -941,7 +941,7 @@ fr:
       status_label: "Génération du monde"
       sensitive:
         title: "Actions sensibles"
-        close: "Fermer la partie archive la partie pour tous ses membres, définitivement."
+        close: "Cette action archive la partie pour tous ses membres, définitivement."
         cancel: "Annuler la partie la supprime pour tous ses membres, définitivement, tant que la génération n'est pas terminée."
         delete: "Supprimer la partie en échec la supprime pour tous ses membres, définitivement, sans archive."
       members:

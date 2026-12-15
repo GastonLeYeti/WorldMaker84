@@ -82,7 +82,7 @@ Deux mécanismes coexistent pour qu'un joueur rejoigne une partie (voir le déta
 > Les deux mécanismes cohabitent sur le même écran « Rejoindre une partie », mais pas
 > à égalité : les **invitations reçues** sont présentées en premier, parce que c'est le cas courant ; la saisie
 > d'un code vient ensuite. Accepter une invitation mène à la **création de la fiche personnage**, pas directement
-> à la table.
+> à la partie.
 
 ## Notifications par e-mail
 
@@ -90,7 +90,7 @@ Chaque compte dispose de réglages de notification indépendants par catégorie,
 
 | Catégorie | Déclencheur |
 |---|---|
-| Notification de séances | Le MJ d'une de mes tables propose, annule ou reporte une séance |
+| Notification de séances | Le MJ d'une de mes parties propose, annule ou reporte une séance |
 | Rappel de séance | 24 h avant une séance à laquelle je participe |
 | Réponse d'un joueur | Un joueur répond à une séance que j'ai proposée |
 | Invitation | Un MJ m'invite à rejoindre une partie |

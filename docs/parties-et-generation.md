@@ -117,7 +117,7 @@ invitations ensuite, depuis l'onglet Partie.
 
 Le choix « composer un univers » insère une étape **« Composer un univers (multivers) »** juste après l'étape Univers : le MJ active des univers officiels sources, pioche races, métiers et armes élément par élément, et voit les doublons de nom résolus selon la règle de [`univers-et-referentiels.md`](univers-et-referentiels.md). Le stepper reste à trois étapes : il s'agit d'un détail de l'étape Univers.
 
-**[TRANCHÉ]** Le choix d'un **univers vierge** insère une étape supplémentaire « Peupler l'univers » entre Joueurs et Calibrage : **races, métiers, armurerie, créatures**. Le **peuplement partiel est accepté** — le MJ peut ouvrir la table avec deux races et un métier, et compléter depuis l'onglet Univers en cours de campagne. Rendre cette étape bloquante obligerait le MJ à inventer un référentiel entier avant d'avoir joué une seule séance.
+**[TRANCHÉ]** Le choix d'un **univers vierge** insère une étape supplémentaire « Peupler l'univers » entre Joueurs et Calibrage : **races, métiers, armurerie, créatures**. Le **peuplement partiel est accepté** — le MJ peut ouvrir la partie avec deux races et un métier, et compléter depuis l'onglet Univers en cours de campagne. Rendre cette étape bloquante obligerait le MJ à inventer un référentiel entier avant d'avoir joué une seule séance.
 
 > Les compétences formant un pool global (voir [`univers-et-referentiels.md`](univers-et-referentiels.md)), il n'y a
 > rien à créer ni à importer pour elles à cette étape : l'écran l'indique en clair (« Compétences : déjà
@@ -128,7 +128,7 @@ Le choix « composer un univers » insère une étape **« Composer un univers (
 ni créature, et le MJ choisit lui-même les éléments qu'il veut mettre, dans les univers (étape « Peupler l'univers »
 puis onglet Univers).
 
-**[TRANCHÉ]** La validation de la dernière étape ouvre **l'onglet Partie** de la nouvelle table, au statut « en génération », et non la carte : c'est l'endroit unique où suivre la progression lot par lot (bible, carte, PNJ, armes, créatures) et relancer en cas d'échec.
+**[TRANCHÉ]** La validation de la dernière étape ouvre **l'onglet Partie** de la nouvelle partie, au statut « en génération », et non la carte : c'est l'endroit unique où suivre la progression lot par lot (bible, carte, PNJ, armes, créatures) et relancer en cas d'échec.
 
 ## Taille de partie et peuplement
 
@@ -150,7 +150,7 @@ puis onglet Univers).
 
 ## La carte, en trois temps
 
-La génération initiale produit une carte, mais le cahier ne décrivait ni comment en produire une sur une table qui n'en a pas, ni comment la modifier. Le parcours maquetté :
+La génération initiale produit une carte, mais le cahier ne décrivait ni comment en produire une sur une partie qui n'en a pas, ni comment la modifier. Le parcours maquetté :
 
 1. **Générer ou partir d'une grille vide** — réglages de dimensions, ambiance, nombre de villes (2 au maximum, voir [`carte-et-brouillard-de-guerre.md`](carte-et-brouillard-de-guerre.md)), densité d'obstacles, avec aperçu du tirage et possibilité de retirer.
 2. **Retoucher dans l'éditeur** — terrains, murs, villes et bâtiments, point de départ, gomme, annuler / rétablir.
