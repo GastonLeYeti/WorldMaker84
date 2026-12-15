@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest"
 import PresenceResponse from "./PresenceResponse"
 
 const labels = {
-  group: "Votre réponse", answer_yes: "Oui", answer_no: "Non", answer_maybe: "Peut-être", counts: "Réponses de la table",
+  group: "Votre réponse", answer_yes: "Oui", answer_no: "Non", answer_maybe: "Peut-être", counts: "Réponses du groupe",
   count_yes: "Oui : %{count}", count_no: "Non : %{count}", count_maybe: "Peut-être : %{count}", count_none: "Sans réponse : %{count}",
 }
 const counts = { present: 3, absent: 1, maybe: 2, no_response: 1 }
@@ -32,7 +32,7 @@ describe("PresenceResponse", () => {
 
   it("writes the count of the table and offers no reminder", () => {
     render(<PresenceResponse counts={counts} labels={labels} onAnswer={() => {}} />)
-    const list = screen.getByRole("list", { name: "Réponses de la table" })
+    const list = screen.getByRole("list", { name: "Réponses du groupe" })
     expect([...list.querySelectorAll("li")].map((item) => item.textContent)).toEqual(["Oui : 3", "Non : 1", "Peut-être : 2", "Sans réponse : 1"])
     expect(screen.queryByRole("button", { name: /relanc/i })).toBeNull()
     expect(screen.getAllByRole("button")).toHaveLength(3)

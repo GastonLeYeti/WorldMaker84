@@ -109,11 +109,11 @@ La création est un parcours en **trois étapes**, une par écran, avec un état
 
 **[TRANCHÉ]** La partie **n'existe qu'à la validation du MJ en fin de parcours** : tant que le MJ n'a pas validé la
 dernière étape, aucune partie n'est créée. **Aucune invitation n'est envoyée à la création** : le MJ envoie les
-invitations ensuite, depuis l'onglet Partie de la table.
+invitations ensuite, depuis l'onglet Partie.
 
-1. **Univers** — trois points de départ : un des **univers officiels**, une **composition multivers**, ou l'**univers vierge**. Chaque univers est **unique à une partie** : l'étape ne propose jamais un univers d'une partie existante, et regénérer un univers avec les mêmes paramètres produit un univers neuf avec une autre carte de base. Les univers officiels annoncent leurs 6 races pour que le choix soit informé. Le choix d'un univers officiel précise que son référentiel sera **copié** dans un univers propre à la table.
+1. **Univers** — trois points de départ : un des **univers officiels**, une **composition multivers**, ou l'**univers vierge**. Chaque univers est **unique à une partie** : l'étape ne propose jamais un univers d'une partie existante, et regénérer un univers avec les mêmes paramètres produit un univers neuf avec une autre carte de base. Les univers officiels annoncent leurs 6 races pour que le choix soit informé. Le choix d'un univers officiel précise que son référentiel sera **copié** dans un univers propre à la partie.
 2. **Joueurs** — **[TRANCHÉ]** une **simple liste** d'invités préparée par le MJ, jusqu'à 10 ; rien n'est envoyé à cette étape. Les invitations (par identifiant lisible ou par code de partie partageable) partent ensuite depuis l'onglet Partie.
-3. **Calibrage** — nom de la table, **Pitch** (voir ci-dessus), taille petite / moyenne / grande (10 / 30 / 50 PNJ générés), nombre **X** d'éléments tirés pour chaque section du référentiel (voir § Taille de partie et peuplement), récapitulatif.
+3. **Calibrage** — nom de la partie, **Pitch** (voir ci-dessus), taille petite / moyenne / grande (10 / 30 / 50 PNJ générés), nombre **X** d'éléments tirés pour chaque section du référentiel (voir § Taille de partie et peuplement), récapitulatif.
 
 Le choix « composer un univers » insère une étape **« Composer un univers (multivers) »** juste après l'étape Univers : le MJ active des univers officiels sources, pioche races, métiers et armes élément par élément, et voit les doublons de nom résolus selon la règle de [`univers-et-referentiels.md`](univers-et-referentiels.md). Le stepper reste à trois étapes : il s'agit d'un détail de l'étape Univers.
 

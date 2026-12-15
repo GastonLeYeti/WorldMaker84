@@ -175,7 +175,7 @@ Parkinsans, auto-hébergée (licence SIL OFL, `app/assets/fonts/LICENSE-parkinsa
 
 `PartyBarComponent`, plan e1 persistant en haut de chaque page d'une partie : retour vers « Parties », nom de la partie avec son
 statut en seconde ligne, onglets selon le rôle (groupe « Jouer », puis « Préparer » pour le MJ, séparés par un filet), et à droite
-« Écran de table » (MJ). Le Combat est un mode de la Carte et les Dés une action globale, pas des onglets de plus.
+« Écran de jeu » (MJ). Le Combat est un mode de la Carte et les Dés une action globale, pas des onglets de plus.
 **[TRANCHÉ]** La barre ne se replie jamais : sur la carte en plein écran, elle reste un plan e1.
 
 ### Fiche, inventaire, référentiels
@@ -245,7 +245,7 @@ Composants React de `app/frontend/components/dice/`, aperçus dans Lookbook (« 
 | Pages hors partie (accès, tableau de bord, création, planning, profil) | 1440 × 900, colonne max 1120 ; tableau de bord et création : 1320 en deux colonnes (contenu · colonne latérale de 360 px) | `--s4` à `--s7` |
 | Page de partie | barre de partie e1 puis contenu, colonne max 1280 | `--s4` |
 | Tablette (plus petit gabarit) | 1024 × 768 | `--s4` |
-| Écran de table (TV) | 1280 × 720, aucun contrôle, texte ≥ 24 px, lisible à 3 m | centré |
+| Écran de jeu (TV) | 1280 × 720, aucun contrôle, texte ≥ 24 px, lisible à 3 m | centré |
 
 En-tête de page : eyebrow, titre, sous-titre à gauche, actions à droite. Grilles `gap: var(--s5)`. Les pages hors partie
 partagent un en-tête commun (plan e1) : marque, navigation (Parties · Planning), identifiant, déconnexion.

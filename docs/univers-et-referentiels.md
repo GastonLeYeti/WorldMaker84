@@ -115,7 +115,7 @@ Chaque univers officiel vit dans un dossier `seeds/<slug>/` : `universe.json` (a
 
 **Ce que montrent les maquettes** :
 
-- **Onglet Univers › Compétences** : le pool commun de 20 s'affiche **en lecture seule**, avec, pour chaque compétence, les fiches **de la table courante** qui l'ont prise en bonus. Plus de compétences propres à l'univers, plus de bouton d'ajout ni d'import.
+- **Onglet Univers › Compétences** : le pool commun de 20 s'affiche **en lecture seule**, avec, pour chaque compétence, les fiches **de la partie courante** qui l'ont prise en bonus. Plus de compétences propres à l'univers, plus de bouton d'ajout ni d'import.
 - **Étape « Peupler » d'un univers vierge** : races, métiers, armurerie, créatures — **plus de compétences** à créer ; chaque race se crée avec ses modificateurs et sa compétence raciale.
 - **Onglet Univers › Races et Métiers** : un champ de modificateur par caractéristique (six steppers), un champ texte pour la compétence propre, suppression bloquée avec le motif écrit.
 - **Composition multivers** : un doublon de contenu différent garde **son nom d'origine, tel quel** (« Humain » et « Humain ») ; seul un **badge d'origine** (monogramme d'univers) distingue les versions, sans suffixe.

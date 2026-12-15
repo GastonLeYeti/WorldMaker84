@@ -19,7 +19,7 @@
 #   label holds the universe name; for an official universe, its number of races "<n> races"
 #   (in the choice or in the heading of the officials section);
 # - when an official universe is chosen, the page shows a sentence holding
-#   "référentiel sera copié dans un univers propre à cette table";
+#   "référentiel sera copié dans un univers propre à cette partie";
 # - « Continuer » is a link or a submit button of a GET form leading to
 #   `step=2` with the `universe_id` chosen; without a choice it is disabled
 #   (`disabled`, or `aria-disabled="true"` with no href) and its
@@ -40,7 +40,7 @@ module PartyCreationScreenHelpers
   include CharacterCreationScreenHelpers
 
   STEP_NAMES = %w[Univers Joueurs Calibrage].freeze
-  COPY_SENTENCE = /référentiel sera copié dans un univers propre à cette table/
+  COPY_SENTENCE = /référentiel sera copié dans un univers propre à cette partie/
   CREATION_PATH = "/parties/new".freeze
 
   def creation_path(**query)

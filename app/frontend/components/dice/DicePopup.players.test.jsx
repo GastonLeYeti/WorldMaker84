@@ -12,7 +12,7 @@ describe("DicePopup players key", () => {
   it("shows no players section without players", () => {
     render(<DicePopup labels={labels} onRoll={() => Promise.resolve({})} startOpen />)
     expect(screen.queryByText("Dés des joueurs")).toBeNull()
-    expect(screen.queryByText("Aucun joueur à la table.")).toBeNull()
+    expect(screen.queryByText("Aucun joueur dans la partie.")).toBeNull()
   })
 
   it("shows the section when players are given", () => {

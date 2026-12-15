@@ -16,7 +16,7 @@ const labels = {
   publication: { action: "Publier aux joueurs", consequence: "Visible.", unpublished: "Non publiée", published: "Publiée", failed: "Échec" },
   legend: { title: "Légende", terrain: "Terrain", wall: "Mur", city: "Ville", building: "Bâtiment", start_point: "Point de départ" },
   hud: {
-    context_title: "Table",
+    context_title: "Partie",
     mode: "Mode de jeu",
     exploration: "Exploration",
     combat: "Combat",
@@ -53,7 +53,7 @@ afterEach(() => vi.restoreAllMocks())
 describe("MapIsland HUD", () => {
   it("shows the mode with Exploration chosen and Combat switched off, its reason written next to it", () => {
     mount()
-    const panel = screen.getByRole("region", { name: "Table" })
+    const panel = screen.getByRole("region", { name: "Partie" })
     expect(within(panel).getByRole("button", { name: "Exploration" }).getAttribute("aria-pressed")).toBe("true")
     expect(within(panel).getByRole("button", { name: "Combat" }).disabled).toBe(true)
     expect(within(panel).getByText(labels.hud.combat_unavailable)).toBeTruthy()

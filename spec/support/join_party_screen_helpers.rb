@@ -8,7 +8,7 @@
 #   to the sign-in page); the "Rejoindre une partie" button of the dashboard
 #   links to it;
 # - code: a real `<form method="post" action="/parties/join">` holding a text
-#   `<input name="code">` tied to its `<label>` ("Code de table"), rendered
+#   `<input name="code">` tied to its `<label>` ("Code de partie"), rendered
 #   through FieldComponent (`.ds-field`), and a submit button
 #   (ButtonComponent, `.ds-button`). The code never travels in a URL;
 # - every refusal of a code (unknown, revoked, regenerated, full or closed
