@@ -16,6 +16,14 @@ export default [
     rules: { "react/prop-types": "off" },
   },
   {
+    files: ["site/**/*.js"],
+    languageOptions: { globals: { ...globals.browser } },
+  },
+  {
+    files: ["site/dice/vite.config.js"],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  {
     files: ["app/frontend/**/*.test.{js,jsx}"],
     languageOptions: { globals: { ...globals.node } },
   },

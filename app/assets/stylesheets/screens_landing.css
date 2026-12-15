@@ -1,8 +1,9 @@
 /*
- * Public landing: product presentation around the access panel. Tokens only:
- * no literal colour, font or radius here. The access panel itself is styled by
- * screens_access.css; the landing only places it. Named screens_* so that it is
- * served after application.css, which declares the cascade layer order.
+ * Home page of the application: the product presentation around the access card.
+ * Tokens only: no literal colour, font or radius here. The shared kit (header,
+ * title, connected table, hues) lives in showcase.css; the access card itself
+ * is styled by screens_access.css and only placed here. Named screens_* so that
+ * it is served after application.css, which declares the cascade layer order.
  */
 @layer pages {
   .landing {
@@ -12,247 +13,43 @@
     min-height: 100dvh;
     background: var(--c-scene);
     color: var(--c-ink);
+    overflow-x: clip;
   }
 
-  /* Header: wordmark and in-page navigation */
-  .landing__header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 32px;
-    min-height: 80px;
-    padding: 12px 64px;
-    box-shadow: inset 0 -1px 0 var(--c-line);
-  }
+  .landing__header { margin-bottom: 0; }
+  .landing__pitch p { margin: 0; }
+  .landing__tiles-title { margin: 0 0 var(--s5); font-size: var(--t4); }
+  .landing__nav { display: flex; gap: var(--s1); margin-left: auto; }
+  .landing__nav a { display: inline-flex; align-items: center; min-height: var(--size-control); padding: 0 var(--s3); border-radius: var(--r3); color: var(--c-ink-soft); font-weight: 600; text-decoration: none; }
+  .landing__nav a:hover { color: var(--c-ink); }
 
-  .landing__wordmark {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-family:var(--f);
-    font-size: var(--t4);
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
+  .landing__main { width: min(1280px, calc(100% - 2 * var(--s4))); margin: 0 auto; }
+  .landing__hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s7); align-items: center; min-height: calc(100vh - 88px); padding: var(--s6) 0; }
+  .landing__access { position: relative; display: grid; place-items: center; min-height: 560px; padding: var(--s6) 0; }
+  .landing__backdrop { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1600px; }
+  .landing__backdrop .sc-tv { width: 100%; transform: rotateX(30deg) rotateZ(-6deg); }
+  .landing__backdrop::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--c-scene) 55%, transparent); }
+  .landing__dice { position: absolute; left: -8%; top: 44%; width: 340px; display: grid; z-index: 1; pointer-events: none; }
+  .landing__dice img { display: block; width: 100%; height: auto; }
+  .landing__die { grid-area: 1 / 1; }
+  .landing__card { position: relative; width: min(100%, 460px); }
+  .landing__tiles { padding: var(--s7) 0 var(--s8); }
+  .landing__tiles-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+  .landing__tile { position: relative; display: grid; gap: var(--s1); align-content: start; height: 100%; padding: var(--s4) var(--s5); border-radius: var(--r2); background: var(--e2-fill); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 9%, transparent), var(--e1-shadow); color: var(--c-ink-soft); text-decoration: none; transition: box-shadow var(--d1) var(--ease), translate var(--d1) var(--ease); }
+  .landing__tile a { color: inherit; text-decoration: none; }
+  /* The whole tile is the target of its link (the accessible name stays the tile name). */
+  .landing__tile a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r2); }
+  .landing__tile:has(a:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+  .landing__tile:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 9%, transparent), var(--e2-shadow); translate: 0 -2px; }
+  .landing__tile strong { display: inline-flex; align-items: center; gap: var(--s2); color: var(--c-ink); font-size: var(--t3); }
+  .landing__tile strong::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--hue); }
+  @media (prefers-reduced-motion: reduce) { .landing__tile:hover { translate: none; } }
 
-  .landing__mark {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-  }
-
-  .landing__mark-hex {
-    fill: var(--c-accent);
-  }
-
-  .landing__mark-peak {
-    fill: none;
-    stroke: var(--c-on-accent);
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transform: scale(0.7);
-    transform-origin: center;
-  }
-
-  .landing__wordmark-name {
-    margin-left: -4px;
-  }
-
-  .landing__wordmark-accent {
-    margin-left: -12px;
-    color: var(--c-accent);
-  }
-
-  .landing__nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    margin-left: auto;
-    font-size: var(--t2);
-    font-weight: 600;
-  }
-
-  .landing__nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--size-control);
-    padding: 0 12px;
-    border-radius: var(--r3);
-    color: var(--c-ink-soft);
-    text-decoration: none;
-    transition: color var(--d1) var(--ease);
-  }
-
-  .landing__nav a:hover {
-    color: var(--c-ink);
-  }
-
-  .landing a:focus-visible {
-    outline: 2px solid var(--c-accent);
-    outline-offset: 2px;
-  }
-
-  /* Main: pitch and steps, then the access panel, then the facts */
-  .landing__main {
-    display: grid;
-    flex: 1;
-    gap: var(--s7);
-    width: 100%;
-    max-width: 1312px;
-    margin: 0 auto;
-    padding: 64px 64px var(--s7);
-  }
-
-  .landing__hero {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 64px;
-    align-items: end;
-  }
-
-  .landing__pitch {
-    display: grid;
-    gap: 28px;
-  }
-
-  .landing__title {
-    max-width: 14ch;
-    font-size: clamp(var(--t5), 6vw, var(--t6));
-    line-height: 0.96;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-
-  .landing__lead {
-    max-width: 52ch;
-    color: var(--c-ink-soft);
-    font-size: 18px;
-    line-height: 1.55;
-    text-wrap: pretty;
-  }
-
-  .landing__step-list {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .landing__step {
-    display: flex;
-    gap: 20px;
-    padding: 18px 0;
-    box-shadow: inset 0 -1px 0 var(--c-line);
-  }
-
-  .landing__step-number {
-    width: 32px;
-    flex-shrink: 0;
-    color: var(--c-accent);
-    font-size: var(--t4);
-    line-height: 1.1;
-  }
-
-  .landing__step-body {
-    display: grid;
-    gap: 4px;
-  }
-
-  .landing__step-title {
-    font-size: 15px;
-    font-weight: 700;
-  }
-
-  .landing__step-text {
-    color: var(--c-ink-soft);
-    font-size: var(--t2);
-    line-height: 1.5;
-  }
-
-  /* The panel keeps its own grid; the landing only gives it room and an anchor */
-  .landing__access {
-    display: grid;
-    justify-items: center;
-    scroll-margin-top: var(--s7);
-  }
-
-  .landing__access .auth-visual {
-    min-height: 560px;
-  }
-
-  .landing__facts {
-    scroll-margin-top: var(--s7);
-  }
-
-  .landing__fact-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .landing__fact {
-    display: grid;
-    gap: 8px;
-    height: 100%;
-  }
-
-  .landing__fact-big {
-    font-size: 32px;
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-
-  .landing__fact-text {
-    color: var(--c-ink-soft);
-    font-size: var(--t1);
-    line-height: 1.5;
-  }
-
-  .landing__footer {
-    padding: 0 64px;
-    min-height: 64px;
-    display: flex;
-    align-items: center;
-    box-shadow: inset 0 1px 0 var(--c-line);
-    color: var(--c-ink-soft);
-    font-size: var(--t1);
-  }
 
   @media (max-width: 899px) {
-    .landing__header,
-    .landing__footer {
-      padding-inline: 16px;
-    }
-
-    .landing__nav {
-      margin-left: 0;
-    }
-
-    .landing__main {
-      padding: 32px 16px var(--s7);
-    }
-
-    .landing__hero {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s7);
-    }
-
-    .landing__fact-list {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .landing__nav a {
-      transition: none;
-    }
-
-    html:has(.landing) {
-      scroll-behavior: auto;
-    }
+    .landing__hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: var(--s6) 0; gap: var(--s5); }
+    .landing__access { min-height: 0; padding: 0; }
+    .landing__backdrop, .landing__dice { display: none; }
+    .landing__tiles-list { grid-template-columns: minmax(0, 1fr); }
   }
 }

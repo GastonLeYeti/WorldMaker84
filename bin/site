@@ -1,0 +1,134 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Builds, checks and previews the public showcase (static pages published with GitHub Pages).
+#
+#   bin/site build [dir]    assembles the site in dir (default tmp/site): the pages of site/, the design
+#                           tokens, base, components and the font of the application, the scene of the
+#                           hero and the 3D dice bundle built from the application's own dice module
+#   bin/site check [dir]    verifies the sources of site/ and, when given, the built dir
+#   bin/site preview        builds into tmp/site and serves it on http://127.0.0.1:4000 (SITE_PORT changes the port)
+#
+# Nothing of the application is copied into the repository: the shared files are read from app/ at build time.
+require "fileutils"
+require "yaml"
+require "pathname"
+
+ROOT = Pathname.new(__dir__).join("..").expand_path
+SITE = ROOT.join("site")
+DEFAULT_DIR = ROOT.join("tmp/site")
+
+STYLESHEETS = %w[tokens base components scene showcase].freeze
+# [source in the application, destination in the built site]
+COPIES = STYLESHEETS.map { |name| ["app/assets/stylesheets/#{name}.css", "assets/#{name}.css"] } + [
+  [ "app/assets/fonts/parkinsans-latin-variable.woff2", "assets/parkinsans-latin-variable.woff2" ],
+  [ "app/assets/fonts/LICENSE-parkinsans.txt", "assets/LICENSE-parkinsans.txt" ],
+  [ "app/frontend/showcase/fogReveal.js", "assets/fogReveal.js" ]
+].freeze
+REST_IMAGES = ROOT.glob("app/assets/images/showcase/des-fin-*.webp")
+
+# Pages, styles and scripts are checked; the dice bundle (a library) is left to the content security policy.
+CHECKED_EXTENSIONS = %w[.html .css .js .svg].freeze
+ALLOWED_URLS = [ %r{\Ahttps://github\.com/GastonLeYeti/WorldMaker84(/|\z)}, %r{\Ahttp://www\.w3\.org/2000/svg\z} ].freeze
+FORBIDDEN_TERMS = /intelligence artificielle|\bIA\b|\bagents?\b|t[ée]l[ée]phone|smartphone|open source/i
+MAX_TOTAL_BYTES = 3 * 1024 * 1024
+MAX_IMAGE_BYTES = 180 * 1024
+IMAGE_EXTENSIONS = %w[.webp .png .jpg .jpeg .avif].freeze
+
+def build(dir)
+  dir = Pathname.new(dir).expand_path
+  FileUtils.rm_rf(dir)
+  FileUtils.mkdir_p(dir)
+  SITE.children.reject { |entry| entry.basename.to_s == "dice" }.each { |entry| FileUtils.cp_r(entry, dir) }
+  COPIES.each do |from, to|
+    FileUtils.mkdir_p(dir.join(to).dirname)
+    FileUtils.cp(ROOT.join(from), dir.join(to))
+  end
+  FileUtils.mkdir_p(dir.join("images"))
+  FileUtils.cp(REST_IMAGES, dir.join("images"))
+  build_dice(dir.join("dice"))
+  puts "Site built in #{dir}"
+end
+
+def build_dice(out)
+  env = { "SITE_DICE_OUT" => out.to_s }
+  system(env, "npx", "vite", "build", "--logLevel", "warn", "-c", SITE.join("dice/vite.config.js").to_s, chdir: ROOT.to_s) || abort("Dice bundle build failed")
+end
+
+def check(dir)
+  errors = []
+  roots = [ SITE ]
+  roots << Pathname.new(dir).expand_path if dir
+  roots.each { |root| errors.concat(check_tree(root)) }
+  errors.concat(check_built(Pathname.new(dir).expand_path)) if dir
+  errors.concat(check_headline)
+  if errors.empty?
+    puts "Site check passed"
+  else
+    warn errors.map { |error| "- #{error}" }
+    exit 1
+  end
+end
+
+def check_tree(root)
+  files = root.glob("**/*").select(&:file?).reject { |file| file.relative_path_from(root).to_s.start_with?("dice/") }
+  files.flat_map do |file|
+    label = file.relative_path_from(root.dirname)
+    problems = []
+    if CHECKED_EXTENSIONS.include?(file.extname)
+      text = file.read
+      problems.concat(external_urls(text).map { |url| "#{label}: external resource #{url}" })
+      problems << "#{label}: @import" if text.match?(/@import/)
+      problems << "#{label}: inline style" if file.extname == ".html" && text.match?(/<style|\sstyle=/)
+      problems << "#{label}: inline script" if file.extname == ".html" && text.scan(/<script\b[^>]*>/).any? { |tag| !tag.include?("src=") }
+      problems << "#{label}: forbidden term #{text[FORBIDDEN_TERMS].inspect}" if file.extname == ".html" && text.match?(FORBIDDEN_TERMS)
+    end
+    problems << "#{label}: image over #{MAX_IMAGE_BYTES / 1024} kB" if IMAGE_EXTENSIONS.include?(file.extname) && file.size > MAX_IMAGE_BYTES
+    problems
+  end
+end
+
+def external_urls(text)
+  text.scan(%r{https?://[^\s"'()<>]+}).reject { |url| ALLOWED_URLS.any? { |allowed| url.match?(allowed) } }.uniq
+end
+
+def check_built(dir)
+  errors = []
+  COPIES.each { |_from, to| errors << "built site misses #{to}" unless dir.join(to).file? }
+  REST_IMAGES.each { |image| errors << "built site misses images/#{image.basename}" unless dir.join("images", image.basename).file? }
+  errors << "built site misses dice/dice.js" unless dir.join("dice/dice.js").file?
+  total = dir.glob("**/*").select(&:file?).sum(&:size)
+  errors << "built site weighs #{total / 1024} kB, over #{MAX_TOTAL_BYTES / 1024} kB" if total > MAX_TOTAL_BYTES
+  errors.concat(missing_references(dir))
+end
+
+# Every local file a page or a stylesheet points to must exist in the built site.
+def missing_references(dir)
+  dir.glob("**/*.{html,css}").flat_map do |file|
+    file.read.scan(/(?:src|href|srcset)="([^"#:]+)"|url\("?([^")#:]+)"?\)/).flatten.compact.reject { |path| path.start_with?("/") || path.empty? }.filter_map do |path|
+      target = file.dirname.join(path).cleanpath
+      "#{file.relative_path_from(dir)} points to missing #{path}" unless target.exist?
+    end
+  end
+end
+
+# The title of the showcase is the one of the application home page.
+def check_headline
+  headline = YAML.safe_load_file(ROOT.join("config/locales/fr.yml")).dig("fr", "home", "show", "headline")
+  page = SITE.join("index.html").read
+  found = page[%r{<h1\b[^>]*>(.*?)</h1>}m, 1].to_s.gsub("’", "'")
+  found == headline.gsub("’", "'") ? [] : [ "site/index.html h1 #{found.inspect} differs from home.show.headline #{headline.inspect}" ]
+end
+
+def preview
+  build(DEFAULT_DIR)
+  script = "import('vite').then(v => v.preview({ configFile: false, root: process.argv[1], build: { outDir: '.' }, preview: { host: '127.0.0.1', port: Number(process.env.SITE_PORT || 4000), strictPort: true } }).then(s => s.printUrls()))"
+  exec("node", "-e", script, DEFAULT_DIR.to_s, chdir: ROOT.to_s)
+end
+
+case ARGV[0]
+when "build" then build(ARGV[1] || DEFAULT_DIR)
+when "check" then check(ARGV[1])
+when "preview" then preview
+else abort("Usage: bin/site build [dir] | check [dir] | preview")
+end

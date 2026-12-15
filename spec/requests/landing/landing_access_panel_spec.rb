@@ -30,8 +30,7 @@ RSpec.describe "Public landing hosting the access panel", type: :request do
       expect(response.body).not_to match(/#[A-Z]{3}-[0-9]{4}/)
     end
 
-    it "hosts the access panel (AuthVisual + card) inside the main landmark" do
-      expect(doc.css("main [data-access-panel] [data-auth-visual]")).not_to be_empty
+    it "hosts the access card inside the main landmark" do
       expect(doc.css("main [data-access-panel] [data-access-card]").size).to eq(1)
     end
 

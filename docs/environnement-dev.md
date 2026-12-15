@@ -56,6 +56,20 @@ Toutes sont listées dans `.env.example` ; aucune n'est obligatoire en développ
 
 La version de Node attendue est celle de `.node-version` (vérifiée par `bin/doctor`). La page de démonstration `/demo/island`, routée en développement et en test uniquement, monte l'île React (composant `react-konva` de test) et s'abonne au canal de démonstration en réception seule ; la connexion Action Cable exige une session Devise. Hotwire (Turbo, Stimulus) reste chargé par importmap : l'île est un bundle Vite distinct, inclus uniquement par les pages qui en ont besoin. En développement, l'adaptateur Action Cable est `async` (un seul processus) : un message se diffuse depuis la console web de Rails, pas depuis `bin/rails console`.
 
+## Vitrine publique
+
+La vitrine est un site statique (une page, sans panneau de connexion) publié avec GitHub Pages. Elle présente le produit
+au présent, appelle à « Suivre le projet » (dépôt GitHub) et reprend le titre, les teintes et la scène de l'accueil de
+l'application.
+
+- **Sources** : `site/` (page, feuille de style propre à la vitrine, comportement, images, configuration du bundle de dés). Les textes de la page sont écrits en français avec la typographie française et l'apostrophe courbe ; ceux de l'application restent dans `config/locales/fr.yml` avec l'apostrophe droite. Le titre de la page est identique à `home.show.headline`.
+- **Fichiers partagés avec l'accueil** : tokens, base, composants, scène, `showcase.css`, police Parkinsans, `app/frontend/showcase/fogReveal.js` (la TV du héros) et les images des dés posés (`app/assets/images/showcase/`). Ils ne sont jamais copiés dans `site/` : `bin/site build` les assemble à la construction, une seule source donc aucune divergence.
+- **Dés 3D** : le module de dés de l'application (`app/frontend/components/dice/`) est empaqueté sans modification par Vite (`site/dice/vite.config.js`) ; seul le plateau est rendu invisible (`site/dice/three-tray-less.js`). Le bundle ne se charge que lorsque le navigateur est inactif et jamais sous `prefers-reduced-motion` (dés posés en image, état final figé).
+- **Commandes** : `bin/site build [dossier]` (par défaut `tmp/site`), `bin/site check [dossier]`, `bin/site preview` (http://127.0.0.1:4000, `SITE_PORT` change le port). `check` refuse toute ressource externe (hors dépôt GitHub), tout `@import`, tout style ou script en ligne, tout fichier référencé absent, une image de plus de 180 ko, un site de plus de 3 Mo, un titre différent de l'accueil et tout terme sur la fabrication du projet.
+- **Sécurité de la page** : politique de contenu en `<meta>` (`default-src 'none'` ; styles, scripts, images et polices de la même origine), aucune ressource externe à l'exécution, référent coupé.
+- **Publication** : `.github/workflows/pages.yml`, sur `main` seulement (et à la demande), permissions minimales (`contents: read` pour construire ; `pages: write` et `id-token: write` pour déployer), actions épinglées par SHA complet. Le dépôt doit avoir Pages réglé sur la source « GitHub Actions ». `ci.yml` assemble et vérifie le site à chaque PR.
+- **Adresse** : l'accueil de l'application renvoie vers la vitrine par `config.x.showcase_url` (variable `SHOWCASE_URL`, `.env.example`).
+
 ## Données de développement (seeds)
 
 **[TRANCHÉ]** Un jeu de données de développement est chargé **automatiquement à chaque setup** : un univers de test pré-rempli (compétences, races, métiers, arsenal, quelques créatures), pas une base vide. Objectif : pouvoir immédiatement tester une fonctionnalité (créer une partie, une fiche personnage, lancer un combat) sans devoir d'abord construire un référentiel complet à la main à chaque session.

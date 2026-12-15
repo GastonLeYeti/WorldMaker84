@@ -84,6 +84,25 @@ jobs:
       - name: Build the production Vite bundle
         run: npm run build
 
+  site:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Assemble and check the public showcase
+        run: bin/site build tmp/site && bin/site check tmp/site
+
   lint:
     runs-on: ubuntu-latest
     env:

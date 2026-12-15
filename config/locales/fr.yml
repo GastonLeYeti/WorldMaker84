@@ -295,43 +295,47 @@ fr:
         other: "%{count} erreurs ont empêché l'enregistrement de ce %{resource} :"
   home:
     show:
-      title: "World Maker84"
+      title: "WorldMaker84"
       wordmark: "WorldMaker"
       wordmark_accent: "84"
       nav_label: "Présentation"
-      nav_how: "Comment ça marche"
-      nav_roles: "MJ, joueurs, écran de table"
+      nav_discover: "Découvrir"
       nav_access: "Accès au compte"
       access_label: "Accès au compte"
-      eyebrow: "Jeu de rôle sur table, en ligne"
-      headline: "Un monde généré, une table partagée."
-      lead: "Le MJ choisit un univers, WorldMaker84 génère la bible, la carte, les PNJ et les créatures. Les joueurs rejoignent avec leur identifiant, créent leur fiche et explorent la carte en temps réel, brouillard compris."
-      steps_title: "Comment ça marche"
-      steps:
-        create:
-          number: "01"
-          title: "Le MJ crée la table"
-          text: "Univers existant ou vierge, joueurs invités par identifiant, taille de campagne. La génération tourne en arrière-plan."
-        join:
-          number: "02"
-          title: "Les joueurs rejoignent"
-          text: "Un compte, un identifiant lisible, une fiche créée dans le référentiel de l'univers : races, métiers, compétences."
-        play:
-          number: "03"
-          title: "La table joue"
-          text: "Carte partagée, brouillard de guerre, combats au tour par tour, dés synchronisés, et un écran TV pour la pièce."
-      facts_title: "MJ, joueurs, écran de table"
-      facts:
-        players:
-          big: "10 joueurs"
-          text: "par table, MJ compris. Le rôle dépend de la table, jamais du compte."
-        realtime:
-          big: "Temps réel"
-          text: "Déplacements, brouillard, dés et combats diffusés à tous les joueurs de la table."
+      eyebrow: "Jeu de rôle connecté"
+      headline: "Un monde à vous, une partie connectée."
+      lead: "Le maître du jeu (MJ) bâtit l'univers, chaque joueur crée son personnage, la carte se dévoile sur tous les écrans, à table comme en ligne."
+      discover_link: "Découvrir toutes les fonctionnalités"
+      tiles_title: "Ce que WorldMaker84 apporte à la partie"
+      tiles:
+        party:
+          name: "Partie"
+          text: "Pitch, livrets et génération : votre partie se prépare."
+        universe:
+          name: "Univers"
+          text: "Huit mondes, un vierge, ou le vôtre en multivers."
+        sheet:
+          name: "Fiche"
+          text: "Race, métier, six points : un personnage en quatre étapes."
+        npc:
+          name: "PNJ"
+          text: "Créatures et personnages, révélés quand vous le décidez."
+        map:
+          name: "Carte"
+          text: "Une grille, des pions, un brouillard commun à tous."
+        dice:
+          name: "Dés"
+          text: "Lancez en 3D, ou saisissez vos dés réels."
+        combat:
+          name: "Combat"
+          text: "Initiative, actions, portées : un tour structuré sur la carte."
         tv:
-          big: "Écran TV"
-          text: "Une vue en lecture seule, ouverte par un lien du MJ, sans compte, pour la pièce."
-      footer: "WorldMaker84, projet open source."
+          name: "Écran TV"
+          text: "Un lien du MJ, aucun compte, aucun bouton."
+        planning:
+          name: "Planning"
+          text: "Une date proposée, des réponses en un clic, des rappels."
+      footer: "WorldMaker84, le jeu de rôle connecté, sur table ou en ligne."
   support:
     array:
       words_connector: ", "
@@ -669,11 +673,11 @@ fr:
       submit: "Changer mon mot de passe"
   access_panel:
     sign_up:
-      headline: "Un identifiant, dix tables."
-      sub: "Votre identifiant lisible sert aux invitations : un MJ le saisit, vous apparaissez à sa table."
+      headline: "Un identifiant, toutes vos parties."
+      sub: "Votre identifiant lisible sert aux invitations : un MJ le saisit, vous rejoignez sa partie."
     sign_in:
-      headline: "La table est prête avant vous."
-      sub: "Univers, PNJ, armes et créatures sont générés à la création de la partie. Tout reste modifiable."
+      headline: "La partie est prête avant vous."
+      sub: "Univers, livrets, carte, PNJ et créatures sont générés à partir de votre Pitch, relus par le MJ. Tout reste modifiable."
     forgot_password:
       headline: "Rien ne se perd."
       sub: "Vos parties, vos fiches et vos univers restent en place. Seul le mot de passe change."
@@ -681,17 +685,17 @@ fr:
       headline: "Rien ne se perd."
       sub: "Vos parties, vos fiches et vos univers restent en place. Seul le mot de passe change."
   auth_visual:
-    eyebrow: "Jeu de rôle sur table, en ligne"
-    headline: "La table est prête avant vous."
-    sub: "Univers, PNJ, armes et créatures sont générés à la création de la partie. Tout reste modifiable."
+    eyebrow: "Jeu de rôle connecté"
+    headline: "La partie est prête avant vous."
+    sub: "Univers, livrets, carte, PNJ et créatures sont générés à partir de votre Pitch, relus par le MJ. Tout reste modifiable."
     table_name: "Les Cendres de Valmorne"
     online: "4 connectés"
     mode_exploration: "Exploration"
     mode_combat: "Combat"
   tv_screens:
     title: "Écran de jeu"
-    stage: "Table de jeu"
-    waiting: "La table s'affichera ici."
+    stage: "Écran de jeu"
+    waiting: "La partie s'affichera ici."
     ending_soon: "Fin du mode TV dans 1 h"
   attendance_links:
     title: "Réponse à une séance"

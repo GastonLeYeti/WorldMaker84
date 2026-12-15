@@ -1,66 +1,71 @@
 <% content_for :title, t(".title") %>
 <% content_for :flash_in_card, true %>
+<% content_for :head do %>
+  <%= vite_client_tag %>
+  <%= vite_javascript_tag "showcase" %>
+<% end %>
+<%# Tile key => hue of the section (the colour of its tab) and anchor of the showcase site. %>
+<% tiles = { party: "partie", universe: "univers", sheet: "fiche", npc: "pnj", map: "carte", dice: "des", combat: "combat", tv: "tv", planning: "planning" } %>
+<% showcase_url = Rails.configuration.x.showcase_url %>
 
 <div class="landing">
-  <header class="landing__header">
-    <p class="landing__wordmark">
-      <svg class="landing__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <polygon class="landing__mark-hex" points="12,0 24,6.5 24,17.5 12,24 0,17.5 0,6.5" />
-        <path class="landing__mark-peak" d="M12 6.6 17.1 15H6.9Z" />
+  <header class="sc-header landing__header ds-plane ds-e1">
+    <p class="sc-wordmark">
+      <svg class="sc-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <polygon class="sc-mark__hex" points="12,0 24,6.5 24,17.5 12,24 0,17.5 0,6.5" />
+        <path class="sc-mark__peak" d="M12 6.6 17.1 15H6.9Z" />
       </svg>
-      <span class="landing__wordmark-name"><%= t(".wordmark") %></span><span class="landing__wordmark-accent"><%= t(".wordmark_accent") %></span>
+      <span><%= t(".wordmark") %><span class="sc-accent"><%= t(".wordmark_accent") %></span></span>
     </p>
     <nav class="landing__nav" aria-label="<%= t(".nav_label") %>">
-      <a href="#fonctionnement"><%= t(".nav_how") %></a>
-      <a href="#roles"><%= t(".nav_roles") %></a>
+      <a href="<%= showcase_url %>"><%= t(".nav_discover") %></a>
       <a href="#acces"><%= t(".nav_access") %></a>
     </nav>
   </header>
 
   <main class="landing__main">
     <section class="landing__hero" aria-labelledby="landing-title">
-      <div class="landing__pitch">
-        <span class="ds-eyebrow"><%= t(".eyebrow") %></span>
-        <h1 id="landing-title" class="landing__title ds-display"><%= t(".headline") %></h1>
-        <p class="landing__lead ds-narrative"><%= t(".lead") %></p>
+      <div class="sc-pitch landing__pitch">
+        <p class="ds-eyebrow"><%= t(".eyebrow") %></p>
+        <h1 id="landing-title" class="sc-title ds-display"><%= t(".headline") %></h1>
+        <p class="sc-lead"><%= t(".lead") %></p>
+        <p><a class="sc-link" href="<%= showcase_url %>"><%= t(".discover_link") %></a></p>
       </div>
 
-      <section id="fonctionnement" class="landing__steps" aria-labelledby="landing-steps-title">
-        <h2 id="landing-steps-title" class="ds-visually-hidden"><%= t(".steps_title") %></h2>
-        <ol class="landing__step-list">
-          <% %i[create join play].each do |step| %>
-            <li class="landing__step">
-              <span class="landing__step-number ds-display ds-tabular"><%= t(".steps.#{step}.number") %></span>
-              <span class="landing__step-body">
-                <span class="landing__step-title"><%= t(".steps.#{step}.title") %></span>
-                <span class="landing__step-text"><%= t(".steps.#{step}.text") %></span>
-              </span>
-            </li>
+      <section id="acces" class="landing__access" aria-label="<%= t(".access_label") %>">
+        <div class="landing__backdrop" aria-hidden="true">
+          <div class="sc-tv"><div class="sc-tv__screen"><canvas class="sc-fog" data-fog="final"></canvas></div></div>
+        </div>
+        <div class="landing__dice" aria-hidden="true">
+          <% %w[maelle oren].each do |player| %>
+            <div class="landing__die">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="<%= image_path("showcase/des-fin-#{player}-sombre.webp") %>">
+                <img src="<%= image_path("showcase/des-fin-#{player}-clair.webp") %>" alt="" loading="eager">
+              </picture>
+            </div>
           <% end %>
-        </ol>
+        </div>
+        <div class="landing__card" data-access-panel>
+          <%= render AccessCardComponent.new(step: :sign_in, notice: notice, alert: alert, heading_level: 2, sign_in_href: root_path) %>
+        </div>
       </section>
     </section>
 
-    <section id="acces" class="landing__access" aria-label="<%= t(".access_label") %>">
-      <%= render AccessPanelComponent.new(step: :sign_in, notice: notice, alert: alert, heading_level: 2, sign_in_href: root_path) %>
-    </section>
-
-    <section id="roles" class="landing__facts" aria-labelledby="landing-facts-title">
-      <h2 id="landing-facts-title" class="ds-visually-hidden"><%= t(".facts_title") %></h2>
-      <ul class="landing__fact-list">
-        <% %i[players realtime tv].each do |fact| %>
-          <li>
-            <%= render CardComponent.new(tag_name: :div, class: "landing__fact") do %>
-              <span class="landing__fact-big ds-display"><%= t(".facts.#{fact}.big") %></span>
-              <span class="landing__fact-text"><%= t(".facts.#{fact}.text") %></span>
-            <% end %>
+    <section class="landing__tiles" aria-labelledby="landing-tiles-title">
+      <h2 id="landing-tiles-title" class="landing__tiles-title"><%= t(".tiles_title") %></h2>
+      <ul class="landing__tiles-list">
+        <% tiles.each do |key, anchor| %>
+          <li class="landing__tile sc-hue-<%= anchor %>">
+            <strong><a href="<%= showcase_url %>#<%= anchor %>"><%= t(".tiles.#{key}.name") %></a></strong>
+            <span><%= t(".tiles.#{key}.text") %></span>
           </li>
         <% end %>
       </ul>
     </section>
   </main>
 
-  <footer class="landing__footer">
+  <footer class="sc-footer">
     <p><%= t(".footer") %></p>
   </footer>
 </div>

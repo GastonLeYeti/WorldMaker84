@@ -53,6 +53,9 @@ module WorldMaker84
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
+    # Address of the public showcase site (static pages published from site/); the home page links to it.
+    config.x.showcase_url = ENV["SHOWCASE_URL"].presence || "https://gastonleyeti.github.io/WorldMaker84/"
+
     # Don't generate system test files.
     config.generators.system_tests = nil
 
