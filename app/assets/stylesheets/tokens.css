@@ -76,7 +76,7 @@
 
     /* Fog of war: a seen cell out of sight is greyed (the ground shows through), a never seen cell is opaque. */
     --p-fog-seen: light-dark(rgb(74 82 98 / 0.55), rgb(132 140 158 / 0.62));
-    --p-fog-unseen: light-dark(#8D96A6, #05070A);
+    --p-fog-unseen: light-dark(#2A2F39, #05070A);
 
     /* Materials of the map: identical in both themes, only the light changes. */
     --m-grass: #6A8A4C;

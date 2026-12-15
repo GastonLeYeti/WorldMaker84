@@ -79,15 +79,15 @@ module ShowcaseSamples
   # around the places the group came through, unseen elsewhere; cells never seen carry no
   # kind and pawns outside the visible cells are not sent.
   FOG_RADIUS = 4
-  FOG_CONNECTED = [ [ 3, 3 ], [ 3, 6 ], [ 5, 5 ] ].freeze
-  FOG_TRAIL = [ [ 6, 7 ], [ 8, 8 ], [ 9, 8 ] ].freeze
+  FOG_CONNECTED = [ [ 6, 7 ], [ 7, 8 ], [ 8, 7 ] ].freeze
+  FOG_TRAIL = [ [ 2, 8 ], [ 1, 7 ] ].freeze
   WARDEN = { id: 6, label: "Gardien de cendre", x: 12, y: 2, kind: "hostile" }.freeze
 
   def fog_view(role)
     grid = Fog::CellsGrid.new(map[:cells])
     visible = shadow_cells(grid, FOG_CONNECTED)
     seen = shadow_cells(grid, FOG_TRAIL) - visible
-    return { map: map, tokens: fog_tokens } if role == "gm"
+    return { map: map.except(:start_points), tokens: fog_tokens } if role == "gm"
 
     states = Array.new(10) { |y| Array.new(16) { |x| cell_state([ x, y ], visible, seen) } }
     cells = map[:cells].each_with_index.map { |row, y| row.each_with_index.map { |kind, x| states[y][x] == "unseen" ? nil : kind } }
@@ -96,9 +96,9 @@ module ShowcaseSamples
   end
 
   def fog_tokens
-    group = [ { id: 1, label: "Maëlle", x: 3, y: 3, kind: "player" }, { id: 2, label: "Oren", x: 9, y: 7, kind: "player" },
-              { id: 3, label: "Selka", x: 3, y: 6, kind: "player" }, { id: 4, label: "Brann", x: 5, y: 5, kind: "player" },
-              { id: 5, label: "Loup des brumes", x: 7, y: 3, kind: "hostile" } ]
+    group = [ { id: 1, label: "Maëlle", x: 6, y: 7, kind: "player" }, { id: 2, label: "Oren", x: 8, y: 7, kind: "player" },
+              { id: 3, label: "Selka", x: 7, y: 8, kind: "player" }, { id: 4, label: "Brann", x: 3, y: 6, kind: "player" },
+              { id: 5, label: "Loup des brumes", x: 7, y: 5, kind: "hostile" } ]
     group + [ WARDEN.dup ]
   end
 
