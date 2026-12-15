@@ -1,5 +1,5 @@
-<%# The same map seen by the game master (no fog) and by a player (three states around the pawns). %>
-<% map = fog ? ShowcaseSamples.map.except(:start_points).merge(fog: ShowcaseSamples.fog) : ShowcaseSamples.map %>
+<%# The same map seen by the game master (no fog, with the creature only they know) and by a player (three states, only the pawns in sight). %>
+<% view = ShowcaseSamples.fog_view(fog ? "player" : "gm") %>
 <div data-capture="<%= name %>" style="width: 640px; height: 400px; background: var(--c-plane);">
-  <%= render ReactIslands::IslandMount.new(name: "map-canvas", props: { map: map, tokens: ShowcaseSamples.tokens, cell: 40, role: fog ? "player" : "gm" }) %>
+  <%= render ReactIslands::IslandMount.new(name: "map-canvas", props: { map: view[:map], tokens: view[:tokens], cell: 40, role: fog ? "player" : "gm" }) %>
 </div>

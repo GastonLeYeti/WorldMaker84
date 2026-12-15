@@ -92,8 +92,8 @@
   /* MJ / player comparison */
   .v-compare { position: relative; margin: 0; padding: var(--s2); overflow: hidden; }
   .v-compare__img { display: block; width: 100%; height: auto; border-radius: calc(var(--r2) - var(--s2)); }
-  .v-compare__img--top { position: absolute; inset: var(--s2); width: calc(100% - 2 * var(--s2)); clip-path: inset(0 0 0 var(--split, 50%)); }
-  .v-compare__handle { position: absolute; top: var(--s2); bottom: var(--s2); left: var(--split, 50%); width: 2px; background: var(--c-accent); pointer-events: none; }
+  .v-compare__img--top { position: absolute; inset: var(--s2); width: calc(100% - 2 * var(--s2)); clip-path: inset(0 0 0 var(--split, 60%)); }
+  .v-compare__handle { position: absolute; top: var(--s2); bottom: var(--s2); left: var(--split, 60%); width: 2px; background: var(--c-accent); pointer-events: none; }
   .v-compare__handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: var(--size-control); height: var(--size-control); translate: -50% -50%; border-radius: 50%; background: var(--c-accent); box-shadow: var(--e3-shadow); }
   .v-compare__tag { position: absolute; top: var(--s5); padding: 2px 10px; border-radius: var(--r3); background: var(--e1-fill); color: var(--c-ink); font-size: var(--t1); font-weight: 700; box-shadow: var(--e1-shadow); pointer-events: none; }
   .v-compare__tag--a { left: var(--s5); }

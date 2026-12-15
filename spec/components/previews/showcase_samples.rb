@@ -73,6 +73,45 @@ module ShowcaseSamples
     end
   end
 
+  # The fog comparison: the same map seen by the game master (everything, with the
+  # Ashen Warden hidden in the dungeon) and by a player. The player's states come from
+  # the real shadowcasting: visible around the connected pawns (base radius 4), seen
+  # around the places the group came through, unseen elsewhere; cells never seen carry no
+  # kind and pawns outside the visible cells are not sent.
+  FOG_RADIUS = 4
+  FOG_CONNECTED = [ [ 6, 7 ], [ 7, 8 ], [ 8, 7 ] ].freeze
+  FOG_TRAIL = [ [ 2, 8 ], [ 1, 7 ] ].freeze
+  WARDEN = { id: 6, label: "Gardien de cendre", x: 12, y: 2, kind: "hostile" }.freeze
+
+  def fog_view(role)
+    grid = Fog::CellsGrid.new(map[:cells])
+    visible = shadow_cells(grid, FOG_CONNECTED)
+    seen = shadow_cells(grid, FOG_TRAIL) - visible
+    return { map: map.except(:start_points), tokens: fog_tokens } if role == "gm"
+
+    states = Array.new(10) { |y| Array.new(16) { |x| cell_state([ x, y ], visible, seen) } }
+    cells = map[:cells].each_with_index.map { |row, y| row.each_with_index.map { |kind, x| states[y][x] == "unseen" ? nil : kind } }
+    { map: map.except(:start_points).merge(cells: cells, fog: states),
+      tokens: fog_tokens.select { |token| visible.include?([ token[:x], token[:y] ]) } }
+  end
+
+  def fog_tokens
+    group = [ { id: 1, label: "Maëlle", x: 6, y: 7, kind: "player" }, { id: 2, label: "Oren", x: 8, y: 7, kind: "player" },
+              { id: 3, label: "Selka", x: 7, y: 8, kind: "player" }, { id: 4, label: "Brann", x: 3, y: 6, kind: "player" },
+              { id: 5, label: "Loup des brumes", x: 7, y: 5, kind: "hostile" } ]
+    group + [ WARDEN.dup ]
+  end
+
+  def shadow_cells(grid, origins)
+    Fog::SymmetricShadowcasting.visible_union(grid: grid, sources: origins.map { |origin| { origin: origin, radius: FOG_RADIUS } })
+  end
+
+  def cell_state(cell, visible, seen)
+    return "visible" if visible.include?(cell)
+
+    seen.include?(cell) ? "seen" : "unseen"
+  end
+
   # Sessions of the planning, relative to today at 20:30 (Paris).
   def sessions(now: Time.current)
     Time.use_zone("Europe/Paris") do
