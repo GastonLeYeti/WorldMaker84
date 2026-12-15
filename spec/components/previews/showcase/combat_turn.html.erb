@@ -1,0 +1,9 @@
+<div style="display: grid; gap: 24px; padding: 24px; width: max-content; background: var(--c-plane);">
+  <div data-capture="initiative" style="width: 500px;">
+    <%= render ReactIslands::IslandMount.new(name: "initiative-order", props: { round: 2, participants: ShowcaseSamples.initiative(round: 2), showHp: true, labels: ReactIslands::CombatSamples.labels(:initiative_order) }) %>
+  </div>
+  <div data-capture="actions" style="display: grid; gap: 16px; width: 720px;">
+    <%= render ReactIslands::IslandMount.new(name: "action-economy", props: { available: { action: false, bonus: true, reaction: true }, labels: ReactIslands::CombatSamples.labels(:action_economy) }) %>
+    <%= render ReactIslands::IslandMount.new(name: "movement-meter", props: { remaining: 2, total: 6, labels: ReactIslands::CombatSamples.labels(:movement_meter) }) %>
+  </div>
+</div>

@@ -39,6 +39,7 @@ describe("InitiativeOrder", () => {
     expect(screen.queryByRole("meter")).toBeNull()
     expect(screen.queryByRole("button")).toBeNull()
     expect(container.querySelector(".initiative-order--tv")).not.toBeNull()
+    expect(container.querySelector(".initiative-order__total")).toBeNull()
   })
 
   it("flags a perfect tie and lets the game master reorder the tied pair only", () => {

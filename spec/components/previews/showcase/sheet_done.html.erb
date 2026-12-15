@@ -1,0 +1,8 @@
+<div data-capture="vitals" style="display: grid; gap: 16px; width: 360px; padding: 24px; background: var(--c-plane);">
+  <%= render VitalsCardComponent.new(summary: VitalsCardComponent::Summary.new(name: "Oren", subtitle: "Nain · Forgeron", hp: 24, hp_max: 24, defense: 16, initiative: -1), scope: "oren") %>
+  <ul class="ds-list">
+    <%= render SkillRowComponent.new(name: "Résistance naine", origin: :race) %>
+    <%= render SkillRowComponent.new(name: "Maîtrise du fer", origin: :job) %>
+    <%= render SkillRowComponent.new(name: "Perception", origin: :bonus) %>
+  </ul>
+</div>

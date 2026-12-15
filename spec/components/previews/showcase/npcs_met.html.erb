@@ -1,0 +1,4 @@
+<% npc = NpcMetListComponent::Npc %>
+<div data-capture="cat-pnj-rencontres" style="width: 640px; padding: 24px; background: var(--c-plane);">
+  <%= render NpcMetListComponent.new(npcs: [ npc.new(name: "Maître Orwen", description: "Aubergiste du Gué, informé de tout.", note: "Doit 3 pièces d'or à Brann."), npc.new(name: "Sœur Vael", description: "Guérisseuse itinérante.") ]) %>
+</div>

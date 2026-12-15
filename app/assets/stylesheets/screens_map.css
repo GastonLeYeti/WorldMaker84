@@ -479,4 +479,17 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  /* Editing stage: the toolbar over the canvas of the draft. */
+  .map-editor-stage {
+    display: grid;
+    gap: var(--s4);
+    justify-items: start;
+  }
+
+  .map-editor-stage__canvas {
+    overflow: hidden;
+    border-radius: var(--r2);
+    box-shadow: var(--e1-shadow);
+  }
 }

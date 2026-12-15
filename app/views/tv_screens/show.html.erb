@@ -10,5 +10,5 @@
     <p class="tv-page__title"><%= t("tv_screens.title") %></p>
   </header>
   <%# Only the party id and the texts reach the island: no name, slug nor secret. The party data comes through the channel. %>
-  <div class="tv-page__island" data-island="tv_screen" data-island-props="<%= { partyId: @link.party_id, labels: { ending_soon: t("tv_screens.ending_soon"), waiting: t("tv_screens.waiting"), stage: t("tv_screens.stage"), header: t("library_tv.header").to_h, dice: t("library_dice").to_h } }.to_json %>"></div>
+  <div class="tv-page__island" data-island="tv_screen" data-island-props="<%= { partyId: @link.party_id, labels: { ending_soon: t("tv_screens.ending_soon"), waiting: t("tv_screens.waiting"), stage: t("tv_screens.stage"), header: t("library_tv.header").to_h, dice: t("library_dice").to_h, initiative: t("library_combat.initiative_order").to_h } }.to_json %>"></div>
 </main>

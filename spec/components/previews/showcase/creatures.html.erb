@@ -1,0 +1,6 @@
+<% creature = CreatureCardComponent::Creature %>
+<div data-capture="cat-creature" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; width: 1080px; padding: 24px; background: var(--c-plane);">
+  <%= render CreatureCardComponent.new(creature: creature.new(name: "Loup des brumes", rarity: :common, characteristics: { strength: 12, dexterity: 15, constitution: 12, intelligence: 3, wisdom: 12, charisma: 6 }, hp: 12, behavior: "Chasse en meute, fuit sous la moitié de ses PV."), scope: "showcase") %>
+  <%= render CreatureCardComponent.new(creature: creature.new(name: "Gardien de cendre", rarity: :epic, hidden: true, characteristics: { strength: 20, dexterity: 8, constitution: 18, intelligence: 6, wisdom: 10, charisma: 5 }, hp: 210, behavior: "Ne quitte jamais son pont."), scope: "showcase") %>
+  <%= render CreatureCardComponent.new(creature: creature.new(name: "Dragonnet", rarity: :legendary, modified_copy: true, characteristics: { strength: 16, dexterity: 12, constitution: 14, intelligence: 10, wisdom: 12, charisma: 14 }, hp: 90, behavior: "Curieux, agressif s'il est affamé."), scope: "showcase") %>
+</div>

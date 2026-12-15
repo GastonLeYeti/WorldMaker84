@@ -1,0 +1,6 @@
+<% player = PresenceStackComponent::Player %>
+<div style="padding: 12px; width: max-content; background: var(--c-plane);">
+  <div data-capture="presence" style="width: max-content;">
+    <%= render PresenceStackComponent.new(role: :gm, tv_connected: true, players: [ player.new(name: "Maëlle", online: true), player.new(name: "Oren", online: true), player.new(name: "Selka", online: true), player.new(name: "Brann", online: false) ]) %>
+  </div>
+</div>

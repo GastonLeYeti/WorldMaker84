@@ -1,0 +1,5 @@
+<div style="padding: 16px; width: max-content; background: var(--c-plane);">
+  <div data-capture="readout" style="width: 300px;">
+    <%= render ReactIslands::IslandMount.new(name: "dice-history", props: { entries: ShowcaseSamples.physical_roll, labels: ReactIslands::DiceSamples.labels }) %>
+  </div>
+</div>

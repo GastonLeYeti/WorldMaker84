@@ -77,6 +77,20 @@
     min-height: 0;
   }
 
+  /* Right column: the turn order (when the server sends one) above the roll band. */
+  .tv-screen__side {
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: var(--s4);
+    min-height: 0;
+  }
+
+  /* With a turn order: it takes the height of its rows, the rolls take what is left. */
+  .tv-screen__side--ordered {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+
   /* The table: waits for what the server will send. Nothing is invented here. */
   .tv-page__waiting {
     color: var(--c-ink-soft);

@@ -1,0 +1,13 @@
+<% universes = %w[Valmorne Brumeval Aldoran Kharnis Sablefer Ys Orcade Tamarin] %>
+<div data-capture="cat-univers-choix" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; align-items: start; width: 1100px; padding: 24px; background: var(--c-plane);">
+  <% universes.each_with_index do |name, index| %>
+    <%= render(ChoiceTileComponent.new(variant: :media, name: name, field: "universe_id", value: index + 1, selected: index.zero?, compact: true)) do |tile| %>
+      <% tile.with_media { render VignetteComponent.new(seed: index + 1, initial: name.first(2).upcase, class: "ds-choice__sigil") } %>
+      <% tile.with_detail { tag.span("6 races", class: "ds-choice__line ds-tabular") } %>
+    <% end %>
+  <% end %>
+  <%= render(ChoiceTileComponent.new(variant: :media, name: "Univers vierge", field: "universe_id", value: "blank", selected: false, compact: true, blank: true)) do |tile| %>
+    <% tile.with_media { render VignetteComponent.new(seed: 0, initial: "+", class: "ds-choice__sigil") } %>
+    <% tile.with_detail { tag.span("Partez de zéro", class: "ds-choice__line") } %>
+  <% end %>
+</div>

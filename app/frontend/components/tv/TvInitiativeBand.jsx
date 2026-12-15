@@ -1,10 +1,10 @@
 import InitiativeOrder from "../combat/InitiativeOrder"
 
-// Initiative band of the TV screen: names, order and current turn only. The
-// server does not send hit points nor states to the TV, and this band keeps
-// only what it may show even if one slipped in (names, order, initiative).
+// Initiative band of the TV screen: names, order and current turn only. Only
+// those fields are passed on, so no score, hit point or state can reach the
+// screen even if the server sent one.
 export default function TvInitiativeBand({ round, participants, labels }) {
-  const names = participants.map(({ id, name, kind, initiative, current }) => ({ id, name, kind, initiative, current }))
+  const names = participants.map(({ id, name, kind, current }) => ({ id, name, kind, current }))
   return (
     <div className="tv-band">
       <InitiativeOrder round={round} participants={names} labels={labels} size="tv" />

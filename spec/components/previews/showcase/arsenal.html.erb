@@ -1,0 +1,8 @@
+<% row = ReferentialTableComponent::WeaponRow %>
+<div data-capture="arsenal" style="width: 1000px; padding: 24px; background: var(--c-plane);">
+  <%= render ReferentialTableComponent.new(kind: :weapon, caption: "Arsenal de Valmorne", sort: :name, sort_urls: { name: "#", rarity: "#" }, rows: [
+        row.new(name: "Lame elfique", rarity: :rare, damage: "1d8 + 2", races: [ "Elfe" ], jobs: [ "Rôdeur" ], selected: true, edit_url: "#"),
+        row.new(name: "Arc long", rarity: :uncommon, damage: "1d8", jobs: [ "Rôdeur" ], edit_url: "#"),
+        row.new(name: "Marteau de forge", rarity: :uncommon, damage: "1d10", jobs: [ "Forgeron" ], edit_url: "#"),
+        row.new(name: "Dague", rarity: :common, damage: "1d4", edit_url: "#") ]) %>
+</div>

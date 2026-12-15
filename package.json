@@ -5,7 +5,8 @@
   "scripts": {
     "build": "vite build",
     "test": "vitest run",
-    "lint": "eslint app/frontend site vite.config.js eslint.config.js"
+    "lint": "eslint app/frontend site script vite.config.js eslint.config.js",
+    "showcase:capture": "node script/capture_showcase.mjs"
   },
   "dependencies": {
     "@rails/actioncable": "^8.1.400",

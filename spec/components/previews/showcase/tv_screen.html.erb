@@ -1,0 +1,11 @@
+<%# The public screen of the party, as the TV shows it: header, public map and pawns, turn order, latest rolls. %>
+<style>
+  .showcase-tv [data-react-preview] { height: 100%; }
+</style>
+<div data-capture="tv-ecran" class="showcase-tv" style="position: relative; width: 1280px; height: 720px; overflow: hidden;">
+  <main class="tv-page" style="grid-template-rows: minmax(0, 1fr); height: 100%;"><div class="tv-page__island">
+  <%= render ReactIslands::IslandMount.new(name: "tv-screen", scene: true, stub: { cable: [ ShowcaseSamples.tv_state ] },
+        props: { partyId: 1, labels: { ending_soon: t("tv_screens.ending_soon"), waiting: t("tv_screens.waiting"), stage: t("tv_screens.stage"), header: t("library_tv.header").to_h,
+                                       dice: t("library_dice").to_h, initiative: t("library_combat.initiative_order").to_h } }) %>
+</div></main>
+</div>

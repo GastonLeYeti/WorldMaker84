@@ -48,9 +48,11 @@ function Row({ participant, neighbours: [before, after], labels, showHp, canMove
         {current && <span className="ds-visually-hidden"> — {labels.current}</span>}
       </span>
       {tie && <span className="ds-chip ds-chip--warning">{labels.tie}</span>}
-      <span className="initiative-order__total" aria-label={fill(labels.initiative, { total: initiative })}>
-        {initiative}
-      </span>
+      {!tv && (
+        <span className="initiative-order__total" aria-label={fill(labels.initiative, { total: initiative })}>
+          {initiative}
+        </span>
+      )}
       {showHp && hp && <HpMeter current={hp.current} max={hp.max} state={hp.state} labels={labels} />}
       {canMove && tie && (
         <span className="initiative-order__moves">
