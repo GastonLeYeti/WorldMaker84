@@ -33,13 +33,19 @@
                   <%= row.name %>
                 <% end %>
               </th>
-              <td>
-                <span class="ds-referential__chips">
-                  <% row.modifiers.each do |label, value| %><%= render ModifierChipComponent.new(label: label, value: value) %><% end %>
-                </span>
-              </td>
-              <td><%= row.own_skill %></td>
-              <td class="ds-tabular"><%= usage_text(row.usage) %></td>
+              <% if @kind == :weapon %>
+                <td><%= render RarityBadgeComponent.new(level: row.rarity) %></td>
+                <td class="ds-tabular"><%= row.damage %></td>
+                <td><%= render RestrictionBadgeComponent.new(races: row.races, jobs: row.jobs) %></td>
+              <% else %>
+                <td>
+                  <span class="ds-referential__chips">
+                    <% row.modifiers.each do |label, value| %><%= render ModifierChipComponent.new(label: label, value: value) %><% end %>
+                  </span>
+                </td>
+                <td><%= row.own_skill %></td>
+                <td class="ds-tabular"><%= usage_text(row.usage) %></td>
+              <% end %>
             </tr>
           <% end %>
         </tbody>

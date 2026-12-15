@@ -4,6 +4,7 @@ import DemoIsland from "../components/DemoIsland"
 import MapCanvas from "../components/MapCanvas"
 import MapGeneration from "../components/MapGeneration"
 import { MapContextPanel, MapLegendPanel, MapSelectionPanel } from "../components/MapHud"
+import MapEditorStage from "../components/MapEditorStage"
 import MapIsland from "../components/MapIsland"
 import MapPreview from "../components/MapPreview"
 import MapPublication from "../components/MapPublication"
@@ -145,6 +146,7 @@ export const PREVIEWS = {
   "demo-island": DemoIsland,
   "map-island": MapIsland,
   "map-canvas": (props) => <MapCanvas onDrop={noop} {...props} />,
+  "map-editor-stage": MapEditorStage,
   "map-token-list": (props) => <MapTokenList onMove={noop} {...props} />,
   "map-context-panel": (props) => <HudStage><MapContextPanel {...props} /></HudStage>,
   "map-selection-panel": ({ tokens, ...props }) => (

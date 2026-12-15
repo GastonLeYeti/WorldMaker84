@@ -1,0 +1,5 @@
+<div style="width: 704px; padding: 24px; background: var(--c-plane);">
+  <div data-capture="des-finitions" data-capture-within=".dice-tray__stage">
+    <%= render ReactIslands::IslandMount.new(name: "dice-tray", props: { rolls: [ ReactIslands::DiceSamples.finishes ], labels: ReactIslands::DiceSamples.labels }) %>
+  </div>
+</div>

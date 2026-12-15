@@ -1,0 +1,5 @@
+<% copy = DuplicateGroupComponent::Copy %>
+<div data-capture="cat-multivers-doublons" style="width: 720px; padding: 24px; background: var(--c-plane);">
+  <%= render DuplicateGroupComponent.new(name: "Rôdeur", merged: false, rename_url: "#", scope: "showcase",
+                                         copies: [ copy.new(id: 1, universe: "Brumeval", detail: "Dextérité +2"), copy.new(id: 2, universe: "Valmorne", detail: "Dextérité +1, Sagesse +1") ]) %>
+</div>

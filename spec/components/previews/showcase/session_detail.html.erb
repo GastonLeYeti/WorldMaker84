@@ -1,0 +1,3 @@
+<div data-capture="reponses" style="width: 520px; padding: 16px; background: var(--c-plane);">
+  <%= render ReactIslands::IslandMount.new(name: "planning-session-list", props: { status: "ready", sessions: ShowcaseSamples.sessions.first(1), labels: ReactIslands::Samples.planning_labels }) %>
+</div>

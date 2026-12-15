@@ -227,6 +227,12 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Verdict of an attack: on its own line, under the formula. */
+  .dice-history__verdict {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+
   /* Large print for the TV screen: 24 px and more */
   .dice-history--tv .dice-section-title {
     font-size: var(--t5);

@@ -20,6 +20,10 @@ export default [
     languageOptions: { globals: { ...globals.browser } },
   },
   {
+    files: ["script/**/*.mjs"],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+  {
     files: ["site/dice/vite.config.js"],
     languageOptions: { globals: { ...globals.node } },
   },

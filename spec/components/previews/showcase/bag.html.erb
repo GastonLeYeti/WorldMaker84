@@ -1,0 +1,8 @@
+<div data-capture="cat-inventaire" style="width: 720px; padding: 24px; background: var(--c-plane);">
+  <ul class="ds-list">
+    <%= render(InventoryItemRowComponent.new(name: "Dague", equipped: true, detail: "Arme · portée 1 case", toggle_url: "#")) { |row| row.with_restriction { render RestrictionBadgeComponent.new } } %>
+    <%= render(InventoryItemRowComponent.new(name: "Cape de brume", equipped: false, detail: "Vision +1", toggle_url: "#")) { |row| row.with_restriction { render RestrictionBadgeComponent.new } } %>
+    <%= render(InventoryItemRowComponent.new(name: "Lame elfique", equipped: false, detail: "Arme · rare", toggle_url: "#",
+                                             blocked_reason: t("library_sheet.restriction.rule_either", races: "Elfe", jobs: "Rôdeur"))) { |row| row.with_restriction { render RestrictionBadgeComponent.new(races: [ "Elfe" ], jobs: [ "Rôdeur" ]) } } %>
+  </ul>
+</div>

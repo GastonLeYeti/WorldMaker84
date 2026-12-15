@@ -1,0 +1,4 @@
+<div data-capture="planning" style="width: 1100px; padding: 24px; background: var(--c-plane);">
+  <%= render ReactIslands::IslandMount.new(name: "planning-island", props: { labels: ReactIslands::Samples.planning_labels },
+        stub: { routes: [ ReactIslands::Samples.route("/planning/sessions", body: { sessions: ShowcaseSamples.sessions }) ] }) %>
+</div>

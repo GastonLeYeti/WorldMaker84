@@ -181,9 +181,22 @@ function Pawn({ token, cell, palette, mine, movable, rows, onDrop, animated }) {
   )
 }
 
+// Click and tap handlers of the stage that report the pressed cell; none
+// without +onCellPress+.
+function pressHandlers(cell, onCellPress) {
+  if (!onCellPress) return {}
+  const press = (event) => {
+    const point = event.target.getStage().getPointerPosition()
+    if (point) onCellPress(Math.floor(point.x / cell), Math.floor(point.y / cell))
+  }
+  return { onClick: press, onTap: press }
+}
+
 // Canvas of the map: grid, cells, start points and pawns. Everything it draws
 // comes from the server projection; it computes no visibility.
-export default function MapCanvas({ map, tokens, cell, role, onDrop, labelSize, animated = true }) {
+// +onCellPress+ (the editor only): called with the column and the row of a
+// pressed cell; the game screens do not pass it.
+export default function MapCanvas({ map, tokens, cell, role, onDrop, labelSize, animated = true, onCellPress }) {
   const palette = readPalette()
   if (labelSize) palette.fontSize = labelSize
   // No map served (player before publication): an empty one-pixel stage, nothing is drawn.
@@ -197,7 +210,7 @@ export default function MapCanvas({ map, tokens, cell, role, onDrop, labelSize, 
   const width = map.width * cell
   const height = map.height * cell
   return (
-    <Stage width={width} height={height}>
+    <Stage width={width} height={height} {...pressHandlers(cell, onCellPress)}>
       <Layer>
         <Rect width={width} height={height} fill={palette.surface} listening={false} />
         <CellNodes map={map} cell={cell} palette={palette} />

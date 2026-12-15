@@ -1,0 +1,5 @@
+<% batch = GenerationProgressComponent::Batch %>
+<div data-capture="cat-generation" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; width: 720px; padding: 24px; background: var(--c-plane);">
+  <%= render GenerationProgressComponent.new(batches: [ batch.new(key: :bible, status: :done), batch.new(key: :map, status: :running), batch.new(key: :population, status: :running) ]) %>
+  <%= render GenerationProgressComponent.new(batches: [ batch.new(key: :bible, status: :done), batch.new(key: :map, status: :failed, retry_path: "#"), batch.new(key: :population, status: :done) ]) %>
+</div>

@@ -304,7 +304,7 @@ fr:
       access_label: "Accès au compte"
       eyebrow: "Jeu de rôle connecté"
       headline: "Un monde à vous, une partie connectée."
-      lead: "Le maître du jeu (MJ) bâtit l'univers, chaque joueur crée son personnage, la carte se dévoile sur tous les écrans, à table comme en ligne."
+      lead: "Le maître du jeu (MJ) bâtit l'univers, chaque joueur crée son personnage, et la carte se dévoile sur tous les écrans, autour d'une table comme en ligne."
       discover_link: "Découvrir toutes les fonctionnalités"
       tiles_title: "Ce que WorldMaker84 apporte à la partie"
       tiles:
@@ -1541,6 +1541,11 @@ fr:
         modifiers: "Modificateurs"
         own_skill: "Compétence propre"
         usage: "Usage"
+      weapon_columns:
+        name: "Nom"
+        rarity: "Rareté"
+        damage: "Dégâts"
+        restriction: "Restriction"
       sort_by: "Trier par %{column}"
       usage_none: "Aucune fiche"
       usage:

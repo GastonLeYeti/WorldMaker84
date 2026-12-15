@@ -1,0 +1,21 @@
+<%
+  race = Race.new(name: "Nain", own_skill: "Résistance naine", constitution_modifier: 2, charisma_modifier: -1)
+  job = Job.new(name: "Forgeron", own_skill: "Maîtrise du fer", strength_modifier: 3, dexterity_modifier: -1)
+  points = { strength: 3, constitution: 2, wisdom: 1 }
+  sheet = Rules::CharacterSheet.call(race: race, job: job, points: points, bonus_skill: Skill.new(name: "Perception"))
+  allocation = CharacteristicTileComponent::Allocation.new(url: "#", fields: "".html_safe, points: 3, can_add: true, can_remove: true)
+%>
+<main class="character-creation" data-capture="apercu" style="width: 1000px; padding: 24px; background: var(--c-plane);">
+  <%= render CreationStepperComponent.new(current: 3, links: { 1 => "#", 2 => "#", 3 => "#" }) %>
+  <div class="character-creation__body">
+    <section class="character-creation__choices" aria-labelledby="showcase-points-title">
+      <div class="character-creation__choices-head">
+        <h2 id="showcase-points-title" class="character-creation__choices-title"><%= t("characters.new.characteristics.heading") %></h2>
+        <span class="character-creation__count ds-tabular"><%= t("characters.new.characteristics.budget", count: 0) %></span>
+      </div>
+      <p class="character-creation__hint"><%= t("characters.new.characteristics.hint") %></p>
+      <%= render CharacteristicTileComponent.new(key: :strength, values: sheet.characteristics[:strength], allocation: allocation) %>
+    </section>
+    <%= render SheetPreviewComponent.new(sheet: sheet, race: race, job: job) %>
+  </div>
+</main>

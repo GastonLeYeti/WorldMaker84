@@ -172,6 +172,20 @@ describe("RollHistory", () => {
     expect(container.querySelector(".dice-history--tv")).not.toBeNull()
   })
 
+  it("writes no verdict by default, even when the result carries one", () => {
+    const attack = [{ id: "b", who: "Maëlle", kind: "virtual", result: { ...entries[0].result, defense: 14, verdict: "hit" } }]
+    const { container } = render(<RollHistory entries={attack} labels={labels} />)
+    expect(container.querySelector(".dice-history__verdict")).toBeNull()
+  })
+
+  it("writes the verdict and the Defense of an attack on request", () => {
+    const attack = [{ id: "b", who: "Maëlle", kind: "virtual", result: { ...entries[0].result, defense: 14, verdict: "hit" } }]
+    const { container } = render(<RollHistory entries={attack} labels={labels} showVerdict />)
+    expect(container.querySelector(".dice-history__verdict").textContent).toBe("Touché · Défense 14")
+    const plain = render(<RollHistory entries={entries} labels={labels} showVerdict />)
+    expect(plain.container.querySelector(".dice-history__verdict")).toBeNull()
+  })
+
   it("says it is empty", () => {
     render(<RollHistory entries={[]} labels={labels} />)
     expect(screen.getByText(/Aucun lancer/)).toBeTruthy()

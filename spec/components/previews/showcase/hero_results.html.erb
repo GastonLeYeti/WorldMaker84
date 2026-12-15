@@ -1,0 +1,24 @@
+<%# Hero of the site: the two attack rows of the evening (Maëlle, Oren), the verdict chip and the turn order of the MJ's tablet. %>
+<style>
+  .showcase-rows .dice-section-title { display: none; }
+  .showcase-rows .dice-history__verdict { display: none; }
+</style>
+<div style="display: grid; gap: 24px; padding: 24px; width: max-content; background: var(--c-plane);">
+  <div data-capture="resultat-maelle" class="showcase-rows" style="width: 420px;">
+    <%= render ReactIslands::IslandMount.new(name: "dice-history", props: { entries: ShowcaseSamples.attack_history.first(1), labels: ReactIslands::DiceSamples.labels }) %>
+  </div>
+  <div data-capture="resultat-oren" class="showcase-rows" style="width: 420px;">
+    <%= render ReactIslands::IslandMount.new(name: "dice-history", props: { entries: ShowcaseSamples.attack_history.last(1), labels: ReactIslands::DiceSamples.labels }) %>
+  </div>
+  <div style="width: max-content;">
+    <div data-capture="touche" data-capture-within=".dice-readout__verdict">
+      <%= render ReactIslands::IslandMount.new(name: "dice-readout", props: { result: ShowcaseSamples.attack("Maëlle", 13), labels: ReactIslands::DiceSamples.labels }) %>
+    </div>
+  </div>
+  <div data-capture="lancers" style="width: 520px;">
+    <%= render ReactIslands::IslandMount.new(name: "dice-history", props: { entries: ShowcaseSamples.attack_history, labels: ReactIslands::DiceSamples.labels, showVerdict: true }) %>
+  </div>
+  <div data-capture="initiative-valmorne" style="width: 440px;">
+    <%= render ReactIslands::IslandMount.new(name: "initiative-order", props: { round: 1, participants: ShowcaseSamples.initiative, showHp: true, labels: ReactIslands::CombatSamples.labels(:initiative_order) }) %>
+  </div>
+</div>

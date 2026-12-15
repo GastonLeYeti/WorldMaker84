@@ -1,0 +1,3 @@
+<div data-capture="carte-editeur" style="width: max-content; padding: 24px; background: var(--c-plane);">
+  <%= render ReactIslands::IslandMount.new(name: "map-editor-stage", props: { initialMap: ShowcaseSamples.map, cell: 40, initialTool: "wall", labels: ReactIslands::CombatSamples.labels(:map_editor) }) %>
+</div>

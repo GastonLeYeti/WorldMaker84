@@ -63,11 +63,8 @@
   .v-planche { position: relative; margin: 0; padding-bottom: 14%; }
   .v-planche__main, .v-planche__over { padding: var(--s2); overflow: hidden; }
   .v-planche img { display: block; width: 100%; height: auto; border-radius: calc(var(--r2) - var(--s2)); }
-  .v-planche img.v-dual { aspect-ratio: 16 / 7; object-fit: cover; object-position: top; }
-  .v-planche img.v-top { aspect-ratio: 16 / 5; object-fit: cover; object-position: top left; }
   .v-planche__over { position: absolute; right: -5%; bottom: 0; width: 52%; }
   .v-feature--flip .v-planche__over { right: auto; left: -5%; }
-  @media (prefers-color-scheme: dark) { .v-planche img.v-dual { object-position: bottom; } }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .v-planche__over { animation: v-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
@@ -90,11 +87,7 @@
 
   /* TV frame: the composed screen of the room */
   .v-tvframe { margin: 0; }
-  .v-tvframe__header { position: absolute; left: 0; right: 0; top: 0; }
-  .v-tvframe__init { position: absolute; right: 2%; top: 13%; width: 26%; }
-  .v-tvframe__band { position: absolute; left: 2%; bottom: 3%; width: 58%; }
-  .v-tvframe__header img, .v-tvframe__init img, .v-tvframe__band img { display: block; width: 100%; height: auto; border-radius: var(--r1); box-shadow: var(--e2-shadow); }
-  .v-tvframe__header img { border-radius: 0; }
+  .v-tvframe__img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   /* MJ / player comparison */
   .v-compare { position: relative; margin: 0; padding: var(--s2); overflow: hidden; }
@@ -136,8 +129,6 @@
     .v-roles__table th, .v-roles__table td { padding: var(--s2) var(--s1); }
     .v-scene { padding: 0 0 18% 0; }
     .v-scene__tablet { width: 52%; }
-    .v-tvframe__init { display: none; }
-    .v-tvframe__band { width: 80%; }
     .v-cta { padding: var(--s5); }
   }
 }

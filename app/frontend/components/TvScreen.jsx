@@ -3,6 +3,7 @@ import { createConsumer } from "@rails/actioncable"
 import { toEntry } from "../lib/diceRequests"
 import TvExpiryBanner from "./tv/TvExpiryBanner"
 import TvHeader from "./tv/TvHeader"
+import TvInitiativeBand from "./tv/TvInitiativeBand"
 import TvRollBand from "./tv/TvRollBand"
 import TvMapStage from "./TvMapStage"
 
@@ -24,7 +25,7 @@ function defaultCable() {
 function applyMessage(state, data) {
   switch (data?.event) {
     case "initial_state":
-      return { party: data.party, map: data.map ?? null, tokens: data.tokens ?? [], rolls: (data.rolls ?? []).slice(-HISTORY_SIZE) }
+      return { party: data.party, map: data.map ?? null, tokens: data.tokens ?? [], rolls: (data.rolls ?? []).slice(-HISTORY_SIZE), initiative: data.initiative ?? null }
     case "token_moved":
       return state && {
         ...state,
@@ -84,7 +85,9 @@ function useTvChannel(partyId, createCable) {
 // is always present so that assistive technologies announce the banner when
 // it appears; the banner holds a text only (only the game master extends).
 // Everything shown comes from the server messages; the latest rolls are
-// listed newest first, without Defense nor verdict.
+// listed newest first, without Defense nor verdict. When the server sends the
+// turn order (`initiative`: { round, participants }) it is shown beside the
+// map, names and order only.
 export default function TvScreen({ partyId, labels, createCable }) {
   const { endingSoon, screen } = useTvChannel(partyId, createCable)
 
@@ -101,7 +104,12 @@ export default function TvScreen({ partyId, labels, createCable }) {
           ) : (
             <p className="tv-page__waiting">{labels.waiting}</p>
           )}
-          <TvRollBand entries={[...screen.rolls].reverse().map(toEntry)} labels={labels.dice} />
+          <div className={`tv-screen__side${screen.initiative && labels.initiative ? " tv-screen__side--ordered" : ""}`}>
+            {screen.initiative && labels.initiative && (
+              <TvInitiativeBand round={screen.initiative.round} participants={screen.initiative.participants} labels={labels.initiative} />
+            )}
+            <TvRollBand entries={[...screen.rolls].reverse().map(toEntry)} labels={labels.dice} />
+          </div>
         </div>
       ) : (
         <p className="tv-page__waiting">{labels.waiting}</p>

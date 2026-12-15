@@ -1,0 +1,5 @@
+<% party = Party.instantiate("id" => 1, "name" => ShowcaseSamples::PARTY_NAME, "status" => "ready") %>
+<div data-capture="cat-pitch" style="display: grid; gap: 24px; width: 720px; padding: 24px; background: var(--c-plane);">
+  <%= render CreationStepperComponent.new(current: 3, links: { 1 => "#", 2 => "#", 3 => "#" }, flow: :party) %>
+  <%= render PitchPublicationComponent.new(party: party, pitch: { state: "draft_differs", published_at: "2026-12-06T14:30:00Z" }) %>
+</div>

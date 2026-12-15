@@ -1,0 +1,114 @@
+# Example data of the "showcase" previews, from which the images of the public
+# site are captured: one fictional evening of play (the party « Les Cendres de
+# Valmorne », four players) used by every preview of the group. Texts of the
+# interface come from config/locales/fr.yml; only names and figures are made up.
+module ShowcaseSamples
+  PARTY_NAME = "Les Cendres de Valmorne".freeze
+  DEFENSE = 14
+
+  module_function
+
+  # The attack roll of a player against the defense of the wolf.
+  def attack(who, die_value, modifier: 3)
+    ReactIslands::DiceSamples.result([ ReactIslands::DiceSamples.die("d20", die_value) ], modifier: modifier, defense: DEFENSE,
+                                     verdict: "hit", who: who, seed: die_value * 7, id: "attack-#{who.downcase}")
+  end
+
+  def attack_history
+    [ { id: "h-maelle", who: "Maëlle", kind: "virtual", result: attack("Maëlle", 13) },
+      { id: "h-oren", who: "Oren", kind: "virtual", result: attack("Oren", 12) } ]
+  end
+
+  # Oren rolls his own dice at the table and types the result.
+  def physical_roll
+    result = ReactIslands::DiceSamples.result([ ReactIslands::DiceSamples.die("d20", 12) ], modifier: 3, who: "Oren", seed: 84, id: "physical-oren")
+    [ { id: "h-physical", who: "Oren", kind: "physical", result: result } ]
+  end
+
+  # Turn order: +round+ 1 opens the fight, round 2 follows it (the wolf is wounded).
+  def initiative(round: 1)
+    participants = ReactIslands::CombatSamples
+    if round == 1
+      [ participants.participant(1, "Maëlle", "player", 17, hp: [ 18, 20 ], current: true),
+        participants.participant(2, "Loup des brumes", "hostile", 14, hp: [ 12, 12 ]),
+        participants.participant(3, "Oren", "player", 9, hp: [ 24, 24 ]) ]
+    else
+      [ participants.participant(1, "Maëlle", "player", 17, hp: [ 18, 20 ], current: true),
+        participants.participant(2, "Loup des brumes", "hostile", 14, hp: [ 6, 12, "wounded" ]),
+        participants.participant(3, "Oren", "player", 9, hp: [ 24, 24 ]),
+        participants.participant(4, "Selka", "player", 8, hp: [ 14, 14 ]),
+        participants.participant(5, "Brann", "player", 6, hp: [ 16, 16 ]) ]
+    end
+  end
+
+  # The map of the evening, 16 x 10: the forest to the west, the village in the
+  # south, a walled dungeon in the north-east, the start point at the forest edge.
+  def map
+    cells = Array.new(10) { Array.new(16, "empty") }
+    forest = { 1 => 2..6, 2 => 1..7, 3 => 1..7, 4 => 1..7, 5 => 2..7, 6 => 2..6, 7 => 3..5 }
+    forest.each { |row, columns| columns.each { |column| cells[row][column] = "terrain" } }
+    (10..14).each { |column| [ 1, 4 ].each { |row| cells[row][column] = "wall" } }
+    [ 2, 3 ].each { |row| [ 10, 14 ].each { |column| cells[row][column] = "wall" } }
+    cells[4][12] = "empty"
+    [ [ 9, 7 ], [ 10, 7 ], [ 9, 8 ], [ 10, 8 ] ].each { |x, y| cells[y][x] = "city" }
+    [ [ 12, 7 ], [ 12, 8 ] ].each { |x, y| cells[y][x] = "building" }
+    { width: 16, height: 10, cells: cells, start_points: [ [ 8, 5 ] ] }
+  end
+
+  def tokens
+    [ { id: 1, label: "Maëlle", x: 5, y: 4, kind: "player" }, { id: 2, label: "Oren", x: 9, y: 6, kind: "player" },
+      { id: 3, label: "Selka", x: 4, y: 6, kind: "player" }, { id: 4, label: "Brann", x: 7, y: 5, kind: "player" },
+      { id: 5, label: "Loup des brumes", x: 7, y: 2, kind: "hostile" } ]
+  end
+
+  # What a player's map holds: the state of every cell, as the server projects
+  # it (visible around the connected players, seen where they have been, unseen
+  # elsewhere). Computed here for the example only.
+  def fog(watchers: [ [ 5, 4 ], [ 9, 6 ] ])
+    Array.new(10) do |y|
+      Array.new(16) do |x|
+        distance = watchers.map { |wx, wy| Math.hypot(x - wx, y - wy) }.min
+        distance <= 3.5 ? "visible" : (distance <= 5.5 ? "seen" : "unseen")
+      end
+    end
+  end
+
+  # Sessions of the planning, relative to today at 20:30 (Paris).
+  def sessions(now: Time.current)
+    Time.use_zone("Europe/Paris") do
+      base = now.in_time_zone.beginning_of_day + 20.hours + 30.minutes
+      [ session(1, base + 4.days, "gm", PARTY_NAME, "at_gm_home", counts: [ 2, 1, 0, 1 ], members: valmorne_members),
+        session(2, base + 7.days, "player", "Le Pacte du Sel", "online", own_status: "present", counts: [ 3, 0, 1, 0 ]),
+        session(3, base + 11.days, "player", "La Marche des Neuf Portes", "online", counts: [ 1, 1, 0, 2 ]) ]
+    end
+  end
+
+  def session(id, time, role, name, location, counts:, own_status: nil, members: [])
+    present, maybe, absent, none = counts
+    { id: id, starts_at: time.utc.iso8601, duration_minutes: 180, location: location, location_details: nil, role: role,
+      own_status: own_status, party: { id: id, name: name },
+      counts: { present: present, maybe: maybe, absent: absent, no_response: none }, members: members }
+  end
+
+  def valmorne_members
+    [ { readable_id: "VAL-1", pseudo: "Maëlle", status: "present" }, { readable_id: "VAL-2", pseudo: "Oren", status: "present" },
+      { readable_id: "VAL-3", pseudo: "Selka", status: "maybe" }, { readable_id: "VAL-4", pseudo: "Brann", status: nil } ]
+  end
+
+  # Messages of the cable of the TV screen: the party, its public map and pawns, the latest rolls, the turn order.
+  def tv_state
+    { event: "initial_state", party: { name: PARTY_NAME, mode: "combat" }, map: map.except(:start_points).merge(fog: fog),
+      tokens: tokens, rolls: tv_rolls, initiative: { round: 1, participants: initiative(round: 1).map { |p| p.except(:hp) } } }
+  end
+
+  # Rolls as the server broadcasts them to the TV: Oren typed the result of his own d20.
+  def tv_rolls
+    [ tv_roll(1, "Oren", 12, "physical") ]
+  end
+
+  def tv_roll(id, author, value, mode)
+    { event: "dice_rolled", id: id, mode: mode, author: author, author_dice_style: { color: "accent", finish: "mat" },
+      composition: [ { sides: 20, count: 1 } ], modifier: 3, advantage: "none", advantage_sides: nil,
+      dice: [ { sides: 20, value: value, kept: true } ], total: value + 3, critical: nil, created_at: "2026-12-12T20:45:00Z" }
+  end
+end

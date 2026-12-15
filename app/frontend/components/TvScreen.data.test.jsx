@@ -22,6 +22,7 @@ import Konva from "konva"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import TvScreen from "./TvScreen"
 import { labels as diceLabels } from "./dice/diceTestKit"
+import { labels as combatLabels } from "./combat/labels.fixture"
 
 vi.mock("@rails/actioncable", () => ({
   createConsumer: vi.fn(() => ({ subscriptions: { create: () => ({ unsubscribe() {} }) }, disconnect() {} })),
@@ -195,5 +196,37 @@ describe("TV screen data: large print and receive only", () => {
     expect(cable.subscription.perform).not.toHaveBeenCalled()
     expect(cable.subscription.send).not.toHaveBeenCalled()
     expect(cable.consumer.send).not.toHaveBeenCalled()
+  })
+})
+
+describe("TV screen data: turn order beside the map", () => {
+  const order = { round: 2, participants: [
+    { id: 1, name: "Maëlle", kind: "player", initiative: 17, current: true, hp: { current: 18, max: 20 } },
+    { id: 2, name: "Loup des brumes", kind: "hostile", initiative: 14 },
+  ] }
+
+  function setupWithOrder(state) {
+    const cable = fakeCable()
+    const view = render(<TvScreen partyId={42} labels={{ ...labels, initiative: combatLabels.initiative_order }} createCable={cable.createCable} />)
+    act(() => cable.handlers.received(state))
+    return view
+  }
+
+  it("lists the names and the order the server sent, never the hit points", () => {
+    const { container } = setupWithOrder(initial({ initiative: order }))
+
+    const band = container.querySelector(".tv-screen__side .initiative-order")
+    expect(band.textContent).toContain("Maëlle")
+    expect(band.textContent).toContain("Loup des brumes")
+    expect(band.textContent).not.toContain("18")
+    expect(container.querySelector(".tv-screen__side--ordered")).not.toBeNull()
+  })
+
+  it("shows no turn order when the server sent none", () => {
+    const { container } = setupWithOrder(initial())
+
+    expect(container.querySelector(".initiative-order")).toBeNull()
+    expect(container.querySelector(".tv-screen__side--ordered")).toBeNull()
+    expect(container.querySelector(".tv-screen__side .dice-history")).not.toBeNull()
   })
 })
