@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { drawFogCloud, noise } from "./fogCloud"
 
-const palette = { cloud: "#8D96A6", cloudLit: "#B4BBC7", cloudShade: "#767F90" }
+const palette = { cloud: "cloud-base", cloudLit: "cloud-lit", cloudShade: "cloud-shade" }
 
 // A recording stand-in for a 2D context: counts the calls that matter.
 function recorder() {
