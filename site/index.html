@@ -196,17 +196,19 @@
     <h2 id="t-brouillard" class="v-h2">Le brouillard se lève pour tout le groupe</h2>
     <p class="v-feature__lead">Chaque case a trois états : jamais vue, déjà vue ou visible. La vision des joueurs connectés s’additionne : ce que l’un découvre, tous le voient.</p>
   </div>
-  <div class="v-feature__visual"><figure class="v-compare ds-plane ds-e2" role="group" aria-label="La même carte de Valmorne vue par un joueur et par le MJ. À gauche, la vue du joueur : les environs de Maëlle, Selka et Oren, grisés là où le groupe est déjà passé, et une large zone noire jamais vue. À droite, la vue du MJ : la carte entière, avec le donjon où se cache le Gardien de cendre, que les joueurs n’ont pas découvert.">
+  <div class="v-feature__visual"><figure class="v-compare ds-plane ds-e2" role="group" aria-label="La même carte de Valmorne vue par un joueur et par le MJ, séparée par une ligne que l’on déplace. À gauche de la ligne, la vue du joueur : les environs du groupe, au bord de la forêt, grisés là où il est déjà passé, et tout le nord de la carte noir, jamais vu. À droite, la vue du MJ : la carte entière. Le donjon est coupé par la ligne : sa moitié côté joueur est noire, sa moitié côté MJ est visible, avec le Gardien de cendre que les joueurs n’ont pas découvert."">
   <picture><source media="(prefers-color-scheme: dark)" srcset="images/carte-joueur-sombre.webp"><img class="v-compare__img" src="images/carte-joueur-clair.webp" alt="" loading="lazy"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="images/carte-mj-sombre.webp"><img class="v-compare__img v-compare__img--top" src="images/carte-mj-clair.webp" alt="" loading="lazy"></picture>
   <span class="v-compare__handle" aria-hidden="true"></span>
   <span class="v-compare__tag v-compare__tag--a" aria-hidden="true">Vue du joueur</span>
   <span class="v-compare__tag v-compare__tag--b" aria-hidden="true">Vue du MJ</span>
   <label class="ds-visually-hidden" for="v-split">Comparer la vue du joueur et celle du MJ</label>
   <input class="v-compare__range" id="v-split" type="range" min="0" max="100" value="60">
-</figure></div>
+</figure>
+  <p class="v-compare__hint">Faites glisser le curseur pour comparer les deux vues.</p>
+  <ul class="v-compare__legend"><li><span class="v-compare__swatch v-compare__swatch--unseen" aria-hidden="true"></span>Jamais vue</li><li><span class="v-compare__swatch v-compare__swatch--seen" aria-hidden="true"></span>Déjà vue</li><li><span class="v-compare__swatch v-compare__swatch--visible" aria-hidden="true"></span>Visible</li></ul></div>
   <div class="v-how"><div class="v-how__body"><h3 class="v-how__title">Comment ça marche</h3><p><strong>Trois états.</strong> Brouillard opaque ; case grisée (on se souvient des lieux, pas de ce qui s’y passe) ; case visible. La mémoire est commune à la partie, et le MJ peut la désactiver.</p>
 <p><strong>La vision.</strong> Les murs bloquent la vue. Rayon de base : 4 cases, +2 avec la compétence Vision, plus ou moins selon l’équipement, 1 au minimum. Le MJ ajuste le rayon d’un joueur pour une scène.</p>
-<p class="v-how__example"><strong>Un exemple.</strong> Maëlle s’enfonce dans la forêt, Oren reste au village : la carte s’éclaire autour des deux, sur la TV comme sur les tablettes. Quand Maëlle se déconnecte, sa zone redevient grisée.</p>
+<p class="v-how__example"><strong>Un exemple.</strong> Le groupe campe à l’orée de la forêt. Sur les tablettes des joueurs, le nord de la carte est noir et le sentier parcouru depuis le village est grisé. Le MJ voit la même carte en entier : derrière les arbres, le donjon où attend le Gardien de cendre. Tant qu’aucun personnage ne l’a en vue, les joueurs ignorent qu’il existe.</p>
 <p><strong>Impossible de tricher.</strong> Le serveur n’envoie à un joueur que les cases visibles : même en regardant le trafic réseau, la carte cachée n’y est pas. Un joueur ne peut pas non plus déplacer son pion vers une case qu’il ne voit pas. Le MJ, lui, ne subit jamais de brouillard.</p></div><ul class="v-points"><li><strong>Trois états</strong> Jamais vue, déjà vue, visible.</li><li><strong>Vision commune</strong> Tous les joueurs connectés éclairent la carte.</li><li><strong>Rayon réglable</strong> 4 cases de base, ajusté par le MJ.</li></ul></div>
 </section>
 <section class="v-feature sc-hue-des v-feature--flip" id="des" aria-labelledby="t-des">

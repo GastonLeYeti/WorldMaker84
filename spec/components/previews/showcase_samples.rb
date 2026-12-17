@@ -74,31 +74,48 @@ module ShowcaseSamples
   end
 
   # The fog comparison: the same map seen by the game master (everything, with the
-  # Ashen Warden hidden in the dungeon) and by a player. The player's states come from
-  # the real shadowcasting: visible around the connected pawns (base radius 4), seen
-  # around the places the group came through, unseen elsewhere; cells never seen carry no
-  # kind and pawns outside the visible cells are not sent.
+  # Ashen Warden hidden in the dungeon) and by a player. The comparison opens on a divider
+  # at 60 % of the width that cuts the dungeon in two and leaves the visible ground around
+  # the group on both sides. The player's states come from the real shadowcasting: visible
+  # around the connected pawns (base radius 4), seen around the places the group came
+  # through, unseen elsewhere; cells never seen carry no kind and pawns outside the
+  # visible cells are not sent.
   FOG_RADIUS = 4
-  FOG_CONNECTED = [ [ 6, 7 ], [ 7, 8 ], [ 8, 7 ] ].freeze
-  FOG_TRAIL = [ [ 2, 8 ], [ 1, 7 ] ].freeze
-  WARDEN = { id: 6, label: "Gardien de cendre", x: 12, y: 2, kind: "hostile" }.freeze
+  FOG_CONNECTED = [ [ 5, 7 ], [ 6, 8 ], [ 7, 7 ] ].freeze
+  FOG_TRAIL = [ [ 1, 8 ], [ 1, 6 ] ].freeze
+  FOG_SPLIT = 0.6
+  WARDEN = { id: 6, label: "Gardien de cendre", x: 11, y: 1, kind: "hostile" }.freeze
+
+  # The map of the comparison, 16 x 10: the village in the south-west, the forest in the
+  # middle, the camp at its southern edge and the dungeon (walls, one door) behind the trees.
+  def fog_map
+    cells = Array.new(10) { Array.new(16, "empty") }
+    (4..6).each { |row| (1..9).each { |column| cells[row][column] = "terrain" } }
+    (1..6).each { |column| cells[3][column] = "terrain" }
+    (8..12).each { |column| [ 0, 3 ].each { |row| cells[row][column] = "wall" } }
+    [ 1, 2 ].each { |row| [ 8, 12 ].each { |column| cells[row][column] = "wall" } }
+    cells[3][10] = "empty"
+    [ [ 0, 8 ], [ 1, 8 ], [ 0, 9 ], [ 1, 9 ] ].each { |x, y| cells[y][x] = "city" }
+    [ [ 9, 8 ], [ 10, 8 ] ].each { |x, y| cells[y][x] = "building" }
+    { width: 16, height: 10, cells: cells }
+  end
 
   def fog_view(role)
+    map = fog_map
     grid = Fog::CellsGrid.new(map[:cells])
     visible = shadow_cells(grid, FOG_CONNECTED)
     seen = shadow_cells(grid, FOG_TRAIL) - visible
-    return { map: map.except(:start_points), tokens: fog_tokens } if role == "gm"
+    return { map: map, tokens: fog_tokens } if role == "gm"
 
     states = Array.new(10) { |y| Array.new(16) { |x| cell_state([ x, y ], visible, seen) } }
     cells = map[:cells].each_with_index.map { |row, y| row.each_with_index.map { |kind, x| states[y][x] == "unseen" ? nil : kind } }
-    { map: map.except(:start_points).merge(cells: cells, fog: states),
-      tokens: fog_tokens.select { |token| visible.include?([ token[:x], token[:y] ]) } }
+    { map: map.merge(cells: cells, fog: states), tokens: fog_tokens.select { |token| visible.include?([ token[:x], token[:y] ]) } }
   end
 
   def fog_tokens
-    group = [ { id: 1, label: "Maëlle", x: 6, y: 7, kind: "player" }, { id: 2, label: "Oren", x: 8, y: 7, kind: "player" },
-              { id: 3, label: "Selka", x: 7, y: 8, kind: "player" }, { id: 4, label: "Brann", x: 3, y: 6, kind: "player" },
-              { id: 5, label: "Loup des brumes", x: 7, y: 5, kind: "hostile" } ]
+    group = [ { id: 1, label: "Maëlle", x: 5, y: 7, kind: "player" }, { id: 2, label: "Oren", x: 7, y: 7, kind: "player" },
+              { id: 3, label: "Selka", x: 6, y: 8, kind: "player" }, { id: 4, label: "Brann", x: 3, y: 6, kind: "player" },
+              { id: 5, label: "Loup des brumes", x: 6, y: 5, kind: "hostile" } ]
     group + [ WARDEN.dup ]
   end
 
