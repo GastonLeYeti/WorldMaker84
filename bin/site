@@ -33,6 +33,9 @@ ALLOWED_URLS = [ %r{\Ahttps://github\.com/GastonLeYeti/WorldMaker84(/|\z)}, %r{\
 FORBIDDEN_TERMS = /intelligence artificielle|\bIA\b|\bagents?\b|t[ée]l[ée]phone|smartphone|open source/i
 MAX_TOTAL_BYTES = 3 * 1024 * 1024
 MAX_IMAGE_BYTES = 180 * 1024
+# The two large fog maps of the comparison.
+LARGE_IMAGE_BYTES = 250 * 1024
+LARGE_IMAGES = /\Acarte-(mj|joueur)-(clair|sombre)\.webp\z/
 IMAGE_EXTENSIONS = %w[.webp .png .jpg .jpeg .avif].freeze
 
 def build(dir)
@@ -83,7 +86,8 @@ def check_tree(root)
       problems << "#{label}: inline script" if file.extname == ".html" && text.scan(/<script\b[^>]*>/).any? { |tag| !tag.include?("src=") }
       problems << "#{label}: forbidden term #{text[FORBIDDEN_TERMS].inspect}" if file.extname == ".html" && text.match?(FORBIDDEN_TERMS)
     end
-    problems << "#{label}: image over #{MAX_IMAGE_BYTES / 1024} kB" if IMAGE_EXTENSIONS.include?(file.extname) && file.size > MAX_IMAGE_BYTES
+    limit = file.basename.to_s.match?(LARGE_IMAGES) ? LARGE_IMAGE_BYTES : MAX_IMAGE_BYTES
+    problems << "#{label}: image over #{limit / 1024} kB" if IMAGE_EXTENSIONS.include?(file.extname) && file.size > limit
     problems
   end
 end

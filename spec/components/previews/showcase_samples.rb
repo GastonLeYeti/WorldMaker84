@@ -81,23 +81,52 @@ module ShowcaseSamples
   # through, unseen elsewhere; cells never seen carry no kind and pawns outside the
   # visible cells are not sent.
   FOG_RADIUS = 4
-  FOG_CONNECTED = [ [ 5, 7 ], [ 6, 8 ], [ 7, 7 ] ].freeze
-  FOG_TRAIL = [ [ 1, 8 ], [ 1, 6 ] ].freeze
+  FOG_WIDTH = 40
+  FOG_HEIGHT = 30
+  FOG_SEED = 84
+  FOG_CONNECTED = [ [ 19, 18 ], [ 20, 20 ], [ 21, 17 ] ].freeze
+  FOG_TRAIL = [ [ 4, 23 ], [ 8, 21 ], [ 11, 19 ], [ 14, 18 ] ].freeze
   FOG_SPLIT = 0.6
-  WARDEN = { id: 6, label: "Gardien de cendre", x: 11, y: 1, kind: "hostile" }.freeze
+  WARDEN = { id: 6, label: "Gardien de cendre", x: 27, y: 5, kind: "hostile" }.freeze
 
-  # The map of the comparison, 16 x 10: the village in the south-west, the forest in the
-  # middle, the camp at its southern edge and the dungeon (walls, one door) behind the trees.
+  # The map of the comparison, 40 x 30, seen from high above. The ground comes from the real
+  # procedural generator (forest ambiance, fixed seed): its cell-by-cell draw is only noise,
+  # so one majority pass merges it into groves and clearings. The village (south-west), the
+  # footpath to the camp and the dungeon (walls, one door, behind the trees) are placed on it.
   def fog_map
-    cells = Array.new(10) { Array.new(16, "empty") }
-    (4..6).each { |row| (1..9).each { |column| cells[row][column] = "terrain" } }
-    (1..6).each { |column| cells[3][column] = "terrain" }
-    (8..12).each { |column| [ 0, 3 ].each { |row| cells[row][column] = "wall" } }
-    [ 1, 2 ].each { |row| [ 8, 12 ].each { |column| cells[row][column] = "wall" } }
-    cells[3][10] = "empty"
-    [ [ 0, 8 ], [ 1, 8 ], [ 0, 9 ], [ 1, 9 ] ].each { |x, y| cells[y][x] = "city" }
-    [ [ 9, 8 ], [ 10, 8 ] ].each { |x, y| cells[y][x] = "building" }
-    { width: 16, height: 10, cells: cells }
+    cells = forest_ground
+    carve_footpath(cells)
+    (18..31).each { |column| [ 1, 9 ].each { |row| cells[row][column] = "wall" } }
+    (2..8).each { |row| [ 18, 31 ].each { |column| cells[row][column] = "wall" } }
+    (19..30).each { |column| (2..8).each { |row| cells[row][column] = "empty" if cells[row][column] == "terrain" } }
+    cells[9][26] = "empty"
+    (22..25).each { |row| (2..6).each { |column| cells[row][column] = "city" } }
+    [ [ 8, 24 ], [ 9, 24 ], [ 8, 25 ], [ 9, 25 ], [ 11, 22 ], [ 7, 27 ], [ 3, 27 ] ].each { |x, y| cells[y][x] = "building" }
+    { width: FOG_WIDTH, height: FOG_HEIGHT, cells: cells }
+  end
+
+  # The generator's forest, smoothed into patches.
+  def forest_ground
+    cells = MapGen::Generator.call(width: FOG_WIDTH, height: FOG_HEIGHT, ambiance: "forest", cities: 0, density: 0, seed: FOG_SEED).cells
+    smooth(cells)
+  end
+
+  # A cell becomes terrain when most of its 3 x 3 neighbourhood is terrain.
+  def smooth(cells)
+    cells.each_with_index.map do |row, y|
+      row.each_index.map do |x|
+        around = (-1..1).flat_map { |dy| (-1..1).map { |dx| cells.dig(y + dy, x + dx) if (y + dy).between?(0, FOG_HEIGHT - 1) && (x + dx).between?(0, FOG_WIDTH - 1) } }
+        around.compact.count("terrain") * 2 > around.compact.size ? "terrain" : "empty"
+      end
+    end
+  end
+
+  # The footpath from the village to the camp: open ground through the grove.
+  def carve_footpath(cells)
+    [ [ 7, 23 ], [ 8, 22 ], [ 10, 21 ], [ 12, 20 ], [ 14, 19 ], [ 16, 19 ], [ 18, 19 ] ].each do |x, y|
+      cells[y][x] = "empty"
+      cells[y + 1][x] = "empty"
+    end
   end
 
   def fog_view(role)
@@ -107,15 +136,15 @@ module ShowcaseSamples
     seen = shadow_cells(grid, FOG_TRAIL) - visible
     return { map: map, tokens: fog_tokens } if role == "gm"
 
-    states = Array.new(10) { |y| Array.new(16) { |x| cell_state([ x, y ], visible, seen) } }
+    states = Array.new(FOG_HEIGHT) { |y| Array.new(FOG_WIDTH) { |x| cell_state([ x, y ], visible, seen) } }
     cells = map[:cells].each_with_index.map { |row, y| row.each_with_index.map { |kind, x| states[y][x] == "unseen" ? nil : kind } }
     { map: map.merge(cells: cells, fog: states), tokens: fog_tokens.select { |token| visible.include?([ token[:x], token[:y] ]) } }
   end
 
   def fog_tokens
-    group = [ { id: 1, label: "Maëlle", x: 5, y: 7, kind: "player" }, { id: 2, label: "Oren", x: 7, y: 7, kind: "player" },
-              { id: 3, label: "Selka", x: 6, y: 8, kind: "player" }, { id: 4, label: "Brann", x: 3, y: 6, kind: "player" },
-              { id: 5, label: "Loup des brumes", x: 6, y: 5, kind: "hostile" } ]
+    group = [ { id: 1, label: "Maëlle", x: 19, y: 18, kind: "player" }, { id: 2, label: "Oren", x: 21, y: 17, kind: "player" },
+              { id: 3, label: "Selka", x: 20, y: 20, kind: "player" }, { id: 4, label: "Brann", x: 16, y: 17, kind: "player" },
+              { id: 5, label: "Loup des brumes", x: 17, y: 14, kind: "hostile" } ]
     group + [ WARDEN.dup ]
   end
 

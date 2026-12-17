@@ -38,7 +38,28 @@ RSpec.describe "Showcase fog comparison" do
   it "carries the visible ground around the group across the divider, so both views read as one map" do
     expect(visible.any? { |x, _| x + 1 <= line }).to be(true)
     expect(visible.any? { |x, _| x >= line }).to be(true)
-    expect(visible.any? { |x, _| x < line && x + 1 > line }).to be(true)
+    expect(visible.any? { |x, y| x + 1 == line && visible.include?([ x + 1, y ]) }).to be(true)
+  end
+
+  it "shows a seen footpath from the village to the group, the village itself never lit" do
+    village = (0...cells.size).flat_map { |y| cells[y].each_index.select { |x| cells[y][x] == "city" }.map { |x| [ x, y ] } }
+    fog = player[:map][:fog]
+
+    expect(village).not_to be_empty
+    expect(village.map { |x, y| fog[y][x] }.uniq).to eq(%w[seen])
+    expect(fog.flatten.count("seen")).to be > 40
+  end
+
+  it "seen from high above: 40 x 30 cells of generated forest ground, a dungeon in proportion" do
+    map = ShowcaseSamples.fog_map
+    walls_x = dungeon.map(&:first)
+    walls_y = dungeon.map(&:last)
+
+    expect([ map[:width], map[:height] ]).to eq([ 40, 30 ])
+    expect(cells.flatten.uniq).to include("terrain", "empty", "wall", "city", "building")
+    expect(cells.flatten.count("terrain")).to be_between(map[:width] * map[:height] * 0.3, map[:width] * map[:height] * 0.7)
+    expect(walls_x.max - walls_x.min + 1).to be_between(map[:width] * 0.25, map[:width] * 0.4)
+    expect(walls_y.max - walls_y.min + 1).to be_between(map[:height] * 0.2, map[:height] * 0.4)
   end
 
   it "sends the player no kind for a never seen cell and no pawn outside the visible cells" do
@@ -57,8 +78,9 @@ RSpec.describe "Showcase fog comparison" do
   end
 
   it "leaves the north of the player's view never seen, with no pawn or label on the divider" do
-    north = (0..1).flat_map { |y| player[:map][:fog][y] }
-    on_line = (gm[:tokens] + player[:tokens]).select { |token| (token[:x]...(token[:x] + 1)).cover?(line) }
+    north = (0..9).flat_map { |y| player[:map][:fog][y] }
+    # A label is as wide as four cells around its pawn: two and a half cells clear of the divider.
+    on_line = (gm[:tokens] + player[:tokens]).select { |token| (token[:x] + 0.5 - line).abs < 2.5 }
 
     expect(north.uniq).to eq(%w[unseen])
     expect(on_line).to be_empty
@@ -67,7 +89,7 @@ RSpec.describe "Showcase fog comparison" do
   it "opens the site comparison on the player's view beside the game master's, with its legend and prompt" do
     page = Rails.root.join("site/index.html").read[/<figure class="v-compare.*?<\/ul>/m]
 
-    expect(page).to include('value="60"')
+    expect(page).to include('value="60"', 'width="960" height="720"')
     expect(page.index("carte-joueur-clair")).to be < page.index("carte-mj-clair")
     expect(page).to include("Gardien de cendre", "Faites glisser le curseur pour comparer les deux vues.", "Jamais vue", "Déjà vue", "Visible")
   end
