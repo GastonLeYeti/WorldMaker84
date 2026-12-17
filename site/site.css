@@ -99,12 +99,12 @@
   .v-compare__tag--a { left: var(--s5); }
   .v-compare__tag--b { right: var(--s5); }
   /* The fog comparison: a 4:3 frame, no taller than the screen at 1280 x 800 */
-  .v-feature--compare .v-feature__visual { max-width: 860px; }
+  .v-feature--compare .v-feature__visual { max-width: 860px; justify-self: center; margin-inline: auto; width: 100%; }
   .v-compare__hint { margin: var(--s3) 0 0; color: var(--c-ink-soft); font-size: var(--t2); }
   .v-compare__legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s2) 0 0; padding: 0; list-style: none; color: var(--c-ink); font-size: var(--t2); }
   .v-compare__legend li { display: inline-flex; align-items: center; gap: var(--s2); }
   .v-compare__swatch { width: 18px; height: 18px; border-radius: var(--r1); box-shadow: inset 0 0 0 1px var(--c-ink-soft); }
-  .v-compare__swatch--unseen { background: var(--c-fog-unseen); }
+  .v-compare__swatch--unseen { background: radial-gradient(circle at 30% 35%, var(--c-fog-cloud-lit) 0 28%, transparent 62%), radial-gradient(circle at 72% 70%, var(--c-fog-cloud-shade) 0 24%, transparent 58%), var(--c-fog-unseen); }
   .v-compare__swatch--seen { background: linear-gradient(var(--c-fog-seen), var(--c-fog-seen)), var(--m-grass); }
   .v-compare__swatch--visible { background: var(--m-grass); }
   .v-compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }

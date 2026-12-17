@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useLayoutEffect, useRef } from "react"
 import { Circle, Group, Layer, Line, Rect, Shape, Stage, Text } from "react-konva"
 import Konva from "konva"
 import { cssToken, prefersReducedMotion } from "../lib/cssToken"
+import { drawFogCloud } from "../lib/fogCloud"
 import { pawnOutline } from "../lib/pawnShapes"
 
 const TWEEN_SECONDS = 0.2
@@ -29,6 +30,8 @@ function readPalette() {
     fontSize: parseInt(cssToken("--t1"), 10) || 13,
     fogSeen: cssToken("--c-fog-seen"),
     fogUnseen: cssToken("--c-fog-unseen"),
+    fogCloudLit: cssToken("--c-fog-cloud-lit"),
+    fogCloudShade: cssToken("--c-fog-cloud-shade"),
     cells: Object.fromEntries(Object.entries(CELL_FILLS).map(([kind, { token }]) => [kind, cssToken(token)])),
   }
 }
@@ -74,9 +77,13 @@ function CellNodes({ map, cell, palette }) {
 }
 
 // Fog of war of a player map: one node per cell that is not currently visible,
-// opaque when never seen ("fog-unseen"), greyed when seen ("fog-seen"). The
-// states come from the server (map.fog); nothing is computed here.
+// a flat cloud when never seen ("fog-unseen", opaque), a translucent veil when
+// seen ("fog-seen"). The soft edges and the puffs of the cloud are drawn by one
+// shape, and the whole fog is cached as an image so that a pawn moving does not
+// redraw it. The states come from the server (map.fog); nothing is computed here.
 function FogNodes({ map, cell, palette }) {
+  const groupRef = useRef(null)
+  const cloud = { cloud: palette.fogUnseen, cloudLit: palette.fogCloudLit, cloudShade: palette.fogCloudShade }
   const nodes = []
   map.fog.forEach((row, y) => {
     row.forEach((state, x) => {
@@ -96,7 +103,16 @@ function FogNodes({ map, cell, palette }) {
       )
     })
   })
-  return nodes
+  const cloudScene = (context) => drawFogCloud(context._context, map.fog, cell, cloud)
+  useLayoutEffect(() => {
+    groupRef.current?.cache({ x: 0, y: 0, width: map.width * cell, height: map.height * cell })
+  }, [map.fog, map.width, map.height, cell, palette.fogSeen, palette.fogUnseen, palette.fogCloudLit, palette.fogCloudShade])
+  return (
+    <Group ref={groupRef} name="fog" listening={false}>
+      {nodes}
+      <Shape name="fog-cloud" sceneFunc={cloudScene} listening={false} />
+    </Group>
+  )
 }
 
 // Body of a pawn: the outline of its kind (disc by default), from the shared

@@ -101,7 +101,7 @@ pierre sombre `#5B5853`, roche claire `#CFCBC2`, roche sombre `#6B675F`, cendre 
 
 ### Niveau 2 : rôles
 
-Quatorze rôles, plus deux rôles de brouillard lus par le canvas de la carte (`--c-fog-seen`, primitive `--p-fog-seen` ; `--c-fog-unseen`, primitive `--p-fog-unseen`) ; les composants ne lisent que ceux-ci.
+Quatorze rôles, plus quatre rôles de brouillard lus par le canvas de la carte ; les composants ne lisent que ceux-ci. « Déjà vue » est un voile translucide qui laisse lire le terrain (`--c-fog-seen`, primitive `--p-fog-seen`). « Jamais vue » est un nuage opaque et doux, jamais noir : gris-bleu pâle en clair (`#8D96A6`), brume gris-bleu sombre en sombre (`#2B3340`) (`--c-fog-unseen`, primitive `--p-fog-unseen`), avec deux tons de bouffées statiques (`--c-fog-cloud-lit` et `--c-fog-cloud-shade`, primitives `--p-fog-cloud-lit` et `--p-fog-cloud-shade`). Les bords du nuage face à une case vue ou visible s'estompent sur environ 0,4 case, sans masquer la case ; la texture est statique et ne dépend que des états de brouillard déjà fournis par le serveur.
 
 | Rôle | Primitive | Usage |
 |---|---|---|
