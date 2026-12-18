@@ -7,7 +7,7 @@
 // cwebp (brew install webp). Every element of a preview carrying data-capture="<name>" is photographed in
 // both colour schemes, at device pixel ratio 2 (data-capture-within="<selector>" narrows the photograph to
 // a descendant), and written as <name>-clair.webp and <name>-sombre.webp:
-// metadata stripped, 180 KB at most (250 KB for the two large fog maps). No dependency is added: Chrome is driven through its DevTools
+// metadata stripped, 180 KB at most. No dependency is added: Chrome is driven through its DevTools
 // protocol with the WebSocket and fetch of Node.
 import { spawn, spawnSync } from "node:child_process"
 import { mkdtempSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs"
@@ -16,8 +16,6 @@ import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 
 const MAX_BYTES = 180 * 1024
-// The two fog maps (40 x 30 cells at device pixel ratio 2) carry more detail than the other images.
-const MAX_BYTES_BY_CAPTURE = { "carte-mj": 250 * 1024, "carte-joueur": 250 * 1024 }
 const SCHEMES = { clair: "light", sombre: "dark" }
 const DEFAULT_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -132,16 +130,16 @@ async function captureScheme(page, url, scheme, settle) {
   return shots
 }
 
-// Converts a PNG to WebP without metadata, lowering the quality until the file fits +limit+.
-function toWebp(png, target, work, limit) {
+// Converts a PNG to WebP without metadata, lowering the quality until the file fits MAX_BYTES.
+function toWebp(png, target, work) {
   const source = path.join(work, "shot.png")
   writeFileSync(source, png)
   for (let quality = 90; quality >= 40; quality -= 10) {
     const run = spawnSync("cwebp", [ "-quiet", "-q", String(quality), "-m", "6", "-metadata", "none", source, "-o", target ])
     if (run.status !== 0) throw new Error(`cwebp failed: ${run.stderr}`)
-    if (statSync(target).size <= limit) return quality
+    if (statSync(target).size <= MAX_BYTES) return quality
   }
-  throw new Error(`${target} stays above ${limit} bytes`)
+  throw new Error(`${target} stays above ${MAX_BYTES} bytes`)
 }
 
 async function main() {
@@ -160,7 +158,7 @@ async function main() {
         if (shots.length === 0) throw new Error(`${name}: no [data-capture] element`)
         for (const [capture, png] of shots) {
           const target = path.join(out, `${capture}-${suffix}.webp`)
-          const quality = toWebp(png, target, work, MAX_BYTES_BY_CAPTURE[capture] ?? MAX_BYTES)
+          const quality = toWebp(png, target, work)
           console.log(`${name} ${suffix} ${capture}: ${Math.round(statSync(target).size / 1024)} KB (q${quality})`)
         }
       }
