@@ -74,9 +74,11 @@
     --l-void: light-dark(#2A2F39, #050608);
     --l-grid: light-dark(rgb(20 16 10 / 0.16), rgb(20 16 10 / 0.2));
 
-    /* Fog of war: a seen cell out of sight is greyed (the ground shows through), a never seen cell is opaque. */
+    /* Fog of war: a seen cell out of sight is a translucent veil (the ground shows through), a never seen cell is an opaque soft cloud. */
     --p-fog-seen: light-dark(rgb(74 82 98 / 0.55), rgb(132 140 158 / 0.62));
-    --p-fog-unseen: light-dark(#2A2F39, #05070A);
+    --p-fog-unseen: light-dark(#8D96A6, #2B3340);
+    --p-fog-cloud-lit: light-dark(#B4BBC7, #3E4859);
+    --p-fog-cloud-shade: light-dark(#767F90, #1F2530);
 
     /* Materials of the map: identical in both themes, only the light changes. */
     --m-grass: #6A8A4C;
@@ -113,6 +115,8 @@
     /* Roles of the fog of war, read by the map canvas. */
     --c-fog-seen: var(--p-fog-seen);
     --c-fog-unseen: var(--p-fog-unseen);
+    --c-fog-cloud-lit: var(--p-fog-cloud-lit);
+    --c-fog-cloud-shade: var(--p-fog-cloud-shade);
 
     /* Depth: four planes (e0 = the scene itself). Glass fill, blur and cast shadow. */
     --e1-fill: color-mix(in srgb, var(--g1) 85%, transparent);

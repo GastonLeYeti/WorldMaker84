@@ -98,11 +98,13 @@
   .v-compare__tag { position: absolute; top: var(--s5); padding: 2px 10px; border-radius: var(--r3); background: var(--e1-fill); color: var(--c-ink); font-size: var(--t1); font-weight: 700; box-shadow: var(--e1-shadow); pointer-events: none; }
   .v-compare__tag--a { left: var(--s5); }
   .v-compare__tag--b { right: var(--s5); }
+  /* The fog comparison: a 4:3 frame, no taller than the screen at 1280 x 800 */
+  .v-feature--compare .v-feature__visual { max-width: 860px; justify-self: center; margin-inline: auto; width: 100%; }
   .v-compare__hint { margin: var(--s3) 0 0; color: var(--c-ink-soft); font-size: var(--t2); }
   .v-compare__legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s2) 0 0; padding: 0; list-style: none; color: var(--c-ink); font-size: var(--t2); }
   .v-compare__legend li { display: inline-flex; align-items: center; gap: var(--s2); }
   .v-compare__swatch { width: 18px; height: 18px; border-radius: var(--r1); box-shadow: inset 0 0 0 1px var(--c-ink-soft); }
-  .v-compare__swatch--unseen { background: var(--c-fog-unseen); }
+  .v-compare__swatch--unseen { background: radial-gradient(circle at 30% 35%, var(--c-fog-cloud-lit) 0 28%, transparent 62%), radial-gradient(circle at 72% 70%, var(--c-fog-cloud-shade) 0 24%, transparent 58%), var(--c-fog-unseen); }
   .v-compare__swatch--seen { background: linear-gradient(var(--c-fog-seen), var(--c-fog-seen)), var(--m-grass); }
   .v-compare__swatch--visible { background: var(--m-grass); }
   .v-compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
@@ -137,5 +139,13 @@
     .v-scene { padding: 0 0 18% 0; }
     .v-scene__tablet { width: 52%; }
     .v-cta { padding: var(--s5); }
+  }
+  @media (max-width: 640px) {
+    /* On a phone the comparison frames the useful part of the 40 x 30 map (the group, the divider, the dungeon):
+       both images are enlarged the same way, so they stay aligned cell for cell. */
+    .v-compare { padding: 0; aspect-ratio: 3 / 4; }
+    .v-compare__img, .v-compare__img--top { position: absolute; top: -2%; left: -84%; width: 240%; max-width: none; border-radius: 0; }
+    .v-compare__img--top { clip-path: inset(0 0 0 calc(35% + var(--split, 60%) * 0.41667)); }
+    .v-compare__handle { top: 0; bottom: 0; }
   }
 }

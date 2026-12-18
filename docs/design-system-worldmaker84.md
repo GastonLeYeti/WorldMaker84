@@ -93,7 +93,7 @@ Lumière et verre : ombre `rgb(28 34 58 / 0.55)` / `rgb(0 0 0 / 1)`, liseré `rg
 Lumière de la carte (la nuit, rien n'éclaire le sol hormis les torches) : ambiance `rgb(195 205 224 / 1)` / `rgb(126 147 198 / 0.52)`,
 cœur de torche `#FFFFFF` / `#FFF4E4`, bord de torche `#FFFFFF` / `#B07E52`, vide `#2A2F39` / `#050608`, grille `rgb(20 16 10 / 0.16)` / `rgb(20 16 10 / 0.2)`.
 
-Brouillard de guerre : case déjà vue `rgb(74 82 98 / 0.55)` / `rgb(132 140 158 / 0.62)` (voile gris-bleu : la case est nettement grisée, y compris en sombre, et se distingue du terrain et de la case visible ; le sol reste lisible), case jamais vue `#2A2F39` / `#05070A` (opaque, aucun terrain, l'état le plus dense et le plus sombre dans les deux thèmes ; la case déjà vue reste un voile translucide plus clair).
+Brouillard de guerre : case déjà vue `rgb(74 82 98 / 0.55)` / `rgb(132 140 158 / 0.62)` (voile gris-bleu : la case est nettement grisée, y compris en sombre, et se distingue du terrain et de la case visible ; le sol reste lisible), case jamais vue `#8D96A6` / `#2B3340` (nuage opaque et doux, aucun terrain, jamais noir ; plus clair que le voile en thème clair, plus sombre en thème sombre, donc toujours distinct de la case déjà vue), bouffées du nuage `#B4BBC7` / `#3E4859` (ton clair) et `#767F90` / `#1F2530` (ton sombre).
 
 Matières de la carte, identiques dans les deux thèmes (seule la lumière change) : herbe `#6A8A4C`, brin `#87A660`, sous-bois `#465F37`,
 eau `#3A6A84`, ondulation `#B9D7E4`, rive `#C9BD98`, route `#A89A80`, bois `#7C6249`, terre `#8E7A60`, pierre claire `#A3A098`,
@@ -101,7 +101,7 @@ pierre sombre `#5B5853`, roche claire `#CFCBC2`, roche sombre `#6B675F`, cendre 
 
 ### Niveau 2 : rôles
 
-Quatorze rôles, plus deux rôles de brouillard lus par le canvas de la carte (`--c-fog-seen`, primitive `--p-fog-seen` ; `--c-fog-unseen`, primitive `--p-fog-unseen`) ; les composants ne lisent que ceux-ci.
+Quatorze rôles, plus quatre rôles de brouillard lus par le canvas de la carte ; les composants ne lisent que ceux-ci. « Déjà vue » est un voile translucide qui laisse lire le terrain (`--c-fog-seen`, primitive `--p-fog-seen`). « Jamais vue » est un nuage opaque et doux, jamais noir : gris-bleu pâle en clair (`#8D96A6`), brume gris-bleu sombre en sombre (`#2B3340`) (`--c-fog-unseen`, primitive `--p-fog-unseen`), avec deux tons de bouffées statiques (`--c-fog-cloud-lit` et `--c-fog-cloud-shade`, primitives `--p-fog-cloud-lit` et `--p-fog-cloud-shade`). Les bords du nuage face à une case vue ou visible s'estompent sur environ 0,4 case, sans masquer la case ; la texture est statique et ne dépend que des états de brouillard déjà fournis par le serveur.
 
 | Rôle | Primitive | Usage |
 |---|---|---|

@@ -450,11 +450,14 @@
   }
 
   .fog-legend__swatch--seen {
-    background: var(--m-ash);
+    background: linear-gradient(var(--c-fog-seen), var(--c-fog-seen)), var(--m-grass);
   }
 
   .fog-legend__swatch--never {
-    background: var(--l-void);
+    background:
+      radial-gradient(circle at 30% 35%, var(--c-fog-cloud-lit) 0 28%, transparent 62%),
+      radial-gradient(circle at 72% 70%, var(--c-fog-cloud-shade) 0 24%, transparent 58%),
+      var(--c-fog-unseen);
   }
 
   /* Map editor toolbar */
