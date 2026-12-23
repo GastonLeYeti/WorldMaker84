@@ -105,3 +105,47 @@ Un groupe de specs unique, `spec/service_readiness/`, vérifie que les prérequi
 | Aucune route vers la suppression de compte par défaut de Devise (`registrations#destroy` et `registrations#cancel`, soit `DELETE /users` et `GET /users/cancel`) | parcours des routes |
 
 Le comportement détaillé de chaque garantie reste spécifié par les specs existantes (`spec/production_hardening/`, `spec/devise_setup/`, `spec/requests/users/`, `spec/routing/`) ; le groupe n'en reprend que l'essentiel.
+
+## Jouer à la maison (réseau local)
+
+**[TRANCHÉ]** Pour une partie autour de la table, l'application tourne sur l'ordinateur du MJ et les téléphones, tablettes et la TV des joueurs s'y connectent par le Wi-Fi de la maison, sans hébergement en ligne. Une commande unique, `bin/play`, la lance dans un mode proche de la production. Le nom suit `bin/dev` : `bin/dev` sert à développer, `bin/play` à jouer.
+
+### Lancement et arrêt
+
+Prérequis : `bin/setup` déjà exécuté une fois (dépendances Ruby et JavaScript), PostgreSQL démarré.
+
+```sh
+bin/play
+```
+
+La commande :
+
+1. crée et migre au premier lancement les bases `wm84_play`, `wm84_play_cache`, `wm84_play_queue` et `wm84_play_cable`, puis les met à jour aux lancements suivants ; elles sont **conservées** d'une partie à l'autre ;
+2. charge les univers officiels et le pool de compétences (idempotent) ;
+3. précompile les assets (Vite ne reconstruit que si les sources ont changé) ;
+4. démarre Puma en `RAILS_ENV=production`, avec Solid Queue et Action Cable dans le même processus, sur le port **8484** de toutes les interfaces ;
+5. affiche les adresses à ouvrir sur les autres appareils : le nom `.local` de l'ordinateur (ex. `http://mon-mac.local:8484`) et son adresse IP privée (ex. `http://192.168.1.49:8484`).
+
+Arrêt : `Ctrl+C` dans le terminal. Les données restent dans les bases `wm84_play*`.
+
+Aucun serveur de développement Vite, aucune console web ni catalogue Lookbook n'est exposé : ce sont des outils du seul environnement de développement.
+
+### Ce qui diffère d'un hébergement
+
+Le mode de jeu local est activé par la variable `WM84_LOCAL_PLAY=1`, positionnée par `bin/play` ; sans elle, la configuration de production destinée à un hébergement reste inchangée.
+
+- **HTTP sans certificat** : `force_ssl` est désactivé, donc ni redirection HTTPS, ni `Strict-Transport-Security`, ni cookie `Secure`. CSRF, Pundit, la Content Security Policy et les autres en-têtes de sécurité restent actifs.
+- **Hôtes acceptés** : uniquement le nom `.local` de l'ordinateur et ses adresses IPv4 privées (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), calculés au lancement ou fournis par `WM84_PLAY_HOSTS` (liste séparée par des virgules, qui refuse tout autre nom). Les origines Action Cable autorisées sont les mêmes. Toute autre adresse, `localhost` compris, reçoit une erreur 403 : sur l'ordinateur du MJ aussi, on ouvre l'adresse `.local`.
+- **Secret** : `secret_key_base` est généré au premier lancement dans `config/local_play.key` (droits 600, ignoré par git) et réutilisé ensuite, ce qui garde les sessions ouvertes d'un lancement à l'autre.
+- **E-mails** : aucun serveur d'envoi à la maison, aucun e-mail n'est envoyé (la réinitialisation de mot de passe par e-mail ne fonctionne donc pas dans ce mode).
+- Variables facultatives : `WM84_PLAY_PORT` (port, 8484 par défaut), `WM84_PLAY_DATABASE` (nom de base, `wm84_play` par défaut), `WM84_PLAY_HOSTS` (voir plus haut).
+
+Si l'ordinateur change de réseau ou d'adresse IP, relancer `bin/play` : les hôtes acceptés sont recalculés au lancement.
+
+### Pare-feu macOS
+
+Au premier lancement, macOS peut demander d'autoriser `ruby` à accepter les connexions entrantes : répondre **Autoriser**. Si le pare-feu est réglé sur « Bloquer toutes les connexions entrantes » (Réglages Système → Réseau → Pare-feu → Options), désactiver ce réglage le temps de la partie, sans quoi les autres appareils n'atteignent pas l'application.
+
+### Veille
+
+L'ordinateur doit rester allumé et ne pas se mettre en veille pendant la partie. Sur macOS, `bin/play` lance Puma sous `caffeinate -i -s`, qui empêche la mise en veille automatique tant que le serveur tourne (le moniteur peut s'éteindre). Fermer le capot d'un portable met tout de même l'ordinateur en veille : le laisser ouvert, ou brancher un écran externe et l'alimentation.
