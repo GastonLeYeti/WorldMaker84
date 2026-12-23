@@ -1,7 +1,8 @@
 # Existence check of a readable identifier, for the step « Joueurs » of the
 # creation of a party. Signed-in accounts only; an unknown and a deleted
 # account give the very same answer. Rate limited per account against the
-# enumeration of identifiers, like the nominative invitation.
+# enumeration of identifiers, like the nominative invitation. An account found
+# is remembered in the session: the step « Joueurs » names nobody else.
 class AccountLookupsController < ApplicationController
   rate_limit to: DeviseRateLimited::LIMIT, within: DeviseRateLimited::PERIOD,
              by: -> { current_user&.id }, store: Rails.cache,
@@ -14,6 +15,7 @@ class AccountLookupsController < ApplicationController
     account = found_account
     return render(json: { error: I18n.t("account_lookup.errors.not_found") }, status: :not_found) if account.nil?
 
+    LookedUpAccounts.new(session).remember(account.readable_id)
     render json: { account: PublicAccountProjection.call(account) }
   end
 

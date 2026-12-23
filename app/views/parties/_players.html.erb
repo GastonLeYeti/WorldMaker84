@@ -1,0 +1,36 @@
+<%# Step « Joueurs »: a plain guest list, nothing is sent. The party-guests controller looks each identifier up, then carries the list in the links of the other steps; the server checks it again at the creation. %>
+<% max = PartyPreparedInvitee::MAX %>
+<%= tag.div class: "party-creation__form", data: { controller: "party-guests", party_guests_lookup_url_value: account_lookup_path,
+                                                   party_guests_own_value: current_user.readable_id, party_guests_max_value: max,
+                                                   party_guests_messages_value: guest_list_messages.to_json } do %>
+  <p class="party-creation__note"><%= t("parties.new.players.sent_later") %></p>
+
+  <%= form_with url: new_party_path, method: :get, class: "party-creation__guest-form", html: { novalidate: true },
+                data: { action: "party-guests#add" } do %>
+    <%= hidden_field_tag :step, 2, id: nil %>
+    <%= hidden_field_tag :universe_id, creation_choice_value, id: nil %>
+    <%= render FieldComponent.new(name: "guest", id: "party-guest", label: t("parties.new.players.field.label"), hint: t("parties.new.players.field.hint"),
+                                  described_by: "party-guest-refusal", autocomplete: "off", autocapitalize: "characters", spellcheck: false,
+                                  data: { party_guests_target: "input", action: "input->party-guests#clearError" }) %>
+    <%= render ButtonComponent.new(variant: :secondary, type: "submit").with_content(t("parties.new.players.add")) %>
+    <p id="party-guest-refusal" class="ds-field__error party-creation__guest-refusal" role="alert" data-party-guests-target="error"></p>
+  <% end %>
+  <p class="ds-visually-hidden" role="status" data-party-guests-target="status"></p>
+
+  <section class="party-creation__section" aria-labelledby="party-guests-title">
+    <div class="party-creation__section-head">
+      <h2 id="party-guests-title" class="party-creation__section-title"><%= t("parties.new.players.list.title") %></h2>
+      <span class="party-creation__hint ds-tabular" data-party-guests-target="count"><%= t("parties.new.players.list.count", count: @guests.size, max: max) %></span>
+    </div>
+    <%= tag.p t("parties.new.players.list.full"), class: "party-creation__note", hidden: @guests.size < max, data: { party_guests_target: "full" } %>
+    <%= tag.p t("parties.new.players.list.empty"), class: "party-creation__hint", hidden: @guests.any?, data: { party_guests_target: "empty" } %>
+    <ul class="ds-list" aria-labelledby="party-guests-title" data-party-guests-target="list">
+      <% @guests.each do |guest| %>
+        <%= render "parties/guest_row", pseudo: guest[:pseudo], readable_id: guest[:readable_id] %>
+      <% end %>
+    </ul>
+    <template data-party-guests-target="template"><%= render "parties/guest_row", pseudo: "", readable_id: "" %></template>
+  </section>
+
+  <p class="party-creation__hint"><%= t("parties.new.players.code_later") %></p>
+<% end %>

@@ -181,6 +181,23 @@
     width: 100%;
   }
 
+  /* Step « Joueurs »: the field and its button on one line, the refusal below. */
+  .party-creation__guest-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s2) var(--s3);
+  }
+
+  .party-creation__guest-refusal {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .party-creation .ds-list-row__title {
+    overflow-wrap: anywhere;
+  }
+
   .party-creation__waiting {
     display: grid;
     gap: var(--s2);

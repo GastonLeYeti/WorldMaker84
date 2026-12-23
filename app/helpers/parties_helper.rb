@@ -6,9 +6,9 @@ module PartiesHelper
     @choice.is_a?(Universe) ? @choice.id : @choice
   end
 
-  # Path of a step of the screen, carrying the current choice.
+  # Path of a step of the screen, carrying the current choice and guest list.
   def creation_step_path(number)
-    new_party_path(step: (number if number > 1), universe_id: creation_choice_value)
+    new_party_path(step: (number if number > 1), universe_id: creation_choice_value, invitee_ids: @invitee_ids.presence)
   end
 
   # { step number => path } of the steps already reachable: the first one
@@ -39,6 +39,19 @@ module PartiesHelper
   # form comes back, else +default+.
   def calibration_entry(field, default = nil)
     @entries.key?(field.to_s) ? @entries[field.to_s] : default
+  end
+
+  # Messages of the guest list, written near the field by the party-guests
+  # controller, which fills the placeholders left as they are here.
+  def guest_list_messages
+    refusals = %i[unknown self rate_limited].index_with do |key|
+      t("parties.prepared_invitees.errors.#{key}", readable_id: "%{readable_id}")
+    end
+    screen = %i[blank format duplicate full failed added removed].index_with do |key|
+      t("parties.new.players.messages.#{key}", readable_id: "%{readable_id}", pseudo: "%{pseudo}")
+    end
+    refusals.merge(screen, remove: t("parties.new.players.remove", pseudo: "%{pseudo}"),
+                           count: t("parties.new.players.list.count", count: "%{count}", max: PartyPreparedInvitee::MAX))
   end
 
   # Whether the « Tout » switch of +section+ (:weapons or :creatures) is on.

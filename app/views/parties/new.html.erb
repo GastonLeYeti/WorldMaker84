@@ -15,6 +15,9 @@
       <% if @step == 1 %>
         <%# The choices are the buttons of a GET form: choosing re-requests the page with the choice in the query. %>
         <%= form_with url: new_party_path, method: :get, class: "party-creation__form" do %>
+          <% @invitee_ids.each do |readable_id| %>
+            <%= hidden_field_tag "invitee_ids[]", readable_id, id: nil %>
+          <% end %>
           <section class="party-creation__section" aria-labelledby="party-creation-official-title">
             <div class="party-creation__section-head">
               <h2 id="party-creation-official-title" class="party-creation__section-title"><%= t(".official.title") %></h2>
@@ -47,7 +50,7 @@
       <% elsif @step == 3 %>
         <%= render "parties/calibration" %>
       <% else %>
-        <p class="party-creation__empty"><%= t(".pending") %></p>
+        <%= render "parties/players" %>
       <% end %>
     </div>
 
