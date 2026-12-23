@@ -1,7 +1,7 @@
 require "rails_helper"
 
-# A creation with a guest list reveals which readable identifiers exist: it is
-# limited per account, like the lookup of an identifier.
+# A creation with a guest list reveals which readable identifiers exist: it
+# falls under the limit per account of every creation of a party.
 RSpec.describe "Rate limit of the creations carrying a guest list", type: :request do
   include AccountsHelpers
   include PartyCreationHelpers
@@ -22,13 +22,17 @@ RSpec.describe "Rate limit of the creations carrying a guest list", type: :reque
     expect { submit(invitee_ids: [ "#ZZZ-0000" ]) }.not_to change(Party, :count)
     expect(response).to have_http_status(:too_many_requests)
     text = CGI.unescapeHTML(response.body)
-    expect(text).to include(I18n.t("parties.prepared_invitees.errors.rate_limited"))
+    expect(text).to include(I18n.t("parties.creation.errors.rate_limited"))
     expect(text).not_to include(I18n.t("parties.prepared_invitees.errors.unknown", readable_id: "#ZZZ-0000"))
   end
 
-  it "does not count the creations without a guest list" do
-    (DeviseRateLimited::LIMIT + 1).times { submit }
-
+  it "counts the creations with and without a guest list together" do
+    (DeviseRateLimited::LIMIT / 2).times { submit }
+    (DeviseRateLimited::LIMIT / 2).times { submit(invitee_ids: [ "#ZZZ-0000" ]) }
     expect(response).to have_http_status(:unprocessable_content)
+
+    submit
+
+    expect(response).to have_http_status(:too_many_requests)
   end
 end

@@ -950,6 +950,9 @@ fr:
       compose:
         name: "Composer un univers"
         reason: "Bientôt disponible : piochez races, métiers et armes dans plusieurs univers officiels, élément par élément."
+    creation:
+      errors:
+        rate_limited: "Trop de créations de parties : patientez quelques minutes avant de recommencer."
     cancel:
       button: "Annuler la partie"
       dialog:

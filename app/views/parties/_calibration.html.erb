@@ -11,6 +11,7 @@
 
   <%= render FieldComponent.new(name: "party[name]", id: "party-name", label: t("parties.new.calibration.name.label"), value: calibration_entry(:name, @draft.name),
                                 hint: t("parties.new.calibration.name.hint"), error: @draft.errors[:name].first, autocomplete: "off",
+                                maxlength: Party::NAME_MAX_LENGTH,
                                 data: { party_calibration_target: "name" }) %>
 
   <div class="party-creation__size">

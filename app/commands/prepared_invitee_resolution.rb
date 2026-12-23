@@ -20,7 +20,7 @@ class PreparedInviteeResolution
   def call
     return refuse_oversized_list if @submitted.size > PartyPreparedInvitee::MAX
 
-    found = User.where(deleted_at: nil, readable_id: @readable_ids.uniq).index_by(&:readable_id)
+    found = User.where(deleted_at: nil, readable_id: queryable_ids).index_by(&:readable_id)
     @readable_ids.each_with_index { |readable_id, index| resolve(readable_id, index, found) }
     self
   end
@@ -35,6 +35,10 @@ class PreparedInviteeResolution
     self
   end
 
+  # PostgreSQL refuses a null byte: such an entry is never looked up, hence
+  # reported as any unknown identifier.
+  def queryable_ids = @readable_ids.uniq.reject { |readable_id| readable_id.include?("\0") }
+
   def resolve(readable_id, index, found)
     return @errors << message(:duplicate, readable_id) if @readable_ids.index(readable_id) < index
 
@@ -46,6 +50,6 @@ class PreparedInviteeResolution
   end
 
   def message(key, readable_id = nil)
-    I18n.t("parties.prepared_invitees.errors.#{key}", readable_id: readable_id)
+    I18n.t("parties.prepared_invitees.errors.#{key}", readable_id: readable_id&.delete("\0"))
   end
 end

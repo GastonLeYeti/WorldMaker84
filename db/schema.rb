@@ -326,6 +326,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_180000) do
     t.index ["creation_key"], name: "index_parties_on_creation_key", unique: true
     t.index ["universe_id"], name: "index_parties_on_universe_id"
     t.check_constraint "creatures_count IS NULL OR creatures_count >= 0", name: "parties_creatures_count_not_negative"
+    t.check_constraint "char_length(name::text) <= 80", name: "parties_name_max_length"
     t.check_constraint "(published_pitch IS NULL) = (pitch_published_at IS NULL)", name: "parties_published_pitch_with_date"
     t.check_constraint "char_length(pitch) <= 20000", name: "parties_pitch_max_length"
     t.check_constraint "char_length(published_pitch) <= 20000", name: "parties_published_pitch_max_length"
