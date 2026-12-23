@@ -12,6 +12,15 @@ class PartiesController < ApplicationController
   STEPS = [ 1, 2, 3 ].freeze
   BLANK = "blank".freeze
 
+  # A creation carrying a guest list tells which identifiers exist: limited per
+  # account like the lookup of an identifier (AccountLookupsController), so
+  # that it cannot be used to enumerate accounts. A creation without a list is
+  # not counted.
+  rate_limit to: DeviseRateLimited::LIMIT, within: DeviseRateLimited::PERIOD,
+             by: -> { current_user&.id }, only: :create, if: :guest_list_submitted?, store: Rails.cache,
+             name: "party-creation-invitees", scope: "party-creation-invitees",
+             with: -> { render_rate_limited_creation }
+
   # GET /parties/new?step&universe_id
   def new
     authorize Party, :create?
@@ -60,14 +69,23 @@ class PartiesController < ApplicationController
 
   # Back to the last step of the screen, the entries kept and each refusal
   # written next to its field.
-  def render_refused_creation(source)
+  def render_refused_creation(source, status: :unprocessable_content)
     @official = policy_scope(Universe).where(official: true).order(:name, :id).to_a
     @official_race_counts = Race.where(universe_id: @official.map(&:id)).group(:universe_id).count
     @choice = source
     @step = STEPS.last
     prepare_calibration(@party, creation_params[:creation_key])
     flash.now[:alert] = [ t("parties.new.calibration.refused"), *@party.errors.full_messages_for(:base) ].join(" ")
-    render :new, status: :unprocessable_content
+    render :new, status: status
+  end
+
+  def guest_list_submitted? = creation_params[:invitee_ids].present?
+
+  # Too many creations with a guest list: same screen, nothing resolved.
+  def render_rate_limited_creation
+    @party = Party.new
+    @party.errors.add(:base, t("parties.prepared_invitees.errors.rate_limited"))
+    render_refused_creation(starting_universe, status: :too_many_requests)
   end
 
   # Entries of the step « Calibrage »: the party being created (defaults or the
