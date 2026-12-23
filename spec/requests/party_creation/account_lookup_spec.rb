@@ -9,7 +9,7 @@ RSpec.describe "Existence check of a readable identifier", type: :request do
   include PreparedInviteesHelpers
 
   let(:searcher) { create(:user) }
-  let(:target) { account_with_readable_id("#ABC-1234", pseudo: "Brune") }
+  let!(:target) { account_with_readable_id("#ABC-1234", pseudo: "Brune") }
 
   def lookup(readable_id)
     get account_lookup_path, params: { readable_id: readable_id }, headers: PreparedInviteesHelpers::JSON_HEADERS
