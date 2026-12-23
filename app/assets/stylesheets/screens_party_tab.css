@@ -517,7 +517,9 @@
     box-shadow: inset 0 1px 0 var(--c-line);
   }
 
+  /* Receives the focus after an action: never left under the sticky party bar. */
   .party-guests__section-title {
+    scroll-margin-top: calc(var(--s8) + var(--s6));
     justify-self: start;
     margin: 0;
     font-size: var(--t3);
