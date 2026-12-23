@@ -1,6 +1,6 @@
-# Screen of the creation of a party (steps Univers, Joueurs, Calibrage). It is
-# a GET screen: the choices travel in the query from step to step and nothing
-# is written before the validation of the last step.
+# Creation of a party. The screen (steps Univers, Joueurs, Calibrage) is a GET
+# screen: the choices travel in the query from step to step and nothing is
+# written before the validation of the last step, a POST handled by +create+.
 #
 # Every universe belongs to one party only: the universes offered are the
 # official ones (their referential is copied into a universe of the new party)
@@ -21,7 +21,42 @@ class PartiesController < ApplicationController
     @step = reachable_step(scalar_param(:step).to_i)
   end
 
+  # POST /parties: writes the party "generating" and enqueues its generation.
+  # The universe is resolved among the official universes of the policy scope:
+  # any other id (another account's universe, a universe of the account, an
+  # unknown id) is the same 404 and nothing is written.
+  def create
+    authorize Party, :create?
+    source = starting_universe
+    @party = PartyCreation.new(owner: current_user, source: source, attributes: creation_params).call
+    return redirect_to(player_party_tab_path(@party)) if @party.persisted?
+
+    render_refused_creation(source)
+  end
+
   private
+
+  def starting_universe
+    id = creation_params[:universe_id]
+    return BLANK if id == BLANK
+
+    policy_scope(Universe).where(official: true).find(id)
+  end
+
+  # Scalar entries of the creation only: the status is never read.
+  def creation_params
+    @creation_params ||= params.expect(party: %i[name universe_id size weapons_count creatures_count pitch])
+  end
+
+  # Back to the last step of the screen, with the reasons of the refusal.
+  def render_refused_creation(source)
+    @official = policy_scope(Universe).where(official: true).order(:name, :id).to_a
+    @official_race_counts = Race.where(universe_id: @official.map(&:id)).group(:universe_id).count
+    @choice = source
+    @step = STEPS.last
+    flash.now[:alert] = @party.errors.full_messages.to_sentence
+    render :new, status: :unprocessable_content
+  end
 
   # The chosen universe (an official record) or BLANK; nil when the
   # query holds nothing valid.

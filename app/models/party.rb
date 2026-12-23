@@ -14,6 +14,13 @@ class Party < ApplicationRecord
   # never part of a request whitelist. Stored as text, checked in the database.
   enum :status, { generating: "generating", ready: "ready", failed: "failed" }, validate: true
 
+  # Size chosen at creation: the number of NPCs the generation produces.
+  NPC_COUNTS = { "small" => 10, "medium" => 30, "large" => 50 }.freeze
+  enum :size, NPC_COUNTS.keys.index_by(&:itself), prefix: true, validate: true
+
+  # Default number of elements drawn per section of the referential.
+  DEFAULT_DRAW = 50
+
   # Technical bound of the pitch, in characters: wide enough for a detailed
   # pitch (about 3,000 words, several pages), it only caps the size of the
   # stored text and of the input sent to the generation. Not a functional
@@ -21,6 +28,9 @@ class Party < ApplicationRecord
   PITCH_MAX_LENGTH = 20_000
 
   validates :name, presence: true
+  # Elements drawn per section; NULL stands for "all of them".
+  validates :weapons_count, :creatures_count, numericality: { only_integer: true, greater_than_or_equal_to: 0 },
+                                              allow_nil: true
   validates :universe, presence: true, if: -> { new_record? || universe_id_changed? }
   # The pitch is free text: empty, NULL or foreign to the genre of the universe
   # are all accepted; only its size is bounded.
@@ -39,6 +49,15 @@ class Party < ApplicationRecord
   scope :closed, -> { where.not(closed_at: nil) }
   scope :member_of, ->(user) { where(id: PartyMembership.where(user_id: user.id).select(:party_id)) }
   scope :led_by, ->(user) { where(id: PartyMembership.gm.where(user_id: user.id).select(:party_id)) }
+
+  # Number of NPCs generated for the size of the party.
+  def npc_count = NPC_COUNTS.fetch(size)
+
+  # Weapons drawn by the generation: an Integer, or :all.
+  def weapons_draw = weapons_count.nil? ? :all : weapons_count
+
+  # Creatures drawn by the generation: an Integer, or :all.
+  def creatures_draw = creatures_count.nil? ? :all : creatures_count
 
   # A party is closed once and for all: it is read-only from then on.
   def closed? = closed_at.present?
