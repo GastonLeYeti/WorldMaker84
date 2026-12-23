@@ -1,6 +1,7 @@
 # Real-time announcements of the combat and of the creature instances, on the
 # receive-only streams: the game master gets his full projection, the table
-# and the screen theirs (order and names only, visible creatures only).
+# and the screen theirs (order and names only, visible creatures only), each
+# player fighting his own values on his personal stream.
 module CombatBroadcast
   EVENT = "combat_updated".freeze
   TOKENS_EVENT = "creature_tokens_updated".freeze
@@ -14,12 +15,28 @@ module CombatBroadcast
     broadcast(party, :gm, { event: EVENT, combat: GmProjection.combat(combat) })
     broadcast(party, :table, { event: EVENT, combat: TableProjection.combat(combat, nil, visible: visible) })
     TvScreenBroadcast.call(party.id) { { event: EVENT, initiative: TvProjection.initiative(combat, visible: visible) } }
+    personal(combat, visible)
   end
 
   # Change that only the game master sees (hit points, action economy,
   # movement): the order shown to the table and to the screen is unchanged.
+  # Each player concerned still gets his own values on his personal stream.
   def game_master_only(party)
-    broadcast(party, :gm, { event: EVENT, combat: GmProjection.combat(Combat.active_for(party)) })
+    combat = Combat.active_for(party)
+    broadcast(party, :gm, { event: EVENT, combat: GmProjection.combat(combat) })
+    personal(combat) if combat
+  end
+
+  # To the owner of every character fighting in +combat+, on his personal
+  # stream only: the table projection with his own `me`.
+  def personal(combat, visible = nil)
+    return if combat.nil?
+
+    owners = User.where(id: combat.participants.joins(:character).select("characters.user_id"))
+    owners.each do |owner|
+      ActionCable.server.broadcast(PlayerCombatChannel.stream_name(combat.party_id, owner.id),
+                                   { event: EVENT, combat: TableProjection.combat(combat, owner, visible: visible) })
+    end
   end
 
   # The game master's new state of the instances; the table and the screen

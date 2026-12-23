@@ -53,6 +53,8 @@ Une instance n'est transmise aux joueurs et à la TV que si sa case est **visibl
 
 Un joueur ne reçoit que ses propres PV, son état, ses actions et son déplacement ; ni les PV ni l'état des autres participants ne lui sont transmis, ni à la TV. La TV et la table reçoivent l'ordre d'initiative (noms, participant courant, round), les créatures n'y figurant que si leur case est visible.
 
+En temps réel, chaque joueur qui combat reçoit ces valeurs sur un flux personnel qui lui est propre (`party:<id>:player:<id du compte>`), à chaque changement : dégâts, soins, actions cochées, nouveau tour. Le flux de la table et celui de la TV ne portent que l'ordre public.
+
 ## Déplacement
 
 **[TRANCHÉ]** Un personnage se déplace de **6 cases par tour**, une case valant 1,5 m, la diagonale comptant pour une case. La valeur s'affiche en cases (« 2 / 6 cases ») et le compteur est calculé par le serveur.
