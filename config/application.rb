@@ -2,6 +2,7 @@ require_relative "boot"
 require_relative "worktree_identity"
 require_relative "../lib/dev_support/database_url"
 require_relative "../lib/dev_support/ports"
+require_relative "../lib/local_play/network"
 
 require "rails"
 require_relative "../lib/middleware/request_body_limit"

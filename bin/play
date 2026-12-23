@@ -3,6 +3,9 @@
 # computer in production mode (precompiled assets, Solid Queue and Action Cable
 # in Puma) and the other devices of the household open it over the local
 # network, in plain HTTP. See "Jouer à la maison" in docs/environnement-dev.md.
+#
+#   bin/play                      prepares the databases and assets, then serves
+#   bin/play prepare MJ=#ABC-1234 prepares the party of the game (play:prepare)
 APP_ROOT = File.expand_path("..", __dir__)
 
 # The bundle is set up before any other require (see bin/dev).
@@ -22,13 +25,18 @@ def abort_with(message)
   exit 1
 end
 
-# Port given by WM84_PLAY_PORT, otherwise DEFAULT_PORT; it must be free.
-def select_port
-  port = DevSupport::Ports.parse(ENV["WM84_PLAY_PORT"]) || DEFAULT_PORT
-  abort_with("port #{port} is already in use (is bin/play already running?); set WM84_PLAY_PORT") unless DevSupport::Ports.free?(port)
-  port
+# Port given by WM84_PLAY_PORT, otherwise DEFAULT_PORT.
+def play_port
+  DevSupport::Ports.parse(ENV["WM84_PLAY_PORT"]) || DEFAULT_PORT
 rescue DevSupport::Ports::Invalid
   abort_with("WM84_PLAY_PORT must be a whole number between 1 and 65535")
+end
+
+# The play port, which must be free to start the server.
+def select_port
+  port = play_port
+  abort_with("port #{port} is already in use (is bin/play already running?); set WM84_PLAY_PORT") unless DevSupport::Ports.free?(port)
+  port
 end
 
 # Hosts allowed in local play: WM84_PLAY_HOSTS, or the .local name and the
@@ -57,7 +65,8 @@ def play_environment(hosts, port)
     "MAILER_HOST" => hosts.first,
     "MAILER_SENDER" => ENV["MAILER_SENDER"].to_s.strip.empty? ? "WorldMaker84 <no-reply@#{hosts.first}>" : ENV["MAILER_SENDER"],
     "SOLID_QUEUE_IN_PUMA" => "1",
-    "PORT" => port.to_s
+    "PORT" => port.to_s,
+    "WM84_PLAY_PORT" => port.to_s
   }.compact
 end
 
@@ -87,13 +96,27 @@ def server_command(port)
   File.executable?(caffeinate) ? [ caffeinate, "-i", "-s", *server ] : server
 end
 
+# Prepares the databases (created and migrated on the first start, kept
+# afterwards) and loads the official universes and the skills.
+def prepare_databases(env)
+  run_step("Preparing the local play databases", env, "bin/rails", "db:prepare")
+  run_step("Loading the official universes and skills", env, "bin/rails", "db:seed")
+end
+
 check_environment
 hosts = select_hosts
+
+if ARGV.first == "prepare"
+  env = play_environment(hosts, play_port)
+  prepare_databases(env)
+  Dir.chdir(APP_ROOT)
+  exec(env, "bin/rails", "play:prepare", *ARGV.drop(1))
+end
+
 port = select_port
 env = play_environment(hosts, port)
 
-run_step("Preparing the local play databases", env, "bin/rails", "db:prepare")
-run_step("Loading the official universes and skills", env, "bin/rails", "db:seed")
+prepare_databases(env)
 run_step("Building the assets", env, "bin/rails", "assets:precompile")
 announce(hosts, port)
 Dir.chdir(APP_ROOT)
