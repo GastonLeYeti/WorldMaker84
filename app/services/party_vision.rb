@@ -11,8 +11,11 @@
 # (TableProjection) and only the pawns standing on a visible cell.
 class PartyVision
   class << self
-    # Set of the [x, y] cells currently visible on +map+.
+    # Set of the [x, y] cells currently visible on +map+; empty while the map
+    # is missing or unpublished (the table and the screen see nothing yet).
     def visible_cells(map)
+      return Set.new unless map&.published?
+
       field_of_view(map, online_pawns(map))
     end
 

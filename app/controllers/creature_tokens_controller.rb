@@ -8,10 +8,13 @@ class CreatureTokensController < ApplicationController
   include CombatResponses
 
   # POST /parties/:party_id/creature_tokens  { creature_id, x, y }
+  # Only on the published map (422 before the publication).
   def create
     map = party_map
     token = CreatureToken.new(map_state: map, creature: Creature.where(universe_id: party.universe_id).find(params[:creature_id]))
     authorize token
+    return render_errors(I18n.t("creature_tokens.errors.unpublished_map")) unless map.published?
+
     save(token, map, status: :created) { token.assign_attributes(x: coordinate(params[:x]), y: coordinate(params[:y])) }
   end
 
@@ -52,6 +55,8 @@ class CreatureTokensController < ApplicationController
     return render_errors(token.errors.full_messages) unless saved
 
     CombatBroadcast.creature_tokens(map, before)
+    # A move can bring a fighting creature into sight or out of it.
+    CombatBroadcast.combat(party) if Combat.active_for(party)
     render json: { creature_token: GmProjection.creature_tokens(map).find { |entry| entry[:id] == token.id } }, status: status
   rescue ActiveRecord::RecordNotUnique
     render_errors(I18n.t("activerecord.errors.models.creature_token.attributes.base.occupied"))

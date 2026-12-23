@@ -2,6 +2,7 @@ require_relative "boot"
 require_relative "worktree_identity"
 require_relative "../lib/dev_support/database_url"
 require_relative "../lib/dev_support/ports"
+require_relative "../lib/local_play/network"
 
 require "rails"
 require_relative "../lib/middleware/request_body_limit"
@@ -40,7 +41,7 @@ module WorldMaker84
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[assets tasks dev_support middleware])
+    config.autoload_lib(ignore: %w[assets tasks dev_support local_play middleware])
 
     # Refuse request bodies above RequestBodyLimit::MAX_BYTES (413) before any body parsing.
     config.middleware.insert_before Rack::MethodOverride, RequestBodyLimit

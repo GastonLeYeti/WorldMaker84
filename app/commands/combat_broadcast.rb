@@ -11,7 +11,7 @@ module CombatBroadcast
   # State of the active combat of +party+ (nil once ended) to the three audiences.
   def combat(party)
     combat = Combat.active_for(party)
-    visible = combat && party.map_state ? PartyVision.visible_cells(party.map_state) : Set.new
+    visible = combat ? PartyVision.visible_cells(party.map_state) : Set.new
     broadcast(party, :gm, { event: EVENT, combat: GmProjection.combat(combat) })
     broadcast(party, :table, { event: EVENT, combat: TableProjection.combat(combat, nil, visible: visible) })
     TvScreenBroadcast.call(party.id) { { event: EVENT, initiative: TvProjection.initiative(combat, visible: visible) } }
@@ -27,12 +27,13 @@ module CombatBroadcast
     personal(combat) if combat
   end
 
-  # To the owner of every character fighting in +combat+, on his personal
-  # stream only: the table projection with his own `me`.
+  # To every player of the party, on his personal stream only: the table
+  # projection with his own `me` while his character fights, without `me`
+  # once it left the combat (so that no stale values stay on his screen).
   def personal(combat, visible = nil)
     return if combat.nil?
 
-    owners = User.where(id: combat.participants.joins(:character).select("characters.user_id"))
+    owners = User.where(id: PartyMembership.player.where(party_id: combat.party_id).select(:user_id))
     owners.each do |owner|
       ActionCable.server.broadcast(PlayerCombatChannel.stream_name(combat.party_id, owner.id),
                                    { event: EVENT, combat: TableProjection.combat(combat, owner, visible: visible) })
