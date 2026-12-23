@@ -231,6 +231,14 @@
     bottom: var(--s4);
   }
 
+  /* The header and the footer stick to the edges of the window: the page
+     scrolls far enough for the focused control and its ring to stay between
+     them. The bottom follows the height of the footer, which wraps on a narrow
+     window. */
+  html:has(.party-creation) {
+    scroll-padding-block: 96px 120px;
+  }
+
   .party-creation__progress {
     margin: 0;
     color: var(--c-ink-soft);
@@ -305,12 +313,20 @@
       padding: var(--s5) var(--s4);
     }
 
+    html:has(.party-creation) {
+      scroll-padding-bottom: 160px;
+    }
+
     .party-creation__grid--tiles {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 600px) {
+    html:has(.party-creation) {
+      scroll-padding-bottom: 240px;
+    }
+
     .party-creation__draw-grid,
     .party-creation__grid--wide,
     .party-creation__grid--tiles {
