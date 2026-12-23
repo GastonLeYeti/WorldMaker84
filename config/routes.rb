@@ -58,8 +58,8 @@ Rails.application.routes.draw do
   get PlanningsController::PATH => "plannings#show", as: :planning
   get "planning/sessions" => "planning_sessions#index", as: :planning_sessions
 
-  # Screen of the creation of a party: GET only, nothing is saved by its steps.
-  resources :parties, only: :new
+  # Creation of a party: the GET screen saves nothing, its last step posts.
+  resources :parties, only: %i[new create]
 
   # Joining a party with its shareable code: the code travels in the body of a
   # POST only, never in a path or a query string.

@@ -39,6 +39,16 @@
 # - `Armory.rarity_from_label(label)`: the conversion used by the seed loader,
 #   from a draft label ("commun", "peu commun", "rare", "épique",
 #   "légendaire") to its key.
+#
+# Item category and armor value (Trello 3iDPXILm "Armory : catégorie d'objet"):
+# - `category` (string, required, English keys "weapon" and "armor"; a missing
+#   or unknown value is a validation error on `:category`, no exception);
+# - `armor_value` (integer, required, >= 0, always 0 for a weapon; error on
+#   `:armor_value`);
+# - the same rules as database constraints (NOT NULL and CHECK), so that a
+#   direct write is refused too;
+# - items existing before the migration become weapons of armor value 0.
+# The base factory builds a weapon; `:weapon` and `:armor` name both kinds.
 FactoryBot.define do
   factory :armory do
     universe
@@ -47,6 +57,18 @@ FactoryBot.define do
     range_type { "targeted" }
     all_races { true }
     all_jobs { true }
+    category { "weapon" }
+    armor_value { 0 }
+
+    factory :weapon
+
+    factory :armor do
+      sequence(:name) { |n| "Armure #{n}" }
+      category { "armor" }
+      armor_value { 2 }
+      kind { "melee" }
+      range_type { nil }
+    end
 
     trait :official do
       universe factory: %i[universe official]
