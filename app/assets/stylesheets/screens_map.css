@@ -682,4 +682,68 @@
       margin: 0 var(--s3);
     }
   }
+
+  /*
+   * Low window (a laptop with the browser bars): the glass panels no longer
+   * fit over the map. The table becomes three columns that fill the window,
+   * so that no panel covers the map nor the zoom controls: the context on the
+   * left, the map in the middle, combat and pawns over the legend on the
+   * right. Each column scrolls on its own.
+   */
+  @media (min-width: 1001px) and (max-height: 760px) {
+    .map-hud {
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 300px);
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: var(--s3);
+      padding: var(--s3);
+      height: calc(100dvh - 100px);
+      min-height: 400px;
+    }
+
+    .map-hud .map-island__frame {
+      position: relative;
+      inset: auto;
+      grid-column: 2;
+      grid-row: 1 / -1;
+      min-height: 0;
+      border-radius: var(--r1);
+    }
+
+    .map-hud__panel,
+    .map-hud__side {
+      position: static;
+      width: auto;
+      max-width: none;
+      max-height: none;
+    }
+
+    /* The columns shrink and scroll; the panels stacked in one keep their height. */
+    .map-hud__context,
+    .map-hud__side {
+      min-height: 0;
+    }
+
+    .map-hud__context {
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+
+    .map-hud__side {
+      grid-column: 3;
+      grid-row: 1;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .map-hud__legend {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    /* Legend on two columns: more height left to combat and pawns. */
+    .map-hud__legend .map-hud__swatches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 }

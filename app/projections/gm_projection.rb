@@ -57,7 +57,12 @@ class GmProjection
     { action: participant.action_used, bonus_action: participant.bonus_action_used, reaction: participant.reaction_used }
   end
 
-  def self.movement(participant) = { used: participant.movement_used, max: Rules::Movement::CELLS_PER_TURN }
+  # Cells used, cells per turn and cells left this turn, computed here so that
+  # the interface displays them as is (never negative).
+  def self.movement(participant)
+    max = Rules::Movement::CELLS_PER_TURN
+    { used: participant.movement_used, max: max, remaining: [ max - participant.movement_used, 0 ].max }
+  end
 
   # Breakdown of the vision radius of every character of the party, by id:
   # base, skill bonus, item bonus, manual adjustment and final radius. Game
