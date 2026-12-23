@@ -72,6 +72,10 @@ module ReactIslands
       I18n.t("plannings.show.labels").to_h
     end
 
+    def party_guests_labels
+      I18n.t("gm_party_tabs.show.players").to_h
+    end
+
     def tv_mode_labels
       I18n.t("gm_party_tabs.show.tv_mode").to_h
     end

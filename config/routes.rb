@@ -89,8 +89,9 @@ Rails.application.routes.draw do
     # Publication of the pitch to the players (final: no unpublishing route).
     post "pitch/publish", to: "party_pitch_publications#create", as: :publish_party_pitch
 
-    # Nominative invitation by readable identifier, game master only.
-    resources :invitations, only: :create, controller: "party_invitations", as: :party_invitations
+    # Nominative invitation by readable identifier, and its revocation while it
+    # is pending, game master only.
+    resources :invitations, only: %i[create destroy], controller: "party_invitations", as: :party_invitations
 
     # Shareable party code (generate/regenerate, read, revoke), game master only.
     resource :code, only: %i[show create destroy], controller: "party_codes", as: :party_code

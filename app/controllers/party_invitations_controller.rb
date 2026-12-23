@@ -1,7 +1,8 @@
 # Nominative invitation of an account, by its readable identifier, by the game
-# master of the party. Mutation over HTTP with CSRF; the party is loaded through
-# PartyScoped (404 for a stranger) and PartyInvitationPolicy#create? reserves
-# the action to the game master of this very party. The answer shows the
+# master of the party, and its revocation. Mutations over HTTP with CSRF; the
+# party is loaded through PartyScoped (404 for a stranger) and
+# PartyInvitationPolicy (create?, revoke?) reserves both actions to the game
+# master of this very party. The answer shows the
 # invitee through PublicAccountProjection only (never the e-mail address); the
 # invitee is notified on his personal channel.
 class PartyInvitationsController < ApplicationController
@@ -15,7 +16,7 @@ class PartyInvitationsController < ApplicationController
              store: Rails.cache, name: "party-invitations", scope: "party-invitations",
              with: -> { head :too_many_requests }
 
-  before_action :authorize_creation
+  before_action :authorize_creation, only: :create
 
   # POST /parties/:party_id/invitations
   def create
@@ -25,6 +26,20 @@ class PartyInvitationsController < ApplicationController
 
     notify(result.invitation)
     render_created(result.invitation)
+  end
+
+  # DELETE /parties/:party_id/invitations/:id. Searched among the nominative
+  # invitations of this party only: anything else is unknown (404), the
+  # shareable code included (it has its own route).
+  def destroy
+    invitation = party_scoped(PartyInvitation).kind_nominative.find(params[:id])
+    authorize invitation, :revoke?
+    return render_refused(:not_pending) unless PartyInvitationRevocation.new(invitation: invitation).call
+
+    respond_to do |format|
+      format.json { head :no_content }
+      format.any { redirect_to gm_party_tab_path(party), notice: I18n.t("party_invitations.revoked") }
+    end
   end
 
   private

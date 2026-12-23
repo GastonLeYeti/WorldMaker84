@@ -11,6 +11,7 @@ import MapPublication from "../components/MapPublication"
 import MapSizeField from "../components/MapSizeField"
 import MapTokenList from "../components/MapTokenList"
 import PlanningCalendar from "../components/PlanningCalendar"
+import PartyGuestsBlock from "../components/partyGuests/PartyGuestsBlock"
 import PlanningIsland from "../components/PlanningIsland"
 import PlanningSessionList from "../components/PlanningSessionList"
 import Segmented from "../components/Segmented"
@@ -175,6 +176,7 @@ export const PREVIEWS = {
   "dice-style-editor": DiceStyleEditor,
   "dice-tray": DiceTrayPreview,
   "dice-popup": DicePopupPreview,
+  "party-guests": PartyGuestsBlock,
   "tv-mode": TvModeBlock,
   "tv-screen": TvScreen,
   "tv-header": TvHeader,
