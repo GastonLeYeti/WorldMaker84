@@ -1,0 +1,59 @@
+<%# Step « Calibrage »: the form of the creation. The server validates every entry and writes each refusal next to its field; the party-calibration controller only mirrors the entries in the summary. %>
+<% blank = @choice == PartiesController::BLANK %>
+<% size = calibration_entry(:size, @draft.size || "medium") %>
+<%= form_with url: parties_path, scope: :party, method: :post, id: "party-calibration-form", class: "party-creation__form party-creation__calibration",
+              html: { novalidate: true }, data: { controller: "party-calibration", action: "input->party-calibration#refresh change->party-calibration#refresh segmented:change->party-calibration#size" } do |form| %>
+  <%= form.hidden_field :universe_id, value: creation_choice_value %>
+  <%= form.hidden_field :creation_key, value: @creation_key %>
+  <% @invitee_ids.each do |readable_id| %>
+    <%= hidden_field_tag "party[invitee_ids][]", readable_id, id: nil %>
+  <% end %>
+
+  <%= render FieldComponent.new(name: "party[name]", id: "party-name", label: t("parties.new.calibration.name.label"), value: calibration_entry(:name, @draft.name),
+                                hint: t("parties.new.calibration.name.hint"), error: @draft.errors[:name].first, autocomplete: "off",
+                                data: { party_calibration_target: "name" }) %>
+
+  <div class="party-creation__size">
+    <p id="party-size-label" class="ds-field__label"><%= t("parties.new.calibration.size.label") %></p>
+    <%= form.hidden_field :size, value: size, data: { party_calibration_target: "size" } %>
+    <%= render SegmentedComponent.new(label: t("parties.new.calibration.size.label"), selected: size,
+                                      options: Party::NPC_COUNTS.map { |key, count| [ key, "#{t("parties.new.calibration.size.options.#{key}")} · #{t("parties.new.calibration.size.npcs", count: count)}" ] }) %>
+    <p id="party-size-hint" class="ds-field__hint"><%= t("parties.new.calibration.size.hint") %></p>
+    <% if @draft.errors[:size].any? %>
+      <p class="ds-field__error"><%= @draft.errors[:size].first %></p>
+    <% end %>
+  </div>
+
+  <section class="party-creation__draws" aria-labelledby="party-draws-title">
+    <h2 id="party-draws-title" class="party-creation__section-title"><%= t("parties.new.calibration.draws.title") %></h2>
+    <% if blank %>
+      <p class="party-creation__note"><%= t("parties.new.calibration.draws.blank") %></p>
+    <% else %>
+      <p class="party-creation__hint"><%= t("parties.new.calibration.draws.hint") %></p>
+      <div class="party-creation__draw-grid">
+        <% %i[weapons creatures].each do |section| %>
+          <% field = :"#{section}_count" %>
+          <% all = calibration_all?(section) %>
+          <div class="party-creation__draw">
+            <%= render FieldComponent.new(name: "party[#{field}]", id: "party-#{section}-count", type: "number", label: t("parties.new.calibration.draws.#{section}.label"),
+                                          value: calibration_entry(field, @draft.public_send(field) || Party::DEFAULT_DRAW),
+                                          hint: t("parties.new.calibration.draws.count_hint"), error: @draft.errors[field].first, disabled: all,
+                                          min: 0, step: 1, inputmode: "numeric",
+                                          data: { party_calibration_target: "count", section: section }) %>
+            <%= render SwitchComponent.new(name: "party[#{section}_all]", id: "party-#{section}-all", value: "1", checked: all,
+                                           label: t("parties.new.calibration.draws.#{section}.all"),
+                                           data: { party_calibration_target: "all", section: section }) %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+
+  <%= render FieldComponent.new(name: "party[pitch]", id: "party-pitch", label: t("parties.new.calibration.pitch.label"), value: calibration_entry(:pitch, @draft.pitch),
+                                hint: t("parties.new.calibration.pitch.hint"), error: @draft.errors[:pitch].first, multiline: true, rows: 6) %>
+
+  <aside class="party-creation__waiting" aria-labelledby="party-waiting-title">
+    <h2 id="party-waiting-title" class="party-creation__section-title"><%= t("parties.new.calibration.waiting.title") %></h2>
+    <p class="party-creation__hint"><%= t("parties.new.calibration.waiting.text") %></p>
+  </aside>
+<% end %>

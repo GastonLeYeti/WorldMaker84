@@ -12,12 +12,12 @@ module PartiesHelper
   end
 
   # { step number => path } of the steps already reachable: the first one
-  # always, the second one once a universe is chosen. The third is not
-  # delivered yet.
+  # always, the next ones once a universe is chosen.
   def creation_stepper_links
     links = { 1 => creation_step_path(1) }
-    links[2] = creation_step_path(2) if @choice
-    links
+    return links unless @choice
+
+    links.merge(2 => creation_step_path(2), 3 => creation_step_path(3))
   end
 
   # Two letters standing for a universe in its tile (decorative sigil): the
@@ -29,9 +29,18 @@ module PartiesHelper
 
   # Written reason shown next to « Continuer » when it is disabled.
   def creation_continue_note
-    return t("parties.new.continue_needs_universe") unless @choice
-    return t("parties.new.continue_unavailable") if @step == 2
-
-    nil
+    t("parties.new.continue_needs_universe") unless @choice
   end
+
+  # Number of NPCs generated for +size+ (a Party size key).
+  def creation_npc_count(size) = Party::NPC_COUNTS.fetch(size.to_s, Party::NPC_COUNTS["medium"])
+
+  # Entry of the calibration form for +field+: the refused entry when the
+  # form comes back, else +default+.
+  def calibration_entry(field, default = nil)
+    @entries.key?(field.to_s) ? @entries[field.to_s] : default
+  end
+
+  # Whether the « Tout » switch of +section+ (:weapons or :creatures) is on.
+  def calibration_all?(section) = calibration_entry("#{section}_all") == "1"
 end

@@ -19,6 +19,7 @@ class PartiesController < ApplicationController
     @official_race_counts = Race.where(universe_id: @official.map(&:id)).group(:universe_id).count
     @choice = chosen(@official)
     @step = reachable_step(scalar_param(:step).to_i)
+    prepare_calibration(Party.new, SecureRandom.uuid) if @step == STEPS.last
   end
 
   # POST /parties: writes the party "generating" and enqueues its generation.
@@ -28,8 +29,8 @@ class PartiesController < ApplicationController
   def create
     authorize Party, :create?
     source = starting_universe
-    @party = PartyCreation.new(owner: current_user, source: source, attributes: creation_params).call
-    return redirect_to(gm_party_tab_path(@party)) if @party.persisted?
+    @party = PartyCreation.new(owner: current_user, source: source, attributes: creation_attributes).call
+    return redirect_to(gm_party_tab_path(@party), status: :see_other) if @party.persisted?
 
     render_refused_creation(source)
   end
@@ -45,17 +46,38 @@ class PartiesController < ApplicationController
 
   # Scalar entries of the creation only: the status is never read.
   def creation_params
-    @creation_params ||= params.expect(party: [ :name, :universe_id, :size, :weapons_count, :creatures_count, :pitch, { invitee_ids: [] } ])
+    @creation_params ||= params.expect(party: [ :name, :universe_id, :size, :weapons_count, :creatures_count, :pitch,
+                                                :weapons_all, :creatures_all, :creation_key, { invitee_ids: [] } ])
   end
 
-  # Back to the last step of the screen, with the reasons of the refusal.
+  # The « Tout » switch of a section stands for the draw "all".
+  def creation_attributes
+    creation_params.to_h.symbolize_keys.tap do |attributes|
+      attributes[:weapons_count] = PartyCreation::ALL if attributes.delete(:weapons_all) == "1"
+      attributes[:creatures_count] = PartyCreation::ALL if attributes.delete(:creatures_all) == "1"
+    end
+  end
+
+  # Back to the last step of the screen, the entries kept and each refusal
+  # written next to its field.
   def render_refused_creation(source)
     @official = policy_scope(Universe).where(official: true).order(:name, :id).to_a
     @official_race_counts = Race.where(universe_id: @official.map(&:id)).group(:universe_id).count
     @choice = source
     @step = STEPS.last
-    flash.now[:alert] = @party.errors.full_messages.to_sentence
+    prepare_calibration(@party, creation_params[:creation_key])
+    flash.now[:alert] = [ t("parties.new.calibration.refused"), *@party.errors.full_messages_for(:base) ].join(" ")
     render :new, status: :unprocessable_content
+  end
+
+  # Entries of the step « Calibrage »: the party being created (defaults or the
+  # refused entries), the key of the form and the guest list carried from the
+  # step « Joueurs ».
+  def prepare_calibration(draft, creation_key)
+    @draft = draft
+    @entries = params[:party].is_a?(ActionController::Parameters) ? creation_params : {}
+    @creation_key = creation_key.to_s.presence || SecureRandom.uuid
+    @invitee_ids = Array(params.dig(:party, :invitee_ids) || params[:invitee_ids]).grep(String).first(PartyPreparedInvitee::MAX + 1)
   end
 
   # The chosen universe (an official record) or BLANK; nil when the

@@ -157,6 +157,52 @@
     line-height: 1.5;
   }
 
+  /* Step « Calibrage »: the fields one under the other, the draws side by side. */
+  .party-creation__size,
+  .party-creation__draws,
+  .party-creation__draw {
+    display: grid;
+    gap: var(--s3);
+    justify-items: start;
+  }
+
+  .party-creation__size .ds-segmented {
+    flex-wrap: wrap;
+  }
+
+  .party-creation__draw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s4);
+  }
+
+  .party-creation__draw,
+  .party-creation__draw .ds-field {
+    width: 100%;
+  }
+
+  .party-creation__waiting {
+    display: grid;
+    gap: var(--s2);
+    padding: var(--s4) var(--s5);
+    border-radius: calc(var(--r1) + 4px);
+    background: var(--c-well);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink) 8%, transparent);
+  }
+
+  /* On a low window the summary is taller than the room left by the sticky
+     footer: it scrolls with the page instead of being cut. */
+  @media (max-height: 760px) {
+    .party-creation__recap {
+      position: static;
+    }
+  }
+
+  /* A long name or guest list wraps instead of widening the summary. */
+  .party-creation__recap-list dd {
+    overflow-wrap: anywhere;
+  }
+
   .party-creation__footer {
     display: flex;
     flex-wrap: wrap;
@@ -248,6 +294,7 @@
   }
 
   @media (max-width: 600px) {
+    .party-creation__draw-grid,
     .party-creation__grid--wide,
     .party-creation__grid--tiles {
       grid-template-columns: minmax(0, 1fr);

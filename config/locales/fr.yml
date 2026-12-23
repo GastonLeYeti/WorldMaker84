@@ -843,6 +843,48 @@ fr:
       continue: "Continuer"
       continue_needs_universe: "Choisissez un univers pour continuer."
       continue_unavailable: "Cette étape n'est pas encore disponible."
+      calibration:
+        refused: "La partie n'a pas été créée : corrigez les points signalés."
+        name:
+          label: "Nom de la table"
+          hint: "Il s'affiche sur le tableau de bord et dans la barre de partie."
+        pitch:
+          label: "Pitch"
+          hint: "Votre texte, aussi détaillé que vous le souhaitez ; il peut rester vide. La bible (10 à 20 pages) est générée à partir de lui. Modifiable ensuite, sans relancer la génération."
+        size:
+          label: "Taille de la table"
+          hint: "Nombre de PNJ générés pour la partie."
+          options:
+            small: "Petite"
+            medium: "Moyenne"
+            large: "Grande"
+          npcs: "%{count} PNJ"
+        draws:
+          title: "Éléments tirés du référentiel"
+          hint: "Nombre d'éléments tirés au hasard dans chaque section ; une section qui en contient moins est prise en entier."
+          weapons:
+            label: "Armes tirées"
+            all: "Toutes les armes"
+          creatures:
+            label: "Créatures tirées"
+            all: "Toutes les créatures"
+          count_hint: "Un nombre entier, 0 ou plus ; 50 par défaut."
+          blank: "Univers vierge : aucun élément n'est tiré. Vous peuplerez le référentiel vous-même."
+          all_value: "Tout"
+        waiting:
+          title: "Rien à attendre"
+          text: "La génération tourne en arrière-plan : la table s'ouvre tout de suite, la bible, la carte et les PNJ arrivent au fil de l'eau. Vous suivez l'avancement dans l'onglet Partie."
+        submit: "Lancer la génération"
+        recap:
+          name: "Nom"
+          name_empty: "À saisir"
+          size: "Taille"
+          weapons: "Armes tirées"
+          creatures: "Créatures tirées"
+          draws: "Tirage"
+          draws_blank: "Aucun, univers vierge"
+          invitees: "Invités préparés"
+          invitees_none: "Aucun"
       pending: "Cette étape n'est pas encore disponible."
       copy_note: "%{name} : son référentiel sera copié dans un univers propre à cette partie. Le modèle officiel n'est jamais modifié."
       steps:

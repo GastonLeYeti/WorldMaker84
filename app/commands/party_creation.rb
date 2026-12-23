@@ -18,14 +18,21 @@ class PartyCreation
     @attributes = attributes
   end
 
-  # Returns the Party: persisted on success, carrying its errors otherwise.
+  # Returns the Party: persisted on success, carrying its errors otherwise. A
+  # form already submitted gives back the party it created, without writing
+  # nor enqueuing anything.
   def call
+    existing = already_created
+    return existing if existing
+
     party = build_party
     return party unless entries_valid?(party)
 
     ActiveRecord::Base.transaction { persist(party) }
     PartyGeneration.launch(party)
     party
+  rescue ActiveRecord::RecordNotUnique
+    already_created || raise
   end
 
   private
@@ -33,7 +40,15 @@ class PartyCreation
   # The status is set here only, never read from the request.
   def build_party
     Party.new(name: @attributes[:name], pitch: @attributes[:pitch].presence, size: @attributes[:size],
-              status: :generating, **draws)
+              status: :generating, creation_key: creation_key, **draws)
+  end
+
+  # Key of the submitted form (a UUID written in the form by the server).
+  def creation_key = @attributes[:creation_key].presence
+
+  # The party this very form already created for this game master, if any.
+  def already_created
+    creation_key && Party.led_by(@owner).find_by(creation_key: creation_key)
   end
 
   # Number drawn per section: 50 when absent, nil for "all", the Integer when
