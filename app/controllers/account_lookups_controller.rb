@@ -23,7 +23,7 @@ class AccountLookupsController < ApplicationController
 
   def found_account
     value = params[:readable_id]
-    return unless value.is_a?(String) && value.present?
+    return unless value.is_a?(String) && value.present? && !value.include?("\0")
 
     User.where(deleted_at: nil).find_by(readable_id: value.strip.upcase)
   end
