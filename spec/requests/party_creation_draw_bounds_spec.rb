@@ -6,13 +6,15 @@ RSpec.describe "Bounds of the draws of a party creation", type: :request do
   include AccountsHelpers
   include PartyCreationHelpers
 
+  let!(:official) { official_universe_with_content }
+
   before { sign_in_through_form(create(:user)) }
 
   { weapons_count: "Nombre d'armes tirées", creatures_count: "Nombre de créatures tirées" }.each do |field, label|
     %w[1001 2147483648 99999999999].each do |value|
       it "refuses #{field} = #{value} (422) and writes nothing" do
         before = creation_row_counts
-        create_party(creation_params(universe_id: "blank", field => value))
+        create_party(creation_params(universe_id: official.id, field => value))
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(CGI.unescapeHTML(response.body)).to include("doit être inférieur(e) ou égal(e) à 1000")
@@ -21,7 +23,7 @@ RSpec.describe "Bounds of the draws of a party creation", type: :request do
     end
 
     it "accepts #{field} = 1000" do
-      create_party(creation_params(universe_id: "blank", field => "1000"))
+      create_party(creation_params(universe_id: official.id, field => "1000"))
 
       expect(Party.last.public_send(field)).to eq(1000)
     end
