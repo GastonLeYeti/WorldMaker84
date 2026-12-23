@@ -874,7 +874,7 @@ fr:
           creatures:
             label: "Créatures tirées"
             all: "Toutes les créatures"
-          count_hint: "Un nombre entier, 0 ou plus ; 50 par défaut."
+          count_hint: "Un nombre entier de 0 à %{max} ; 50 par défaut."
           blank: "Univers vierge : aucun élément n'est tiré. Vous peuplerez le référentiel vous-même."
           all_value: "Tout"
         waiting:

@@ -37,8 +37,8 @@
           <div class="party-creation__draw">
             <%= render FieldComponent.new(name: "party[#{field}]", id: "party-#{section}-count", type: "number", label: t("parties.new.calibration.draws.#{section}.label"),
                                           value: calibration_entry(field, @draft.public_send(field) || Party::DEFAULT_DRAW),
-                                          hint: t("parties.new.calibration.draws.count_hint"), error: @draft.errors[field].first, disabled: all,
-                                          min: 0, step: 1, inputmode: "numeric",
+                                          hint: t("parties.new.calibration.draws.count_hint", max: Party::MAX_DRAW), error: @draft.errors[field].first, disabled: all,
+                                          min: 0, max: Party::MAX_DRAW, step: 1, inputmode: "numeric",
                                           data: { party_calibration_target: "count", section: section }) %>
             <%= render SwitchComponent.new(name: "party[#{section}_all]", id: "party-#{section}-all", value: "1", checked: all,
                                            label: t("parties.new.calibration.draws.#{section}.all"),

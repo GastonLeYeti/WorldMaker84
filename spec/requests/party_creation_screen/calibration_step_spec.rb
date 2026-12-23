@@ -208,4 +208,22 @@ RSpec.describe "Party creation screen: calibration step", type: :request do
       expect(page_doc.css(".party-creation__size .ds-segmented__segment").map { |node| node["type"] }.uniq).to eq([ "button" ])
     end
   end
+
+  describe "malformed query" do
+    it "never answers with a server error to a party parameter that is not a form" do
+      [ { party: "x" }, { party: [ "x" ] }, { invitee_ids: "x" }, { invitee_ids: { a: "b" } } ].each do |query|
+        open_creation(step: 3, universe_id: "blank", **query)
+
+        expect(response).to have_http_status(:ok), "#{query} answered #{response.status}"
+      end
+    end
+  end
+
+  it "refuses a draw above the bound next to its field" do
+    open_calibration
+
+    expect { submit_calibration(weapons_count: "99999999999") }.not_to change(Party, :count)
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(error_near("party-weapons-count")).to include("1000")
+  end
 end

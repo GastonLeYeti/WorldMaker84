@@ -95,7 +95,7 @@ class PartiesController < ApplicationController
     @draft = draft
     @entries = params[:party].is_a?(ActionController::Parameters) ? creation_params : {}
     @creation_key = creation_key.to_s.presence || SecureRandom.uuid
-    @invitee_ids = Array(params.dig(:party, :invitee_ids) || params[:invitee_ids]).grep(String).first(PartyPreparedInvitee::MAX + 1)
+    @invitee_ids = Array(@entries[:invitee_ids] || params[:invitee_ids]).grep(String).first(PartyPreparedInvitee::MAX + 1)
   end
 
   # The chosen universe (an official record) or BLANK; nil when the
