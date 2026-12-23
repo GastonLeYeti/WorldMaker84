@@ -142,6 +142,25 @@ Le mode de jeu local est activé par la variable `WM84_LOCAL_PLAY=1`, positionn�
 
 Si l'ordinateur change de réseau ou d'adresse IP, relancer `bin/play` : les hôtes acceptés sont recalculés au lancement.
 
+### Préparer la partie
+
+Tant que l'assistant de création de partie n'est pas terminé, la partie de jeu est préparée par une tâche, sur la base du mode de jeu local :
+
+```sh
+bin/play prepare MJ=#ABC-1234 UNIVERS_DOSSIER=/chemin/vers/<univers>
+```
+
+`bin/play prepare` prépare les bases comme `bin/play`, puis lance `bin/rails play:prepare` avec la configuration du mode de jeu local (le serveur peut tourner en même temps). La tâche peut aussi être appelée directement, avec le `RAILS_ENV` de son choix.
+
+- `MJ` (obligatoire) : identifiant lisible du compte MJ, avec ou sans `#`. Le compte doit déjà exister : la tâche ne crée jamais de compte et ne choisit jamais de mot de passe ; un identifiant inconnu l'arrête avec un message clair.
+- `UNIVERS_DOSSIER` (facultatif) : dossier d'un univers officiel au format des seeds (`seeds/<slug>/`), chargé par le chargeur de seeds avant la copie.
+- `UNIVERS` (facultatif) : nom de l'univers officiel à copier ; inutile quand un seul univers officiel est chargé.
+- `RECREER=1` (facultatif) : crée une nouvelle partie même si la précédente existe.
+
+La tâche crée la partie « Les Cendres de Valmorne », dont le compte indiqué est le MJ, en passant par le domaine de l'application : univers officiel copié pour la partie, pitch publié, génération de la partie, carte générée (forêt, 40 × 30, une ville) puis publiée, code de partie actif et lien TV ouvert (12 h, prolongeable par le MJ). Elle affiche le code de partie et l'adresse du lien TV, jamais d'adresse e-mail. Les joueurs rejoignent avec leur propre compte grâce au code, puis créent leur fiche dans l'application.
+
+Relancée alors que la partie existe (non fermée), la tâche ne crée rien : elle affiche la partie existante et son code actif ; l'adresse du lien TV n'étant pas conservée, le MJ en ouvre un nouveau depuis l'onglet Partie.
+
 ### Pare-feu macOS
 
 Au premier lancement, macOS peut demander d'autoriser `ruby` à accepter les connexions entrantes : répondre **Autoriser**. Si le pare-feu est réglé sur « Bloquer toutes les connexions entrantes » (Réglages Système → Réseau → Pare-feu → Options), désactiver ce réglage le temps de la partie, sans quoi les autres appareils n'atteignent pas l'application.
