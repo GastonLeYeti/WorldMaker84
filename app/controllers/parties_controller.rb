@@ -12,13 +12,12 @@ class PartiesController < ApplicationController
   STEPS = [ 1, 2, 3 ].freeze
   BLANK = "blank".freeze
 
-  # A creation carrying a guest list tells which identifiers exist: limited per
-  # account like the lookup of an identifier (AccountLookupsController), so
-  # that it cannot be used to enumerate accounts. A creation without a list is
-  # not counted.
+  # A creation copies a whole universe and enqueues a generation, and one
+  # carrying a guest list tells which identifiers exist: every creation is
+  # limited per account.
   rate_limit to: DeviseRateLimited::LIMIT, within: DeviseRateLimited::PERIOD,
-             by: -> { current_user&.id }, only: :create, if: :guest_list_submitted?, store: Rails.cache,
-             name: "party-creation-invitees", scope: "party-creation-invitees",
+             by: -> { current_user&.id }, only: :create, store: Rails.cache,
+             name: "party-creation", scope: "party-creation",
              with: -> { render_rate_limited_creation }
 
   # GET /parties/new?step&universe_id
@@ -79,12 +78,10 @@ class PartiesController < ApplicationController
     render :new, status: status
   end
 
-  def guest_list_submitted? = creation_params[:invitee_ids].present?
-
-  # Too many creations with a guest list: same screen, nothing resolved.
+  # Too many creations: same screen, nothing resolved nor written.
   def render_rate_limited_creation
     @party = Party.new
-    @party.errors.add(:base, t("parties.prepared_invitees.errors.rate_limited"))
+    @party.errors.add(:base, t("parties.creation.errors.rate_limited"))
     render_refused_creation(starting_universe, status: :too_many_requests)
   end
 
