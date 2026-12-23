@@ -34,7 +34,7 @@ export default function PlayerCombatPanel({ partyId, combat, me, labels, onMe, o
           <span className="map-hud__label">{labels.hit_points_title}</span>
           <HpMeter current={me.hit_points.current} max={me.hit_points.max} state={me.hit_points.state} labels={labels.initiative_order} />
           <ActionToggles actions={me.actions} labels={labels} onChange={setAction} />
-          {myTurn && <MovementMeter remaining={Math.max(me.movement.max - me.movement.used, 0)} total={me.movement.max} labels={labels.movement} />}
+          {myTurn && <MovementMeter remaining={me.movement.remaining} total={me.movement.max} labels={labels.movement} />}
         </div>
       )}
     </section>

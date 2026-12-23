@@ -98,7 +98,7 @@ RSpec.describe "Combat projections", :combat, type: :request do
       expect(me["participant_id"]).to eq(participant_named(combat, "Alia")["id"])
       expect(me["hit_points"]).to eq("current" => 8, "max" => 8, "state" => nil)
       expect(me["actions"]).to eq("action" => false, "bonus_action" => false, "reaction" => false)
-      expect(me["movement"]).to eq("used" => 0, "max" => 6)
+      expect(me["movement"]).to eq("used" => 0, "max" => 6, "remaining" => 6)
     end
 
     it "never receives the hit points of another character, even after damage" do
