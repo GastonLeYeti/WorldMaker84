@@ -45,7 +45,7 @@ class PartiesController < ApplicationController
 
   # Scalar entries of the creation only: the status is never read.
   def creation_params
-    @creation_params ||= params.expect(party: %i[name universe_id size weapons_count creatures_count pitch])
+    @creation_params ||= params.expect(party: [ :name, :universe_id, :size, :weapons_count, :creatures_count, :pitch, { invitee_ids: [] } ])
   end
 
   # Back to the last step of the screen, with the reasons of the refusal.

@@ -822,7 +822,18 @@ fr:
       universe: "Univers"
       players: "Joueurs"
       calibration: "Calibrage"
+  account_lookup:
+    errors:
+      not_found: "Identifiant introuvable."
+  prepared_invitees:
+    removed: "Invité retiré de la liste."
   parties:
+    prepared_invitees:
+      errors:
+        unknown: "Aucun compte ne porte l'identifiant %{readable_id}."
+        duplicate: "L'identifiant %{readable_id} figure plusieurs fois dans la liste."
+        self: "L'identifiant %{readable_id} est le vôtre : le MJ ne s'invite pas."
+        too_many: "La liste compte 10 invités au plus."
     new:
       title: "Nouvelle partie"
       eyebrow: "Nouvelle partie"
