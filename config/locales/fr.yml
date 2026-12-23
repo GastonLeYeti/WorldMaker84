@@ -162,6 +162,10 @@ fr:
         reset_password_token: "Jeton de réinitialisation"
       party:
         name: "Nom de la partie"
+        size: "Taille de la partie"
+        weapons_count: "Nombre d'armes tirées"
+        creatures_count: "Nombre de créatures tirées"
+        pitch: "Pitch"
         status: "Statut de génération"
         statuses:
           generating: "En génération"
@@ -291,6 +295,7 @@ fr:
       not_a_number: "n'est pas un nombre"
       not_an_integer: "doit être un nombre entier"
       greater_than_or_equal_to: "doit être supérieur(e) ou égal(e) à %{count}"
+      less_than_or_equal_to: "doit être inférieur(e) ou égal(e) à %{count}"
       in: "doit être compris entre %{count}"
       confirmation: "ne correspond pas à %{attribute}"
       invalid: "n'est pas valide"
