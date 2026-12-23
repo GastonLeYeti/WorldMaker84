@@ -69,6 +69,28 @@ RSpec.describe "Party creation screen: calibration step", type: :request do
       expect(jobs.size).to eq(1)
     end
 
+    it "limits the key to the account: another account sending the same key creates its own party" do
+      key = SecureRandom.uuid
+      submit = lambda do
+        open_calibration
+        form = calibration_form
+        post form["action"], params: form_params(form, form).merge("party[name]" => "Les Brumes d'Ys", "party[creation_key]" => key),
+                             headers: { "X-CSRF-Token" => page_doc.at_css("meta[name='csrf-token']")["content"] }
+        Party.order(:id).last
+      end
+      first = submit.call
+      other = create(:user)
+      reset!
+      sign_in_with_token(other)
+      second = nil
+
+      expect { second = submit.call }.to change(Party, :count).by(1)
+      expect(response).to redirect_to("/parties/#{second.id}/partie-mj")
+      expect(second.id).not_to eq(first.id)
+      expect(second.party_memberships.pluck(:user_id, :role)).to eq([ [ other.id, "gm" ] ])
+      expect(second.creation_key).not_to eq(first.creation_key)
+    end
+
     it "gives every display of the step a new form key" do
       open_calibration
       first = calibration_form.at_css("input[name='party[creation_key]']")["value"]

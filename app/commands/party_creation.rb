@@ -43,8 +43,14 @@ class PartyCreation
               status: :generating, creation_key: creation_key, **draws)
   end
 
-  # Key of the submitted form (a UUID written in the form by the server).
-  def creation_key = @attributes[:creation_key].presence
+  # Digest of the account and of the key of the submitted form (a UUID written
+  # in the form by the server). The account is part of the digest: the same key
+  # sent by another account is another value, so the unique index never blocks
+  # it nor reveals that the key exists.
+  def creation_key
+    key = @attributes[:creation_key].presence
+    key && Digest::SHA256.hexdigest("#{@owner.id}:#{key}")
+  end
 
   # The party this very form already created for this game master, if any.
   def already_created
