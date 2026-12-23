@@ -63,10 +63,13 @@ RSpec.describe "Creation of a party", type: :request do
 
     # Control: the route exists and accepts the game master's official choice,
     # so that the 404 below comes from the scope, not from a missing route.
+    # The control legitimately enqueues its own generation job: the queue is
+    # emptied so that each example only observes the refused request.
     before do
       sign_in_through_form(game_master)
       create_party(creation_params(universe_id: official.id))
       expect(response).to have_http_status(:redirect)
+      ActiveJob::Base.queue_adapter.enqueued_jobs.clear
     end
 
     it "answers 404 to the forged id of another game master's own universe, reveals nothing and creates nothing" do
