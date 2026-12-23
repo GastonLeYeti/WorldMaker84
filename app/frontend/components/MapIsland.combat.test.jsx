@@ -51,7 +51,7 @@ const tableCombat = (current) => ({
     { id: 102, name: "Loup des brumes 1", kind: "hostile", current: current === 102 },
   ],
 })
-const ME = { participant_id: 101, hit_points: { current: 20, max: 20, state: null }, actions: { action: false, bonus_action: false, reaction: false }, movement: { used: 0, max: 6 } }
+const ME = { participant_id: 101, hit_points: { current: 20, max: 20, state: null }, actions: { action: false, bonus_action: false, reaction: false }, movement: { used: 0, max: 6, remaining: 6 } }
 
 // Fake consumer recording each subscription by channel.
 function fakeCable() {
@@ -125,7 +125,7 @@ describe("MapIsland combat, game master", () => {
   const gmCombat = {
     round: 2,
     participants: [
-      { id: 101, name: "Alia", kind: "player", initiative: 15, current: true, tied_with: [], character_id: 11, creature_token_id: null, hit_points: { current: 20, max: 20, state: null }, actions: { action: false, bonus_action: false, reaction: false }, movement: { used: 0, max: 6 } },
+      { id: 101, name: "Alia", kind: "player", initiative: 15, current: true, tied_with: [], character_id: 11, creature_token_id: null, hit_points: { current: 20, max: 20, state: null }, actions: { action: false, bonus_action: false, reaction: false }, movement: { used: 0, max: 6, remaining: 6 } },
     ],
   }
   const props = { characters: [{ id: 11, name: "Alia", token_id: 1 }], creatures: [{ id: 3, name: "Loup des brumes", hit_points: 22 }] }
