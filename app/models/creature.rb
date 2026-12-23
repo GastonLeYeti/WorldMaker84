@@ -7,6 +7,7 @@ class Creature < ApplicationRecord
 
   belongs_to :universe
   belongs_to :source_universe, class_name: "Universe", optional: true
+  has_many :creature_tokens, dependent: :restrict_with_error
 
   enum :rarity, Rarity::ENUM_VALUES, prefix: true, validate: true
 

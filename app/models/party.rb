@@ -8,6 +8,7 @@ class Party < ApplicationRecord
   has_many :game_sessions, dependent: :restrict_with_error
   has_many :characters, dependent: :restrict_with_error
   has_one :map_state, dependent: :restrict_with_error
+  has_many :combats, dependent: :restrict_with_error
 
   # Generation status, written by the server only (generation jobs): it is
   # never part of a request whitelist. Stored as text, checked in the database.

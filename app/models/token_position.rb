@@ -20,7 +20,7 @@ class TokenPosition < ApplicationRecord
     start = map&.start_points&.first
     return if start.nil?
 
-    x, y = Pawns::NearestFreeCell.call(cells: map.cells, start: start, taken: where(map_state: map).pluck(:x, :y))
+    x, y = Pawns::NearestFreeCell.call(cells: map.cells, start: start, taken: taken_cells(map))
     create_pawn!(map_state: map, character: character, x: x, y: y) if x
   end
 
@@ -35,7 +35,7 @@ class TokenPosition < ApplicationRecord
     start = map.start_points.first
     return if start.nil?
 
-    taken = where(map_state: map).pluck(:x, :y)
+    taken = taken_cells(map)
     map.party.characters.where.not(id: where(map_state: map).select(:character_id)).order(:id).each do |character|
       x, y = Pawns::NearestFreeCell.call(cells: map.cells, start: start, taken: taken)
       raise NoFreeCell if x.nil?
@@ -44,6 +44,10 @@ class TokenPosition < ApplicationRecord
       taken << [ x, y ]
     end
   end
+
+  # Cells holding a pawn or a creature instance.
+  def self.taken_cells(map) = where(map_state: map).pluck(:x, :y) + CreatureToken.where(map_state: map).pluck(:x, :y)
+  private_class_method :taken_cells
 
   # create! where losing the cell to a concurrent writer (unique index) is a
   # validation error, not a database exception. The savepoint keeps the caller's
@@ -75,6 +79,7 @@ class TokenPosition < ApplicationRecord
     return unless inside_grid?
 
     errors.add(:base, :occupied) if self.class.where(map_state_id: map_state_id, x: x, y: y).where.not(id: id).exists?
+    errors.add(:base, :occupied_by_creature) if CreatureToken.where(map_state_id: map_state_id, x: x, y: y).exists?
   end
 
   def character_in_map_party

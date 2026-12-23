@@ -29,9 +29,37 @@ Le mode combat est déclenché **à la main du MJ**, pas automatiquement par un 
 
 **[TRANCHÉ]** **Portée de déclenchement.** Chaque arme à distance a une **portée en cases**. Une cible est « à portée » si sa distance sur la grille est inférieure ou égale à cette portée, **en comptant les diagonales comme une case**, **et** si sa case est visible des joueurs (ligne de vue, hors brouillard de guerre — voir [`carte-et-brouillard-de-guerre.md`](carte-et-brouillard-de-guerre.md)). Le MJ déclenche toujours le combat à la main.
 
+## Créatures sur la carte
+
+**[TRANCHÉ]** Le MJ place sur une case libre de la carte (dans la grille, hors mur, sans pion ni autre créature) une créature du bestiaire de l'univers de la partie ; il peut la déplacer et la retirer. Chaque instance a ses propres **PV courants**, initialisés aux PV de la créature, sans jamais modifier le bestiaire. Plusieurs instances d'une même créature se distinguent par un numéro (« Loup des brumes 2 »).
+
+Une instance n'est transmise aux joueurs et à la TV que si sa case est **visible** des joueurs, selon la même règle que les pions : une créature hors de vue n'est jamais nommée côté joueur ni TV. Retirer une instance qui combat la retire aussi du combat.
+
+## Déroulement d'un combat
+
+**[TRANCHÉ]**
+
+- Il y a **au plus un combat actif** par partie (garanti aussi en base).
+- Le MJ démarre le combat en choisissant les participants : personnages ayant un pion sur la carte et instances de créatures de la carte. Le serveur lance l'initiative de chacun.
+- Le combat commence au **round 1** avec le premier participant. Le MJ passe au participant suivant ; après le dernier, on revient au premier et le round augmente.
+- Au **début du tour** d'un participant, son action, son action bonus, sa réaction et son déplacement sont remis à zéro.
+- Le MJ peut ajouter un participant en cours de combat (son initiative est lancée et il est inséré dans l'ordre, sans changer le participant courant ni le round) ou en retirer un (si c'était son tour, le tour passe au suivant).
+- Le MJ termine le combat.
+- Le MJ coche ou décoche l'action, l'action bonus et la réaction de tous les participants ; un joueur, celles de son personnage uniquement.
+
+## PV courants
+
+**[TRANCHÉ]** Les PV courants d'un personnage valent ses PV maximum tant que le MJ n'y a pas touché. Seul le MJ applique des **dégâts** ou des **soins** (un montant entier positif), en combat ou hors combat, à un personnage ou à une instance de créature : le résultat reste compris entre 0 et le maximum.
+
+Un joueur ne reçoit que ses propres PV, son état, ses actions et son déplacement ; ni les PV ni l'état des autres participants ne lui sont transmis, ni à la TV. La TV et la table reçoivent l'ordre d'initiative (noms, participant courant, round), les créatures n'y figurant que si leur case est visible.
+
+En temps réel, chaque joueur qui combat reçoit ces valeurs sur un flux personnel qui lui est propre (`party:<id>:player:<id du compte>`), à chaque changement : dégâts, soins, actions cochées, nouveau tour. Le flux de la table et celui de la TV ne portent que l'ordre public.
+
 ## Déplacement
 
-**[TRANCHÉ]** Un personnage se déplace de **6 cases par tour**, une case valant 1,5 m. La valeur s'affiche en cases (« 2 / 6 cases »).
+**[TRANCHÉ]** Un personnage se déplace de **6 cases par tour**, une case valant 1,5 m, la diagonale comptant pour une case. La valeur s'affiche en cases (« 2 / 6 cases ») et le compteur est calculé par le serveur.
+
+Pendant un combat, un joueur ne déplace son pion que pendant le tour de son personnage, dans la limite des cases restantes ; le MJ déplace les pions sans limite. Hors combat, le déplacement n'est pas limité.
 
 ## États de PV
 

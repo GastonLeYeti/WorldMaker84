@@ -131,6 +131,22 @@ Rails.application.routes.draw do
 
     get "partie-mj", to: "gm_party_tabs#show", as: :gm_party_tab
 
+    # Creature instances on the map and current hit points (damage, healing):
+    # game master only.
+    resources :creature_tokens, only: %i[create update destroy] do
+      patch :hit_points, on: :member, to: "creature_token_hit_points#update"
+    end
+    patch "characters/:id/hit_points", to: "character_hit_points#update", as: :character_hit_points
+
+    # Combat of the party: read by every member through the projection of his
+    # role, run by the game master; a player checks the actions of his own
+    # participant only.
+    resource :combat, only: %i[show create destroy] do
+      post :next_turn, to: "combat_turns#create"
+      patch :order, to: "combat_orders#update"
+      resources :participants, only: %i[create update destroy], controller: "combat_participants"
+    end
+
     # Sessions of the party (proposal, change, deletion: game master only) and
     # own attendance answer of the signed-in member.
     resources :game_sessions, only: %i[create update destroy] do

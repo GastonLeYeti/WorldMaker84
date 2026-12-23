@@ -232,8 +232,17 @@ fr:
               outside_grid: "La case doit se trouver dans la grille."
               on_wall: "Un pion ne peut pas être placé sur un mur."
               occupied: "Cette case est déjà occupée par un autre pion."
+              occupied_by_creature: "Une créature occupe déjà cette case."
             character:
               invalid: "doit appartenir à la partie de la carte."
+        creature_token:
+          attributes:
+            base:
+              outside_grid: "La case doit se trouver dans la grille."
+              on_wall: "Une créature ne peut pas être placée sur un mur."
+              occupied: "Cette case est déjà occupée par un pion ou une créature."
+            creature:
+              invalid: "doit appartenir à l'univers de la partie."
         map_state:
           attributes:
             cells:
@@ -782,6 +791,21 @@ fr:
   token_positions:
     errors:
       cell_not_visible: "Ce déplacement n'est pas possible."
+      not_your_turn: "Vous ne pouvez déplacer votre pion que pendant le tour de votre personnage."
+      movement_exceeded: "Ce déplacement dépasse les %{max} cases de votre tour (%{used} déjà utilisées)."
+  creature_tokens:
+    errors:
+      unpublished_map: "Publiez la carte avant d'y placer une créature."
+  combats:
+    errors:
+      no_participant: "Choisissez au moins un participant présent sur la carte."
+      already_active: "Un combat est déjà en cours dans cette partie."
+      not_active: "Aucun combat n'est en cours."
+      already_participant: "Ce participant prend déjà part au combat."
+      invalid_order: "Seuls les participants à égalité d'initiative peuvent changer de place."
+      not_on_map: "%{name} n'a pas de pion sur la carte."
+      invalid_hit_point_change: "Indiquez des dégâts ou des soins d'un montant entier supérieur à 0."
+      invalid_actions: "L'action, l'action bonus et la réaction valent oui ou non."
   maps:
     publish:
       success: "La carte est publiée aux joueurs."

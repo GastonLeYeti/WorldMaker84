@@ -11,6 +11,7 @@ class MapState < ApplicationRecord
 
   belongs_to :party
   has_many :token_positions, dependent: :restrict_with_error
+  has_many :creature_tokens, dependent: :restrict_with_error
 
   validates :width, :height, numericality: { only_integer: true, greater_than_or_equal_to: 1,
                                                    less_than_or_equal_to: MAX_SIZE }
