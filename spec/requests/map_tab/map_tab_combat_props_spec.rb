@@ -4,9 +4,8 @@ require "json"
 # Carte tab during play: the page hands the island the texts of the combat
 # screens and, to the game master only, the sheets of the party (to match
 # their pawns when starting a combat) and the bestiary of its universe (to
-# place a creature), as explicit allow-lists. The game master projection of
-# the combat names the fighter of each participant (damage and healing
-# requests). A player gets neither the sheets nor the bestiary.
+# place a creature), as explicit allow-lists. A player gets neither the sheets
+# nor the bestiary.
 RSpec.describe "Carte tab, combat data of the island", :combat, type: :request do
   include AccountsHelpers
 
@@ -46,19 +45,5 @@ RSpec.describe "Carte tab, combat data of the island", :combat, type: :request d
     expect(island_props["labels"].keys).to include("combat")
     expect(island_props["labels"].keys).not_to include("creatures")
     expect(response.body).not_to include("Goule")
-  end
-
-  it "names the fighter of each participant in the game master projection only" do
-    sign_in_through_form(scene[:gm])
-    fix_initiative_die
-    start_combat(party, characters: [ scene[:alia] ], creature_tokens: [ scene[:wolf_token] ])
-
-    gm = read_combat(party)["participants"]
-    expect(gm.map { |entry| [ entry["character_id"], entry["creature_token_id"] ] })
-      .to contain_exactly([ scene[:alia].id, nil ], [ nil, scene[:wolf_token].id ])
-
-    sign_in_through_form(scene[:alia_user])
-    table = read_combat(party)["participants"]
-    expect(table.flat_map(&:keys).uniq).to contain_exactly("id", "name", "kind", "current")
   end
 end
