@@ -27,10 +27,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_160000) do
     t.string "damage"
     t.integer "range"
     t.string "rarity"
+    t.string "category", default: "weapon", null: false
+    t.integer "armor_value", default: 0, null: false
     t.index ["source_universe_id"], name: "index_armories_on_source_universe_id"
     t.index ["universe_id"], name: "index_armories_on_universe_id"
     t.check_constraint "(kind IS NULL OR kind::text = 'power'::text OR kind::text = 'melee'::text AND range_type IS NULL OR kind::text = 'explosive'::text AND range_type::text = 'area'::text OR (kind::text = ANY (ARRAY['ranged'::character varying, 'thrown'::character varying]::text[])) AND range_type IS NOT NULL) AND NOT (kind IS NULL AND range_type IS NULL)", name: "armories_kind_range_type_consistent"
+    t.check_constraint "armor_value >= 0", name: "armories_armor_value_not_negative"
     t.check_constraint "btrim(name::text) <> ''::text", name: "armories_name_not_blank"
+    t.check_constraint "category::text <> 'weapon'::text OR armor_value = 0", name: "armories_weapon_without_armor"
+    t.check_constraint "category::text = ANY (ARRAY['weapon'::character varying, 'armor'::character varying]::text[])", name: "armories_category_known"
     t.check_constraint "damage IS NULL OR damage::text ~ '^[1-9][0-9]*d[1-9][0-9]*(\\+[0-9]+)?$'::text", name: "armories_damage_format"
     t.check_constraint "kind IS NULL OR (kind::text = ANY (ARRAY['melee'::character varying, 'ranged'::character varying, 'thrown'::character varying, 'explosive'::character varying, 'power'::character varying]::text[]))", name: "armories_kind_known"
     t.check_constraint "range IS NULL OR range >= 1", name: "armories_range_positive"
