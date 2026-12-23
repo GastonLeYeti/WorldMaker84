@@ -25,6 +25,7 @@ class Character < ApplicationRecord
   validate :bonus_skill_not_already_acquired
 
   has_one :token_position, dependent: :restrict_with_error
+  has_many :combat_participants, dependent: :restrict_with_error
   after_create { TokenPosition.place_initial!(self) }
 
   # Sum of the spread points (nil values count for 0).
@@ -36,6 +37,14 @@ class Character < ApplicationRecord
     constitution = Rules::CharacterSheet.call(race: race, job: job, points: { constitution: constitution_points.to_i })
                                         .characteristics.fetch(:constitution)
     Rules::CharacterSheet.max_hit_points(hit_die: job.hit_die, constitution_modifier: constitution[:modifier])
+  end
+
+  # Current hit points: the stored value once the game master changed them
+  # (NULL before), never above the maximum computed on read.
+  def current_hit_points
+    stored = self[:current_hit_points]
+    max = max_hit_points
+    stored.nil? ? max : [ stored, max ].min
   end
 
   private

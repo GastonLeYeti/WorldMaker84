@@ -9,6 +9,9 @@ class CharacterPolicy < ApplicationPolicy
   # Manual adjustment of the vision radius: the game master of the party only.
   def adjust_vision? = game_master?
 
+  # Damage and healing (current hit points): the game master of the party only.
+  def change_hit_points? = game_master?
+
   # Own sheets, plus every sheet of the parties the user is game master of.
   class Scope < ApplicationPolicy::Scope
     def resolve

@@ -46,13 +46,17 @@ class PartyVision
       visible
     end
 
-    # Sends fog_updated (the filtered map and the visible pawns) to the table
-    # and to the screen, for a history already refreshed with +visible+.
+    # Sends fog_updated (the filtered map, the visible pawns and creature
+    # instances) to the table and to the screen, for a history already
+    # refreshed with +visible+. During a combat the order is sent again: the
+    # creatures it lists depend on what the players see.
     def broadcast_fog(map, visible)
       message = { event: "fog_updated", map: TableProjection.map_state(map, visible: visible),
-                  tokens: TvProjection.tokens(map, visible: visible) }
+                  tokens: TvProjection.tokens(map, visible: visible),
+                  creature_tokens: TableProjection.creature_tokens(map, visible: visible) }
       ActionCable.server.broadcast(PartyChannel.stream_name(map.party_id, :table), message)
       TvScreenBroadcast.call(map.party_id) { message }
+      CombatBroadcast.combat(map.party) if Combat.active.exists?(party_id: map.party_id)
     end
 
     # Same as above for the map of a party, when it has one.
@@ -77,7 +81,8 @@ class PartyVision
     # What the table and the screen can see of +map+: visible cells, seen
     # cells and visible pawns. Two equal signatures need no new broadcast.
     def signature(map, visible = visible_cells(map))
-      [ visible, (map.seen_cells if map.fog_memory?), map.fog_memory?, TableProjection.visible_pawns(map, visible).map { |pawn| [ pawn.id, pawn.x, pawn.y ] } ]
+      [ visible, (map.seen_cells if map.fog_memory?), map.fog_memory?, TableProjection.visible_pawns(map, visible).map { |pawn| [ pawn.id, pawn.x, pawn.y ] },
+        TableProjection.creature_tokens(map, visible: visible) ]
     end
 
     private

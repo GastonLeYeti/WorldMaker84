@@ -3,7 +3,9 @@
 # otherwise). The game master moves any pawn, a player his own once the map is
 # published (TokenPositionPolicy#update?, a denial is a 404). The cell is
 # validated by the model (grid, wall, occupied); a refusal changes and
-# broadcasts nothing. The role never comes from the request.
+# broadcasts nothing. During a combat a player moves only during the turn of
+# his character, within the cells left (CombatMovement). The role never comes
+# from the request.
 class TokenPositionsController < ApplicationController
   include PartyScoped
 
@@ -15,12 +17,16 @@ class TokenPositionsController < ApplicationController
     return render_hidden_cell if hidden_from_player?(token)
 
     fog_before = PartyVision.signature(token.map_state)
-    if token.update(x: Integer(params[:x].to_s, 10), y: Integer(params[:y].to_s, 10))
+    combat_rule = CombatMovement.for(party, token, game_master: party.role_of(current_user) == "gm")
+    if move(token, combat_rule)
       broadcast_move(token, fog_before)
-      render json: move_message(token)
+      CombatBroadcast.game_master_only(party) if combat_rule
+      render json: move_message(token).merge(combat_rule ? { movement: combat_rule.movement } : {})
     else
       render json: { errors: token.errors.full_messages }, status: :unprocessable_content
     end
+  rescue CombatMovement::Refused => e
+    render json: { errors: [ e.message ] }, status: :unprocessable_content
   rescue ActiveRecord::RecordNotUnique
     render json: { errors: [ I18n.t("activerecord.errors.models.token_position.attributes.base.occupied") ] },
            status: :unprocessable_content
@@ -29,6 +35,14 @@ class TokenPositionsController < ApplicationController
   private
 
   def party_map_ids = MapState.where(party_id: party.id).select(:id)
+
+  # Saves the new cell, through the combat rule when one applies.
+  def move(token, combat_rule)
+    cell = [ Integer(params[:x].to_s, 10), Integer(params[:y].to_s, 10) ]
+    return token.update(x: cell[0], y: cell[1]) if combat_rule.nil?
+
+    combat_rule.move_to(cell) { token.update(x: cell[0], y: cell[1]) }
+  end
 
   def integer_coordinates?
     %i[x y].all? { |key| params[key].is_a?(Integer) || params[key].to_s.match?(/\A(0|[1-9]\d*)\z/) }

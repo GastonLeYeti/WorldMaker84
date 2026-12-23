@@ -40,25 +40,38 @@ class PartyChannel < ApplicationCable::Channel
   end
 
   # Map and pawns when the map is served to the subscriber, else the map key
-  # alone (nil): no pawn key at all, not even an empty list.
+  # alone (nil): no pawn key at all, not even an empty list. The creature
+  # instances seen by the subscriber and the active combat (projection of the
+  # role) are added only when there are some.
   def initial_state(membership)
     map = MapState.find_by(party_id: membership.party_id)
     state = { event: "initial_state", map: nil, presence: PartyPresence.snapshot(membership.party_id, membership.gm? ? :gm : :table) }
+    state.merge!(combat_of(membership))
     return state if map.nil? || !(membership.gm? || map.published?)
 
-    state.merge(membership.gm? ? gm_map(map, membership.party) : table_map(map))
+    state.merge(membership.gm? ? gm_map(map, membership.party) : table_map(map)).reject { |key, value| key == :creature_tokens && value.empty? }
   end
 
-  # The map, the pawns and the settings of the fog (memory, breakdown of the
-  # vision radius of every character): reserved to the game master.
+  # { combat: projection of the role } during a combat, {} otherwise.
+  def combat_of(membership)
+    combat = Combat.active_for(membership.party)
+    return {} if combat.nil?
+
+    { combat: membership.gm? ? GmProjection.combat(combat) : TableProjection.combat(combat, current_user) }
+  end
+
+  # The map, the pawns, the creature instances and the settings of the fog
+  # (memory, breakdown of the vision radius of every character): reserved to
+  # the game master.
   def gm_map(map, party)
-    { map: GmProjection.map_state(map), tokens: GmProjection.tokens(map),
+    { map: GmProjection.map_state(map), tokens: GmProjection.tokens(map), creature_tokens: GmProjection.creature_tokens(map),
       fog_memory: map.fog_memory, vision: GmProjection.vision(party) }
   end
 
-  # The fog is computed once for the map and the pawns of the player.
+  # The fog is computed once for the map, the pawns and the instances seen by the player.
   def table_map(map)
     visible = PartyVision.visible_cells(map)
-    { map: TableProjection.map_state(map, visible: visible), tokens: TableProjection.tokens(map, current_user, visible: visible) }
+    { map: TableProjection.map_state(map, visible: visible), tokens: TableProjection.tokens(map, current_user, visible: visible),
+      creature_tokens: TableProjection.creature_tokens(map, visible: visible) }
   end
 end

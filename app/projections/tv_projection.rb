@@ -13,13 +13,27 @@ class TvProjection
     state = { event: "initial_state", party: { name: party.name, mode: MODE } }
     map = party.map_state
     state.merge!(map_payload(map)) if map&.published?
-    state.merge(rolls: rolls(party))
+    state.merge(rolls: rolls(party), initiative: initiative(Combat.active_for(party)))
   end
 
   # Map and pawns, as sent on publication and on every edit of a published map.
   def self.map_payload(map)
     visible = PartyVision.visible_cells(map)
-    { map: TableProjection.map_state(map, visible: visible), tokens: tokens(map, visible: visible) }
+    { map: TableProjection.map_state(map, visible: visible), tokens: tokens(map, visible: visible),
+      creature_tokens: creature_tokens(map, visible: visible) }
+  end
+
+  # The creature instances standing on a visible cell, as the table sees them.
+  def self.creature_tokens(map, visible: PartyVision.visible_cells(map))
+    TableProjection.creature_tokens(map, visible: visible)
+  end
+
+  # Initiative band of the screen: round and order (names, kind, current),
+  # visible creatures only; nothing private. Nil without active combat.
+  def self.initiative(combat, visible: nil)
+    return nil if combat.nil? || !combat.active?
+
+    { round: combat.round, participants: TableProjection.public_participants(combat, visible) }
   end
 
   # The pawns standing on a visible cell: the screen sees what a player sees.

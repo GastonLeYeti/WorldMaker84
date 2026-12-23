@@ -13,6 +13,7 @@ class PartyOwnedRecords
 
   def delete_all
     delete_session_records
+    delete_combat_records
     delete_map_records
     [ Character, PartyInvitation, TvLink, PartyMembership ].each { |model| model.where(party_id: @party.id).delete_all }
   end
@@ -26,10 +27,19 @@ class PartyOwnedRecords
     sessions.delete_all
   end
 
-  # Token positions reference both the map and the characters of the party.
+  # Participants reference the combat, the characters and the creature instances.
+  def delete_combat_records
+    combats = Combat.where(party_id: @party.id)
+    combats.update_all(current_participant_id: nil)
+    CombatParticipant.where(combat_id: combats.select(:id)).delete_all
+    combats.delete_all
+  end
+
+  # Pawns and creature instances reference the map (pawns the characters too).
   def delete_map_records
     maps = MapState.where(party_id: @party.id)
     TokenPosition.where(map_state_id: maps.select(:id)).delete_all
+    CreatureToken.where(map_state_id: maps.select(:id)).delete_all
     maps.delete_all
   end
 end

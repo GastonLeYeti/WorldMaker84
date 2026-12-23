@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -90,6 +90,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "name", null: false
+    t.integer "current_hit_points"
     t.integer "vision_adjustment", default: 0, null: false
     t.index ["bonus_skill_id"], name: "index_characters_on_bonus_skill_id"
     t.index ["job_id"], name: "index_characters_on_job_id"
@@ -101,11 +102,64 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
     t.check_constraint "charisma_points >= 0", name: "characters_charisma_points_not_negative"
     t.check_constraint "constitution_points >= 0", name: "characters_constitution_points_not_negative"
     t.check_constraint "char_length(name::text) >= 1 AND char_length(name::text) <= 30", name: "characters_name_length"
+    t.check_constraint "current_hit_points >= 0", name: "characters_current_hit_points_not_negative"
     t.check_constraint "dexterity_points >= 0", name: "characters_dexterity_points_not_negative"
     t.check_constraint "intelligence_points >= 0", name: "characters_intelligence_points_not_negative"
     t.check_constraint "strength_points >= 0", name: "characters_strength_points_not_negative"
     t.check_constraint "wisdom_points >= 0", name: "characters_wisdom_points_not_negative"
     t.check_constraint "vision_adjustment >= -10 AND vision_adjustment <= 10", name: "characters_vision_adjustment_range"
+  end
+
+  create_table "combat_participants", force: :cascade do |t|
+    t.bigint "combat_id", null: false
+    t.bigint "character_id"
+    t.bigint "creature_token_id"
+    t.integer "position", null: false
+    t.integer "initiative", null: false
+    t.integer "dexterity", null: false
+    t.boolean "action_used", default: false, null: false
+    t.boolean "bonus_action_used", default: false, null: false
+    t.boolean "reaction_used", default: false, null: false
+    t.integer "movement_used", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["character_id"], name: "index_combat_participants_on_character_id"
+    t.index ["combat_id", "character_id"], name: "index_combat_participants_on_combat_id_and_character_id", unique: true, where: "(character_id IS NOT NULL)"
+    t.index ["combat_id", "creature_token_id"], name: "index_combat_participants_on_combat_id_and_creature_token_id", unique: true, where: "(creature_token_id IS NOT NULL)"
+    t.index ["combat_id"], name: "index_combat_participants_on_combat_id"
+    t.index ["creature_token_id"], name: "index_combat_participants_on_creature_token_id"
+    t.check_constraint "movement_used >= 0", name: "combat_participants_movement_not_negative"
+    t.check_constraint "num_nonnulls(character_id, creature_token_id) = 1", name: "combat_participants_one_fighter"
+  end
+
+  create_table "combats", force: :cascade do |t|
+    t.bigint "party_id", null: false
+    t.integer "round", default: 1, null: false
+    t.bigint "current_participant_id"
+    t.datetime "ended_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["party_id"], name: "index_combats_on_party_id"
+    t.index ["party_id"], name: "index_combats_one_active_per_party", unique: true, where: "(ended_at IS NULL)"
+    t.check_constraint "round >= 1", name: "combats_round_positive"
+  end
+
+  create_table "creature_tokens", force: :cascade do |t|
+    t.bigint "map_state_id", null: false
+    t.bigint "creature_id", null: false
+    t.integer "x", null: false
+    t.integer "y", null: false
+    t.integer "number", null: false
+    t.integer "current_hit_points", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["creature_id"], name: "index_creature_tokens_on_creature_id"
+    t.index ["map_state_id", "creature_id", "number"], name: "index_creature_tokens_on_map_creature_number", unique: true
+    t.index ["map_state_id", "x", "y"], name: "index_creature_tokens_on_map_state_id_and_x_and_y", unique: true
+    t.index ["map_state_id"], name: "index_creature_tokens_on_map_state_id"
+    t.check_constraint "current_hit_points >= 0", name: "creature_tokens_current_hit_points_not_negative"
+    t.check_constraint "number >= 1", name: "creature_tokens_number_positive"
+    t.check_constraint "x >= 0 AND y >= 0", name: "creature_tokens_coordinates_not_negative"
   end
 
   create_table "creatures", force: :cascade do |t|
@@ -401,6 +455,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
   add_foreign_key "characters", "races", on_delete: :restrict
   add_foreign_key "characters", "skills", column: "bonus_skill_id", on_delete: :restrict
   add_foreign_key "characters", "users", on_delete: :restrict
+  add_foreign_key "combat_participants", "characters"
+  add_foreign_key "combat_participants", "combats"
+  add_foreign_key "combat_participants", "creature_tokens"
+  add_foreign_key "combats", "combat_participants", column: "current_participant_id", on_delete: :nullify
+  add_foreign_key "combats", "parties"
+  add_foreign_key "creature_tokens", "creatures"
+  add_foreign_key "creature_tokens", "map_states"
   add_foreign_key "creatures", "universes", column: "source_universe_id", on_delete: :restrict
   add_foreign_key "creatures", "universes", on_delete: :restrict
   add_foreign_key "dice_rolls", "parties", on_delete: :restrict
