@@ -793,6 +793,9 @@ fr:
       cell_not_visible: "Ce déplacement n'est pas possible."
       not_your_turn: "Vous ne pouvez déplacer votre pion que pendant le tour de votre personnage."
       movement_exceeded: "Ce déplacement dépasse les %{max} cases de votre tour (%{used} déjà utilisées)."
+  creature_tokens:
+    errors:
+      unpublished_map: "Publiez la carte avant d'y placer une créature."
   combats:
     errors:
       no_participant: "Choisissez au moins un participant présent sur la carte."

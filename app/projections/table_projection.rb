@@ -58,8 +58,7 @@ class TableProjection
   def self.public_participants(combat, visible = nil)
     participants = combat.participants.includes(character: :token_position, creature_token: :creature).to_a
     if participants.any?(&:creature_token_id)
-      visible ||= PartyVision.visible_cells(combat.party.map_state) if combat.party.map_state
-      visible ||= Set.new
+      visible ||= PartyVision.visible_cells(combat.party.map_state)
     end
     participants.select { |participant| participant.character_id || visible.include?(participant.cell) }.map do |participant|
       { id: participant.id, name: participant.name, kind: participant.kind,
