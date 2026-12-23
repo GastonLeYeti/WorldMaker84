@@ -20,9 +20,16 @@ RSpec.describe PlayerCombatChannel, type: :channel do
     expect(subscription.streams).to contain_exactly(described_class.stream_name(party.id, player.id))
   end
 
-  it "rejects the game master, a stranger, a player of another party and a forged party id" do
+  it "accepts the game master of the party without any stream" do
+    subscribe_as(member_of(party, :game_master), party.id)
+
+    expect(subscription).to be_confirmed
+    expect(subscription.streams).to be_empty
+  end
+
+  it "rejects a stranger, a player of another party and a forged party id" do
     other_party = create(:party, :ready)
-    [ [ member_of(party, :game_master), party.id ], [ create(:user), party.id ], [ member_of(other_party, :player), party.id ],
+    [ [ create(:user), party.id ], [ member_of(other_party, :player), party.id ],
       [ player, other_party.id ], [ player, { "id" => party.id } ] ].each do |user, party_id|
       subscribe_as(user, party_id)
 
