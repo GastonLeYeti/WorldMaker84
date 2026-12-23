@@ -2,12 +2,15 @@
 # the creation of a party: readable identifiers, 10 at most, no duplicate,
 # never the game master himself, each one an existing account that is not
 # deleted (a deleted account is reported exactly like an unknown one). Gives
-# the accounts in the order typed and one message per faulty identifier.
+# the accounts in the order typed and one message per faulty identifier. A list
+# longer than the maximum is refused as a whole, before any account is looked
+# up: the answer cannot be used to find out which identifiers exist.
 class PreparedInviteeResolution
   attr_reader :accounts, :errors
 
   def initialize(readable_ids:, game_master:)
-    @readable_ids = Array(readable_ids).grep(String).map { |id| id.strip.upcase }.compact_blank
+    @submitted = Array(readable_ids)
+    @readable_ids = @submitted.grep(String).map { |id| id.strip.upcase }.compact_blank
     @game_master = game_master
     @accounts = []
     @errors = []
@@ -15,7 +18,8 @@ class PreparedInviteeResolution
 
   # Returns self; #valid? tells whether the list can be stored.
   def call
-    @errors << message(:too_many) if @readable_ids.size > PartyPreparedInvitee::MAX
+    return refuse_oversized_list if @submitted.size > PartyPreparedInvitee::MAX
+
     found = User.where(deleted_at: nil, readable_id: @readable_ids.uniq).index_by(&:readable_id)
     @readable_ids.each_with_index { |readable_id, index| resolve(readable_id, index, found) }
     self
@@ -24,6 +28,12 @@ class PreparedInviteeResolution
   def valid? = errors.empty?
 
   private
+
+  # Counted on the entries received, before any cleaning or deduplication.
+  def refuse_oversized_list
+    @errors << message(:too_many)
+    self
+  end
 
   def resolve(readable_id, index, found)
     return @errors << message(:duplicate, readable_id) if @readable_ids.index(readable_id) < index
