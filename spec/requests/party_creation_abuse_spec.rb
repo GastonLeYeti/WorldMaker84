@@ -25,6 +25,12 @@ RSpec.describe "Abuse protections of a party creation", type: :request do
     expect(creation_row_counts).to eq(before)
   end
 
+  it "announces the bound on the name field" do
+    get "/parties/new", params: { step: 3, universe_id: "blank" }
+
+    expect(Nokogiri::HTML(response.body).at_css("#party-name")["maxlength"]).to eq("80")
+  end
+
   it "bounds the name in the database too" do
     party = create(:party)
 
