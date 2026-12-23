@@ -839,7 +839,6 @@ fr:
         duplicate: "L'identifiant %{readable_id} figure plusieurs fois dans la liste."
         self: "L'identifiant %{readable_id} est le vôtre : le MJ ne s'invite pas."
         too_many: "La liste compte 10 invités au plus."
-        rate_limited: "Trop de vérifications d'identifiants : réessayez dans quelques minutes."
     new:
       title: "Nouvelle partie"
       eyebrow: "Nouvelle partie"
@@ -887,6 +886,9 @@ fr:
       compose:
         name: "Composer un univers"
         reason: "Bientôt disponible : piochez races, métiers et armes dans plusieurs univers officiels, élément par élément."
+    creation:
+      errors:
+        rate_limited: "Trop de créations de parties : patientez quelques minutes avant de recommencer."
     cancel:
       button: "Annuler la partie"
       dialog:
