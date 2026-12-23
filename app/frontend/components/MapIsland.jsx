@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { fill } from "../lib/fill"
+import { combatUrls, sendJson } from "../lib/combatRequests"
 import { requestMove } from "../lib/moveToken"
+import CombatPanel from "./combat/CombatPanel"
+import CreaturePanel from "./combat/CreaturePanel"
+import PlayerCombatPanel from "./combat/PlayerCombatPanel"
+import TurnAnnouncer from "./combat/TurnAnnouncer"
 import MapCanvas from "./MapCanvas"
 import MapGeneration from "./MapGeneration"
 import MapPublication from "./MapPublication"
@@ -53,13 +58,28 @@ function FogSummary({ id, map, template }) {
   )
 }
 
+// Creature instances drawn as hostile pawns beside the pawns of the characters
+// (their own id space, hence the prefixed key).
+function withCreatures(tokens, creatureTokens) {
+  return [...tokens, ...creatureTokens.map((token) => ({ ...token, id: `creature-${token.id}`, creatureId: token.id, kind: "hostile" }))]
+}
+
 // Map island: draws the map and the pawns the server sends through the
 // PartyChannel (same component for the game master and the players). A move
 // is a PATCH over HTTP; the island never writes on the WebSocket and
-// computes no rule: the server accepts or refuses, and says why.
-export default function MapIsland({ partyId, role, labels, createCable, mapPublished }) {
-  const { map, tokens, ready, fogMemory, vision, applyMove, refresh } = usePartyChannel(partyId, role, createCable)
+// computes no rule: the server accepts or refuses, and says why. With
+// combat labels the table also shows the combat (game master panel or player
+// panel), the creatures on the map and announces each turn.
+//   characters, creatures (game master only): sheets { id, name, token_id }
+//   and bestiary entries { id, name, hit_points } of the party
+export default function MapIsland({ partyId, role, labels, createCable, mapPublished, characters = [], creatures = [] }) {
+  const withCombat = Boolean(labels.combat)
+  const { map, tokens, ready, fogMemory, vision, combat, me, creatureTokens, applyMove, refresh } = usePartyChannel(partyId, role, createCable, withCombat)
   const [refusal, setRefusal] = useState("")
+  const [pickedCell, setPickedCell] = useState(null)
+  // Once a combat was seen, its end is announced.
+  const [wasActive, setWasActive] = useState(false)
+  if (combat && !wasActive) setWasActive(true)
   const [zoomIndex, setZoomIndex] = useState(ZOOM_STEPS.indexOf(1))
   const frame = useRef(null)
   const fogSummaryId = useId()
@@ -72,12 +92,22 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
       setRefusal("")
       if (x < 0 || y < 0 || x >= map.width || y >= map.height) return false
       if (x === token.x && y === token.y) return false
+      if (token.creatureId) {
+        const answer = await sendJson("PATCH", combatUrls(partyId).creatureToken(token.creatureId), { x, y })
+        if (!answer.ok) {
+          setRefusal(answer.reason || labels.move_refused)
+          return false
+        }
+        applyMove({ event: "creature_token_saved", creature_token: answer.data.creature_token })
+        return true
+      }
       const result = await requestMove(partyId, token.id, x, y)
       if (!result.ok) {
         setRefusal(result.reason || labels.move_refused)
         return false
       }
       applyMove(result.move)
+      if (result.move?.movement) applyMove({ event: "me_updated", me: { movement: result.move.movement } })
       return true
     },
     [partyId, map, labels.move_refused, applyMove],
@@ -113,9 +143,10 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
   const hud = Boolean(labels.hud)
   const fitted = map ? cellSizeFor(map, available.width, hud ? available.height : 0) : 0
   const cell = Math.min(MAX_DISPLAY_CELL, Math.round(fitted * zoom))
+  const placing = withCombat && role === "gm"
   const canvas = (
     <div ref={frame} className="map-island__frame">
-      <MapCanvas map={map} tokens={tokens} cell={cell} role={role} onDrop={drop} />
+      <MapCanvas map={map} tokens={withCombat ? withCreatures(tokens, creatureTokens) : tokens} cell={cell} role={role} onDrop={drop} onCellPress={placing ? (x, y) => setPickedCell({ x, y }) : undefined} />
       {!map && labels.empty && <p className="map-island__empty">{labels.empty}</p>}
     </div>
   )
@@ -137,6 +168,7 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
               role={role}
               mapPublished={mapPublished}
               labels={labels}
+              combatState={withCombat ? { combat } : undefined}
               fog={{
                 memory: fogMemory,
                 vision,
@@ -145,9 +177,12 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
               }}
             />}
           {map && (
-            <MapSelectionPanel count={tokens.length} labels={labels}>
-              <MapTokenList tokens={tokens} role={role} labels={labels} onMove={move} />
-            </MapSelectionPanel>
+            <div className="map-hud__side">
+              {withCombat && <CombatPanels partyId={partyId} role={role} combat={combat} me={me} tokens={tokens} creatureTokens={creatureTokens} characters={characters} creatures={creatures} pickedCell={pickedCell} labels={labels} applyMove={applyMove} onError={setRefusal} />}
+              <MapSelectionPanel count={tokens.length} labels={labels}>
+                <MapTokenList tokens={tokens} role={role} labels={labels} onMove={move} />
+              </MapSelectionPanel>
+            </div>
           )}
           {map && labels.legend && (
             <MapLegendPanel
@@ -161,6 +196,7 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
           )}
         </div>
         {alert}
+        {withCombat && <TurnAnnouncer combat={combat} me={me} wasActive={wasActive} labels={labels.combat} />}
       </section>
     )
   }
@@ -175,5 +211,31 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
       {alert}
       {map && <MapTokenList tokens={tokens} role={role} labels={labels} onMove={move} />}
     </section>
+  )
+}
+
+// Combat side of the table: for the game master the combat panel and the
+// creatures; for a player his combat panel, during a combat only.
+function CombatPanels({ partyId, role, combat, me, tokens, creatureTokens, characters, creatures, pickedCell, labels, applyMove, onError }) {
+  const setCombat = (next) => applyMove({ event: "combat_updated", combat: next })
+  if (role !== "gm") {
+    if (!combat) return null
+    return <PlayerCombatPanel partyId={partyId} combat={combat} me={me} labels={labels.combat} onMe={(values) => applyMove({ event: "me_updated", me: values })} onError={onError} />
+  }
+  return (
+    <>
+      <CombatPanel partyId={partyId} combat={combat} characters={characters} tokens={tokens} creatureTokens={creatureTokens} labels={labels.combat} onCombat={setCombat} onError={onError} />
+      <CreaturePanel
+        partyId={partyId}
+        creatures={creatures}
+        creatureTokens={creatureTokens}
+        pickedCell={pickedCell}
+        labels={labels.creatures}
+        hpLabels={labels.combat.initiative_order}
+        onSaved={(token) => applyMove({ event: "creature_token_saved", creature_token: token })}
+        onRemoved={(id) => applyMove({ event: "creature_token_removed", id })}
+        onError={onError}
+      />
+    </>
   )
 }

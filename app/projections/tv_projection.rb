@@ -6,14 +6,17 @@
 class TvProjection
   HISTORY_SIZE = 10
   MODE = "exploration".freeze
+  COMBAT_MODE = "combat".freeze
 
   # Message transmitted to a screen alone when it subscribes. `map` and
-  # `tokens` exist only while the map is published.
+  # `tokens` exist only while the map is published. The mode is "combat"
+  # while a combat is active.
   def self.initial_state(party)
-    state = { event: "initial_state", party: { name: party.name, mode: MODE } }
+    combat = Combat.active_for(party)
+    state = { event: "initial_state", party: { name: party.name, mode: combat ? COMBAT_MODE : MODE } }
     map = party.map_state
     state.merge!(map_payload(map)) if map&.published?
-    state.merge(rolls: rolls(party), initiative: initiative(Combat.active_for(party)))
+    state.merge(rolls: rolls(party), initiative: initiative(combat))
   end
 
   # Map and pawns, as sent on publication and on every edit of a published map.

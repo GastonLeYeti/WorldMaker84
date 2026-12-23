@@ -20,12 +20,24 @@ function defaultCable() {
   return createConsumer(`/cable?tv_secret=${encodeURIComponent(secretOfAddress())}`)
 }
 
+// Creature instances seen by the players, drawn as hostile pawns.
+function withCreatures(tokens, creatureTokens) {
+  return [...tokens, ...creatureTokens.map((token) => ({ ...token, id: `creature-${token.id}`, kind: "hostile" }))]
+}
+
 // Content of the screen as the server last said it: nothing before the
 // initial state. Pure: the same message always gives the same state.
 function applyMessage(state, data) {
   switch (data?.event) {
     case "initial_state":
-      return { party: data.party, map: data.map ?? null, tokens: data.tokens ?? [], rolls: (data.rolls ?? []).slice(-HISTORY_SIZE), initiative: data.initiative ?? null }
+      return {
+        party: data.party,
+        map: data.map ?? null,
+        tokens: data.tokens ?? [],
+        creatureTokens: data.creature_tokens ?? [],
+        rolls: (data.rolls ?? []).slice(-HISTORY_SIZE),
+        initiative: data.initiative ?? null,
+      }
     case "token_moved":
       return state && {
         ...state,
@@ -34,7 +46,12 @@ function applyMessage(state, data) {
     case "fog_updated":
     case "map_published":
     case "map_updated":
-      return state && { ...state, map: data.map, tokens: data.tokens ?? [] }
+      return state && { ...state, map: data.map, tokens: data.tokens ?? [], creatureTokens: data.creature_tokens ?? state.creatureTokens ?? [] }
+    case "creature_tokens_updated":
+      return state && { ...state, creatureTokens: data.creature_tokens ?? [] }
+    case "combat_updated":
+      // The mode of the header follows the combat: an order means a combat.
+      return state && { ...state, initiative: data.initiative ?? null, party: { ...state.party, mode: data.initiative ? "combat" : "exploration" } }
     case "dice_rolled":
       if (!state || state.rolls.some((roll) => roll.id === data.id)) return state
       return { ...state, rolls: [...state.rolls, data].slice(-HISTORY_SIZE) }
@@ -100,7 +117,7 @@ export default function TvScreen({ partyId, labels, createCable }) {
       {screen ? (
         <div className="tv-screen__body">
           {screen.map ? (
-            <TvMapStage map={screen.map} tokens={screen.tokens} label={labels.stage} />
+            <TvMapStage map={screen.map} tokens={withCreatures(screen.tokens, screen.creatureTokens ?? [])} label={labels.stage} />
           ) : (
             <p className="tv-page__waiting">{labels.waiting}</p>
           )}

@@ -1,6 +1,10 @@
 import { useState } from "react"
 import ActionEconomy from "../components/combat/ActionEconomy"
 import ActionPicker from "../components/combat/ActionPicker"
+import ActionToggles from "../components/combat/ActionToggles"
+import CombatPanel from "../components/combat/CombatPanel"
+import CreaturePanel from "../components/combat/CreaturePanel"
+import PlayerCombatPanel from "../components/combat/PlayerCombatPanel"
 import CombatModeToggle from "../components/combat/CombatModeToggle"
 import FogLegend from "../components/combat/FogLegend"
 import InitiativeOrder from "../components/combat/InitiativeOrder"
@@ -54,7 +58,33 @@ function OnPlane({ children }) {
   return <div className="ds-card ds-e1">{children}</div>
 }
 
+// The combat panels stand in the right column of the table HUD.
+function OnSide({ children }) {
+  return (
+    <div className="map-island map-island--hud">
+      <div className="map-hud">
+        <div className="map-hud__side">{children}</div>
+      </div>
+    </div>
+  )
+}
+
+function CombatPanelPreview({ combat: initial, ...props }) {
+  const [combat, setCombat] = useState(initial)
+  return <OnSide><CombatPanel combat={combat} onCombat={setCombat} onError={noop} {...props} /></OnSide>
+}
+
+function ActionTogglesPreview({ actions: initial, ...props }) {
+  const [actions, setActions] = useState(initial)
+  const keys = { action_used: "action", bonus_action_used: "bonus_action", reaction_used: "reaction" }
+  return <OnPlane><ActionToggles actions={actions} onChange={(field, used) => setActions({ ...actions, [keys[field]]: used })} {...props} /></OnPlane>
+}
+
 export const COMBAT_PREVIEWS = {
+  "combat-panel": CombatPanelPreview,
+  "creature-panel": (props) => <OnSide><CreaturePanel onSaved={noop} onRemoved={noop} onError={noop} {...props} /></OnSide>,
+  "player-combat-panel": (props) => <OnSide><PlayerCombatPanel onMe={noop} onError={noop} {...props} /></OnSide>,
+  "action-toggles": ActionTogglesPreview,
   "initiative-order": (props) => <InitiativeOrder onMove={noop} {...props} />,
   "action-economy": ActionEconomy,
   "movement-meter": (props) => <OnPlane><MovementMeter {...props} /></OnPlane>,

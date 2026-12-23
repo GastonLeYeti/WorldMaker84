@@ -7,7 +7,8 @@ import Pawn from "./Pawn"
 // the server computed (initiative, then Dexterity). The server alone decides
 // the order, the current turn, the ties and the hit points; this component only
 // shows them.
-//   participants: [{ id, name, kind, initiative, current?, tie?, hp?: { current, max, state } }]
+//   participants: [{ id, name, kind, initiative?, current?, tie?, hp?: { current, max, state } }]
+//   (no initiative: the total is not shown, as for a player who never gets it)
 //   showHp: game master only (the server omits hp elsewhere; the TV never shows it)
 //   size: "default" or "tv" (large characters, names only)
 //   onMove(id, "earlier" | "later"): the game master reorders a perfect tie
@@ -48,7 +49,7 @@ function Row({ participant, neighbours: [before, after], labels, showHp, canMove
         {current && <span className="ds-visually-hidden"> — {labels.current}</span>}
       </span>
       {tie && <span className="ds-chip ds-chip--warning">{labels.tie}</span>}
-      {!tv && (
+      {!tv && initiative != null && (
         <span className="initiative-order__total" aria-label={fill(labels.initiative, { total: initiative })}>
           {initiative}
         </span>

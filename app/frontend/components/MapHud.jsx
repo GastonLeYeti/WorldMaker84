@@ -1,3 +1,4 @@
+import { fill } from "../lib/fill"
 import CombatModeToggle from "./combat/CombatModeToggle"
 import MapZoomControl from "./combat/MapZoomControl"
 import MapFogControls from "./MapFogControls"
@@ -16,7 +17,10 @@ const LEGEND_CELLS = [
 // shown, never switched from here: Exploration is the only one available, and
 // the combat segment says so. The vision note only says who sees what: the
 // fog itself is drawn by the map canvas.
-export function MapContextPanel({ partyId, role, mapPublished, labels, fog }) {
+// With +combatState+ ({ combat } once the combat screens are served) the mode
+// follows the server: Combat during a combat, with its round, Exploration
+// otherwise, with who starts one.
+export function MapContextPanel({ partyId, role, mapPublished, labels, fog, combatState }) {
   const hud = labels.hud
   return (
     <section className="map-hud__panel map-hud__context ds-plane ds-e2" aria-labelledby="map-hud-context-title">
@@ -24,7 +28,17 @@ export function MapContextPanel({ partyId, role, mapPublished, labels, fog }) {
         {hud.context_title}
       </h2>
       <div className="map-hud__block">
-        <CombatModeToggle mode="exploration" combatAvailable={false} reason={hud.combat_unavailable} onChange={() => {}} labels={hud} />
+        {combatState ? (
+          <CombatModeToggle
+            mode={combatState.combat ? "combat" : "exploration"}
+            readOnly
+            reason={combatState.combat ? fill(labels.combat.round_status, { round: combatState.combat.round }) : role === "gm" ? labels.combat.start_hint : labels.combat.player_hint}
+            onChange={() => {}}
+            labels={hud}
+          />
+        ) : (
+          <CombatModeToggle mode="exploration" combatAvailable={false} reason={hud.combat_unavailable} onChange={() => {}} labels={hud} />
+        )}
       </div>
       <div className="map-hud__block">
         <span className="map-hud__label">{hud.vision}</span>
