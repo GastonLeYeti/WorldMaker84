@@ -25,13 +25,20 @@ class Party < ApplicationRecord
   # referential; "all of them" (NULL) stays available beyond it.
   MAX_DRAW = 1000
 
+  # Longest name of a party, in characters; mirrored by the
+  # parties_name_max_length CHECK constraint.
+  NAME_MAX_LENGTH = 80
+
   # Technical bound of the pitch, in characters: wide enough for a detailed
   # pitch (about 3,000 words, several pages), it only caps the size of the
   # stored text and of the input sent to the generation. Not a functional
   # limit; mirrored by the parties_pitch_max_length CHECK constraint.
   PITCH_MAX_LENGTH = 20_000
 
-  validates :name, presence: true
+  validates :name, presence: true, length: { maximum: NAME_MAX_LENGTH }
+  # PostgreSQL text cannot hold a null byte: refused here rather than raised by
+  # the database.
+  validates :name, :pitch, format: { without: /\0/, allow_blank: true }
   # Elements drawn per section; NULL stands for "all of them".
   validates :weapons_count, :creatures_count, allow_nil: true, numericality: {
     only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: MAX_DRAW
