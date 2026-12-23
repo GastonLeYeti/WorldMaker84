@@ -26,7 +26,8 @@ class GmProjection
   end
 
   # The whole combat for the game master: every participant in order with its
-  # initiative, tie, hit points, state, action economy and movement. Nil
+  # fighter (character_id or creature_token_id, for the damage and healing
+  # requests), initiative, tie, hit points, state, action economy and movement. Nil
   # without combat.
   def self.combat(combat)
     return nil if combat.nil?
@@ -38,6 +39,7 @@ class GmProjection
   def self.combat_participant(participant, combat, participants)
     {
       id: participant.id, name: participant.name, kind: participant.kind, initiative: participant.initiative,
+      character_id: participant.character_id, creature_token_id: participant.creature_token_id,
       current: participant.id == combat.current_participant_id,
       tied_with: participants.filter_map { |other| other.id if other.id != participant.id && other.order_key == participant.order_key },
       hit_points: hit_points(participant.current_hit_points, participant.max_hit_points),
