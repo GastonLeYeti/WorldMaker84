@@ -1,4 +1,11 @@
 require "active_support/core_ext/integer/time"
+require_relative "../../lib/local_play/network"
+
+# Local play mode (WM84_LOCAL_PLAY=1, started by bin/play): the application
+# runs on one computer of the household and is reached over the home network
+# in plain HTTP. Only the transport settings below differ; CSRF, Pundit and the
+# security headers stay as in any production deployment.
+local_play = LocalPlay.enabled?
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -86,6 +93,24 @@ Rails.application.configure do
 
   # Only use :id for inspections in production.
   config.active_record.attributes_for_inspect = [ :id ]
+
+  # Local play overrides, applied only with WM84_LOCAL_PLAY=1 (the hosting
+  # settings above stay as they are):
+  # - plain HTTP over the home network, which has no certificate: no SSL
+  #   redirect, no Strict-Transport-Security, no Secure cookie, e-mail links in http;
+  # - no mail server: e-mails are never sent;
+  # - only the .local name of the computer and its private addresses are
+  #   accepted, as Host and as Action Cable origin.
+  if local_play
+    config.force_ssl = false
+    config.action_mailer.default_url_options = config.action_mailer.default_url_options.merge(protocol: "http")
+    config.action_mailer.perform_deliveries = false
+
+    play_hosts = LocalPlay::Network.hosts
+    config.hosts = play_hosts
+    config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+    config.action_cable.allowed_request_origins = LocalPlay::Network.cable_origins(play_hosts)
+  end
 
   # Enable DNS rebinding protection and other `Host` header attacks.
   # config.hosts = [
