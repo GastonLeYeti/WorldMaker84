@@ -1,0 +1,123 @@
+#!/usr/bin/env ruby
+# Starts WorldMaker84 for a game at home: the application runs on this
+# computer in production mode (precompiled assets, Solid Queue and Action Cable
+# in Puma) and the other devices of the household open it over the local
+# network, in plain HTTP. See "Jouer à la maison" in docs/environnement-dev.md.
+#
+#   bin/play                      prepares the databases and assets, then serves
+#   bin/play prepare MJ=#ABC-1234 prepares the party of the game (play:prepare)
+APP_ROOT = File.expand_path("..", __dir__)
+
+# The bundle is set up before any other require (see bin/dev).
+require_relative "../config/boot"
+
+require_relative "../lib/dev_support/database_url"
+require_relative "../lib/dev_support/ports"
+require_relative "../lib/local_play/network"
+require_relative "../lib/local_play/secret_key"
+
+# Fixed HTTP port of the local play mode, overridable with WM84_PLAY_PORT.
+DEFAULT_PORT = 8484
+
+# Stops bin/play with +message+ on stderr and a non-zero exit code.
+def abort_with(message)
+  warn "bin/play: #{message}"
+  exit 1
+end
+
+# Port given by WM84_PLAY_PORT, otherwise DEFAULT_PORT.
+def play_port
+  DevSupport::Ports.parse(ENV["WM84_PLAY_PORT"]) || DEFAULT_PORT
+rescue DevSupport::Ports::Invalid
+  abort_with("WM84_PLAY_PORT must be a whole number between 1 and 65535")
+end
+
+# The play port, which must be free to start the server.
+def select_port
+  port = play_port
+  abort_with("port #{port} is already in use (is bin/play already running?); set WM84_PLAY_PORT") unless DevSupport::Ports.free?(port)
+  port
+end
+
+# Hosts allowed in local play: WM84_PLAY_HOSTS, or the .local name and the
+# private addresses of this computer.
+def select_hosts
+  LocalPlay::Network.hosts
+rescue LocalPlay::Network::Invalid => error
+  abort_with(error.message)
+end
+
+# Checks the inputs that would otherwise fail later with a less clear message.
+def check_environment
+  DevSupport::DatabaseUrl.verify!(ENV["DATABASE_URL"])
+  abort_with("JavaScript dependencies are missing: run bin/setup first") unless File.directory?(File.join(APP_ROOT, "node_modules"))
+rescue DevSupport::DatabaseUrl::Invalid => error
+  abort_with(error.message)
+end
+
+# Environment shared by every command started by bin/play.
+def play_environment(hosts, port)
+  {
+    "RAILS_ENV" => "production",
+    LocalPlay::FLAG => "1",
+    LocalPlay::Network::HOSTS_VARIABLE => hosts.join(","),
+    "SECRET_KEY_BASE" => LocalPlay::SecretKey.read_or_create(File.join(APP_ROOT, LocalPlay::SecretKey::RELATIVE_PATH)),
+    "MAILER_HOST" => hosts.first,
+    "MAILER_SENDER" => ENV["MAILER_SENDER"].to_s.strip.empty? ? "WorldMaker84 <no-reply@#{hosts.first}>" : ENV["MAILER_SENDER"],
+    "SOLID_QUEUE_IN_PUMA" => "1",
+    "PORT" => port.to_s,
+    "WM84_PLAY_PORT" => port.to_s
+  }.compact
+end
+
+# Runs +command+ with +env+, stopping bin/play when it fails.
+def run_step(title, env, *command)
+  puts "== #{title} =="
+  $stdout.flush
+  system(env, *command, chdir: APP_ROOT) || abort_with("#{title.downcase} failed")
+end
+
+# Prints the addresses to open on the other devices and how to stop.
+def announce(hosts, port)
+  puts
+  puts "== WorldMaker84 is ready for the game =="
+  puts "Open on the phones, tablets and TV of the household:"
+  hosts.each { |host| puts "  http://#{host}:#{port}" }
+  puts "Stop: Ctrl+C in this terminal. Database: #{ENV['WM84_PLAY_DATABASE'].to_s.strip.empty? ? 'wm84_play' : ENV['WM84_PLAY_DATABASE'].strip} (kept between games)."
+  puts
+  $stdout.flush
+end
+
+# Puma command, wrapped in caffeinate on macOS so that the computer does not
+# fall asleep while the game runs.
+def server_command(port)
+  server = [ "bin/rails", "server", "-b", "0.0.0.0", "-p", port.to_s ]
+  caffeinate = "/usr/bin/caffeinate"
+  File.executable?(caffeinate) ? [ caffeinate, "-i", "-s", *server ] : server
+end
+
+# Prepares the databases (created and migrated on the first start, kept
+# afterwards) and loads the official universes and the skills.
+def prepare_databases(env)
+  run_step("Preparing the local play databases", env, "bin/rails", "db:prepare")
+  run_step("Loading the official universes and skills", env, "bin/rails", "db:seed")
+end
+
+check_environment
+hosts = select_hosts
+
+if ARGV.first == "prepare"
+  env = play_environment(hosts, play_port)
+  prepare_databases(env)
+  Dir.chdir(APP_ROOT)
+  exec(env, "bin/rails", "play:prepare", *ARGV.drop(1))
+end
+
+port = select_port
+env = play_environment(hosts, port)
+
+prepare_databases(env)
+run_step("Building the assets", env, "bin/rails", "assets:precompile")
+announce(hosts, port)
+Dir.chdir(APP_ROOT)
+exec(env, *server_command(port))

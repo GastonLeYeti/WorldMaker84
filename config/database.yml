@@ -99,21 +99,28 @@ test:
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
 #
+<%# Local play (WM84_LOCAL_PLAY=1, bin/play): databases of the local PostgreSQL
+    instance with the current OS user, named after WM84_PLAY_DATABASE
+    (wm84_play by default). %>
+<% local_play = ENV["WM84_LOCAL_PLAY"].to_s.strip == "1" %>
+<% production_database = local_play ? (ENV["WM84_PLAY_DATABASE"].to_s.strip.presence || "wm84_play") : "world_maker84_production" %>
 production:
   primary: &primary_production
     <<: *default
-    database: world_maker84_production
+    database: <%= production_database %>
+<% unless local_play %>
     username: world_maker84
     password: <%= ENV["WORLD_MAKER84_DATABASE_PASSWORD"] %>
+<% end %>
   cache:
     <<: *primary_production
-    database: world_maker84_production_cache
+    database: <%= production_database %>_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: world_maker84_production_queue
+    database: <%= production_database %>_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: world_maker84_production_cable
+    database: <%= production_database %>_cable
     migrations_paths: db/cable_migrate
