@@ -492,4 +492,194 @@
     border-radius: var(--r2);
     box-shadow: var(--e1-shadow);
   }
+
+  /* Right column of the table: combat, creatures and pawns, stacked. */
+  .map-hud__side {
+    position: absolute;
+    top: var(--s4);
+    right: var(--s4);
+    width: 320px;
+    max-width: calc(100% - var(--s5) * 2);
+    /* Leaves the bottom right corner to the legend. */
+    max-height: calc(100% - 300px);
+    overflow: auto;
+    display: grid;
+    gap: var(--s3);
+    align-content: start;
+  }
+
+  .map-hud__side > .map-hud__panel {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: none;
+  }
+
+  /* In the narrow column the hit points go under the name of the row. */
+  .combat-panel .initiative-order__row {
+    flex-wrap: wrap;
+    row-gap: var(--s1);
+  }
+
+  .combat-panel .initiative-order__row .hp-meter {
+    flex-basis: 100%;
+    padding-left: calc(36px + var(--s3));
+  }
+
+  .creature-panel__where.ds-button {
+    height: auto;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  /* The order is part of the combat plane, not a plane of its own. */
+  .combat-panel .initiative-order {
+    min-width: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .combat-panel__block,
+  .combat-panel__form,
+  .creature-panel__form {
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .combat-panel__block {
+    padding-top: var(--s3);
+    box-shadow: inset 0 1px 0 var(--c-line);
+  }
+
+  .combat-panel__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+  }
+
+  .combat-panel__row .ds-field__input {
+    flex: 1 1 140px;
+  }
+
+  .combat-panel__fighters,
+  .action-toggles {
+    display: grid;
+    gap: var(--s1);
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .action-toggles__legend {
+    margin-bottom: var(--s1);
+    padding: 0;
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  /* A row of the box and its label is the 44 px target. */
+  .combat-panel__fighter,
+  .action-toggles__item {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: var(--size-control);
+  }
+
+  .combat-panel__fighter label,
+  .action-toggles__label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    min-height: var(--size-control);
+    cursor: pointer;
+  }
+
+  .action-toggles__box {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--c-accent);
+    cursor: pointer;
+  }
+
+  .action-toggles__state {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .hit-point-control {
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .hit-point-control__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+  }
+
+  .hit-point-control__label {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
+  }
+
+  .hit-point-control__amount {
+    width: 6.5em;
+  }
+
+  .creature-panel__cell {
+    display: flex;
+    gap: var(--s3);
+  }
+
+  .creature-panel__cell > span {
+    display: grid;
+    gap: var(--s1);
+  }
+
+  .creature-panel__cell .ds-field__input {
+    width: 6em;
+  }
+
+  .creature-panel__list {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .creature-panel__item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--s1) var(--s2);
+  }
+
+  .creature-panel__item .hp-meter {
+    grid-column: 1 / -1;
+  }
+
+  .creature-panel__where {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  @media (max-width: 1000px) {
+    .map-hud__side {
+      position: static;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      margin: 0 var(--s3);
+    }
+  }
 }
