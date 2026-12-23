@@ -24,6 +24,10 @@ class Party < ApplicationRecord
   # Default number of elements drawn per section of the referential.
   DEFAULT_DRAW = 50
 
+  # Technical bound of a number drawn per section, far above the size of a
+  # referential; "all of them" (NULL) stays available beyond it.
+  MAX_DRAW = 1000
+
   # Technical bound of the pitch, in characters: wide enough for a detailed
   # pitch (about 3,000 words, several pages), it only caps the size of the
   # stored text and of the input sent to the generation. Not a functional
@@ -32,8 +36,9 @@ class Party < ApplicationRecord
 
   validates :name, presence: true
   # Elements drawn per section; NULL stands for "all of them".
-  validates :weapons_count, :creatures_count, numericality: { only_integer: true, greater_than_or_equal_to: 0 },
-                                              allow_nil: true
+  validates :weapons_count, :creatures_count, allow_nil: true, numericality: {
+    only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: MAX_DRAW
+  }
   validates :universe, presence: true, if: -> { new_record? || universe_id_changed? }
   # The pitch is free text: empty, NULL or foreign to the genre of the universe
   # are all accepted; only its size is bounded.

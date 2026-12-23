@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
 import ruby from "vite-plugin-ruby"
@@ -13,5 +14,11 @@ export default defineConfig({
     setupFiles: ["./test-setup.js"],
     // vite-plugin-ruby sets the Vite root to app/frontend.
     include: ["**/*.test.{js,jsx}"],
+    // The Stimulus controllers are served through the importmap: their bare
+    // imports are resolved here for the tests only.
+    alias: {
+      "@hotwired/stimulus": fileURLToPath(new URL("app/frontend/test-support/stimulus.js", import.meta.url)),
+      guestList: fileURLToPath(new URL("app/frontend/lib/guestList.js", import.meta.url)),
+    },
   },
 })
