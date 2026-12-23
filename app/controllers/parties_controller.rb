@@ -29,7 +29,7 @@ class PartiesController < ApplicationController
     authorize Party, :create?
     source = starting_universe
     @party = PartyCreation.new(owner: current_user, source: source, attributes: creation_params).call
-    return redirect_to(player_party_tab_path(@party)) if @party.persisted?
+    return redirect_to(gm_party_tab_path(@party)) if @party.persisted?
 
     render_refused_creation(source)
   end
