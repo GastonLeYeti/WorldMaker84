@@ -21,7 +21,7 @@ const combat = (currentId) => ({
     { id: 2, name: "Loup des brumes 1", kind: "hostile", current: currentId === 2 },
   ],
 })
-const me = { participant_id: 1, hit_points: { current: 4, max: 20, state: "critical" }, actions: { action: true, bonus_action: false, reaction: false }, movement: { used: 2, max: 6 } }
+const me = { participant_id: 1, hit_points: { current: 4, max: 20, state: "critical" }, actions: { action: true, bonus_action: false, reaction: false }, movement: { used: 2, max: 6, remaining: 4 } }
 
 beforeEach(() => {
   global.fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ actions: { action: true, bonus_action: true, reaction: false } }) }))
@@ -43,6 +43,20 @@ describe("PlayerCombatPanel", () => {
     rerender(<PlayerCombatPanel partyId={7} combat={combat(2)} me={me} labels={labels} onMe={() => {}} onError={() => {}} />)
     expect(screen.queryByText("C'est votre tour")).toBeNull()
     expect(screen.queryByText("4 / 6 cases")).toBeNull()
+  })
+
+  it("shows the remaining cells given by the server, without computing them", () => {
+    const served = { ...me, movement: { used: 2, max: 6, remaining: 3 } }
+    render(<PlayerCombatPanel partyId={7} combat={combat(1)} me={served} labels={labels} onMe={() => {}} onError={() => {}} />)
+    expect(screen.getByText("3 / 6 cases")).toBeTruthy()
+    expect(screen.queryByText("4 / 6 cases")).toBeNull()
+  })
+
+  it("shows the movement exhausted when the server gives remaining 0", () => {
+    const served = { ...me, movement: { used: 2, max: 6, remaining: 0 } }
+    render(<PlayerCombatPanel partyId={7} combat={combat(1)} me={served} labels={labels} onMe={() => {}} onError={() => {}} />)
+    expect(screen.getByText("0 / 6 cases")).toBeTruthy()
+    expect(screen.getByText("Déplacement épuisé")).toBeTruthy()
   })
 
   it("shows his hit points with the state written", () => {
