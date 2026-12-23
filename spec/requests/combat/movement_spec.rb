@@ -55,7 +55,7 @@ RSpec.describe "Movement during combat", :combat, type: :request do
 
       expect(response).to have_http_status(:success)
       expect(cell_of(alia_pawn)).to eq([ 3, 3 ])
-      expect(movement_seen_by_alia).to eq("used" => 2, "max" => 6)
+      expect(movement_seen_by_alia).to eq("used" => 2, "max" => 6, "remaining" => 4)
     end
 
     it "adds up the moves of the turn up to exactly 6 cells" do
@@ -65,7 +65,7 @@ RSpec.describe "Movement during combat", :combat, type: :request do
 
       expect(response).to have_http_status(:success)
       expect(cell_of(alia_pawn)).to eq([ 4, 7 ])
-      expect(movement_seen_by_alia).to eq("used" => 6, "max" => 6)
+      expect(movement_seen_by_alia).to eq("used" => 6, "max" => 6, "remaining" => 0)
     end
 
     it "refuses a move beyond 6 cells in the turn (422), the pawn stays and the counter is unchanged" do
@@ -78,7 +78,7 @@ RSpec.describe "Movement during combat", :combat, type: :request do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.parsed_body["errors"]).to be_an(Array).and(be_present)
       expect(cell_of(alia_pawn)).to eq([ 4, 7 ])
-      expect(movement_seen_by_alia).to eq("used" => 6, "max" => 6)
+      expect(movement_seen_by_alia).to eq("used" => 6, "max" => 6, "remaining" => 0)
     end
 
     it "refuses a single move of 7 cells (422)" do
@@ -116,7 +116,7 @@ RSpec.describe "Movement during combat", :combat, type: :request do
       move(alia_pawn, 1, 7)
       2.times { next_turn_as_gm }
 
-      expect(movement_seen_by_alia).to eq("used" => 0, "max" => 6)
+      expect(movement_seen_by_alia).to eq("used" => 0, "max" => 6, "remaining" => 6)
       move(alia_pawn, 1, 1)
       expect(response).to have_http_status(:success)
       expect(cell_of(alia_pawn)).to eq([ 1, 1 ])
@@ -166,8 +166,8 @@ RSpec.describe "Movement during combat", :combat, type: :request do
       sign_in_through_form(scene[:gm])
 
       combat = read_combat(party)
-      expect(participant_named(combat, "Alia")["movement"]).to eq("used" => 3, "max" => 6)
-      expect(participant_named(combat, "Brom")["movement"]).to eq("used" => 0, "max" => 6)
+      expect(participant_named(combat, "Alia")["movement"]).to eq("used" => 3, "max" => 6, "remaining" => 3)
+      expect(participant_named(combat, "Brom")["movement"]).to eq("used" => 0, "max" => 6, "remaining" => 6)
     end
 
     it "ignores a forged counter sent with the move" do
@@ -175,7 +175,7 @@ RSpec.describe "Movement during combat", :combat, type: :request do
       sign_in_through_form(scene[:alia_user])
       send_json(:patch, "/parties/#{party.id}/token_positions/#{alia_pawn.id}", { x: 1, y: 4, movement_used: 0 })
 
-      expect(movement_seen_by_alia).to eq("used" => 3, "max" => 6)
+      expect(movement_seen_by_alia).to eq("used" => 3, "max" => 6, "remaining" => 3)
     end
   end
 end

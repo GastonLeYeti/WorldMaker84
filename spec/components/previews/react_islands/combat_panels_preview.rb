@@ -61,7 +61,7 @@ module ReactIslands
       { id: id, name: name, kind: character_id ? "player" : "hostile", initiative: initiative, current: current, tied_with: tied_with,
         character_id: character_id, creature_token_id: creature_token_id,
         hit_points: { current: hp[0], max: hp[1], state: hp[2] },
-        actions: { action: current, bonus_action: false, reaction: false }, movement: { used: current ? 2 : 0, max: 6 } }
+        actions: { action: current, bonus_action: false, reaction: false }, movement: { used: current ? 2 : 0, max: 6, remaining: current ? 4 : 6 } }
     end
 
     def gm_combat
@@ -78,7 +78,7 @@ module ReactIslands
         combat: { round: 2, participants: [ { id: 1, name: "Nessa", kind: "player", current: current == 1 },
                                             { id: 2, name: "Goule 1", kind: "hostile", current: current == 2 } ] },
         me: { participant_id: 1, hit_points: { current: 9, max: 20, state: "wounded" },
-              actions: { action: true, bonus_action: false, reaction: false }, movement: { used: 2, max: 6 } } }
+              actions: { action: true, bonus_action: false, reaction: false }, movement: { used: 2, max: 6, remaining: 4 } } }
     end
   end
 end
