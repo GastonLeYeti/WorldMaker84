@@ -171,8 +171,9 @@ RSpec.describe "Current hit points", :combat, type: :request do
   end
 
   context "with the isolation matrix" do
-    let(:request_format) { :json }
-    let(:allowed_roles) { :gm_only }
+    # The matrix settings (request_format, allowed_roles) go inside each
+    # it_behaves_like block: the shared group defines their defaults and would
+    # mask a let declared here.
 
     def sheet_of(target_party)
       @sheets ||= {}
@@ -189,6 +190,8 @@ RSpec.describe "Current hit points", :combat, type: :request do
 
     describe "PATCH /parties/:party_id/characters/:id/hit_points" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
+        let(:allowed_roles) { :gm_only }
         let(:request_verb) { :patch }
         let(:unchanged_data) { -> { Character.order(:id).map(&:current_hit_points) } }
         let(:path_for_party) do
@@ -202,6 +205,8 @@ RSpec.describe "Current hit points", :combat, type: :request do
 
     describe "PATCH /parties/:party_id/creature_tokens/:id/hit_points" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
+        let(:allowed_roles) { :gm_only }
         let(:request_verb) { :patch }
         let(:unchanged_data) { -> { CreatureToken.order(:id).pluck(:current_hit_points) } }
         let(:path_for_party) do

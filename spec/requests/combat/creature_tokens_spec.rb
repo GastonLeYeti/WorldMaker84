@@ -128,8 +128,9 @@ RSpec.describe "Creatures on the map", :combat, type: :request do
   # Isolation matrix (docs/strategie-tests.md). The JSON body goes in the query
   # string, the shared examples sending no body.
   context "with the isolation matrix" do
-    let(:request_format) { :json }
-    let(:allowed_roles) { :gm_only }
+    # The matrix settings (request_format, allowed_roles) go inside each
+    # it_behaves_like block: the shared group defines their defaults and would
+    # mask a let declared here.
 
     def token_of(target_party)
       @tokens ||= {}
@@ -141,6 +142,8 @@ RSpec.describe "Creatures on the map", :combat, type: :request do
 
     describe "POST /parties/:party_id/creature_tokens" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
+        let(:allowed_roles) { :gm_only }
         let(:request_verb) { :post }
         let(:unchanged_data) { -> { CreatureToken.count } }
         let(:path_for_party) do
@@ -155,6 +158,8 @@ RSpec.describe "Creatures on the map", :combat, type: :request do
 
     describe "PATCH /parties/:party_id/creature_tokens/:id" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
+        let(:allowed_roles) { :gm_only }
         let(:request_verb) { :patch }
         let(:unchanged_data) { -> { CreatureToken.order(:id).pluck(:id, :x, :y) } }
         let(:path_for_party) { ->(target_party) { "#{creature_tokens_path(target_party, token_of(target_party).id)}?x=2&y=3" } }
@@ -166,6 +171,8 @@ RSpec.describe "Creatures on the map", :combat, type: :request do
 
     describe "DELETE /parties/:party_id/creature_tokens/:id" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
+        let(:allowed_roles) { :gm_only }
         let(:request_verb) { :delete }
         let(:unchanged_data) { -> { CreatureToken.order(:id).pluck(:id) } }
         let(:path_for_party) { ->(target_party) { creature_tokens_path(target_party, token_of(target_party).id) } }

@@ -355,7 +355,9 @@ RSpec.describe "Combat encounter", :combat, type: :request do
   end
 
   context "with the isolation matrix" do
-    let(:request_format) { :json }
+    # The matrix settings (request_format, allowed_roles) go inside each
+    # it_behaves_like block: the shared group defines their defaults and would
+    # mask a let declared here.
 
     def token_in(target_party)
       @tokens ||= {}
@@ -374,6 +376,7 @@ RSpec.describe "Combat encounter", :combat, type: :request do
 
     describe "GET /parties/:party_id/combat" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
         let(:request_verb) { :get }
         let(:path_for_party) { ->(target_party) { combat_in(target_party) && combat_path(target_party) } }
       end
@@ -381,6 +384,7 @@ RSpec.describe "Combat encounter", :combat, type: :request do
 
     describe "POST /parties/:party_id/combat" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
         let(:request_verb) { :post }
         let(:allowed_roles) { :gm_only }
         let(:unchanged_data) { -> { Combat.count } }
@@ -395,6 +399,7 @@ RSpec.describe "Combat encounter", :combat, type: :request do
 
     describe "DELETE /parties/:party_id/combat" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
         let(:request_verb) { :delete }
         let(:allowed_roles) { :gm_only }
         let(:unchanged_data) { -> { Combat.where(ended_at: nil).count } }
@@ -404,6 +409,7 @@ RSpec.describe "Combat encounter", :combat, type: :request do
 
     describe "POST /parties/:party_id/combat/next_turn" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
         let(:request_verb) { :post }
         let(:allowed_roles) { :gm_only }
         let(:unchanged_data) { -> { Combat.order(:id).pluck(:round) } }
@@ -413,6 +419,7 @@ RSpec.describe "Combat encounter", :combat, type: :request do
 
     describe "POST /parties/:party_id/combat/participants" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
         let(:request_verb) { :post }
         let(:allowed_roles) { :gm_only }
         let(:unchanged_data) { -> { CombatParticipant.count } }
@@ -435,6 +442,7 @@ RSpec.describe "Combat encounter", :combat, type: :request do
 
     describe "DELETE /parties/:party_id/combat/participants/:id" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
         let(:request_verb) { :delete }
         let(:allowed_roles) { :gm_only }
         let(:unchanged_data) { -> { CombatParticipant.order(:id).pluck(:id) } }

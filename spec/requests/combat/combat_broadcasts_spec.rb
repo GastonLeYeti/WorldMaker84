@@ -29,8 +29,18 @@ RSpec.describe "Combat in real time", :combat, type: :request do
 
   def shared_messages = stream_messages(table_stream_of(party)) + stream_messages(screen_stream_of(party))
 
+  # The screen message carries its band under the top-level `initiative` key
+  # (contract of the screen); that envelope key is not the private initiative
+  # score, so it is unwrapped and its content checked like any other value.
+  def shared_payloads
+    screen = stream_messages(screen_stream_of(party)).map do |message|
+      message.is_a?(Hash) ? [ message.except("initiative"), message["initiative"] ] : message
+    end
+    stream_messages(table_stream_of(party)) + screen
+  end
+
   def expect_nothing_private_shared
-    expect(deep_keys(shared_messages) & CombatHelpers::PRIVATE_KEYS).to be_empty
+    expect(deep_keys(shared_payloads) & CombatHelpers::PRIVATE_KEYS).to be_empty
     expect(JSON.generate(shared_messages)).not_to include("Goule")
   end
 

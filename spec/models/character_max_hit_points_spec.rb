@@ -10,7 +10,7 @@ require "rails_helper"
 #
 # Contract: `Character#max_hit_points` returns that Integer, computed on read
 # from the race, the job and the points (it may delegate to Rules::CharacterSheet
-# or a neighbouring service); no hit point column on `characters`, no writer.
+# or a neighbouring service); no max hit point column on `characters`, no writer.
 RSpec.describe "Max hit points of a character sheet", type: :model do
   let(:party) { create(:party) }
 
@@ -94,8 +94,10 @@ RSpec.describe "Max hit points of a character sheet", type: :model do
       expect(Character.find(character.id).max_hit_points).to eq(12)
     end
 
-    it "stores no hit point value on the characters table" do
-      expect(Character.column_names.grep(/hit|hp|life|vie/i)).to be_empty
+    # The current hit points of the combat (current_hit_points) are a state of
+    # the sheet, not the maximum: only that column is allowed.
+    it "stores no max hit point value on the characters table" do
+      expect(Character.column_names.grep(/hit|hp|life|vie/i) - %w[current_hit_points]).to be_empty
     end
 
     it "offers no writer for the max hit points" do

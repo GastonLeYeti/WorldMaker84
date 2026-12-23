@@ -143,7 +143,9 @@ RSpec.describe "Combat action economy, isolation", :combat, type: :request do
   before { fix_initiative_die }
 
   context "with the isolation matrix" do
-    let(:request_format) { :json }
+    # The matrix settings (request_format, allowed_roles) go inside each
+    # it_behaves_like block: the shared group defines their defaults and would
+    # mask a let declared here.
 
     # The participant of the sheet of +owner+ in the combat of +target_party+,
     # started aside by +gm+.
@@ -157,6 +159,7 @@ RSpec.describe "Combat action economy, isolation", :combat, type: :request do
 
     describe "PATCH /parties/:party_id/combat/participants/:id" do
       it_behaves_like "une ressource cloisonnée à la partie" do
+        let(:request_format) { :json }
         let(:request_verb) { :patch }
         let(:unchanged_data) { -> { CombatParticipant.order(:id).pluck(:id, :action_used) } }
         let(:path_for_party) do

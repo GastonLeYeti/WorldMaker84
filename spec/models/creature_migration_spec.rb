@@ -8,16 +8,25 @@ require "rails_helper"
 RSpec.describe "Creature migration", type: :model do
   let(:connection) { ActiveRecord::Base.connection }
 
-  after { "Creature".safe_constantize&.reset_column_information }
+  after { ActiveRecord::Base.descendants.each(&:reset_column_information) }
+
+  def all_migrations = ActiveRecord::Base.connection_pool.migration_context.migrations
 
   def creature_migrations
-    ActiveRecord::Base.connection_pool.migration_context.migrations.select do |migration|
-      File.read(migration.filename).match?(/create_table[\s(]+["':]creatures\b/)
+    all_migrations.select { |migration| File.read(migration.filename).match?(/create_table[\s(]+["':]creatures\b/) }
+  end
+
+  # Later migrations holding a foreign key to creatures: they are rolled back
+  # first and replayed last, the foreign key forbidding to drop the table.
+  def dependent_migrations
+    all_migrations.select do |migration|
+      File.read(migration.filename).match?(/references[\s(]+:creature\b[^\n]*foreign_key|foreign_key[^\n]*:creatures\b/)
     end
   end
 
   def run_migrations(direction)
-    migrations = direction == :down ? creature_migrations.reverse : creature_migrations
+    migrations = creature_migrations + dependent_migrations
+    migrations = migrations.reverse if direction == :down
     ActiveRecord::Migration.suppress_messages { migrations.each { |migration| migration.migrate(direction) } }
   end
 
