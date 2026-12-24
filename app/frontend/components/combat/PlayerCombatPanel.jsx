@@ -11,6 +11,7 @@ import MovementMeter from "./MovementMeter"
 export default function PlayerCombatPanel({ partyId, combat, me, labels, onMe, onError }) {
   const current = combat.participants.find((participant) => participant.current)
   const myTurn = Boolean(me && current && current.id === me.participant_id)
+  const placement = combat.phase === "placement"
   const rows = combat.participants.map(({ id, name, kind, current: isCurrent }) => ({ id, name, kind, current: isCurrent }))
 
   const setAction = async (field, used) => {
@@ -28,12 +29,13 @@ export default function PlayerCombatPanel({ partyId, combat, me, labels, onMe, o
         </h2>
         {myTurn && <span className="ds-chip ds-chip--accent">{labels.your_turn}</span>}
       </div>
-      <InitiativeOrder round={combat.round} participants={rows} labels={labels.initiative_order} />
+      <InitiativeOrder round={combat.round} participants={rows} labels={labels.initiative_order} status={placement ? labels.placement : undefined} />
+      {placement && <p className="map-hud__note">{me ? labels.placement_player_hint : labels.placement_wait}</p>}
       {me && (
         <div className="combat-panel__block">
           <span className="map-hud__label">{labels.hit_points_title}</span>
           <HpMeter current={me.hit_points.current} max={me.hit_points.max} state={me.hit_points.state} labels={labels.initiative_order} />
-          <ActionToggles actions={me.actions} labels={labels} onChange={setAction} />
+          <ActionToggles disabled={placement} actions={me.actions} labels={labels} onChange={setAction} />
           {myTurn && <MovementMeter remaining={me.movement.remaining} total={me.movement.max} labels={labels.movement} />}
         </div>
       )}
