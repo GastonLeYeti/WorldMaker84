@@ -891,15 +891,36 @@ fr:
           draws_blank: "Aucun, univers vierge"
           invitees: "Invités préparés"
           invitees_none: "Aucun"
-      pending: "Cette étape n'est pas encore disponible."
+      players:
+        sent_later: "Rien n'est envoyé maintenant : vous enverrez les invitations depuis l'onglet Partie, après la création."
+        code_later: "Un code de partie à partager sera aussi disponible dans l'onglet Partie, une fois la partie créée."
+        field:
+          label: "Identifiant du joueur"
+          hint: "De la forme #XYZ-1234 : chaque joueur le trouve sur son profil."
+        add: "Ajouter à la liste"
+        remove: "Retirer %{pseudo}"
+        remove_short: "Retirer"
+        list:
+          title: "Invités préparés"
+          count: "%{count} / %{max}"
+          empty: "Aucun invité pour l'instant. Vous pouvez continuer et inviter plus tard."
+          full: "La liste est pleine : retirez une personne pour en ajouter une autre."
+        messages:
+          blank: "Saisissez l'identifiant d'un joueur."
+          format: "Un identifiant a la forme #XYZ-1234 : trois lettres, un tiret, quatre chiffres."
+          duplicate: "%{readable_id} est déjà dans la liste."
+          full: "La liste est pleine : 10 invités au plus."
+          failed: "La vérification n'a pas abouti. Réessayez."
+          added: "%{pseudo} est dans la liste."
+          removed: "%{pseudo} n'est plus dans la liste."
       copy_note: "%{name} : son référentiel sera copié dans un univers propre à cette partie. Le modèle officiel n'est jamais modifié."
       steps:
         step_1:
           title: "Dans quel univers ?"
           intro: "L'univers fournit les races, les métiers et l'armurerie que les fiches utiliseront."
         step_2:
-          title: "Joueurs"
-          intro: "Préparez la liste des joueurs invités à cette partie."
+          title: "Qui vient à table ?"
+          intro: "Dix joueurs au maximum. L'étape peut rester vide."
         step_3:
           title: "Calibrage"
           intro: "Réglez la taille de la partie et le contenu à générer."

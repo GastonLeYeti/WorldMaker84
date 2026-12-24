@@ -1,0 +1,9 @@
+<%# One person of the guest list. Rendered for each guest and once, empty, in the template the party-guests controller fills. %>
+<%= tag.li class: "ds-list-row", data: { party_guests_target: "row", pseudo: pseudo, readable_id: readable_id } do %>
+  <div>
+    <div class="ds-list-row__title"><%= pseudo %></div>
+    <div class="ds-list-row__detail ds-tabular"><%= readable_id %></div>
+  </div>
+  <%= render ButtonComponent.new(variant: :tertiary, "aria-label": t("parties.new.players.remove", pseudo: pseudo),
+                                 data: { action: "party-guests#remove" }).with_content(t("parties.new.players.remove_short")) %>
+<% end %>

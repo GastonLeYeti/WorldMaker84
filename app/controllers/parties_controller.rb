@@ -20,13 +20,14 @@ class PartiesController < ApplicationController
              name: "party-creation", scope: "party-creation",
              with: -> { render_rate_limited_creation }
 
-  # GET /parties/new?step&universe_id
+  # GET /parties/new?step&universe_id&invitee_ids[]
   def new
     authorize Party, :create?
     @official = policy_scope(Universe).where(official: true).order(:name, :id).to_a
     @official_race_counts = Race.where(universe_id: @official.map(&:id)).group(:universe_id).count
     @choice = chosen(@official)
     @step = reachable_step(scalar_param(:step).to_i)
+    prepare_guests
     prepare_calibration(Party.new, SecureRandom.uuid) if @step == STEPS.last
   end
 
@@ -73,6 +74,7 @@ class PartiesController < ApplicationController
     @official_race_counts = Race.where(universe_id: @official.map(&:id)).group(:universe_id).count
     @choice = source
     @step = STEPS.last
+    @invitee_ids = Array(creation_params[:invitee_ids]).grep(String).first(PartyPreparedInvitee::MAX + 1)
     prepare_calibration(@party, creation_params[:creation_key])
     flash.now[:alert] = [ t("parties.new.calibration.refused"), *@party.errors.full_messages_for(:base) ].join(" ")
     render :new, status: status
@@ -85,14 +87,22 @@ class PartiesController < ApplicationController
     render_refused_creation(starting_universe, status: :too_many_requests)
   end
 
+  # Guest list carried in the address from step to step: only the people this
+  # session has looked up (LookedUpAccounts), never the game master, 10 at most.
+  # Any other value of the query is dropped and never echoed.
+  def prepare_guests
+    ids = params[:invitee_ids].is_a?(Array) ? params[:invitee_ids].grep(String) : []
+    accounts = LookedUpAccounts.new(session).accounts(ids) - [ current_user ]
+    @guests = PublicAccountProjection.call(accounts.first(PartyPreparedInvitee::MAX))
+    @invitee_ids = @guests.pluck(:readable_id)
+  end
+
   # Entries of the step « Calibrage »: the party being created (defaults or the
-  # refused entries), the key of the form and the guest list carried from the
-  # step « Joueurs ».
+  # refused entries) and the key of the form.
   def prepare_calibration(draft, creation_key)
     @draft = draft
     @entries = params[:party].is_a?(ActionController::Parameters) ? creation_params : {}
     @creation_key = creation_key.to_s.presence || SecureRandom.uuid
-    @invitee_ids = Array(@entries[:invitee_ids] || params[:invitee_ids]).grep(String).first(PartyPreparedInvitee::MAX + 1)
   end
 
   # The chosen universe (an official record) or BLANK; nil when the
