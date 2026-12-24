@@ -755,6 +755,7 @@ fr:
       rate_limited: "Trop de lancers : patientez une minute."
   attendances:
     errors:
+      other_member: "Vous ne pouvez répondre que pour vous-même."
       invalid_status: "La réponse doit être présent, peut-être ou absent."
       started: "La séance a déjà commencé : la réponse ne peut plus changer."
   date:

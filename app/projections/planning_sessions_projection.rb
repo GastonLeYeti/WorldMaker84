@@ -60,8 +60,7 @@ class PlanningSessionsProjection
   def member_entries
     answers = @game_session.attendances.index_by(&:party_membership_id)
     @game_session.party.party_memberships.sort_by { |membership| [ membership.gm? ? 0 : 1, membership.id ] }.map do |membership|
-      status = answers[membership.id]&.status
-      status ||= "present" if membership.gm?
+      status = answers[membership.id]&.status || GameSession.default_status_of(membership)
       PublicAccountProjection.call(membership.user).merge(status: status, user_id: membership.user_id)
     end
   end
