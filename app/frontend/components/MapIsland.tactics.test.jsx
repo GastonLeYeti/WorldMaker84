@@ -165,6 +165,19 @@ describe("aim of a weapon", () => {
     expect(statuses()).toContain("Colonne 4, ligne 2. Hors de portée. Personne")
   })
 
+  it("keeps the last effect and says why when the server refuses one more read", async () => {
+    const { container } = await player()
+    await choose(BOMB.id)
+    global.fetch.mockResolvedValue({ ok: false, status: 429, json: async () => ({ errors: ["Patientez une minute."] }) })
+
+    fireEvent.keyDown(screen.getByRole("application", { name: "Carte, visée" }), { key: "ArrowLeft" })
+    await settle()
+
+    expect(count(container, ".zone-cell")).toBe(2)
+    expect(screen.getByText("Patientez une minute.")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Montrer au MJ" }).disabled).toBe(true)
+  })
+
   it("turns a line with the compass or the keys", async () => {
     await player()
     await choose(SPEAR.id)

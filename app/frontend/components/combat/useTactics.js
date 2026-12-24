@@ -39,6 +39,7 @@ function actingFighter({ role, combat, me, pawns, characters }) {
 // Reads +url+ again whenever +key+ changes, the last request winning. Returns
 // { data, fresh }: the previous answer stays shown while a new one is on its way
 // (fresh: false), as long as +subject+ is the same; null url: nothing is asked.
+// A read refused for coming too often (429) leaves that previous answer in place.
 function useServerRead(url, key, subject, onError) {
   const [answer, setAnswer] = useState({ key: null, subject: null, data: null })
   useEffect(() => {
@@ -47,7 +48,7 @@ function useServerRead(url, key, subject, onError) {
     const timer = setTimeout(async () => {
       const result = await sendJson("GET", url)
       if (stale) return
-      setAnswer({ key, subject, data: result.ok ? result.data : null })
+      if (result.status !== 429) setAnswer({ key, subject, data: result.ok ? result.data : null })
       if (!result.ok && result.reason) onError(result.reason)
     }, SETTLE_MS)
     return () => {
