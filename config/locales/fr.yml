@@ -612,7 +612,7 @@ fr:
     show:
       title: "Planning"
       eyebrow: "Toutes vos parties"
-      intro: "Les séances des parties où vous jouez ou que vous menez. Les joueurs confirment leur présence."
+      intro: "Les séances des parties où vous jouez ou que vous menez. Chacun confirme sa présence."
       labels:
         previous_month: "Mois précédent"
         next_month: "Mois suivant"
@@ -644,6 +644,15 @@ fr:
         notify_title: "Vous êtes prévenu par e-mail"
         notify_body: "À chaque séance proposée, et en rappel 24 h avant. Les réponses des joueurs arrivent aussi par e-mail sur les parties que vous menez."
         notify_link: "Régler les notifications"
+      gm_labels:
+        cancel_title: "Annuler la séance ?"
+        cancel_when: "%{party}, %{date} à %{time}."
+        cancel_choice: "Si vous l'annulez, les joueurs sont prévenus par e-mail. Si vous la gardez, elle a lieu sans vous et la partie vous voit absent."
+        cancel_keep: "Garder la séance"
+        cancel_confirm: "Annuler la séance"
+        cancel_close: "Fermer sans rien changer"
+        cancel_error: "La séance n'a pas pu être annulée. Réessayez."
+        cancelled: "Séance annulée : %{party}, %{date}. Les joueurs sont prévenus par e-mail."
   access_page:
     title:
       sign_in: "Connexion"

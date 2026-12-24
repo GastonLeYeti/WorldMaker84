@@ -212,7 +212,33 @@
     line-height: 1.5;
   }
 
+  /* Receives the focus after a cancellation: never a visible target of the keyboard. */
+  .planning-list__title:focus {
+    outline: none;
+  }
+
+  /* Confirmation of a cancellation; the live region stays in the tree when empty and takes no room. */
+  .planning-list__notice {
+    margin: 0;
+    color: var(--c-success);
+    font-size: var(--t2);
+    font-weight: 600;
+    line-height: 1.5;
+    animation: planning-notice-in var(--d2) var(--ease);
+  }
+
+  .planning-list__notice:empty {
+    position: absolute;
+    animation: none;
+  }
+
+  @keyframes planning-notice-in {
+    from { opacity: 0; }
+  }
+
+  /* Offset parent of the cards, which slide up when one leaves (useSlide). */
   .planning-list__items {
+    position: relative;
     display: grid;
     gap: 14px;
     margin: 0;
@@ -297,6 +323,25 @@
   .planning-session__answer .ds-segmented__segment {
     flex: 1 1 0;
     padding: 0 12px;
+  }
+
+  /* Popup of the game master who will be absent */
+  .planning-cancel__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .planning-cancel__text {
+    display: grid;
+    gap: 8px;
+  }
+
+  .planning-cancel__when {
+    color: var(--c-ink);
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
 
   .planning-session__counts {
