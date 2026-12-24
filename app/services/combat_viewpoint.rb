@@ -7,6 +7,9 @@
 #   own pawn and, while the fog memory is on, those already seen;
 # - an unknown cell is never crossed, and counts as empty for a range or an area;
 # - a pawn or a creature exists for him only on a cell the table sees.
+#
+# Whether a cell is known is always asked before what it holds: the work done,
+# hence the time of an answer, never depends on an unknown cell.
 class CombatViewpoint
   # Grid port of Fog::SymmetricShadowcasting answering with a block.
   Grid = Struct.new(:width, :height, :blocker) do
@@ -26,10 +29,10 @@ class CombatViewpoint
   end
 
   # Grid for walking: walls and, for a player, unknown cells are closed.
-  def path_grid = Grid.new(map.width, map.height, ->(x, y) { wall?(x, y) || !known?(x, y) })
+  def path_grid = Grid.new(map.width, map.height, ->(x, y) { !known?(x, y) || wall?(x, y) })
 
   # Grid for a range or an area: only the walls he knows stop anything.
-  def effect_grid = Grid.new(map.width, map.height, ->(x, y) { wall?(x, y) && known?(x, y) })
+  def effect_grid = Grid.new(map.width, map.height, ->(x, y) { known?(x, y) && wall?(x, y) })
 
   # True when a fighter standing on +cell+ may be told to the viewer.
   def shows?(cell) = game_master? || table_view.include?(cell)

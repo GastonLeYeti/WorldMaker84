@@ -3,6 +3,10 @@ class CombatTargetingsController < ApplicationController
   include PartyScoped
   include CombatAiming
 
+  LIMIT = 120
+
+  limit_reads to: LIMIT, name: "combat-targeting"
+
   # GET /parties/:party_id/combat/targeting?armory_id=
   def show
     participant = current_participant
