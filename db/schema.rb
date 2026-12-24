@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_161000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -319,12 +319,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_150000) do
     t.bigint "universe_id"
     t.text "published_pitch"
     t.datetime "pitch_published_at"
+    t.string "size", default: "medium", null: false
+    t.integer "weapons_count", default: 50
+    t.integer "creatures_count", default: 50
     t.index ["universe_id"], name: "index_parties_on_universe_id"
+    t.check_constraint "creatures_count IS NULL OR creatures_count >= 0", name: "parties_creatures_count_not_negative"
+    t.check_constraint "char_length(name::text) <= 80", name: "parties_name_max_length"
     t.check_constraint "(published_pitch IS NULL) = (pitch_published_at IS NULL)", name: "parties_published_pitch_with_date"
     t.check_constraint "char_length(pitch) <= 20000", name: "parties_pitch_max_length"
     t.check_constraint "char_length(published_pitch) <= 20000", name: "parties_published_pitch_max_length"
+    t.check_constraint "size::text = ANY (ARRAY['small'::character varying, 'medium'::character varying, 'large'::character varying]::text[])", name: "parties_size_known"
     t.check_constraint "closed_at IS NULL OR status::text = 'ready'::text", name: "parties_closed_only_when_ready"
     t.check_constraint "status::text = ANY (ARRAY['generating'::character varying::text, 'ready'::character varying::text, 'failed'::character varying::text])", name: "parties_status_known"
+    t.check_constraint "weapons_count IS NULL OR weapons_count >= 0", name: "parties_weapons_count_not_negative"
   end
 
   create_table "party_invitations", force: :cascade do |t|
