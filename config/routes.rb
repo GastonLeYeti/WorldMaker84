@@ -61,6 +61,9 @@ Rails.application.routes.draw do
   # Creation of a party: the GET screen saves nothing, its last step posts.
   resources :parties, only: %i[new create]
 
+  # Existence check of a readable identifier (step « Joueurs » of the creation).
+  get "/account_lookup", to: "account_lookups#show", as: :account_lookup
+
   # Joining a party with its shareable code: the code travels in the body of a
   # POST only, never in a path or a query string.
   post "/parties/join", to: "party_code_joins#create", as: :join_party_by_code
@@ -71,6 +74,9 @@ Rails.application.routes.draw do
     get "partie", to: "player_party_tabs#show", as: :player_party_tab
     get "ma-fiche", to: "my_sheets#show", as: :my_sheet_tab
     get "carte", to: "map_tabs#show", as: :map_tab
+
+    # Guest list prepared at the creation, game master only.
+    resource :prepared_invitees, only: %i[show destroy]
 
     # TV mode link, managed by the game master only.
     resource :tv_link, only: %i[show create destroy] do

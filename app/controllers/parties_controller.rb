@@ -12,8 +12,9 @@ class PartiesController < ApplicationController
   STEPS = [ 1, 2, 3 ].freeze
   BLANK = "blank".freeze
 
-  # A creation copies a whole universe and enqueues a generation: limited per
-  # account.
+  # A creation copies a whole universe and enqueues a generation, and one
+  # carrying a guest list tells which identifiers exist: every creation is
+  # limited per account.
   rate_limit to: DeviseRateLimited::LIMIT, within: DeviseRateLimited::PERIOD,
              by: -> { current_user&.id }, only: :create, store: Rails.cache,
              name: "party-creation", scope: "party-creation",
@@ -52,7 +53,7 @@ class PartiesController < ApplicationController
 
   # Scalar entries of the creation only: the status is never read.
   def creation_params
-    @creation_params ||= params.expect(party: %i[name universe_id size weapons_count creatures_count pitch])
+    @creation_params ||= params.expect(party: [ :name, :universe_id, :size, :weapons_count, :creatures_count, :pitch, { invitee_ids: [] } ])
   end
 
   # Back to the last step of the screen, with the reasons of the refusal.
@@ -65,7 +66,7 @@ class PartiesController < ApplicationController
     render :new, status: status
   end
 
-  # Too many creations: same screen, nothing written.
+  # Too many creations: same screen, nothing resolved nor written.
   def render_rate_limited_creation
     @party = Party.new
     @party.errors.add(:base, t("parties.creation.errors.rate_limited"))

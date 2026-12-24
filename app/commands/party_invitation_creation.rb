@@ -38,6 +38,8 @@ class PartyInvitationCreation
     return failure(:already_invited) if invitation.errors.of_kind?(:invited_user, :taken)
     return failure(:unknown_readable_id) unless invitation.persisted?
 
+    # Invited now: the person leaves the guest list prepared at the creation.
+    @party.prepared_invitees.where(user: invitee).delete_all
     Result.new(invitation: invitation, error: nil)
   rescue ActiveRecord::RecordNotUnique
     failure(:already_invited)

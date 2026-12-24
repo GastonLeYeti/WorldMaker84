@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_161000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -367,6 +367,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_161000) do
     t.check_constraint "role = ANY (ARRAY[0, 1])", name: "party_memberships_role_known"
   end
 
+  create_table "party_prepared_invitees", force: :cascade do |t|
+    t.bigint "party_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["party_id", "user_id"], name: "index_party_prepared_invitees_on_party_id_and_user_id", unique: true
+    t.index ["user_id"], name: "index_party_prepared_invitees_on_user_id"
+  end
+
   create_table "races", force: :cascade do |t|
     t.bigint "universe_id", null: false
     t.bigint "source_universe_id"
@@ -494,6 +503,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_161000) do
   add_foreign_key "party_invitations", "users", column: "invited_user_id", on_delete: :restrict
   add_foreign_key "party_memberships", "parties", on_delete: :restrict
   add_foreign_key "party_memberships", "users", on_delete: :restrict
+  add_foreign_key "party_prepared_invitees", "parties", on_delete: :cascade
+  add_foreign_key "party_prepared_invitees", "users", on_delete: :cascade
   add_foreign_key "races", "universes", column: "source_universe_id", on_delete: :restrict
   add_foreign_key "races", "universes", on_delete: :restrict
   add_foreign_key "token_positions", "characters", on_delete: :restrict

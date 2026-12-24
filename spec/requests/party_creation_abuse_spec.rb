@@ -42,6 +42,20 @@ RSpec.describe "Abuse protections of a party creation", type: :request do
     end
   end
 
+  it "refuses a null byte inside a guest identifier (422) and writes nothing" do
+    before = creation_row_counts
+    submit(invitee_ids: [ "#ZZZ\u0000-0000" ])
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(creation_row_counts).to eq(before)
+  end
+
+  it "answers a lookup of an identifier holding a null byte like an unknown one" do
+    get "/account_lookup", params: { readable_id: "#ZZZ\u0000-0000" }, headers: { "ACCEPT" => "application/json" }
+
+    expect(response).to have_http_status(:not_found)
+  end
+
   it "answers 429 beyond 10 creations in 3 minutes and writes nothing" do
     DeviseRateLimited::LIMIT.times { submit }
     before = creation_row_counts

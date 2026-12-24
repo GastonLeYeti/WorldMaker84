@@ -9,6 +9,9 @@ class Party < ApplicationRecord
   has_many :characters, dependent: :restrict_with_error
   has_one :map_state, dependent: :restrict_with_error
   has_many :combats, dependent: :restrict_with_error
+  # Guest list prepared at the creation: a plain list, read by the game master only.
+  has_many :prepared_invitees, class_name: "PartyPreparedInvitee", dependent: :delete_all
+  has_many :prepared_invitee_accounts, through: :prepared_invitees, source: :user
 
   # Generation status, written by the server only (generation jobs): it is
   # never part of a request whitelist. Stored as text, checked in the database.

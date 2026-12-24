@@ -1,7 +1,8 @@
 # Creation of a party by a game master (docs/parties-et-generation.md, « Parcours
 # de création »): the party is written at once with the status "generating",
-# its creator as sole game master and its own universe, then its generation is
-# enqueued. Nothing is written when an entry is invalid.
+# its creator as sole game master, its own universe and the guest list prepared
+# at the step « Joueurs » (stored only: nothing is sent), then its generation
+# is enqueued. Nothing is written when an entry is invalid.
 #
 # +source+ is an official Universe already resolved through the policy scope
 # (its referential is copied into a universe of the game master) or
@@ -58,6 +59,7 @@ class PartyCreation
   def entries_valid?(party)
     party.validate
     party.errors.delete(:universe)
+    invitees.errors.each { |message| party.errors.add(:base, message) }
     COUNT_FIELDS.each { |field| party.errors.add(field, :not_an_integer) if invalid_count?(@attributes[field]) }
     party.errors.empty?
   end
@@ -66,6 +68,11 @@ class PartyCreation
     party.universe = starting_universe(party)
     party.save!
     PartyMembership.create!(party: party, user: @owner, role: :gm)
+    invitees.accounts.each { |account| party.prepared_invitees.create!(user: account) }
+  end
+
+  def invitees
+    @invitees ||= PreparedInviteeResolution.new(readable_ids: @attributes[:invitee_ids], game_master: @owner).call
   end
 
   def starting_universe(party)
