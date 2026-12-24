@@ -40,7 +40,7 @@ class TableProjection
        .map { |token| { id: token.id, x: token.x, y: token.y, label: token.name } }
   end
 
-  # Combat seen by the table: round and order (names, kind, current), the
+  # Combat seen by the table: round, phase and order (names, kind, current), the
   # creatures only while their cell is visible. +viewer+ gets under `me` the
   # hit points, state, actions and movement of his own participant; nil (a
   # broadcast to the whole table) has no `me`. Nil without combat.
@@ -48,7 +48,7 @@ class TableProjection
     return nil if combat.nil?
 
     participants = public_participants(combat, visible)
-    state = { round: combat.round, participants: participants }
+    state = { round: combat.round, phase: combat.phase, participants: participants }
     own = viewer && combat.participants.includes(character: %i[race job]).find { |participant| participant.character&.user_id == viewer.id }
     own ? state.merge(me: me(own)) : state
   end

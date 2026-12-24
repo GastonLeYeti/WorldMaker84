@@ -23,6 +23,9 @@ class CombatParticipantsController < ApplicationController
     flags = CombatParticipant::ACTION_COLUMNS.filter_map { |column| [ column, boolean(params[column]) ] if params.key?(column) }.to_h
     return render_errors(I18n.t("combats.errors.invalid_actions")) if flags.empty? || flags.value?(:invalid)
 
+    # Nobody acts before the first turn.
+    return render_errors(I18n.t("combats.errors.placement_open")) if participant.combat.placement?
+
     participant.update!(flags)
     CombatBroadcast.game_master_only(party)
     render json: { actions: GmProjection.actions(participant) }
@@ -33,6 +36,8 @@ class CombatParticipantsController < ApplicationController
     participant = find_participant
     authorize participant
     CombatEncounter.new(participant.combat).remove(participant)
+    # Out of a placement phase, a character sees from its own cell again.
+    PartyVision.recompute_party(party.id) if participant.start_cell && participant.combat.placement?
     answer_with_combat
   end
 

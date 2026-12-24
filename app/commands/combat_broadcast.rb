@@ -4,6 +4,7 @@
 # player fighting his own values on his personal stream.
 module CombatBroadcast
   EVENT = "combat_updated".freeze
+  AIM_EVENT = "aim_shown".freeze
   TOKENS_EVENT = "creature_tokens_updated".freeze
 
   module_function
@@ -25,6 +26,12 @@ module CombatBroadcast
     combat = Combat.active_for(party)
     broadcast(party, :gm, { event: EVENT, combat: GmProjection.combat(combat) })
     personal(combat) if combat
+  end
+
+  # The aim shown by a player, to the game master only: neither the table nor
+  # the screen ever learns that somebody aims.
+  def aim(party, aim)
+    broadcast(party, :gm, { event: AIM_EVENT, aim: aim })
   end
 
   # To every player of the party, on his personal stream only: the table

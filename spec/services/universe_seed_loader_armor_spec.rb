@@ -43,7 +43,8 @@ RSpec.describe UniverseSeedLoader, :universe_seed, type: :model do
     "an armor without value" => { category: "armor" },
     "an unknown category" => { category: "bouclier", kind: "melee", armor_value: 0 },
     "an armor dealing damage" => { category: "armor", armor_value: 2, damage: "1d6" },
-    "an armor with a range" => { category: "armor", armor_value: 2, range: 3 }
+    "an armor with a range" => { category: "armor", armor_value: 2, range: 3 },
+    "an armor with an area" => { category: "armor", armor_value: 2, area_shape: "circle", area_size: 1 }
   }.each do |label, attributes|
     it "refuses #{label}, naming the item, and writes nothing" do
       folder = folder_with_item(**attributes)

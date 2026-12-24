@@ -9,6 +9,7 @@ export default function TurnAnnouncer({ combat, me, wasActive, labels }) {
   let text = ""
   if (current && me && current.id === me.participant_id) text = fill(labels.your_turn_announcement, { round: combat.round })
   else if (current) text = fill(labels.announcement, { round: combat.round, name: current.name })
+  else if (combat?.phase === "placement") text = me ? labels.placement_player_hint : labels.placement_announcement
   else if (!combat && wasActive) text = labels.ended
   return (
     <p className="ds-visually-hidden" role="status" aria-live="polite">
