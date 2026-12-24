@@ -34,6 +34,8 @@ class CombatsController < ApplicationController
     authorize combat
     CombatEncounter.new(combat).finish
     CombatBroadcast.combat(party)
+    # Out of a placement phase, the characters see from their own cell again.
+    PartyVision.recompute_party(party.id) if combat.placement?
     head :no_content
   end
 end
