@@ -4,6 +4,10 @@ class CombatReachableCellsController < ApplicationController
   include PartyScoped
   include CombatAiming
 
+  LIMIT = 120
+
+  limit_reads to: LIMIT, name: "combat-reachable-cells"
+
   # GET /parties/:party_id/combat/reachable_cells
   def show
     combat = active_combat

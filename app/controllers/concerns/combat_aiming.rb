@@ -11,6 +11,15 @@ module CombatAiming
     rescue_from CombatTactics::InvalidAim, with: :render_refusal
   end
 
+  class_methods do
+    # Limits the reads of a controller, per account and per minute.
+    def limit_reads(to:, name:)
+      rate_limit to: to, within: 1.minute, only: :show, name: name,
+                 by: -> { current_user&.id || request.remote_ip },
+                 with: -> { render_errors(I18n.t("combats.errors.too_many_reads"), :too_many_requests) }
+    end
+  end
+
   private
 
   def game_master? = current_party_role == "gm"

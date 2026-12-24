@@ -134,6 +134,8 @@ La portée, la forme et la taille sont celles de l'arme, jamais celles de la req
 - Cases connues : celles que la table voit, celles du champ de vision de son propre pion et, quand la mémoire du brouillard est active, celles déjà vues.
 - Une case inconnue n'est **jamais traversée** par un chemin ; elle compte comme **vide** pour une portée ou une zone.
 - Un pion ou une créature n'existe pour lui que sur une case visible de la table : il n'est sinon ni cible, ni touché, ni compté, et sa case est annoncée comme libre.
+- Le serveur regarde si une case est connue **avant** de regarder ce qu'elle contient : la durée d'une réponse ne dépend pas d'une case inconnue.
+- Un compte lit au plus, par minute, 120 fois les cases accessibles, 120 fois la portée et les cibles, et 600 fois les cases touchées (l'écran redemande à chaque case où le pointeur s'arrête) ; au-delà, la demande est refusée (429).
 
 ## Visée montrée au MJ
 

@@ -25,9 +25,11 @@ module Rules
       raise ArgumentError, "unknown shape or size" unless SIZES.fetch(shape, []).include?(size)
 
       source = directional?(shape) ? origin : aim
+      # The sight is worked out before looking for a wall on the source, so that
+      # the time of an answer does not tell that one stands there.
+      lit = lit_cells(grid, source, size)
       return [] if grid.opaque?(*source)
 
-      lit = lit_cells(grid, source, size)
       offsets(shape, size, direction).map { |dx, dy| [ source[0] + dx, source[1] + dy ] }
                                      .select { |cell| lit.include?(cell) && !grid.opaque?(*cell) }
     end

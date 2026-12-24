@@ -5,6 +5,11 @@ class CombatAreasController < ApplicationController
   include PartyScoped
   include CombatAiming
 
+  # Wide: the screen asks again each time the pointer rests on another cell.
+  LIMIT = 600
+
+  limit_reads to: LIMIT, name: "combat-area"
+
   # GET /parties/:party_id/combat/area?armory_id=&x=&y= or &direction=
   def show
     participant = current_participant
