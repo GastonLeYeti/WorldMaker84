@@ -115,6 +115,11 @@ fr:
         all_jobs: "Tous les métiers"
         allowed_races: "Races autorisées"
         allowed_jobs: "Métiers autorisés"
+        category: "Catégorie"
+        armor_value: "Valeur d'armure"
+      armory/category:
+        weapon: "Arme"
+        armor: "Armure"
       armory/kind:
         melee: "Corps à corps"
         ranged: "Tir"
@@ -182,6 +187,8 @@ fr:
               other_universe: "doivent appartenir à l'univers de l'objet"
               present: "doivent rester vides quand tous les métiers sont autorisés"
               blank: "doivent être renseignés quand les métiers sont restreints"
+            armor_value:
+              equal_to: "doit valoir 0 pour une arme"
         game_session:
           attributes:
             author:

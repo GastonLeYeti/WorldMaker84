@@ -27,9 +27,10 @@ Ce domaine couvre deux notions liées mais distinctes : l'**arsenal** (`Armory`)
 
 ## Valeur d'armure et bonus de vision
 
-**[TRANCHÉ]** Chaque objet de l'arsenal porte deux valeurs de jeu, réglées par le MJ :
+**[TRANCHÉ]** Chaque objet de l'arsenal a une **catégorie**, **arme** ou **armure** (obligatoire ; les objets créés
+avant son introduction sont des armes), et porte deux valeurs de jeu, réglées par le MJ :
 
-- une **valeur d'armure** (0 pour une arme). La **défense** d'un personnage vaut 10 + modificateur de Dextérité +
+- une **valeur d'armure**, entier ≥ 0, **toujours 0 pour une arme** (le serveur le valide, la base le garantit). La **défense** d'un personnage vaut 10 + modificateur de Dextérité +
   **somme des valeurs d'armure de tous les objets équipés** : les armures équipées se cumulent (voir
   [`fiche-personnage.md`](fiche-personnage.md), « Points de vie et défense ») ;
 - un **bonus de vision**, en cases, **positif ou négatif** (un malus est permis, par exemple un heaume qui réduit le

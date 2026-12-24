@@ -1,4 +1,5 @@
-# Item of the arsenal of a universe. Carries optional weapon attributes (kind,
+# Item of the arsenal of a universe: a weapon or an armor (category), with an
+# armor value that is always 0 for a weapon. Carries optional weapon attributes (kind,
 # damage, range in cells, rarity), a range type (targeted or area, tied to the
 # kind) and two independent restrictions, races and jobs, each either "all" or a
 # list of the same universe. The server decides who may equip it.
@@ -16,10 +17,14 @@ class Armory < ApplicationRecord
   enum :kind, { melee: "melee", ranged: "ranged", thrown: "thrown", explosive: "explosive", power: "power" },
        prefix: true, validate: { allow_nil: true }
   enum :rarity, Rarity::ENUM_VALUES, prefix: true, validate: { allow_nil: true }
+  enum :category, { weapon: "weapon", armor: "armor" }, prefix: true, validate: true
 
   validates :name, presence: true
   validates :damage, format: { with: DAMAGE_FORMAT }, allow_nil: true
   validates :range, numericality: { only_integer: true, greater_than_or_equal_to: 1 }, allow_nil: true
+  # Armor value summed into the defense of the wearer; a weapon never carries one.
+  validates :armor_value, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+  validates :armor_value, numericality: { equal_to: 0 }, if: :category_weapon?
   validate :range_type_matches_kind
   validate :restrictions_stay_in_universe
   validate :restriction_lists_match_flags
