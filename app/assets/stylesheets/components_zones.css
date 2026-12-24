@@ -201,7 +201,25 @@
     outline-offset: -2px;
   }
 
-  /* Attack panel beside the map */
+  /*
+   * Attack panel beside the map. While it is open, the legend of the ground
+   * leaves its height to the column of the combat; the zoom stays.
+   */
+  .map-hud:has(.attack-panel) .map-hud__legend .map-hud__title,
+  .map-hud:has(.attack-panel) .map-hud__legend .map-hud__swatches {
+    display: none;
+  }
+
+  @media (min-width: 1001px) and (min-height: 761px) {
+    .map-hud:has(.attack-panel) .map-hud__side {
+      max-height: calc(100% - 124px);
+    }
+  }
+
+  .attack-panel .ds-secret-badge {
+    justify-self: start;
+  }
+
   .attack-panel__block {
     display: grid;
     justify-items: start;

@@ -1,8 +1,9 @@
 import Pawn from "../Pawn"
 
-// Word that tells a touched pawn apart: the attacker, one of his camp or a foe.
+// Word that tells a touched pawn apart: the viewer himself, the attacker (seen
+// by the game master), one of his camp or a foe.
 function relation(token, attacker) {
-  if (token.id === attacker?.id) return "self"
+  if (token.id === attacker?.id) return token.mine ? "self" : "attacker"
   return (token.kind === "hostile") === (attacker?.kind === "hostile") ? "ally" : "foe"
 }
 

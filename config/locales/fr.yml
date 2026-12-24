@@ -1771,6 +1771,7 @@ fr:
       touched_names: "Touchés : %{names}"
       relations:
         self: "Vous"
+        attacker: "Lanceur"
         ally: "Allié"
         foe: "Hostile"
       legend:

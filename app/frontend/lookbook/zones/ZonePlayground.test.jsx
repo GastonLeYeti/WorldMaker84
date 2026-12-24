@@ -9,7 +9,7 @@ const labels = {
   directions: { n: "Haut", ne: "Haut droite", e: "Droite", se: "Bas droite", s: "Bas", sw: "Bas gauche", w: "Gauche", nw: "Haut gauche" },
   in_range: "À portée", out_of_range: "Hors de portée", distance: "Visée à %{count}", own_range: "Portée %{count}", touched_cells: "%{count} touchées",
   touched_pawns: "Pions : %{count}", aimed_cell: "Case %{column}, %{row}", touched_names: "Touchés : %{names}",
-  relations: { self: "Vous", ally: "Allié", foe: "Hostile" }, legend: { title: "Légende" },
+  relations: { self: "Vous", attacker: "Lanceur", ally: "Allié", foe: "Hostile" }, legend: { title: "Légende" },
 }
 const map = { width: 8, height: 5, cells: Array.from({ length: 5 }, () => Array(8).fill("empty")) }
 const tokens = [

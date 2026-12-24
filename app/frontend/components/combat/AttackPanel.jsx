@@ -43,7 +43,7 @@ function Aiming({ tactics, canShow, labels, onError }) {
       <WeaponFacts weapon={weapon} range={weapon.area_shape && directional ? weapon.area_size : (weapon.range ?? 1)} labels={labels} />
       {directional ? <div className="attack-panel__block"><Compass direction={aim.direction} onFace={aim.face} attacker={fighter.token} labels={labels} /></div>
         : range && <TargetList targets={targets} aim={aim} origin={fighter.token} labels={labels} />}
-      <p className="map-hud__note">{directional ? labels.help_direction : labels.help_cell}</p>
+      {canShow && <ShowAim tactics={tactics} labels={labels} onError={onError} />}
       <section className="attack-panel__block" aria-labelledby="attack-outcome-title">
         <h3 id="attack-outcome-title" className="map-hud__label">{labels.outcome}</h3>
         <div className="zone-panel__facts">
@@ -52,7 +52,7 @@ function Aiming({ tactics, canShow, labels, onError }) {
         </div>
         <TouchedList tokens={touched} attacker={fighter.token} labels={labels} />
       </section>
-      {canShow && <ShowAim tactics={tactics} labels={labels} onError={onError} />}
+      <p className="map-hud__note">{directional ? labels.help_direction : labels.help_cell}</p>
       <ZoneLegend labels={labels.legend} states={directional ? ["touched", "pawn", "out"] : ["range", "target", "aim", "touched", "pawn", "out"]} />
     </>
   )
