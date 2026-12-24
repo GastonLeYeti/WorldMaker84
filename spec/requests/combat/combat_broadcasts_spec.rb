@@ -66,7 +66,7 @@ RSpec.describe "Combat in real time", :combat, type: :request do
     it "sends the table the order, names only, without `me` and without the hidden ghoul" do
       message = events(table_stream_of(party), "combat_updated").last
 
-      expect(message["combat"].keys - %w[round participants]).to be_empty
+      expect(message["combat"].keys - %w[round phase participants]).to be_empty
       expect(participants_of(message["combat"]))
         .to all(satisfy { |entry| (entry.keys - CombatHelpers::TABLE_PARTICIPANT_KEYS).empty? })
       expect(names_in_order(message["combat"])).to include("Alia", "Brom", a_string_starting_with("Loup des brumes"))

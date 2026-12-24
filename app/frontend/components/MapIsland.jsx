@@ -2,10 +2,15 @@ import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { fill } from "../lib/fill"
 import { combatUrls, sendJson } from "../lib/combatRequests"
 import { requestMove } from "../lib/moveToken"
+import AttackPanel from "./combat/AttackPanel"
+import CombatBoard from "./combat/CombatBoard"
 import CombatPanel from "./combat/CombatPanel"
 import CreaturePanel from "./combat/CreaturePanel"
 import PlayerCombatPanel from "./combat/PlayerCombatPanel"
+import ShownAimPanel from "./combat/ShownAimPanel"
 import TurnAnnouncer from "./combat/TurnAnnouncer"
+import { useTactics } from "./combat/useTactics"
+import { cellKey, toCell } from "../lib/zoneShapes"
 import MapCanvas from "./MapCanvas"
 import MapGeneration from "./MapGeneration"
 import MapPublication from "./MapPublication"
@@ -64,6 +69,14 @@ function withCreatures(tokens, creatureTokens) {
   return [...tokens, ...creatureTokens.map((token) => ({ ...token, id: `creature-${token.id}`, creatureId: token.id, kind: "hostile" }))]
 }
 
+// What the combat draws over the map: the aim shown by a player first (game
+// master), then the aim of the chosen weapon, then the cells of the move.
+function combatView(tactics, shownAim) {
+  if (shownAim) return { kind: "shown", cells: shownAim.cells.map(toCell), aim: shownAim.cell && toCell(shownAim.cell) }
+  if (tactics.weapon) return { kind: "aim" }
+  return tactics.fighter ? { kind: "moves" } : null
+}
+
 // Map island: draws the map and the pawns the server sends through the
 // PartyChannel (same component for the game master and the players). A move
 // is a PATCH over HTTP; the island never writes on the WebSocket and
@@ -74,7 +87,7 @@ function withCreatures(tokens, creatureTokens) {
 //   and bestiary entries { id, name, hit_points } of the party
 export default function MapIsland({ partyId, role, labels, createCable, mapPublished, characters = [], creatures = [] }) {
   const withCombat = Boolean(labels.combat)
-  const { map, tokens, ready, fogMemory, vision, combat, me, creatureTokens, applyMove, refresh } = usePartyChannel(partyId, role, createCable, withCombat)
+  const { map, tokens, ready, fogMemory, vision, combat, me, creatureTokens, shownAim, applyMove, refresh } = usePartyChannel(partyId, role, createCable, withCombat)
   const [refusal, setRefusal] = useState("")
   const [pickedCell, setPickedCell] = useState(null)
   // Once a combat was seen, its end is announced.
@@ -121,6 +134,19 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
     [move],
   )
 
+  const closeShownAim = () => applyMove({ event: "aim_closed" })
+  const tactics = useTactics({ partyId, role, combat, me, map, tokens, creatureTokens, characters, shownAim, closeShownAim, enabled: Boolean(labels.combat?.tactics), onError: setRefusal })
+  const view = combatView(tactics, role === "gm" ? shownAim : null)
+  // The board of an attack draws the pawns itself, over the touched cells.
+  const boardDrawsPawns = view?.kind === "aim" || view?.kind === "shown"
+  // Pressing a reachable cell moves the player's own pawn there.
+  const ownPawn = role !== "gm" && view?.kind === "moves" ? tokens.find((token) => token.mine) : null
+  const moveOwnPawn = ownPawn && ((target) => move(ownPawn, target.x, target.y))
+  const pressCell = (x, y) => {
+    if (role === "gm") setPickedCell({ x, y })
+    else if (tactics.reach.some((reached) => cellKey(reached) === cellKey({ x, y }))) moveOwnPawn({ x, y })
+  }
+
   // The game master of a table without map gets the generation screen; once
   // the map is saved, the island draws it and asks the channel for the pawns
   // the server has just placed.
@@ -143,10 +169,14 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
   const hud = Boolean(labels.hud)
   const fitted = map ? cellSizeFor(map, available.width, hud ? available.height : 0) : 0
   const cell = Math.min(MAX_DISPLAY_CELL, Math.round(fitted * zoom))
-  const placing = withCombat && role === "gm"
+  const pressable = (withCombat && role === "gm" && view?.kind !== "aim") || Boolean(ownPawn)
+  const drawn = boardDrawsPawns ? [] : withCombat ? withCreatures(tokens, creatureTokens) : tokens
+  const drawing = <MapCanvas map={map} tokens={drawn} cell={cell} role={role} onDrop={drop} onCellPress={pressable ? pressCell : undefined} />
   const canvas = (
     <div ref={frame} className="map-island__frame">
-      <MapCanvas map={map} tokens={withCombat ? withCreatures(tokens, creatureTokens) : tokens} cell={cell} role={role} onDrop={drop} onCellPress={placing ? (x, y) => setPickedCell({ x, y }) : undefined} />
+      {map && labels.combat?.tactics
+        ? <CombatBoard map={map} side={cell} tactics={tactics} view={view} onMove={moveOwnPawn} labels={labels.combat.tactics}>{drawing}</CombatBoard>
+        : drawing}
       {!map && labels.empty && <p className="map-island__empty">{labels.empty}</p>}
     </div>
   )
@@ -178,7 +208,7 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
             />}
           {map && (
             <div className="map-hud__side">
-              {withCombat && <CombatPanels partyId={partyId} role={role} combat={combat} me={me} tokens={tokens} creatureTokens={creatureTokens} characters={characters} creatures={creatures} pickedCell={pickedCell} labels={labels} applyMove={applyMove} onError={setRefusal} />}
+              {withCombat && <CombatPanels partyId={partyId} role={role} combat={combat} me={me} tokens={tokens} creatureTokens={creatureTokens} characters={characters} creatures={creatures} pickedCell={pickedCell} tactics={tactics} shownAim={shownAim} labels={labels} applyMove={applyMove} onError={setRefusal} />}
               <MapSelectionPanel count={tokens.length} labels={labels}>
                 <MapTokenList tokens={tokens} role={role} labels={labels} onMove={move} />
               </MapSelectionPanel>
@@ -216,15 +246,26 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
 
 // Combat side of the table: for the game master the combat panel and the
 // creatures; for a player his combat panel, during a combat only.
-function CombatPanels({ partyId, role, combat, me, tokens, creatureTokens, characters, creatures, pickedCell, labels, applyMove, onError }) {
+function CombatPanels({ partyId, role, combat, me, tokens, creatureTokens, characters, creatures, pickedCell, tactics, shownAim, labels, applyMove, onError }) {
   const setCombat = (next) => applyMove({ event: "combat_updated", combat: next })
+  const [picked, setPicked] = useState(null)
+  const attack = tactics.aiming && <AttackPanel key={tactics.fighter.participantId} tactics={tactics} canShow={role !== "gm"} labels={labels.combat.tactics} onError={onError} />
   if (role !== "gm") {
     if (!combat) return null
-    return <PlayerCombatPanel partyId={partyId} combat={combat} me={me} labels={labels.combat} onMe={(values) => applyMove({ event: "me_updated", me: values })} onError={onError} />
+    return (
+      <>
+        {attack}
+        <PlayerCombatPanel partyId={partyId} combat={combat} me={me} labels={labels.combat} onMe={(values) => applyMove({ event: "me_updated", me: values })} onError={onError} />
+      </>
+    )
   }
   return (
     <>
-      <CombatPanel partyId={partyId} combat={combat} characters={characters} tokens={tokens} creatureTokens={creatureTokens} labels={labels.combat} onCombat={setCombat} onError={onError} />
+      {shownAim && combat && labels.combat.tactics && (
+        <ShownAimPanel aim={shownAim} combat={combat} labels={labels.combat.tactics} secretLabels={labels.combat.secret_badge} onPick={(id) => setPicked({ id })} onClose={() => applyMove({ event: "aim_closed" })} />
+      )}
+      <CombatPanel picked={picked} partyId={partyId} combat={combat} characters={characters} tokens={tokens} creatureTokens={creatureTokens} labels={labels.combat} onCombat={setCombat} onError={onError} />
+      {attack}
       <CreaturePanel
         partyId={partyId}
         creatures={creatures}

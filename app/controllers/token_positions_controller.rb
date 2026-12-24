@@ -4,7 +4,8 @@
 # published (TokenPositionPolicy#update?, a denial is a 404). The cell is
 # validated by the model (grid, wall, occupied); a refusal changes and
 # broadcasts nothing. During a combat a player moves only during the turn of
-# his character, within the cells left (CombatMovement). The role never comes
+# his character, to a cell it reaches with the cells left, or during the
+# placement phase around its start cell (CombatMovement). The role never comes
 # from the request.
 class TokenPositionsController < ApplicationController
   include PartyScoped
@@ -39,9 +40,9 @@ class TokenPositionsController < ApplicationController
   # Saves the new cell, through the combat rule when one applies.
   def move(token, combat_rule)
     cell = [ Integer(params[:x].to_s, 10), Integer(params[:y].to_s, 10) ]
-    return token.update(x: cell[0], y: cell[1]) if combat_rule.nil?
+    return combat_rule.move_to(cell) { token.update(x: cell[0], y: cell[1]) } if combat_rule
 
-    combat_rule.move_to(cell) { token.update(x: cell[0], y: cell[1]) }
+    token.update(x: cell[0], y: cell[1]).tap { |moved| CombatMovement.moved_by_game_master(party, token) if moved }
   end
 
   def integer_coordinates?
