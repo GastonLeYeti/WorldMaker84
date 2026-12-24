@@ -130,7 +130,7 @@
 module CombatHelpers
   include ActionCable::TestHelper
 
-  TABLE_COMBAT_KEYS = %w[round participants me].freeze
+  TABLE_COMBAT_KEYS = %w[round phase participants me].freeze
   TABLE_PARTICIPANT_KEYS = %w[id name kind current].freeze
   ME_KEYS = %w[participant_id hit_points actions movement].freeze
   GM_PARTICIPANT_KEYS = %w[id name kind initiative current tied_with hit_points actions movement].freeze
@@ -248,14 +248,15 @@ module CombatHelpers
   # +gm+, so that the session of the example is left untouched (isolation
   # matrix: the path is built before the example signs in). Returns the GM
   # projection of the combat.
-  def start_combat_aside(party, gm, creature_tokens: [], characters: [])
+  def start_combat_aside(party, gm, creature_tokens: [], characters: [], placement: false)
     aside = open_session
     aside.get "/users/sign_in"
     aside.post "/users/sign_in", params: { authenticity_token: csrf_of(aside),
                                            user: { email: gm.email, password: valid_password } }
     aside.get "/users/edit"
     aside.post combat_path(party), params: { character_ids: characters.map(&:id),
-                                             creature_token_ids: creature_tokens.map(&:id) }.to_json,
+                                             creature_token_ids: creature_tokens.map(&:id),
+                                             placement: placement }.to_json,
                                    headers: { "CONTENT_TYPE" => "application/json", "ACCEPT" => "application/json",
                                               "X-CSRF-Token" => csrf_of(aside) }
     raise "the combat could not be started (#{aside.response.status})" unless aside.response.status == 201

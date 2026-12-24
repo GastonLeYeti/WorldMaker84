@@ -1,8 +1,12 @@
-# Movement of a player's pawn during the active combat of its party: allowed
-# only during the turn of the character, within Rules::Movement::CELLS_PER_TURN
-# cells per turn (grid distance, diagonal = 1). The cells moved are counted
-# by the server on the participant. The game master has no limit, and outside
-# a combat nothing applies.
+# Movement of a player's pawn during the active combat of its party: during the
+# turn of his character, to a cell he reaches with the cells left; during the
+# placement phase, to a cell around the start cell, no movement being counted
+# (CombatTactics#moves). The cost is the length of the way walked, counted by
+# the server on the participant. The game master has no limit, and outside a
+# combat nothing applies.
+#
+# Every impossible move gets one and the same refusal, whatever the reason
+# (wall, occupied, too far, hidden creature): it betrays nothing.
 class CombatMovement
   # Refusal of a move, with a French message.
   class Refused < StandardError; end
@@ -16,26 +20,35 @@ class CombatMovement
     combat && new(combat, pawn)
   end
 
+  # A pawn moved outside the rule above: only the game master moves one during
+  # a combat, and a placement phase follows him (new start cell).
+  def self.moved_by_game_master(party, pawn)
+    combat = Combat.active_for(party)
+    CombatEncounter.new(combat).moved_by_game_master(pawn) if combat&.placement?
+  rescue CombatEncounter::Refused
+    nil # the combat ended meanwhile
+  end
+
   def initialize(combat, pawn)
     @combat = combat
     @pawn = pawn
   end
 
   # Runs the move given by the block (true when the pawn was saved) under the
-  # lock of the participant; refuses it beforehand when it is not the turn of
-  # the character or when it goes beyond the cells left. Returns the block's result.
+  # lock of the combat, on the cell the pawn stands on by then; refuses it
+  # beforehand when the character may not move now or not to +cell+.
   def move_to(cell)
-    CombatParticipant.transaction do
-      participant = @combat.participants.lock.find_by(character_id: @pawn.character_id)
-      raise Refused, I18n.t("token_positions.errors.not_your_turn") unless participant && current?(participant)
-
-      distance = Rules::Movement.distance([ @pawn.x, @pawn.y ], cell)
-      check_budget!(participant, distance)
-      moved = yield
-      participant.update!(movement_used: participant.movement_used + distance) if moved
+    Combat.transaction do
+      participant = locked_participant
+      @pawn.reload
+      cost = tactics(participant).moves[cell]
+      refuse_move! unless cost && yield
+      participant.update!(movement_used: participant.movement_used + cost) unless @combat.placement?
       @participant = participant
-      moved
     end
+    true
+  rescue ActiveRecord::RecordNotUnique
+    refuse_move!
   end
 
   # Cells used and allowed for the turn, after the move.
@@ -43,12 +56,18 @@ class CombatMovement
 
   private
 
-  def current?(participant) = @combat.reload.current_participant_id == participant.id
+  # The participant of the pawn, when it may move now.
+  def locked_participant
+    @combat.lock!
+    participant = @combat.participants.lock.find_by(character_id: @pawn.character_id) if @combat.active?
+    return participant if participant && (@combat.placement? || @combat.current_participant_id == participant.id)
 
-  def check_budget!(participant, distance)
-    return if participant.movement_used + distance <= Rules::Movement::CELLS_PER_TURN
-
-    raise Refused, I18n.t("token_positions.errors.movement_exceeded", max: Rules::Movement::CELLS_PER_TURN,
-                                                                     used: participant.movement_used)
+    raise Refused, I18n.t("token_positions.errors.not_your_turn")
   end
+
+  def tactics(participant)
+    CombatTactics.new(participant, CombatViewpoint.new(@pawn.map_state, pawn: @pawn))
+  end
+
+  def refuse_move! = raise(Refused, I18n.t("token_positions.errors.cell_not_visible"))
 end

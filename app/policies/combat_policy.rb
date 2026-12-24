@@ -7,6 +7,7 @@ class CombatPolicy < ApplicationPolicy
   def destroy? = game_master?
   def next_turn? = game_master?
   def reorder? = game_master?
+  def close_placement? = game_master?
 
   private
 

@@ -9,6 +9,7 @@ class UniverseSeedLoader
   # Raised for any invalid folder, file or entry.
   class InvalidSeed < StandardError; end
 
+  DEFAULT_AREA = { area_shape: "circle", area_size: 1 }.freeze
   FILES = %w[universe.json races.json jobs.json weapons.json creatures.json].freeze
   MODIFIER_KEYS = %w[strength dexterity constitution intelligence wisdom charisma].freeze
 
@@ -95,8 +96,16 @@ class UniverseSeedLoader
   def weapon_attributes(entry)
     {
       kind: entry["kind"], range_type: entry["range_type"], damage: entry["damage"], range: entry["range"],
-      rarity: optional_rarity("weapons.json", entry)
+      rarity: optional_rarity("weapons.json", entry), **area_attributes(entry)
     }
+  end
+
+  # Shape and size are optional: an area weapon without them is a circle of radius 1.
+  def area_attributes(entry)
+    shaped = entry["range_type"] == "area" && !entry.key?("area_shape") && !entry.key?("area_size")
+    return DEFAULT_AREA if shaped
+
+    { area_shape: entry["area_shape"], area_size: entry["area_size"] }
   end
 
   # "all" sets the flag and clears the list; a list must only cite known names.
