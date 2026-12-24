@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -322,6 +322,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_170000) do
     t.string "size", default: "medium", null: false
     t.integer "weapons_count", default: 50
     t.integer "creatures_count", default: 50
+    t.string "creation_key"
+    t.index ["creation_key"], name: "index_parties_on_creation_key", unique: true
     t.index ["universe_id"], name: "index_parties_on_universe_id"
     t.check_constraint "creatures_count IS NULL OR creatures_count >= 0", name: "parties_creatures_count_not_negative"
     t.check_constraint "char_length(name::text) <= 80", name: "parties_name_max_length"

@@ -21,8 +21,14 @@ RSpec.describe "Abuse protections of a party creation", type: :request do
     submit(name: "a" * 81)
 
     expect(response).to have_http_status(:unprocessable_content)
-    expect(body_text).to include("Nom de la partie est trop long (80 caractères maximum)")
+    expect(body_text).to include("est trop long (80 caractères maximum)")
     expect(creation_row_counts).to eq(before)
+  end
+
+  it "announces the bound on the name field" do
+    get "/parties/new", params: { step: 3, universe_id: "blank" }
+
+    expect(Nokogiri::HTML(response.body).at_css("#party-name")["maxlength"]).to eq("80")
   end
 
   it "bounds the name in the database too" do

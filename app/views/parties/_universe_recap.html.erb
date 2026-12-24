@@ -20,6 +20,9 @@
       <% end %>
       <dt><%= t("parties.new.recap.engine") %></dt>
       <dd><%= t("parties.new.recap.engine_value") %></dd>
+      <% if @step == PartiesController::STEPS.last %>
+        <%= render "parties/calibration_recap", blank: blank %>
+      <% end %>
     </dl>
     <% if @choice.is_a?(Universe) %>
       <p class="party-creation__note"><%= t("parties.new.copy_note", name: @choice.name) %></p>

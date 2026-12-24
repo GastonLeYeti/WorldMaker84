@@ -1,0 +1,20 @@
+<%# Calibration lines of the summary. Rendered by the server from the entries; the party-calibration controller updates them while the game master types (the region is aria-live). %>
+<% size = calibration_entry(:size, @draft.size || "medium") %>
+<% npcs = ->(key) { t("parties.new.calibration.size.npcs", count: creation_npc_count(key)) } %>
+<% draw = ->(section) { calibration_all?(section) ? t("parties.new.calibration.draws.all_value") : calibration_entry("#{section}_count", @draft.public_send("#{section}_count") || Party::DEFAULT_DRAW).to_s } %>
+<dt><%= t("parties.new.calibration.recap.name") %></dt>
+<dd data-party-calibration-output="name" data-empty="<%= t("parties.new.calibration.recap.name_empty") %>"><%= calibration_entry(:name, @draft.name).presence || t("parties.new.calibration.recap.name_empty") %></dd>
+<dt><%= t("parties.new.calibration.recap.size") %></dt>
+<dd class="ds-tabular" data-party-calibration-output="size"
+    data-labels="<%= Party::NPC_COUNTS.keys.index_with { |key| npcs.call(key) }.to_json %>"><%= npcs.call(size) %></dd>
+<% if blank %>
+  <dt><%= t("parties.new.calibration.recap.draws") %></dt>
+  <dd><%= t("parties.new.calibration.recap.draws_blank") %></dd>
+<% else %>
+  <% %i[weapons creatures].each do |section| %>
+    <dt><%= t("parties.new.calibration.recap.#{section}") %></dt>
+    <dd class="ds-tabular" data-party-calibration-output="<%= section %>" data-all="<%= t("parties.new.calibration.draws.all_value") %>"><%= draw.call(section) %></dd>
+  <% end %>
+<% end %>
+<dt><%= t("parties.new.calibration.recap.invitees") %></dt>
+<dd><%= @invitee_ids.any? ? @invitee_ids.join(", ") : t("parties.new.calibration.recap.invitees_none") %></dd>

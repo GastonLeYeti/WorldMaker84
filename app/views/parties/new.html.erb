@@ -44,6 +44,8 @@
             </div>
           </section>
         <% end %>
+      <% elsif @step == 3 %>
+        <%= render "parties/calibration" %>
       <% else %>
         <p class="party-creation__empty"><%= t(".pending") %></p>
       <% end %>
@@ -67,8 +69,13 @@
           <%= t(".back") %>
         <% end %>
       <% end %>
-      <% if @step < PartiesController::STEPS.last %>
-        <% enabled = @step == 1 && @choice %>
+      <% if @step == PartiesController::STEPS.last %>
+        <%= render ButtonComponent.new(variant: :primary, type: "submit", form: "party-calibration-form", formnovalidate: true) do %>
+          <%= t(".calibration.submit") %>
+          <%= render IconComponent.new(name: :arrow_right) %>
+        <% end %>
+      <% else %>
+        <% enabled = @choice.present? %>
         <%= render ButtonComponent.new(variant: :primary, href: (creation_step_path(@step + 1) if enabled), disabled: !enabled,
                                        "aria-describedby": ("party-creation-note" unless enabled)) do %>
           <%= t(".continue") %>
