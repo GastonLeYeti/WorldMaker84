@@ -12,10 +12,11 @@ function CloseIcon() {
 
 // Shown to the game master who picks "absent" on a session he leads: cancel
 // the session, or keep it without him. A modal e3 <dialog> (focus trapped and
-// Escape handled by the browser). Closing it changes nothing: +onDismiss+.
+// Escape handled by the browser). Closing it changes nothing.
 // +onKeep+ and +onCancelSession+ resolve with the error text to show, or
-// nothing when done (the parent then unmounts the popup).
-export default function PlanningCancelPopup({ session, labels, onKeep, onCancelSession, onDismiss }) {
+// nothing when done: the popup then closes. +onClosed+ runs once it is closed,
+// whatever the way: only then does the page take the focus back.
+export default function PlanningCancelPopup({ session, labels, onKeep, onCancelSession, onClosed }) {
   const id = useId()
   const dialogRef = useRef(null)
   const [busy, setBusy] = useState(false)
@@ -32,7 +33,7 @@ export default function PlanningCancelPopup({ session, labels, onKeep, onCancelS
     setBusy(true)
     setError("")
     const failure = await action()
-    if (!failure) return
+    if (!failure) return dialogRef.current?.close()
     setBusy(false)
     setError(failure)
   }
@@ -48,7 +49,7 @@ export default function PlanningCancelPopup({ session, labels, onKeep, onCancelS
   const when = { party: session.party.name, date: formatDay(session.starts_at), time: formatTime(session.starts_at) }
 
   return (
-    <dialog ref={dialogRef} className="ds-popup" aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`} aria-modal="true" onCancel={holdWhileBusy} onClose={onDismiss}>
+    <dialog ref={dialogRef} className="ds-popup" aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`} aria-modal="true" onCancel={holdWhileBusy} onClose={onClosed}>
       <div className="planning-cancel__head">
         <h2 id={`${id}-title`} className="ds-popup__title">{labels.cancel_title}</h2>
         <button type="button" className="ds-icon-button" aria-label={labels.cancel_close} aria-disabled={busy} onClick={close}>

@@ -212,7 +212,11 @@
     line-height: 1.5;
   }
 
-  /* Receives the focus after a cancellation: never a visible target of the keyboard. */
+  /* Receives the focus after a cancellation, never left under the sticky header; not a keyboard stop. */
+  .planning-list__title {
+    scroll-margin-top: calc(var(--s8) + var(--s6));
+  }
+
   .planning-list__title:focus {
     outline: none;
   }
@@ -328,9 +332,14 @@
   /* Popup of the game master who will be absent */
   .planning-cancel__head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .planning-cancel__head .ds-popup__title {
+    margin: 0;
   }
 
   .planning-cancel__text {

@@ -35,15 +35,9 @@ export default function PlanningAnswerControl({ session, current, labels, gmLabe
   }
 
   // Safari does not focus a clicked button: the focus is given back explicitly.
-  const closePopup = () => {
+  const leavePopup = () => {
     setAsking(false)
     groupRef.current?.querySelectorAll("button")[ANSWERS.indexOf("absent")]?.focus()
-  }
-
-  const keep = async () => {
-    const failure = await record("absent")
-    if (!failure) closePopup()
-    return failure
   }
 
   const cancel = async () => {
@@ -59,7 +53,7 @@ export default function PlanningAnswerControl({ session, current, labels, gmLabe
       <div ref={groupRef}>
         <Segmented labelledBy={headingId} options={options} value={current} onChange={choose} />
       </div>
-      {asking && <PlanningCancelPopup session={session} labels={gmLabels} onKeep={keep} onCancelSession={cancel} onDismiss={closePopup} />}
+      {asking && <PlanningCancelPopup session={session} labels={gmLabels} onKeep={() => record("absent")} onCancelSession={cancel} onClosed={leavePopup} />}
     </div>
   )
 }

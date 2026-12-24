@@ -78,7 +78,7 @@ export function dateParts(iso) {
   }
 }
 
-// Local day of an ISO instant written out, e.g. "samedi 14 novembre".
+// Local day of an ISO instant written out: weekday, day and month.
 export function formatDay(iso) {
   return new Intl.DateTimeFormat(LOCALE, { weekday: "long", day: "numeric", month: "long" }).format(new Date(iso))
 }
