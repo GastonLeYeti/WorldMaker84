@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_180000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_101000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,9 +29,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_180000) do
     t.string "rarity"
     t.string "category", default: "weapon", null: false
     t.integer "armor_value", default: 0, null: false
+    t.string "area_shape"
+    t.integer "area_size"
     t.index ["source_universe_id"], name: "index_armories_on_source_universe_id"
     t.index ["universe_id"], name: "index_armories_on_universe_id"
     t.check_constraint "(kind IS NULL OR kind::text = 'power'::text OR kind::text = 'melee'::text AND range_type IS NULL OR kind::text = 'explosive'::text AND range_type::text = 'area'::text OR (kind::text = ANY (ARRAY['ranged'::character varying, 'thrown'::character varying]::text[])) AND range_type IS NOT NULL) AND NOT (kind IS NULL AND range_type IS NULL)", name: "armories_kind_range_type_consistent"
+    t.check_constraint "\nCASE\n    WHEN NOT range_type::text IS DISTINCT FROM 'area'::text THEN area_shape IS NOT NULL AND area_size IS NOT NULL AND (area_shape::text = 'cell'::text AND area_size = 0 OR (area_shape::text = ANY (ARRAY['cross'::character varying, 'circle'::character varying]::text[])) AND (area_size = ANY (ARRAY[1, 2, 3])) OR area_shape::text = 'line'::text AND (area_size = ANY (ARRAY[3, 5, 7])) OR area_shape::text = 'cone'::text AND (area_size = ANY (ARRAY[2, 3, 4])))\n    ELSE area_shape IS NULL AND area_size IS NULL\nEND", name: "armories_area_shape_consistent"
     t.check_constraint "armor_value >= 0", name: "armories_armor_value_not_negative"
     t.check_constraint "btrim(name::text) <> ''::text", name: "armories_name_not_blank"
     t.check_constraint "category::text <> 'weapon'::text OR armor_value = 0", name: "armories_weapon_without_armor"
@@ -128,11 +131,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_180000) do
     t.integer "movement_used", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "start_x"
+    t.integer "start_y"
     t.index ["character_id"], name: "index_combat_participants_on_character_id"
     t.index ["combat_id", "character_id"], name: "index_combat_participants_on_combat_id_and_character_id", unique: true, where: "(character_id IS NOT NULL)"
     t.index ["combat_id", "creature_token_id"], name: "index_combat_participants_on_combat_id_and_creature_token_id", unique: true, where: "(creature_token_id IS NOT NULL)"
     t.index ["combat_id"], name: "index_combat_participants_on_combat_id"
     t.index ["creature_token_id"], name: "index_combat_participants_on_creature_token_id"
+    t.check_constraint "(start_x IS NULL) = (start_y IS NULL)", name: "combat_participants_start_cell_complete"
     t.check_constraint "movement_used >= 0", name: "combat_participants_movement_not_negative"
     t.check_constraint "num_nonnulls(character_id, creature_token_id) = 1", name: "combat_participants_one_fighter"
   end
@@ -144,8 +150,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_180000) do
     t.datetime "ended_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "placement", default: false, null: false
     t.index ["party_id"], name: "index_combats_on_party_id"
     t.index ["party_id"], name: "index_combats_one_active_per_party", unique: true, where: "(ended_at IS NULL)"
+    t.check_constraint "NOT placement OR current_participant_id IS NULL", name: "combats_placement_without_current_participant"
     t.check_constraint "round >= 1", name: "combats_round_positive"
   end
 

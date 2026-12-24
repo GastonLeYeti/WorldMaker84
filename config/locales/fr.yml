@@ -117,6 +117,8 @@ fr:
         allowed_jobs: "Métiers autorisés"
         category: "Catégorie"
         armor_value: "Valeur d'armure"
+        area_shape: "Forme de la zone"
+        area_size: "Taille de la zone (en cases)"
       armory/category:
         weapon: "Arme"
         armor: "Armure"
@@ -193,6 +195,10 @@ fr:
               blank: "doivent être renseignés quand les métiers sont restreints"
             armor_value:
               equal_to: "doit valoir 0 pour une arme"
+            area_shape:
+              present: "doit rester vide pour une arme qui n'est pas de zone"
+            area_size:
+              present: "doit rester vide pour une arme qui n'est pas de zone"
         game_session:
           attributes:
             author:
@@ -804,7 +810,6 @@ fr:
     errors:
       cell_not_visible: "Ce déplacement n'est pas possible."
       not_your_turn: "Vous ne pouvez déplacer votre pion que pendant le tour de votre personnage."
-      movement_exceeded: "Ce déplacement dépasse les %{max} cases de votre tour (%{used} déjà utilisées)."
   creature_tokens:
     errors:
       unpublished_map: "Publiez la carte avant d'y placer une créature."
@@ -818,6 +823,11 @@ fr:
       not_on_map: "%{name} n'a pas de pion sur la carte."
       invalid_hit_point_change: "Indiquez des dégâts ou des soins d'un montant entier supérieur à 0."
       invalid_actions: "L'action, l'action bonus et la réaction valent oui ou non."
+      invalid_placement: "La phase de placement vaut oui ou non."
+      placement_open: "La phase de placement n'est pas terminée."
+      placement_closed: "La phase de placement est déjà terminée."
+      not_an_area_weapon: "Cette arme n'a pas d'effet de zone."
+      invalid_aim: "Cette visée n'est pas possible."
   maps:
     publish:
       success: "La carte est publiée aux joueurs."

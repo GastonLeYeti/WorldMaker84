@@ -23,6 +23,9 @@ class CombatParticipantsController < ApplicationController
     flags = CombatParticipant::ACTION_COLUMNS.filter_map { |column| [ column, boolean(params[column]) ] if params.key?(column) }.to_h
     return render_errors(I18n.t("combats.errors.invalid_actions")) if flags.empty? || flags.value?(:invalid)
 
+    # Nobody acts before the first turn.
+    return render_errors(I18n.t("combats.errors.placement_open")) if participant.combat.placement?
+
     participant.update!(flags)
     CombatBroadcast.game_master_only(party)
     render json: { actions: GmProjection.actions(participant) }

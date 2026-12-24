@@ -1,7 +1,8 @@
 # One fighter of a combat: a character (kind "player") or a creature instance
 # (kind "hostile"), exactly one of the two. It keeps its initiative total and
 # its Dexterity score (the tie-break), its place in the order, the action
-# economy of its turn and the cells moved during its turn.
+# economy of its turn and the cells moved during its turn. A character of a
+# placement phase also has a start cell, the centre of its player's choices.
 class CombatParticipant < ApplicationRecord
   ACTION_COLUMNS = %i[action_used bonus_action_used reaction_used].freeze
 
@@ -20,6 +21,11 @@ class CombatParticipant < ApplicationRecord
     fighter = character ? character.token_position : creature_token
     fighter && [ fighter.x, fighter.y ]
   end
+
+  def start_cell = start_x && [ start_x, start_y ]
+
+  # Cells the fighter may still move during its turn, never negative.
+  def movement_left = [ Rules::Movement::CELLS_PER_TURN - movement_used, 0 ].max
 
   def current_hit_points = character ? character.current_hit_points : creature_token.current_hit_points_bounded
 
