@@ -20,8 +20,9 @@ Ce domaine couvre deux notions liées mais distinctes : l'**arsenal** (`Armory`)
 
 - **Genre** (`kind`) : `melee` (corps à corps), `ranged` (tir), `thrown` (lancer), `explosive` (explosif), `power` (pouvoir). Clés anglaises en base, libellés français dans `config/locales/fr.yml`.
 - **Type de portée** lié au genre : le corps à corps n'a aucun type de portée ; l'explosif est toujours de zone ; le tir et le lancer sont ciblés ou de zone ; le pouvoir est libre (ciblé, de zone ou aucun). Un objet sans genre garde un type de portée obligatoire.
+- **Forme et taille d'une arme de zone** (`area_shape`, `area_size`) : obligatoires pour une arme de zone, absentes de tout autre objet. Case (0), croix (1 à 3), cercle (1 à 3), ligne (3, 5 ou 7) ou cône (2, 3 ou 4) ; une arme de zone dont la forme n'est pas précisée dans les données officielles est un **cercle de rayon 1**. La copie d'un univers les conserve. Effet en jeu : [`combat.md`](combat.md), « Formes de zone ».
 - **Dégâts** : `NdM` ou `NdM+B` avec B ≥ 0 (« 1d8 », « 2d6+1 ») ; un bonus négatif (« 1d8-1 ») est refusé.
-- **Portée** : entier ≥ 1, en cases. **[TRANCHÉ]** Pour une arme à distance, elle sert au déclenchement du combat : une cible est à portée si sa distance sur la grille (diagonales comptées pour une case) est inférieure ou égale à cette portée et si sa case est visible des joueurs (voir [`combat.md`](combat.md)).
+- **Portée** : entier ≥ 1, en cases. **[TRANCHÉ]** Pour une arme à distance, elle sert au déclenchement du combat : une cible est à portée si sa distance sur la grille (diagonales comptées pour une case) est inférieure ou égale à cette portée et si sa case est visible des joueurs. Elle borne aussi la visée pendant un combat ; une arme sans portée atteint 1 case (voir [`combat.md`](combat.md)).
 - **Rareté** : échelle commune à tous les référentiels, décrite dans [`univers-et-referentiels.md`](univers-et-referentiels.md), « Échelle de rareté ».
 - Genre, dégâts, portée et rareté sont **facultatifs** ; le serveur valide la cohérence et la base la garantit par des contraintes.
 
@@ -86,6 +87,7 @@ univers d'origine, qui ne sont pas forcément retenus dans l'univers composé.
 **[OBLIGATOIRE]** L'inventaire d'un personnage joueur doit permettre **plusieurs objets équipables et déséquipables simultanément** — évolution structurante par rapport à une version antérieure où un objet n'était associé qu'à un PNJ, jamais à un joueur, et limité à un seul objet.
 
 - Un `InventoryItem` appartient à un `Character` (`belongs_to :character` — voir [`architecture.md`](architecture.md)).
+- Tant que l'inventaire n'existe pas dans l'application, le combat propose à un joueur les armes de l'univers de la partie que sa race ou son métier peuvent équiper (voir [`combat.md`](combat.md), « Choix de l'arme, portée et cibles »).
 - Un objet d'inventaire peut être équipé ou déséquipé, dans la limite de la règle d'accès ci-dessus. **[TRANCHÉ]** Il n'y a ni progression par niveaux, ni poids, ni emplacements fixes en V1 : un objet est équipé ou non ; les niveaux sont **[DIFFÉRÉ]** en V2.
 - Les objets disponibles pour un personnage proviennent de l'arsenal de l'`Universe` de la partie, mais rien n'empêche le MJ de créer manuellement un objet unique non issu du référentiel (modalité à préciser avec le prestataire si besoin).
 

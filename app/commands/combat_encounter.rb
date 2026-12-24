@@ -1,6 +1,6 @@
 # Commands of the combat of a party, run for its game master (callers
-# authorize first): start, add or remove a participant, next turn, reorder a
-# tie, end. Every command works on the locked combat row, so two concurrent
+# authorize first): start (with or without a placement phase), close the
+# placement phase, add or remove a participant, next turn, reorder a tie, end. Every command works on the locked combat row, so two concurrent
 # requests never interleave. A refusal raises Refused with a French message and
 # writes nothing.
 class CombatEncounter
@@ -8,15 +8,16 @@ class CombatEncounter
   class Refused < StandardError; end
 
   # A fighter about to join: a Character or a CreatureToken of the party.
-  def self.start(party, fighters)
+  # With +placement+, nobody is current until close_placement.
+  def self.start(party, fighters, placement: false)
     raise Refused, I18n.t("combats.errors.no_participant") if fighters.empty?
 
     Combat.transaction do
       raise Refused, I18n.t("combats.errors.already_active") if Combat.active_for(party)
 
-      combat = Combat.create!(party: party, round: 1)
+      combat = Combat.create!(party: party, round: 1, placement: placement)
       new(combat).send(:enroll, fighters)
-      combat.update!(current_participant: combat.participants.reload.first)
+      combat.update!(current_participant: combat.participants.reload.first) unless placement
       combat
     end
   rescue ActiveRecord::RecordNotUnique
@@ -34,7 +35,7 @@ class CombatEncounter
       raise Refused, I18n.t("combats.errors.already_participant") if participant_of?(fighter)
 
       enroll([ fighter ])
-      @combat.update!(current_participant: @combat.participants.reload.first) if @combat.current_participant_id.nil?
+      @combat.update!(current_participant: @combat.participants.reload.first) if @combat.current_participant_id.nil? && !@combat.placement?
     end
   end
 
@@ -56,7 +57,30 @@ class CombatEncounter
   # The following participant becomes current and starts its turn; after the
   # last one, the first one and the round goes up.
   def next_turn
-    locked { pass_turn(@combat.participants.to_a) }
+    locked do
+      raise Refused, I18n.t("combats.errors.placement_open") if @combat.placement?
+
+      pass_turn(@combat.participants.to_a)
+    end
+  end
+
+  # Ends the placement phase: the first participant starts round 1.
+  def close_placement
+    locked do
+      raise Refused, I18n.t("combats.errors.placement_closed") unless @combat.placement?
+
+      @combat.update!(placement: false, current_participant: @combat.participants.first)
+    end
+  end
+
+  # The cell the game master chose for +pawn+ during the placement phase is the
+  # new start cell of its character; nothing in any other case.
+  def moved_by_game_master(pawn)
+    locked do
+      next unless @combat.placement?
+
+      @combat.participants.find_by(character_id: pawn.character_id)&.update!(start_x: pawn.x, start_y: pawn.y)
+    end
   end
 
   # New order given as every participant id; only participants sharing the
@@ -107,11 +131,19 @@ class CombatEncounter
     entries.each do |entry|
       fighter = fighters[entry.id]
       added = @combat.participants.create!(fighter_key(fighter) => fighter, initiative: entry.total,
-                                           dexterity: dexterity_of(fighter)[:score], position: 0)
+                                           dexterity: dexterity_of(fighter)[:score], position: 0,
+                                           **start_cell_of(fighter))
       index = ordered.index { |other| (other.order_key <=> added.order_key) == -1 } || ordered.size
       ordered.insert(index, added)
     end
     renumber(ordered)
+  end
+
+  # Start cell of a character joining during the placement phase.
+  def start_cell_of(fighter)
+    return {} unless @combat.placement? && fighter.is_a?(Character)
+
+    { start_x: fighter.token_position.x, start_y: fighter.token_position.y }
   end
 
   def roll_input(fighter, index)

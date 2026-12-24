@@ -37,6 +37,8 @@ import SoundToggle from "../components/dice/SoundToggle"
 import { rollDouble } from "./diceDouble"
 import { COMBAT_PREVIEWS } from "./combatPreviews"
 import { buildCable, installFetch } from "./stubs"
+import ZoneOverview from "./zones/ZoneOverview"
+import ZonePlayground from "./zones/ZonePlayground"
 
 const noop = () => {}
 
@@ -187,6 +189,8 @@ export const PREVIEWS = {
   "tv-expiry-banner": TvExpiryBanner,
   "tv-link-panel": TvLinkPanelPreview,
   "presence-response": PresenceResponsePreview,
+  "zone-overview": ZoneOverview,
+  "zone-playground": ZonePlayground,
   ...COMBAT_PREVIEWS,
 }
 

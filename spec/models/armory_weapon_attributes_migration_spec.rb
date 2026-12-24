@@ -20,7 +20,7 @@ RSpec.describe "Armory weapon attributes migration", type: :model do
     ActiveRecord::Base.connection_pool.migration_context.migrations.select do |migration|
       source = File.read(migration.filename)
       migration.version > create_armories_version && source.include?("armories") &&
-        source.match?(/\b(kind|damage|rarity)\b/)
+        source.match?(/\b(kind|damage|rarity|area_shape)\b/)
     end
   end
 

@@ -11,8 +11,10 @@ RSpec.describe "ArmoryPolicy on weapon attributes", type: :model do
   let(:universe_a) { create(:universe, owner: gm_a) }
   let(:universe_b) { create(:universe, owner: gm_b) }
   let(:official) { create(:universe, :official) }
-  let(:weapon_attributes) { %w[kind range_type damage range rarity] }
-  let(:new_values) { { kind: "power", range_type: "area", damage: "2d8+2", range: 20, rarity: "legendary" } }
+  let(:weapon_attributes) { %w[kind range_type damage range rarity area_shape area_size] }
+  let(:new_values) do
+    { kind: "power", range_type: "area", damage: "2d8+2", range: 20, rarity: "legendary", area_shape: "cone", area_size: 3 }
+  end
 
   def create_weapon(universe)
     create(:armory, universe: universe, kind: "ranged", range_type: "targeted", damage: "1d8", range: 12,

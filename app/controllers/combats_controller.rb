@@ -15,12 +15,16 @@ class CombatsController < ApplicationController
     render json: { combat: projection }
   end
 
-  # POST /parties/:party_id/combat  { character_ids: [], creature_token_ids: [] }
+  # POST /parties/:party_id/combat  { character_ids: [], creature_token_ids: [], placement: false }
+  # With `placement` the combat opens on the placement phase.
   def create
     authorize Combat.new(party: party), :create?
     fighters = Array(params[:character_ids]).map { |id| character_fighter(id) } +
                Array(params[:creature_token_ids]).map { |id| creature_fighter(id) }
-    CombatEncounter.start(party, fighters.uniq)
+    placement = boolean(params.fetch(:placement, false))
+    return render_errors(I18n.t("combats.errors.invalid_placement")) if placement == :invalid
+
+    CombatEncounter.start(party, fighters.uniq, placement: placement)
     answer_with_combat(:created)
   end
 
@@ -30,6 +34,8 @@ class CombatsController < ApplicationController
     authorize combat
     CombatEncounter.new(combat).finish
     CombatBroadcast.combat(party)
+    # Out of a placement phase, the characters see from their own cell again.
+    PartyVision.recompute_party(party.id) if combat.placement?
     head :no_content
   end
 end
