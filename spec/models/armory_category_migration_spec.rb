@@ -5,7 +5,8 @@ require "rails_helper"
 # creation of `armories` that touch the `armories` table and introduce
 # `category` or `armor_value`. They are run down then up inside the
 # transaction of the example (PostgreSQL DDL is transactional), so the test
-# database is restored at the end.
+# database is restored at the end. The later migration of the area shapes runs
+# along: its constraint would refuse the legacy area rows inserted here.
 RSpec.describe "Armory category migration", type: :model do
   let(:create_armories_version) { 20_261_026_230_000 }
   let(:armory_class) { "Armory".constantize }
@@ -20,7 +21,7 @@ RSpec.describe "Armory category migration", type: :model do
     ActiveRecord::Base.connection_pool.migration_context.migrations.select do |migration|
       source = File.read(migration.filename)
       migration.version > create_armories_version && source.include?("armories") &&
-        source.match?(/\b(category|armor_value)\b/)
+        source.match?(/\b(category|armor_value|area_shape)\b/)
     end
   end
 
