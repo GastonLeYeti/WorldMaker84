@@ -1,5 +1,7 @@
-// Geometry of the area attacks on the square grid. Pure functions: a cell is
-// { x, y }, y grows downwards, and a diagonal step counts for one cell.
+// Geometry of the area attacks on the square grid, to draw them: outlines,
+// pictograms, directions. Pure functions: a cell is { x, y }, y grows
+// downwards, and a diagonal step counts for one cell. What an attack really
+// touches comes from the server (Rules::AreaShapes).
 
 // The eight directions, clockwise from north.
 export const DIRECTIONS = [
@@ -47,7 +49,6 @@ export const SHAPES = {
     offsets: (size, { dx, dy }) => Array.from({ length: size }, (_, index) => ({ dx: dx * (index + 1), dy: dy * (index + 1) })),
   },
   cone: { anchor: "origin", sizes: [2, 3, 4], offsets: (size, direction) => square(size).filter((offset) => inWedge(offset, direction)) },
-  ring: { anchor: "target", sizes: [1, 2, 3], offsets: (size) => square(size).filter((offset) => roundedDistance(offset) === size) },
 }
 
 export const directionNamed = (name) => DIRECTIONS.find((direction) => direction.name === name)
@@ -78,19 +79,47 @@ export function cellsInRange(origin, range) {
 
 // What an attack does on the board: the aimed cell, whether it is in range, how
 // far the weapon reaches and the cells it touches (none when out of range).
-export function resolveZone({ shape, size, origin, aim, direction, range }) {
-  const { anchor, offsets } = SHAPES[shape]
+// +touched+(aim, direction) gives these cells: the server computes them, walls
+// included; nothing here does.
+export function resolveZone({ shape, size, origin, aim, direction, range, touched }) {
   const heading = directionNamed(direction)
-  const fromOrigin = anchor === "origin"
+  const fromOrigin = SHAPES[shape].anchor === "origin"
   const target = fromOrigin ? { x: origin.x + heading.dx * size, y: origin.y + heading.dy * size } : aim
   const reach = fromOrigin ? size : range
   const inRange = gridDistance(origin, target) <= reach
-  const centre = fromOrigin ? origin : target
-  const cells = inRange ? offsets(size, heading).map(({ dx, dy }) => ({ x: centre.x + dx, y: centre.y + dy })) : []
-  return { aim: target, reach, inRange, cells }
+  return { aim: target, reach, inRange, cells: inRange ? touched(target, direction) : [] }
 }
 
 export const cellKey = ({ x, y }) => `${x},${y}`
+
+// The cell of a pair [x, y], as the server sends it.
+export const toCell = ([x, y]) => ({ x, y })
+
+const clamp = (value, high) => Math.min(high, Math.max(0, value))
+
+// The cell of the map closest to +cell+.
+export const clampCell = ({ x, y }, map) => ({ x: clamp(x, map.width - 1), y: clamp(y, map.height - 1) })
+
+// Cell of the board under a pointer event; the board is the current target.
+export function cellAt(event, side, map) {
+  const box = event.currentTarget.getBoundingClientRect()
+  return clampCell({ x: Math.floor((event.clientX - box.left) / side), y: Math.floor((event.clientY - box.top) / side) }, map)
+}
+
+export const onMap = (map) => ({ x, y }) => x >= 0 && y >= 0 && x < map.width && y < map.height
+
+// Pawns standing on a touched cell.
+export function touchedTokens(tokens, cells) {
+  const touched = new Set(cells.map(cellKey))
+  return tokens.filter((token) => touched.has(cellKey(token)))
+}
+
+// SVG path of the whole map with a hole on each of the +cells+ (evenodd).
+export function holedPath(map, cells, side) {
+  const unique = new Map(cells.map((cell) => [cellKey(cell), cell]))
+  const holes = [...unique.values()].map(({ x, y }) => `M${x * side} ${y * side}h${side}v${side}h${-side}z`)
+  return `M0 0H${map.width * side}V${map.height * side}H0z${holes.join("")}`
+}
 
 // SVG path of the outline of a set of cells: the edges no neighbour shares.
 export function outlinePath(cells, side) {

@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef } from "react"
 import { createConsumer } from "@rails/actioncable"
 
-const INITIAL = { map: null, tokens: [], ready: false, mineIds: [], fogMemory: true, vision: [], combat: null, me: null, creatureTokens: [] }
+const INITIAL = { map: null, tokens: [], ready: false, mineIds: [], fogMemory: true, vision: [], combat: null, me: null, creatureTokens: [], shownAim: null }
 
 // Ids of the pawns the server flagged as the user's own.
 const ownIds = (tokens) => tokens.filter((token) => token.mine === true).map((token) => token.id)
@@ -13,6 +13,12 @@ function ownValues(previous, combat) {
   if (combat.me) return combat.me
   const fighting = previous && (combat.participants ?? []).some((entry) => entry.id === previous.participant_id)
   return fighting ? previous : null
+}
+
+// The aim shown to the game master stays until the turn passes or the combat ends.
+function aimOfTurn(aim, combat) {
+  const current = combat?.participants.find((participant) => participant.current)
+  return aim && current?.id === aim.participant_id ? aim : null
 }
 
 // State of the map as the server tells it. The browser holds no rule: it
@@ -30,11 +36,17 @@ function reduce(state, data) {
         combat: data.combat ?? null,
         me: data.combat?.me ?? null,
         creatureTokens: data.creature_tokens ?? [],
+        shownAim: null,
       }
     // Combat as broadcast (or answered over HTTP): the projection of the role;
     // a player's own values come on his personal stream only.
     case "combat_updated":
-      return { ...state, combat: data.combat ?? null, me: ownValues(state.me, data.combat ?? null) }
+      return { ...state, combat: data.combat ?? null, me: ownValues(state.me, data.combat ?? null), shownAim: aimOfTurn(state.shownAim, data.combat) }
+    // Game master stream only: what a player is about to do.
+    case "aim_shown":
+      return { ...state, shownAim: data.aim }
+    case "aim_closed":
+      return { ...state, shownAim: null }
     case "me_updated":
       return state.me ? { ...state, me: { ...state.me, ...data.me } } : state
     case "creature_tokens_updated":
@@ -78,7 +90,7 @@ export function defaultCable() {
 }
 
 // Receive-only subscription to the PartyChannel of +partyId+. Returns the
-// state `{ map, tokens, ready, combat, me, creatureTokens }` (`ready`: the initial state has arrived),
+// state `{ map, tokens, ready, combat, me, creatureTokens, shownAim }` (`ready`: the initial state has arrived),
 // `applyMove` (applies a message answered by the server over HTTP, same shape
 // as the broadcast one) and `refresh` (subscribes again, so that the server
 // sends a fresh initial state: pawns included).

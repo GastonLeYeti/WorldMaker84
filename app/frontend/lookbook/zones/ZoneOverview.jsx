@@ -1,7 +1,7 @@
-import { cellsInRange, resolveZone, SHAPES } from "../../lib/zoneShapes"
+import { cellsInRange, resolveZone, SHAPES, toCell } from "../../lib/zoneShapes"
 import { plural } from "../../lib/plural"
-import ZoneBoard from "./ZoneBoard"
-import ZoneGlyph from "./ZoneGlyph"
+import ZoneBoard from "../../components/combat/zones/ZoneBoard"
+import ZoneGlyph from "../../components/combat/zones/ZoneGlyph"
 
 const CARD_CELL = 34
 const NOTE_CELL = 30
@@ -30,18 +30,17 @@ function ShapeSizes({ shape, labels }) {
   )
 }
 
+// The attack of a scene; its cells were computed by the server.
+const zoneOf = ({ cells, ...scene }) => resolveZone({ ...scene, touched: () => cells.map(toCell) })
+
 function ShapeCard({ scene, labels }) {
-  const { shape, size, direction, origin, aim, range, map, tokens } = scene
+  const { shape, origin, map, tokens } = scene
   const text = labels.shapes[shape]
-  const zone = resolveZone({ shape, size, origin, aim, direction, range })
   return (
     <li className="zone-card ds-card">
-      <ZoneBoard map={map} tokens={tokens} zone={zone} side={CARD_CELL} origin={origin} />
+      <ZoneBoard map={map} tokens={tokens} zone={zoneOf(scene)} side={CARD_CELL} origin={origin} />
       <div className="zone-card__body">
-        <div className="zone-card__heading">
-          <h2 className="zone-card__name">{text.name}</h2>
-          <span className={`ds-chip ${scene.optional ? "" : "ds-chip--success"}`.trim()}>{scene.optional ? labels.optional : labels.recommended}</span>
-        </div>
+        <h2 className="zone-card__name">{text.name}</h2>
         <p className="zone-card__family">{labels.families[SHAPES[shape].anchor].title}</p>
         <p>{text.rule}</p>
         <p className="zone-card__usage"><strong>{labels.usage}</strong> {text.usage}</p>
@@ -67,8 +66,8 @@ function Families({ families }) {
 
 // The same radius read strictly (a square) and as proposed (rounded).
 function CircleComparison({ comparison, labels }) {
-  const { map, centre, size } = comparison
-  const rounded = resolveZone({ shape: "circle", size, origin: centre, aim: centre, direction: "e", range: 0 })
+  const { map, origin: centre, size } = comparison
+  const rounded = zoneOf(comparison)
   const variants = [
     { key: "strict", zone: { ...rounded, cells: cellsInRange(centre, size) } },
     { key: "rounded", zone: rounded },
@@ -85,8 +84,28 @@ function CircleComparison({ comparison, labels }) {
   )
 }
 
-// Every proposed shape side by side, then the choices behind them.
-export default function ZoneOverview({ scenes, comparison, labels }) {
+// The same attacks on open ground and next to a wall, which stops the effect.
+function WallNote({ walls, labels }) {
+  return (
+    <section className="zone-note zone-note--walls ds-card" aria-labelledby="zone-wall-title">
+      <div className="zone-note__text">
+        <h2 id="zone-wall-title">{labels.wall_note.title}</h2>
+        {labels.wall_note.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
+      <div className="zone-compare">
+        {walls.map((scene) => (
+          <figure key={scene.caption} className="zone-compare__figure">
+            <ZoneBoard map={scene.map} tokens={scene.tokens} zone={zoneOf(scene)} side={NOTE_CELL} origin={scene.origin} />
+            <figcaption><strong>{labels.wall_note[scene.caption]}</strong> {plural(labels.cells, scene.cells.length)}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+// Every shape side by side, then the choices behind them.
+export default function ZoneOverview({ scenes, walls, comparison, labels }) {
   return (
     <main className="zone-lab">
       <header className="zone-lab__header">
@@ -97,6 +116,7 @@ export default function ZoneOverview({ scenes, comparison, labels }) {
       <ul className="zone-cards" aria-label={labels.title}>
         {scenes.map((scene) => <ShapeCard key={scene.shape} scene={scene} labels={labels} />)}
       </ul>
+      <WallNote walls={walls} labels={labels} />
       <section className="zone-note ds-card" aria-labelledby="zone-note-title">
         <div className="zone-note__text">
           <h2 id="zone-note-title">{labels.circle_note.title}</h2>

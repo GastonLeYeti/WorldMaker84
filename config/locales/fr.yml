@@ -1270,6 +1270,50 @@ fr:
           announcement: "Round %{round} : tour de %{name}."
           ended: "Le combat est terminé."
           failed: "L'action n'a pas abouti. Réessayez."
+          placement: "Placement"
+          placement_status: "Phase de placement."
+          placement_option: "Commencer par une phase de placement"
+          placement_option_hint: "Chaque joueur peut changer sa case de départ, à 6 cases au plus, avant le premier tour."
+          placement_close: "Commencer le premier tour"
+          placement_gm_hint: "Placez les pions et les créatures. La case que vous choisissez pour un joueur devient sa case de départ."
+          placement_player_hint: "Phase de placement : choisissez votre case, à 6 cases au plus de votre case de départ."
+          placement_wait: "Phase de placement : le premier tour va commencer."
+          placement_announcement: "Phase de placement ouverte."
+          tactics:
+            title: "Attaque"
+            title_of: "Attaque de %{name}"
+            weapon: "Arme"
+            no_choice: "Aucune, je me déplace"
+            no_weapon: "Aucune arme de l'univers de la partie n'est utilisable."
+            choose_hint: "Touchez une case accessible pour déplacer le pion, ou choisissez une arme pour viser."
+            damage: "Dégâts %{damage}"
+            range:
+              one: "Portée %{count} case"
+              other: "Portée %{count} cases"
+            targeted: "Ciblée"
+            targets: "Cibles possibles"
+            no_target: "Aucune cible à portée."
+            distance:
+              one: "à %{count} case"
+              other: "à %{count} cases"
+            help_cell: "Survolez ou touchez la carte pour viser, touchez pour fixer. Au clavier, sur la carte : les flèches déplacent la visée, Entrée la fixe ou la libère."
+            help_direction: "Survolez ou touchez la carte pour orienter, touchez pour fixer. Au clavier, sur la carte : les flèches font tourner la forme, Entrée la fixe ou la libère."
+            help_move: "Les flèches choisissent une case, Entrée y déplace votre pion."
+            board: "Carte, visée de l'arme"
+            move_board: "Carte, déplacement de votre pion"
+            cell: "Colonne %{column}, ligne %{row}"
+            reachable: "Accessible"
+            unreachable: "Inaccessible"
+            show: "Montrer au MJ"
+            show_hint: "Le MJ seul verra votre visée."
+            shown: "Visée montrée au MJ."
+            failed: "La visée n'a pas été montrée. Réessayez."
+            shown_title: "Visée de %{name}"
+            shown_announcement: "%{name} vous montre sa visée : %{weapon}, pions touchés : %{count}."
+            pick: "PV"
+            pick_label: "PV de %{name} : choisir ce participant"
+            not_fighting: "Hors combat"
+            close: "Fermer la visée"
         creatures:
           title: "Créatures"
           creature: "Créature du bestiaire"
@@ -1638,14 +1682,6 @@ fr:
           other: "Rayon %{count}"
         rule: "Tout ce qui entoure la case visée, coins arrondis dès le rayon 2."
         usage: "grenade, boule de feu, nuage toxique."
-      ring:
-        name: "Anneau"
-        unit: "Rayon, en cases"
-        size:
-          one: "Rayon %{count}"
-          other: "Rayon %{count}"
-        rule: "Le bord du cercle seulement : le centre est épargné."
-        usage: "onde de choc autour de soi, mur de flammes qui encercle."
       line:
         name: "Ligne"
         unit: "Longueur, en cases"
@@ -1664,9 +1700,7 @@ fr:
         usage: "souffle, jet de flammes, tir de chevrotine."
     overview:
       title: "Formes de zone"
-      intro: "Six formes à comparer pour les attaques de zone. Les couleurs, les tailles et les noms sont une proposition, rien n'est branché dans le jeu."
-      recommended: "Conseillée"
-      optional: "En option"
+      intro: "Les cinq formes des armes de zone. Les cases touchées sont calculées par le serveur, avec la règle du jeu."
       usage: "Exemples :"
       diagonal: "En diagonale"
       families:
@@ -1676,14 +1710,22 @@ fr:
         origin:
           title: "Lancée depuis le personnage"
           text: "On choisit une direction parmi huit. La longueur de la forme est la portée de l'arme."
+      wall_note:
+        title: "Un mur arrête l'effet"
+        paragraphs:
+          - "Une case n'est touchée que si aucun mur ne la sépare de l'origine de l'effet : la case visée pour une case, une croix ou un cercle, le personnage pour une ligne ou un cône."
+          - "Ci-dessous, les mêmes attaques en terrain ouvert puis devant un mur. Derrière lui, le Rôdeur est épargné."
+        circle_open: "Cercle, terrain ouvert :"
+        circle_walled: "Cercle, devant un mur :"
+        cone_open: "Cône, terrain ouvert :"
+        cone_walled: "Cône, devant un mur :"
       circle_note:
         title: "Pourquoi un cercle arrondi"
         paragraphs:
           - "Sur la grille, une diagonale compte pour une case. À la lettre, « toutes les cases à 2 cases du centre » dessinent donc un carré de 5 cases de côté."
           - "La portée de l'arme garde cette règle stricte : c'est bien un carré. L'effet de zone, lui, perd ses coins dès le rayon 2, pour ressembler à une explosion et se distinguer d'un coup d'œil. Au rayon 1, les deux lectures donnent le même bloc de 9 cases."
-          - "Le carré n'est pas proposé à part : à côté du cercle, il ferait double emploi."
         strict: "Règle stricte, un carré :"
-        rounded: "Cercle proposé :"
+        rounded: "Cercle du jeu :"
       cone_note:
         title: "Pourquoi le cône change d'allure en diagonale"
         text: "À chaque pas, il touche le même nombre de cases dans les huit directions. Droit devant, cela dessine un triangle ; en diagonale, un bloc carré dont le personnage tient le coin. Aucune orientation n'est plus forte qu'une autre."
@@ -1691,6 +1733,7 @@ fr:
       title: "Essayer une zone"
       help_cell: "Survolez la carte pour viser, cliquez pour fixer la visée. Au clavier : les flèches déplacent la case visée, Entrée la fixe ou la libère."
       help_direction: "Survolez la carte pour orienter, cliquez pour fixer la direction. Au clavier : les flèches font tourner la forme, Entrée la fixe ou la libère."
+      wall_hint: "Un mur arrête l'effet : visez près d'un mur, les cases derrière lui sont épargnées."
       board: "Carte d'essai"
       shape: "Forme de la zone"
       single_size: "Taille unique : une case."
@@ -1720,6 +1763,9 @@ fr:
       touched_cells:
         one: "%{count} case touchée"
         other: "%{count} cases touchées"
+      shielded:
+        one: "%{count} case protégée par un mur"
+        other: "%{count} cases protégées par un mur"
       nobody: "Aucun pion touché"
       aimed_cell: "Case visée : colonne %{column}, ligne %{row}"
       touched_names: "Touchés : %{names}"
@@ -1730,6 +1776,8 @@ fr:
       legend:
         title: "Légende"
         range: "Portée de l'arme"
+        reach: "Case accessible"
+        target: "Cible possible"
         aim: "Case visée"
         touched: "Case touchée"
         pawn: "Pion touché"

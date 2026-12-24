@@ -1,11 +1,13 @@
-import { describe, expect, it } from "vitest"
-import { cellsInRange, directionTowards, DIRECTIONS, gridDistance, outlinePath, resolveZone, rotate, SHAPES } from "./zoneShapes"
+import { describe, expect, it, vi } from "vitest"
+import { cellsInRange, directionNamed, directionTowards, DIRECTIONS, gridDistance, holedPath, outlinePath, resolveZone, rotate, SHAPES } from "./zoneShapes"
 
 const origin = { x: 10, y: 10 }
 
-// Cells touched by a shape, aimed three cells to the right of the attacker.
+// Cells of a shape on open ground, aimed three cells to the right of the attacker.
 function cellsOf(shape, size, direction = "e") {
-  return resolveZone({ shape, size, origin, aim: { x: 13, y: 10 }, direction, range: 5 }).cells
+  const { anchor, offsets } = SHAPES[shape]
+  const centre = anchor === "origin" ? origin : { x: 13, y: 10 }
+  return offsets(size, directionNamed(direction)).map(({ dx, dy }) => ({ x: centre.x + dx, y: centre.y + dy }))
 }
 
 const has = (cells, x, y) => cells.some((cell) => cell.x === x && cell.y === y)
@@ -15,7 +17,6 @@ describe("zone shapes", () => {
     ["cell", [1]],
     ["cross", [5, 9, 13]],
     ["circle", [9, 21, 37]],
-    ["ring", [8, 12, 16]],
     ["line", [3, 5, 7]],
     ["cone", [4, 9, 16]],
   ])("%s touches the announced number of cells at each size", (shape, counts) => {
@@ -26,10 +27,6 @@ describe("zone shapes", () => {
     expect(has(cellsOf("circle", 1), 14, 11)).toBe(true)
     expect(has(cellsOf("circle", 2), 15, 12)).toBe(false)
     expect(has(cellsOf("circle", 2), 15, 11)).toBe(true)
-  })
-
-  it("spares the centre of the ring", () => {
-    expect(has(cellsOf("ring", 1), 13, 10)).toBe(false)
   })
 
   it.each(["line", "cone"])("%s keeps its number of cells, its reach and spares the attacker in every direction", (shape) => {
@@ -50,8 +47,23 @@ describe("range", () => {
   })
 
   it("touches nothing when the aimed cell is out of range", () => {
-    const zone = resolveZone({ shape: "circle", size: 1, origin, aim: { x: 16, y: 10 }, direction: "e", range: 5 })
+    const zone = resolveZone({ shape: "circle", size: 1, origin, aim: { x: 16, y: 10 }, direction: "e", range: 5, touched: () => [origin] })
     expect(zone).toMatchObject({ inRange: false, cells: [] })
+  })
+})
+
+describe("resolveZone", () => {
+  it("draws the cells it is given, for the aimed cell or the direction", () => {
+    const touched = vi.fn(() => [{ x: 11, y: 10 }])
+    const line = resolveZone({ shape: "line", size: 5, origin, aim: null, direction: "e", range: 1, touched })
+    expect(line).toMatchObject({ reach: 5, inRange: true, aim: { x: 15, y: 10 }, cells: [{ x: 11, y: 10 }] })
+    expect(touched).toHaveBeenCalledWith({ x: 15, y: 10 }, "e")
+  })
+})
+
+describe("holedPath", () => {
+  it("leaves one hole a cell, a cell given twice included", () => {
+    expect(holedPath({ width: 4, height: 2 }, [{ x: 1, y: 0 }, { x: 1, y: 0 }], 10)).toBe("M0 0H40V20H0zM10 0h10v10h-10z")
   })
 })
 

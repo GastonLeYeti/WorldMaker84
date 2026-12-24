@@ -23,8 +23,18 @@ class MapTabsController < PartyShellController
   def island_labels
     labels = I18n.t("map_tabs.show.island").to_h.dup
     labels[:combat] = labels[:combat].merge(initiative_order: I18n.t("library_combat.initiative_order").to_h,
-                                            movement: I18n.t("library_combat.movement_meter").to_h)
+                                            movement: I18n.t("library_combat.movement_meter").to_h,
+                                            secret_badge: I18n.t("library_combat.secret_badge").to_h,
+                                            tactics: tactics_labels(labels[:combat][:tactics]))
     game_master? ? labels : labels.except(:generation, :fog_controls, :creatures)
+  end
+
+  # Texts of the tactics, with the words of the shapes and of the directions
+  # shared with the component library.
+  def tactics_labels(texts)
+    sheet = I18n.t("library_zones").to_h
+    shared = sheet[:playground].slice(:direction, :directions, :relations, :nobody, :touched_cells, :touched_names, :outcome, :in_range, :out_of_range)
+    texts.merge(shared, shapes: sheet[:shapes], legend: sheet[:playground][:legend])
   end
 
   # Game master only: the sheets of the party (to match their pawns when

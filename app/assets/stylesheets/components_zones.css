@@ -1,8 +1,10 @@
 /*
- * Proposed shapes of the area attacks, shown in the component library only
- * (app/frontend/lookbook/zones). Tokens only. Every state of a cell has its own
- * drawing beside its colour: hatching = out of reach, tile = touched, brackets
- * = aimed, plain outline = range, burst = touched pawn.
+ * Tactical combat on the map: reachable cells, range, aim and area attacks
+ * (app/frontend/components/combat/zones), and their sheets in the component
+ * library (app/frontend/lookbook/zones). Tokens only. Every state of a cell has
+ * its own drawing beside its colour: hatching = out of reach, tile = touched,
+ * brackets = aimed, plain outline = range, burst = touched pawn, arrow head =
+ * possible target, dot = reachable cell.
  */
 @layer pages {
   .zone-lab {
@@ -115,6 +117,34 @@
     transition: transform var(--d1) var(--ease);
   }
 
+  .zone-target .zone-cased__line {
+    stroke: var(--c-danger);
+  }
+
+  .zone-pawn {
+    transition: transform var(--d1) var(--ease);
+  }
+
+  .zone-reach {
+    animation: zone-reach-in var(--d2) var(--ease) backwards;
+  }
+
+  .zone-reach__tile {
+    fill: color-mix(in srgb, var(--c-accent) 26%, transparent);
+    stroke: var(--c-accent);
+    stroke-width: 1;
+  }
+
+  .zone-reach__dot {
+    fill: var(--c-accent);
+    stroke: var(--c-plane);
+    stroke-width: 2;
+  }
+
+  @keyframes zone-reach-in {
+    from { opacity: 0; }
+  }
+
   .zone-pawn--mine {
     --pawn-edge: var(--c-accent);
   }
@@ -143,6 +173,84 @@
 
   .zone-hit__burst {
     fill: var(--c-plane);
+  }
+
+  /* The map of the game under the marks */
+  .combat-board {
+    position: relative;
+    flex: none;
+    width: fit-content;
+    line-height: 0;
+  }
+
+  .combat-board .zone-board__overlay {
+    pointer-events: none;
+  }
+
+  .combat-board--aiming {
+    cursor: crosshair;
+    touch-action: manipulation;
+  }
+
+  .combat-board--fixed {
+    cursor: pointer;
+  }
+
+  .combat-board:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: -2px;
+  }
+
+  /* Attack panel beside the map */
+  .attack-panel__block {
+    display: grid;
+    justify-items: start;
+    gap: var(--s2);
+    padding-top: var(--s3);
+    box-shadow: inset 0 1px 0 var(--c-line);
+  }
+
+  .attack-panel .zone-touched {
+    width: 100%;
+  }
+
+  .attack-panel__shape {
+    gap: var(--s1);
+  }
+
+  .attack-panel .zone-legend {
+    justify-content: flex-start;
+    padding: 0;
+    background: none;
+  }
+
+  .attack-target {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    width: 100%;
+    min-height: var(--size-control);
+    padding: 0 var(--s2);
+    border: none;
+    border-radius: var(--r1);
+    background: var(--c-well);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .attack-target[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--c-accent) 14%, transparent);
+    box-shadow: inset 0 0 0 2px var(--c-accent);
+  }
+
+  .attack-target__name {
+    flex: 1;
+    font-weight: 600;
+  }
+
+  .attack-target__distance {
+    color: var(--c-ink-soft);
+    font-size: var(--t1);
   }
 
   /* A shape reduced to its cells */
@@ -219,13 +327,6 @@
     width: 100%;
   }
 
-  .zone-card__heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s3);
-  }
-
   .zone-card__name {
     font-size: var(--t3);
   }
@@ -282,6 +383,10 @@
     display: grid;
     gap: var(--s3);
     max-width: 66ch;
+  }
+
+  .zone-note--walls {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .zone-compare {
@@ -512,11 +617,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .zone-cell {
+    .zone-cell,
+    .zone-reach {
       animation: none;
     }
 
-    .zone-aim {
+    .zone-aim,
+    .zone-pawn {
       transition: none;
     }
   }

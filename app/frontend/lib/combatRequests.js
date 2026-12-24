@@ -32,6 +32,12 @@ export function combatUrls(partyId) {
   return {
     combat: `${base}/combat`,
     nextTurn: `${base}/combat/next_turn`,
+    placement: `${base}/combat/placement`,
+    reachableCells: `${base}/combat/reachable_cells`,
+    weapons: `${base}/combat/weapons`,
+    targeting: (weaponId) => `${base}/combat/targeting?armory_id=${weaponId}`,
+    area: (weaponId, place) => `${base}/combat/area?${new URLSearchParams({ armory_id: weaponId, ...place })}`,
+    aim: `${base}/combat/aim`,
     order: `${base}/combat/order`,
     participants: `${base}/combat/participants`,
     participant: (id) => `${base}/combat/participants/${id}`,

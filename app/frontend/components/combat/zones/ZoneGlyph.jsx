@@ -1,4 +1,4 @@
-import { cellKey, directionNamed, SHAPES } from "../../lib/zoneShapes"
+import { cellKey, directionNamed, SHAPES } from "../../../lib/zoneShapes"
 
 // Extent of a list of offsets on one axis, the anchor cell included.
 function extent(values) {
