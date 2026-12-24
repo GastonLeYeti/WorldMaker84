@@ -32,7 +32,7 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
 - Une séance peut être proposée sur une partie quel que soit son statut de génération : une partie « en génération »
   peut déjà avoir une date.
 - Le MJ peut modifier, reporter ou annuler une séance qu'il a proposée ; l'annulation et le report suivent la même règle d'envoi que la proposition (catégorie « notification de séances »). Toute modification de date ou d'heure **réinitialise
-  les réponses** des joueurs et déclenche un nouvel envoi.
+  les réponses**, celle du MJ comprise, et déclenche un nouvel envoi.
 - **[DIFFÉRÉ]** Séances récurrentes (« tous les deuxièmes samedis »), repoussées après la V1 : elles changent la
   modélisation (série d'occurrences, exceptions, modification d'une occurrence contre toute la série). **[TRANCHÉ]** En
   V1, le MJ propose chaque séance — voir [`points-ouverts.md`](points-ouverts.md).
@@ -52,8 +52,16 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
   membre, MJ en tête), calculés avec la règle de la lecture serveur du Planning. Rien n'est diffusé si rien n'a
   été écrit (séance commencée, statut invalide, requête refusée, écriture annulée). Le canal est en diffusion
   seule : une réponse ne s'enregistre jamais par WebSocket.
-- **[OBLIGATOIRE]** Le MJ répond aussi pour lui-même s'il est compté dans les présents ; par défaut il est
-  considéré présent à une séance qu'il propose.
+- **[OBLIGATOIRE]** Le MJ répond pour lui-même comme un joueur : **présent**, **peut-être** ou **absent**, tant que
+  la séance n'a pas commencé. Sans réponse enregistrée, il est **présent par défaut**, jamais « sans réponse » : c'est
+  lui qui planifie. Son état figure dans le détail nominatif et dans le décompte lus par toute la partie. Personne ne
+  répond à sa place : une requête qui désigne son appartenance est refusée sans rien enregistrer.
+- **[TRANCHÉ]** Quand le MJ se déclare absent, l'interface lui propose d'annuler la séance. S'il l'annule, elle est
+  supprimée et l'e-mail d'annulation part aux joueurs. Sinon la séance est maintenue et son absence est visible de la
+  partie, comme celle d'un joueur. À elle seule, sa réponse n'annule
+  pas la séance, ne la modifie pas et n'envoie aucun e-mail.
+- **[TRANCHÉ]** Quand la date ou l'heure d'une séance change, le MJ redevient présent par défaut et les joueurs
+  repassent à « sans réponse ».
 
 ### Notifications par e-mail
 
@@ -118,7 +126,7 @@ Deux entités nouvelles, plus un réglage rattaché au compte — voir [`archite
 | Entité | Rôle | Relations principales |
 |---|---|---|
 | `GameSession` | Une séance proposée sur une partie : début en UTC (`starts_at`), durée indicative en minutes (`duration_minutes`, strictement positive), lieu (`location` : `online` « en ligne », `at_gm_home` « chez le MJ », `other` « autre lieu »), précision du lieu (`location_details`, texte libre **obligatoire pour « autre lieu » et interdit pour les deux autres**), message libre à la partie, réglage de relance du MJ (`follow_up_enabled`, **activé par défaut** : relance des non-répondants 48 h avant), auteur. Les e-mails de séance affichent l'heure dans le fuseau du compte destinataire. Une séance existe quel que soit le statut de génération de la partie | `belongs_to :party` ; `belongs_to :author` (`User`, **le MJ de la partie** : validation) ; `has_many :attendances` (`GameSessionAttendance`) |
-| `GameSessionAttendance` | Réponse de présence d'un membre à une séance : `status` `present` « présent », `maybe` « peut-être » ou `absent` « absent ». **L'absence d'enregistrement vaut « sans réponse »**, quatrième état jamais confondu avec « absent » (`GameSession#response_status_of(appartenance)` renvoie `nil`) | `belongs_to :game_session, :party_membership` (le membre appartient à la partie de la séance : validation) ; une seule réponse par séance et par membre (index unique) ; supprimées avec leur séance |
+| `GameSessionAttendance` | Réponse de présence d'un membre à une séance : `status` `present` « présent », `maybe` « peut-être » ou `absent` « absent ». **L'absence d'enregistrement vaut « sans réponse » pour un joueur**, quatrième état jamais confondu avec « absent », **et « présent » pour le MJ** (`GameSession#response_status_of(appartenance)` renvoie la réponse enregistrée ou `nil`, `GameSession#shown_status_of(appartenance)` l'état lu par la partie) | `belongs_to :game_session, :party_membership` (le membre appartient à la partie de la séance : validation) ; une seule réponse par séance et par membre (index unique) ; supprimées avec leur séance |
 | `NotificationPreference` | Réglage d'envoi d'e-mails d'un compte pour une catégorie : `sessions` « notification de séances » (séance proposée, annulée ou reportée), `reminder_24h` « rappel 24 h avant », `player_response` « réponse d'un joueur », `invitation` « invitation », `follow_up` « relance » (relance automatique 48 h avant) ; `enabled` | `belongs_to :user` ; un réglage par compte et par catégorie (index unique) |
 
 - **[TRANCHÉ]** Les cinq catégories de notification sont **activées par défaut** : un compte sans réglage
@@ -136,9 +144,9 @@ Voir [`parcours-et-ecrans.md`](parcours-et-ecrans.md) pour l'inventaire complet.
 
 | Écran | Rôle | Contenu |
 |---|---|---|
-| **Planning** | Connecté | Page à part, hors partie : calendrier mensuel de toutes les parties et liste des séances à venir, avec réponse directe sur celles où l'on joue et décompte sur celles que l'on mène |
+| **Planning** | Connecté | Page à part, hors partie : calendrier mensuel de toutes les parties et liste des séances à venir, avec réponse directe, décompte et détail nominatif sur chacune ; sur celles que l'on mène, réponse du MJ (présent par défaut) et proposition d'annuler s'il se déclare absent |
 | **Proposer une séance** | MJ | Popup depuis le planning ou l'onglet Partie : partie, date, heure, durée, lieu, message, réglages d'envoi, aperçu de l'e-mail |
-| **Onglet Partie (MJ)** | MJ | Carte « Séances » : prochaine séance, détail des réponses par joueur, relance, proposition |
+| **Onglet Partie (MJ)** | MJ | Carte « Séances » : prochaine séance, réponse du MJ, détail des réponses par joueur, relance, proposition |
 | **Onglet Partie (joueur)** | Joueur | Prochaine séance et boutons de réponse ; décompte des présents |
 | **Tableau de bord** | Connecté | Bandeau d'appel à l'action quand une réponse est attendue |
 | **Profil** | Connecté | Réglages de notifications par e-mail |
@@ -165,7 +173,8 @@ brique d'infrastructure qui n'existe pas encore dans l'application.
 ## Critères d'acceptation du lot
 
 - Un joueur ne peut pas créer, modifier ni supprimer une séance, y compris en forgeant la requête.
-- Une séance dont la date change repasse toutes les réponses à « sans réponse » et redéclenche l'envoi.
+- Une séance dont la date ou l'heure change repasse les joueurs à « sans réponse » et le MJ à « présent », et
+  redéclenche l'envoi.
 - Un lien de réponse d'e-mail consommé deux fois n'enregistre la réponse qu'une fois et ne donne aucun autre accès.
 - Deux envois successifs pour la même séance portent deux jetons distincts ; le jeton du dernier envoi fonctionne
   alors même que celui du précédent a déjà été consommé.
