@@ -827,6 +827,7 @@ fr:
       placement_open: "La phase de placement n'est pas terminée."
       placement_closed: "La phase de placement est déjà terminée."
       not_an_area_weapon: "Cette arme n'a pas d'effet de zone."
+      too_many_aims: "Trop de visées montrées : patientez une minute."
       invalid_aim: "Cette visée n'est pas possible."
   maps:
     publish:

@@ -157,6 +157,8 @@ Rails.application.routes.draw do
       get :weapons, to: "combat_weapons#show"
       get :targeting, to: "combat_targetings#show"
       get :area, to: "combat_areas#show"
+      # Aim shown by the player to the game master (stored nowhere).
+      post :aim, to: "combat_aims#create"
       resources :participants, only: %i[create update destroy], controller: "combat_participants"
     end
 

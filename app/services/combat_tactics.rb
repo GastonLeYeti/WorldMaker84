@@ -35,14 +35,19 @@ class CombatTactics
     weapon.area? || in_range.empty? ? in_range : in_range.select { |other| sight(weapon).include?(other.cell) }
   end
 
-  # Cells touched by the area +weapon+ laid on +aim+ or thrown towards
-  # +direction+; raises InvalidAim when the weapon cannot be aimed that way.
-  def area_cells(weapon, aim:, direction:)
-    raise InvalidAim, I18n.t("combats.errors.not_an_area_weapon") unless weapon.area?
+  # Raises InvalidAim unless +weapon+ may be aimed at +aim+ (thrown towards
+  # +direction+ for a line or a cone) from the cell of the attacker.
+  def check_aim!(weapon, aim:, direction:)
     raise InvalidAim, I18n.t("combats.errors.invalid_aim") unless valid_aim?(weapon, aim, direction)
+  end
 
-    Rules::AreaShapes.cells(shape: weapon.area_shape, size: weapon.area_size, grid: @viewpoint.effect_grid,
-                            origin: @cell, aim: aim, direction: direction)
+  # Cells touched by +weapon+: its shape for an area weapon, the aimed cell alone
+  # for any other. An aim laid on a wall touches nothing.
+  def touched_cells(weapon, aim:, direction:)
+    grid = @viewpoint.effect_grid
+    return [ aim ].reject { |cell| grid.opaque?(*cell) } unless weapon.area?
+
+    Rules::AreaShapes.cells(shape: weapon.area_shape, size: weapon.area_size, grid: grid, origin: @cell, aim: aim, direction: direction)
   end
 
   # Participants standing on +cells+, the attacker and its allies included.
@@ -93,8 +98,10 @@ class CombatTactics
 
   def valid_aim?(weapon, aim, direction)
     return Rules::AreaShapes::DIRECTIONS.key?(direction) if Rules::AreaShapes.directional?(weapon.area_shape)
+    return false if aim.nil? || @viewpoint.effect_grid.opaque?(*aim)
+    return false if Rules::Movement.distance(@cell, aim) > weapon.combat_range
 
-    !aim.nil? && !@viewpoint.effect_grid.opaque?(*aim) && Rules::Movement.distance(@cell, aim) <= weapon.combat_range
+    weapon.area? || sight(weapon).include?(aim)
   end
 
   # Coordinates within +reach+ of +at+ on an axis of +size+ cells.

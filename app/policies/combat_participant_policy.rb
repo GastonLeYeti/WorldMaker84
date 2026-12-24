@@ -10,6 +10,9 @@ class CombatParticipantPolicy < ApplicationPolicy
   # character, on a published map only (nothing of a draft map is served).
   def aim? = game_master? || (own_character? && record.combat.party.map_state&.published? == true)
 
+  # Showing an aim to the game master: the player only.
+  def show_aim? = !game_master? && aim?
+
   # Participants of the combats of the parties the user is a member of.
   class Scope < ApplicationPolicy::Scope
     def resolve

@@ -6,7 +6,7 @@ class CombatTargetingsController < ApplicationController
   # GET /parties/:party_id/combat/targeting?armory_id=
   def show
     participant = current_participant
-    weapon = requested_weapon(participant)
+    weapon = requested_weapon
     tactics = tactics_of(participant)
     render json: { range: weapon.combat_range, cells: tactics.cells_in_range(weapon), targets: tactics.targets(weapon).map(&:id) }
   end

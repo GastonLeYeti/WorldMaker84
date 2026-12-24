@@ -8,16 +8,9 @@ class CombatAreasController < ApplicationController
   # GET /parties/:party_id/combat/area?armory_id=&x=&y= or &direction=
   def show
     participant = current_participant
-    weapon = requested_weapon(participant)
-    tactics = tactics_of(participant)
-    cells = tactics.area_cells(weapon, aim: requested_aim, direction: params[:direction])
-    render json: { cells: cells, touched: tactics.standing_on(cells).map(&:id) }
-  end
+    weapon = requested_weapon
+    return render_errors(I18n.t("combats.errors.not_an_area_weapon")) unless weapon.area?
 
-  private
-
-  def requested_aim
-    aim = [ coordinate(params[:x]), coordinate(params[:y]) ]
-    aim unless aim.any?(&:nil?)
+    render json: known_effect(tactics_of(participant), weapon)
   end
 end
