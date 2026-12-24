@@ -16,12 +16,19 @@ class GameSession < ApplicationRecord
   validates :location_details, absence: true, unless: :other?
   validate :author_leads_the_party
 
-  # Answer of +membership+ to this session ("present", "maybe" or "absent"),
-  # or nil when the member has not answered ("sans réponse", never "absent").
+  # Recorded answer of +membership+ to this session ("present", "maybe" or "absent"),
+  # or nil when there is none ("sans réponse" for a player, never "absent").
   # Reading never creates a record.
   def response_status_of(membership)
     attendances.find_by(party_membership_id: membership.id)&.status
   end
+
+  # State shown for a member without a recorded answer: the game master, who
+  # plans the sessions, is present by default; nil ("sans réponse") for a player.
+  def self.default_status_of(membership) = ("present" if membership.gm?)
+
+  # State of +membership+ as everyone at the table reads it.
+  def shown_status_of(membership) = response_status_of(membership) || self.class.default_status_of(membership)
 
   # True once the session has started: answers are closed from then on.
   def started?(now = Time.current) = starts_at <= now

@@ -62,9 +62,13 @@ class GameSessionResponseToken < ApplicationRecord
     return nil if link.nil?
 
     transaction do
-      raise ActiveRecord::Rollback unless link.claim(now)
+      # Lock order, everywhere: the session first, then its links and answers.
+      # A shared lock makes a cancellation or a reschedule wait, or be waited
+      # for; a key share lock would let a reschedule through.
+      game_session = GameSession.lock("FOR SHARE").find_by(id: link.game_session_id)
+      raise ActiveRecord::Rollback unless game_session && link.claim(now)
 
-      recorded = AttendanceAnswer.record(game_session: link.game_session, party_membership: link.party_membership,
+      recorded = AttendanceAnswer.record(game_session: game_session, party_membership: link.party_membership,
                                          status: link.status, now: now)
       raise ActiveRecord::Rollback if recorded.nil?
 

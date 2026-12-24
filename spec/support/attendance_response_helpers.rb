@@ -28,7 +28,8 @@
 #   user only (any membership id sent is ignored or refused); success 2xx;
 #   refused with a 4xx once the session has started;
 #   `GET` on the same path returns `{ "status": "present" | "maybe" | "absent" | null }`
-#   (null = sans réponse), nothing else.
+#   (null = sans réponse, never for the game master: present by default),
+#   nothing else.
 module AttendanceResponseHelpers
   include ActiveSupport::Testing::TimeHelpers
 
