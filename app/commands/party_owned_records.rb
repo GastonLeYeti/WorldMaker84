@@ -22,6 +22,8 @@ class PartyOwnedRecords
 
   def delete_session_records
     sessions = GameSession.where(party_id: @party.id)
+    # Sessions are locked before their answers and links, as everywhere else.
+    sessions.lock.order(:id).pluck(:id)
     GameSessionAttendance.where(game_session_id: sessions.select(:id)).delete_all
     GameSessionResponseToken.where(game_session_id: sessions.select(:id)).delete_all
     sessions.delete_all
