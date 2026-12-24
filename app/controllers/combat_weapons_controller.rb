@@ -1,5 +1,5 @@
 # Weapons the member may use during the active combat, whoever is current
-# (docs/combat.md, « Choix de l'arme »).
+# (docs/combat.md, « Choix de l'arme, portée et cibles »).
 class CombatWeaponsController < ApplicationController
   include PartyScoped
   include CombatAiming

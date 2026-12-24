@@ -1,6 +1,6 @@
 # Weapons a member may use during a combat: every weapon of the universe of the
 # party for the game master, those the race and the job of his character may
-# equip for a player, none without a sheet (docs/combat.md, « Choix de l'arme »). A
+# equip for a player, none without a sheet (docs/combat.md, « Choix de l'arme, portée et cibles »). A
 # weapon the player may not equip is not found, exactly like an unknown one.
 class CombatWeapons
   def self.for_game_master(party) = new(party) { true }
