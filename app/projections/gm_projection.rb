@@ -33,7 +33,8 @@ class GmProjection
     return nil if combat.nil?
 
     participants = combat.participants.includes(character: %i[race job], creature_token: :creature).to_a
-    { round: combat.round, participants: participants.map { |participant| combat_participant(participant, combat, participants) } }
+    { round: combat.round, phase: combat.phase,
+      participants: participants.map { |participant| combat_participant(participant, combat, participants) } }
   end
 
   def self.combat_participant(participant, combat, participants)
@@ -61,7 +62,7 @@ class GmProjection
   # the interface displays them as is (never negative).
   def self.movement(participant)
     max = Rules::Movement::CELLS_PER_TURN
-    { used: participant.movement_used, max: max, remaining: [ max - participant.movement_used, 0 ].max }
+    { used: participant.movement_used, max: max, remaining: participant.movement_left }
   end
 
   # Breakdown of the vision radius of every character of the party, by id:

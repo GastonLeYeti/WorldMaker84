@@ -2,7 +2,8 @@
 # armor value that is always 0 for a weapon. Carries optional weapon attributes (kind,
 # damage, range in cells, rarity), a range type (targeted or area, tied to the
 # kind) and two independent restrictions, races and jobs, each either "all" or a
-# list of the same universe. The server decides who may equip it.
+# list of the same universe. An area weapon also carries its shape and its size
+# (Rules::AreaShapes); any other item has neither. The server decides who may equip it.
 class Armory < ApplicationRecord
   belongs_to :universe
   belongs_to :source_universe, class_name: "Universe", optional: true
@@ -26,11 +27,16 @@ class Armory < ApplicationRecord
   validates :armor_value, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :armor_value, numericality: { equal_to: 0 }, if: :category_weapon?
   validate :range_type_matches_kind
+  validate :area_matches_range_type
   validate :restrictions_stay_in_universe
   validate :restriction_lists_match_flags
 
   # Converts a draft rarity label ("peu commun") into its key, for the seed loader.
   def self.rarity_from_label(label) = Rarity.from_label(label)
+
+  # Range used in combat, in cells: an item without range reaches one cell, a
+  # line or a cone goes as far as its own size.
+  def combat_range = Rules::AreaShapes.directional?(area_shape) ? area_size : (range || 1)
 
   # Rule OR of docs/armes-et-inventaire.md. "All races" / "all jobs" means no
   # constraint on that axis and never opens the item on its own when the other
@@ -61,6 +67,23 @@ class Armory < ApplicationRecord
     when "power" then true
     else !range_type.nil?
     end
+  end
+
+  # Shape and size known and consistent for an area weapon, both empty otherwise.
+  def area_matches_range_type
+    return check_no_area unless range_type == "area"
+
+    sizes = Rules::AreaShapes::SIZES[area_shape]
+    if sizes.nil?
+      errors.add(:area_shape, area_shape.nil? ? :blank : :inclusion)
+    elsif sizes.exclude?(area_size)
+      errors.add(:area_size, area_size.nil? ? :blank : :inclusion)
+    end
+  end
+
+  def check_no_area
+    errors.add(:area_shape, :present) unless area_shape.nil?
+    errors.add(:area_size, :present) unless area_size.nil?
   end
 
   def range_type_invalid? = errors.key?(:range_type)

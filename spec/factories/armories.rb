@@ -48,6 +48,10 @@
 # - the same rules as database constraints (NOT NULL and CHECK), so that a
 #   direct write is refused too;
 # - items existing before the migration become weapons of armor value 0.
+#
+# Shape of the area weapons (contract: spec/support/tactical_combat_helpers.rb):
+# an area weapon carries `area_shape` and `area_size`, a circle of radius 1 by
+# default here; any other item carries neither. An explicit value always wins.
 # The base factory builds a weapon; `:weapon` and `:armor` name both kinds.
 FactoryBot.define do
   factory :armory do
@@ -59,6 +63,8 @@ FactoryBot.define do
     all_jobs { true }
     category { "weapon" }
     armor_value { 0 }
+    area_shape { range_type.to_s == "area" ? "circle" : nil }
+    area_size { range_type.to_s == "area" ? 1 : nil }
 
     factory :weapon
 

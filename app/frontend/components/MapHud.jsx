@@ -12,6 +12,8 @@ const LEGEND_CELLS = [
   ["building", "building"],
 ]
 
+const combatStatus = (combat, labels) => (combat.phase === "placement" ? labels.placement_status : fill(labels.round_status, { round: combat.round }))
+
 // Bottom left panel of the table: the mode of the game, what the server says
 // about the fog, and (game master only) the publication of the map and the settings of the fog. The mode is
 // shown, never switched from here: Exploration is the only one available, and
@@ -32,7 +34,7 @@ export function MapContextPanel({ partyId, role, mapPublished, labels, fog, comb
           <CombatModeToggle
             mode={combatState.combat ? "combat" : "exploration"}
             readOnly
-            reason={combatState.combat ? fill(labels.combat.round_status, { round: combatState.combat.round }) : role === "gm" ? labels.combat.start_hint : labels.combat.player_hint}
+            reason={combatState.combat ? combatStatus(combatState.combat, labels.combat) : role === "gm" ? labels.combat.start_hint : labels.combat.player_hint}
             onChange={() => {}}
             labels={hud}
           />

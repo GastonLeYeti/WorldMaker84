@@ -213,6 +213,8 @@ Composants React de l'île (`app/frontend/components/combat/`), catalogués dans
 - **Rayon de vision** (`VisionRadiusStepper`) : pas de 1 case, minimum 1, chip « Forcé par le MJ » avec le rayon calculé écrit à côté.
 - **Légende du brouillard** (`FogLegend`) : visible, déjà vu, jamais vu ; le MJ n'a pas de brouillard et la légende le dit.
 - **Barre d'outils de l'éditeur de carte** (`MapEditorToolbar`) : terrain, mur, ville, bâtiment, départ, gomme (`aria-pressed`, icône et mot), annuler et rétablir.
+- **Combat tactique sur la carte** (`CombatBoard`, `AttackPanel`, `zones/`) : chaque état d'une case a son dessin, jamais la couleur seule. Case accessible = tuile claire à point central ; portée = contour ; hors de portée = hachures ; case visée = équerres ; case touchée = tuile pleine cernée ; cible possible = pointe de flèche ; pion touché = éclat. La visée suit la souris, un clic, un toucher ou une flèche du clavier la fixe. Pendant la visée, la légende du terrain laisse sa hauteur au panneau d'attaque.
+- **Visée d'un joueur** (`ShownAimPanel`, MJ seul) : badge secret, arme, dégâts, pions touchés ; « PV » choisit le participant dans le panneau Combat. Elle disparaît au changement de tour.
 - **Zoom de la carte** (`MapZoomControl`) : de 50 % à 200 %, réglage local du navigateur, partagé avec `MapHud`.
 - **Indicateur de reconnexion** (`ReconnectIndicator`) : « Reconnexion… » discret (`role="status"`), affiché seulement après une seconde sans connexion ; la rotation de son icône est coupée sous `prefers-reduced-motion`.
 

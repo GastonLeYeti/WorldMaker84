@@ -10,9 +10,10 @@ import Pawn from "./Pawn"
 //   participants: [{ id, name, kind, initiative?, current?, tie?, hp?: { current, max, state } }]
 //   (no initiative: the total is not shown, as for a player who never gets it)
 //   showHp: game master only (the server omits hp elsewhere; the TV never shows it)
+//   status: word shown instead of the round (the placement phase)
 //   size: "default" or "tv" (large characters, names only)
 //   onMove(id, "earlier" | "later"): the game master reorders a perfect tie
-export default function InitiativeOrder({ round, participants, labels, showHp = false, size = "default", onMove }) {
+export default function InitiativeOrder({ round, participants, labels, status, showHp = false, size = "default", onMove }) {
   const tv = size === "tv"
   const hpShown = showHp && !tv
   const canMove = Boolean(onMove) && !tv
@@ -22,7 +23,7 @@ export default function InitiativeOrder({ round, participants, labels, showHp = 
         <h2 id="initiative-order-title" className="initiative-order__title">
           {labels.title}
         </h2>
-        <span className="ds-chip ds-chip--accent">{fill(labels.round, { round })}</span>
+        <span className="ds-chip ds-chip--accent">{status ?? fill(labels.round, { round })}</span>
       </div>
       {participants.length === 0 ? (
         <p className="initiative-order__empty">{labels.empty}</p>

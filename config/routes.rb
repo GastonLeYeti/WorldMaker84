@@ -151,6 +151,14 @@ Rails.application.routes.draw do
     resource :combat, only: %i[show create destroy] do
       post :next_turn, to: "combat_turns#create"
       patch :order, to: "combat_orders#update"
+      delete :placement, to: "combat_placements#destroy"
+      # Options of the current participant, computed by the server (read only).
+      get :reachable_cells, to: "combat_reachable_cells#show"
+      get :weapons, to: "combat_weapons#show"
+      get :targeting, to: "combat_targetings#show"
+      get :area, to: "combat_areas#show"
+      # Aim shown by the player to the game master (stored nowhere).
+      post :aim, to: "combat_aims#create"
       resources :participants, only: %i[create update destroy], controller: "combat_participants"
     end
 
