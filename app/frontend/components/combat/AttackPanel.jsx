@@ -37,7 +37,7 @@ export default function AttackPanel({ tactics, canShow, labels, onError }) {
 }
 
 function Aiming({ tactics, canShow, labels, onError }) {
-  const { weapon, directional, aim, targets, inRange, touched, cells, range, fighter } = tactics
+  const { weapon, directional, aim, targets, inRange, refusal, touched, cells, range, fighter } = tactics
   return (
     <>
       <WeaponFacts weapon={weapon} range={weapon.area_shape && directional ? weapon.area_size : (weapon.range ?? 1)} labels={labels} />
@@ -47,9 +47,10 @@ function Aiming({ tactics, canShow, labels, onError }) {
       <section className="attack-panel__block" aria-labelledby="attack-outcome-title">
         <h3 id="attack-outcome-title" className="map-hud__label">{labels.outcome}</h3>
         <div className="zone-panel__facts">
-          <span className={`ds-chip ds-chip--${inRange ? "success" : "danger"}`}>{inRange ? labels.in_range : labels.out_of_range}</span>
+          <span className={`ds-chip ds-chip--${inRange ? "success" : "danger"}`}>{inRange ? labels.in_range : labels[refusal]}</span>
           {inRange && <span className="ds-chip">{plural(labels.touched_count, cells.length)}</span>}
         </div>
+        {!canShow && !inRange && <p className="map-hud__note">{labels.refusals[refusal]}</p>}
         <TouchedList tokens={touched} attacker={fighter.token} labels={labels} />
       </section>
       <p className="map-hud__note">{directional ? labels.help_direction : labels.help_cell}</p>
@@ -89,12 +90,14 @@ function TargetList({ targets, aim, origin, labels }) {
 }
 
 // Sends the aim to the game master. The confirmation goes away as soon as the
-// aim changes.
+// aim or the pawn of the attacker changes. The button says why it is disabled.
 function ShowAim({ tactics, labels, onError }) {
-  const { aim, directional, inRange, ready, showAim } = tactics
-  const place = directional ? aim.direction : aim.aim && cellKey(aim.aim)
+  const { aim, directional, inRange, refusal, ready, showAim, fighter } = tactics
+  const statusId = useId()
+  const place = `${cellKey(fighter.token)}|${directional ? aim.direction : aim.aim && cellKey(aim.aim)}`
   const [sent, setSent] = useState(null)
   const [busy, setBusy] = useState(false)
+  if (sent && sent !== place) setSent(null)
   const show = async () => {
     onError("")
     setBusy(true)
@@ -103,11 +106,11 @@ function ShowAim({ tactics, labels, onError }) {
     if (result.ok) setSent(place)
     else onError(result.reason || labels.failed)
   }
-  const shown = sent === place
+  const status = inRange ? (sent ? labels.shown : labels.show_hint) : labels.refusals[refusal]
   return (
     <div className="attack-panel__block">
-      <button type="button" className="ds-button ds-button--primary" disabled={busy || !ready || !inRange} onClick={show}>{labels.show}</button>
-      <p className="map-hud__note" role="status">{shown ? labels.shown : labels.show_hint}</p>
+      <button type="button" className="ds-button ds-button--primary" disabled={busy || !ready || !inRange} aria-describedby={statusId} onClick={show}>{labels.show}</button>
+      <p id={statusId} className="map-hud__note" role="status">{status}</p>
     </div>
   )
 }

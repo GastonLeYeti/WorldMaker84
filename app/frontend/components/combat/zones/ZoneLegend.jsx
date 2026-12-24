@@ -1,3 +1,4 @@
+import { useId } from "react"
 import Pawn from "../Pawn"
 import { CasedPath, HatchPattern, HitMark, ReachableCell, Reticle, TargetMark, TouchedCell } from "./ZoneMarks"
 
@@ -12,7 +13,13 @@ const SWATCHES = {
   aim: <Reticle side={SIDE} />,
   touched: <><TouchedCell x={0} y={0} side={SIDE} /><CasedPath d={FRAME} className="zone-outline" /></>,
   pawn: <><Pawn kind="hostile" size={SIDE} /><HitMark side={SIDE} /></>,
-  out: <><defs><HatchPattern id="zone-legend-hatch" /></defs><rect width={SIDE} height={SIDE} fill="url(#zone-legend-hatch)" /></>,
+  out: <HatchedCell />,
+}
+
+// Its own pattern id: several legends may stand on one page.
+function HatchedCell() {
+  const id = `zone-legend-hatch-${useId().replace(/\W/g, "")}`
+  return <><defs><HatchPattern id={id} /></defs><rect width={SIDE} height={SIDE} fill={`url(#${id})`} /></>
 }
 
 // +states+: the ones to list, in order (every mark of an attack by default).

@@ -61,8 +61,10 @@ function useServerRead(url, key, subject, onError) {
 
 // Everything the server tells about the turn of the acting fighter: cells it
 // reaches, weapons, range and targets of the chosen one, effect of the aim.
-// The browser only asks, and draws what it gets.
-export function useTactics({ partyId, role, combat, me, map, tokens, creatureTokens, characters, enabled, onError }) {
+// The browser only asks, and draws what it gets. The game master has one attack
+// on his map: the aim a player shows (+shownAim+) replaces his weapon, and
+// choosing a weapon closes it.
+export function useTactics({ partyId, role, combat, me, map, tokens, creatureTokens, characters, shownAim, closeShownAim, enabled, onError }) {
   const urls = useMemo(() => combatUrls(partyId), [partyId])
   const pawns = useMemo(() => boardTokens(tokens, creatureTokens), [tokens, creatureTokens])
   const fighter = enabled && map ? actingFighter({ role, combat, me, pawns, characters }) : null
@@ -80,14 +82,28 @@ export function useTactics({ partyId, role, combat, me, map, tokens, creatureTok
   const reach = useServerRead(fighter ? urls.reachableCells : null, scene, stand, onError).data
   const weapons = useServerRead(enabled && combat && (role === "gm" || me) ? urls.weapons : null, `${fighter?.participantId}`, "weapons", onError).data?.weapons
   const weapon = (aiming && weapons?.find((entry) => entry.id === weaponId)) || null
-  const targeting = useServerRead(weapon ? urls.targeting(weapon.id) : null, `${scene}|${weapon?.id}`, `${stand}|${weapon?.id}`, onError).data
+  const targetingRead = useServerRead(weapon ? urls.targeting(weapon.id) : null, `${scene}|${weapon?.id}`, `${stand}|${weapon?.id}`, onError)
+  const targeting = targetingRead.data
 
   const directional = isDirectional(weapon)
   const origin = fighter?.token ?? null
   const aim = useAim({ origin, map, directional, initial: { aim: null, direction: "e" } })
+
+  // A weapon and its aim are worth one turn; an aim just shown replaces them.
+  const turn = combat && [combat.phase, combat.round, combat.participants.find((participant) => participant.current)?.id].join("|")
+  const [attack, setAttack] = useState({ turn, shownAim })
+  if (attack.turn !== turn || attack.shownAim !== shownAim) {
+    setAttack({ turn, shownAim })
+    if (attack.turn !== turn || shownAim) {
+      setWeaponId(null)
+      aim.clear()
+    }
+  }
+
   const range = useMemo(() => targeting?.cells.map(toCell) ?? null, [targeting])
   const targets = useMemo(() => (range ? targetPawns(targeting.targets, combat, pawns, range) : []), [range, targeting, combat, pawns])
-  const inRange = directional || Boolean(aim.aim && range?.some((cell) => cellKey(cell) === cellKey(aim.aim)))
+  const refusal = weapon ? aimRefusal({ weapon, directional, aim: aim.aim, range, targets, pawns, combat, attacker: origin }) : null
+  const inRange = refusal === null
 
   const place = weapon && (directional ? { direction: aim.direction } : aim.aim && { x: aim.aim.x, y: aim.aim.y })
   const effect = useServerRead(weapon?.area_shape && place && range && inRange ? urls.area(weapon.id, place) : null, `${scene}|${JSON.stringify([weapon?.id, place])}`, `${stand}|${weapon?.id}`, onError)
@@ -98,6 +114,7 @@ export function useTactics({ partyId, role, combat, me, map, tokens, creatureTok
   }, [area, weapon, inRange, aim.aim])
 
   const chooseWeapon = (id) => {
+    if (id && shownAim) closeShownAim()
     setWeaponId(id)
     if (origin) aim.reset({ x: origin.x, y: origin.y })
   }
@@ -111,11 +128,26 @@ export function useTactics({ partyId, role, combat, me, map, tokens, creatureTok
 
   const showAim = () => sendJson("POST", urls.aim, { armory_id: weapon.id, ...place })
   return {
-    pawns, fighter, aiming, weapons, weapon, chooseWeapon, directional, aim, range, targets, inRange, cells, showAim,
+    pawns, fighter, aiming, weapons, weapon, chooseWeapon, directional, aim, range, targets, inRange, refusal, cells, showAim,
     reach: useMemo(() => reach?.cells.map(toCell) ?? [], [reach]),
-    ready: Boolean(range && (!weapon?.area_shape || effect.fresh || !inRange)),
+    ready: Boolean(range && (!inRange || (weapon?.area_shape ? effect.fresh : targetingRead.fresh))),
     touched: useMemo(() => touchedTokens(pawns, cells), [pawns, cells]),
   }
+}
+
+// Why the attack does nothing where it is aimed, null when nothing prevents it:
+//   "out_of_range"  the cell is not one the server gave
+//   "no_sight"      targeted weapon, on a fighter the server left out of the targets
+//   "not_fighting"  targeted weapon, on a pawn outside the combat: the server
+//                   says nothing of its sight
+function aimRefusal({ weapon, directional, aim, range, targets, pawns, combat, attacker }) {
+  if (directional) return null
+  if (!aim || !range?.some((cell) => cellKey(cell) === cellKey(aim))) return "out_of_range"
+  const aimed = pawns.find((pawn) => cellKey(pawn) === cellKey(aim))
+  if (weapon.area_shape || !aimed || aimed.id === attacker?.id) return null
+  const isAimed = ({ kind, name }) => kind === aimed.kind && name === aimed.name
+  if (targets.some(isAimed)) return null
+  return combat?.participants.some(isAimed) ? "no_sight" : "not_fighting"
 }
 
 // Pawns of the possible targets (participant ids). The table projection gives a

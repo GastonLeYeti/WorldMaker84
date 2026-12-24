@@ -16,7 +16,8 @@ const tactics = {
   help_cell: "Visez.", help_direction: "Orientez.", help_move: "Déplacez.", board: "Carte, visée", move_board: "Carte, déplacement",
   cell: "Colonne %{column}, ligne %{row}", reachable: "Accessible", unreachable: "Inaccessible", show: "Montrer au MJ", show_hint: "Le MJ seul.",
   shown: "Visée montrée.", failed: "Échec.", shown_title: "Visée de %{name}", shown_announcement: "%{name} vise : %{weapon}, %{count}.", pick: "PV",
-  pick_label: "PV de %{name}", not_fighting: "Hors combat", close: "Fermer", outcome: "Effet", in_range: "À portée", out_of_range: "Hors de portée",
+  pick_label: "PV de %{name}", not_fighting: "Hors combat", close: "Fermer", no_sight: "Pas de ligne de vue",
+  refusals: { out_of_range: "Visez à portée.", no_sight: "L'attaquant ne le voit pas.", not_fighting: "Il ne combat pas." }, outcome: "Effet", in_range: "À portée", out_of_range: "Hors de portée",
   touched_count: "%{count} touchées", touched_names: "Touchés : %{names}", nobody: "Personne", relations: { self: "Vous", attacker: "Lanceur", ally: "Allié", foe: "Hostile" },
   direction: "Orientation", directions: { n: "Haut", ne: "Haut droite", e: "Droite", se: "Bas droite", s: "Bas", sw: "Bas gauche", w: "Gauche", nw: "Haut gauche" },
   shapes: Object.fromEntries(names.map((name) => [name, { name }])), legend: { title: "Légende", reach: "Case accessible" },
@@ -56,10 +57,11 @@ const gmCombat = (current = 101) => ({ round: 1, phase: "turns", participants: [
 
 // Server double: the answer of each combat read, and every request received.
 let requests
+let targets
 function answer(url, method, body) {
   if (url.endsWith("/reachable_cells")) return { cells: [[1, 0], [1, 1]] }
   if (url.endsWith("/weapons")) return { weapons: [BOW, BOMB, SPEAR] }
-  if (url.includes("/targeting")) return { range: 4, cells: ROW, targets: [102] }
+  if (url.includes("/targeting")) return { range: 4, cells: ROW, targets }
   if (url.includes("/area")) return { cells: [[3, 0], [2, 0]], touched: [102] }
   if (method === "PATCH") return { event: "token_moved", token_id: 1, x: body.x, y: body.y, movement: { used: 1, max: 6, remaining: 5 } }
   return {}
@@ -68,6 +70,7 @@ function answer(url, method, body) {
 beforeEach(() => {
   vi.useFakeTimers()
   requests = []
+  targets = [102]
   global.fetch = vi.fn(async (url, { method, body }) => {
     const sent = body && JSON.parse(body)
     requests.push({ url, method, body: sent })
@@ -174,6 +177,113 @@ describe("aim of a weapon", () => {
   })
 })
 
+describe("a targeted weapon without a line of sight", () => {
+  const verdict = () => screen.getByRole("region", { name: "Effet" })
+  const press = async (key) => {
+    fireEvent.keyDown(screen.getByRole("application", { name: "Carte, visée" }), { key })
+    await settle()
+  }
+  const aimAtWolf = async () => {
+    for (let step = 0; step < 3; step += 1) await press("ArrowRight")
+  }
+
+  it("neither reaches nor touches the pawn, and says why it cannot be shown", async () => {
+    targets = []
+    const { container } = await player()
+    await choose(BOW.id)
+    await aimAtWolf()
+
+    expect(within(verdict()).getByText("Pas de ligne de vue")).toBeTruthy()
+    expect(within(verdict()).queryByText("Loup 1")).toBeNull()
+    expect(within(verdict()).queryByText("À portée")).toBeNull()
+    expect(count(container, ":is(.zone-cell, .zone-hit)")).toBe(0)
+    const show = screen.getByRole("button", { name: "Montrer au MJ" })
+    expect(show.disabled).toBe(true)
+    expect(document.getElementById(show.getAttribute("aria-describedby")).textContent).toBe("L'attaquant ne le voit pas.")
+    expect(statuses()).toContain("Colonne 4, ligne 1. Pas de ligne de vue. Personne")
+
+    await press("ArrowLeft")
+    expect(show.disabled).toBe(false)
+  })
+
+  it("tells the game master the same", async () => {
+    targets = []
+    const { container } = await gm()
+    await choose(BOW.id)
+    await aimAtWolf()
+    expect(within(verdict()).getByText("Pas de ligne de vue")).toBeTruthy()
+    expect(within(verdict()).getByText("L'attaquant ne le voit pas.")).toBeTruthy()
+    expect(within(verdict()).queryByText("Loup 1")).toBeNull()
+    expect(count(container, ":is(.zone-cell, .zone-hit)")).toBe(0)
+  })
+
+  it("says that a pawn outside the combat cannot be aimed at", async () => {
+    targets = []
+    const combat = playerCombat()
+    combat.participants.pop()
+    await mount("player", { combat: { ...combat, me: ME } })
+    await choose(BOW.id)
+    await aimAtWolf()
+    expect(within(verdict()).getByText("Hors combat")).toBeTruthy()
+    expect(screen.getByText("Il ne combat pas.")).toBeTruthy()
+  })
+
+  it("does not stop an area weapon", async () => {
+    targets = []
+    await player()
+    await choose(BOMB.id)
+    await aimAtWolf()
+    expect(within(verdict()).getByText("À portée")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Montrer au MJ" }).disabled).toBe(false)
+  })
+})
+
+describe("end of an attack", () => {
+  const theirs = { ...playerCombat(), participants: playerCombat().participants.map((entry) => ({ ...entry, current: entry.id === 102 })) }
+  const send = async (view, combat) => {
+    view.send({ event: "combat_updated", combat })
+    await settle()
+  }
+
+  it.each([
+    ["the turn passes", theirs],
+    ["the same fighter starts a new round", { ...playerCombat(), round: 2 }],
+    ["the combat ends", null],
+    ["a placement phase opens", playerCombat("placement")],
+  ])("forgets the weapon and the aim when %s", async (_, next) => {
+    const view = await player()
+    await choose(BOMB.id)
+    fireEvent.keyDown(screen.getByRole("application", { name: "Carte, visée" }), { key: "ArrowDown" })
+    await send(view, next)
+    expect(count(view.container, ".zone-reticle")).toBe(0)
+
+    await send(view, { ...playerCombat(), round: 3, me: ME })
+    expect(screen.getByLabelText("Arme").value).toBe("")
+    expect(count(view.container, ".zone-reticle")).toBe(0)
+    await choose(BOMB.id)
+    expect(requests.at(-1).url).toBe("/parties/7/combat/area?armory_id=2&x=3&y=0")
+  })
+
+  it("keeps both while the turn lasts", async () => {
+    const view = await player()
+    await choose(BOMB.id)
+    await send(view, { ...playerCombat(), me: ME })
+    expect(screen.getByLabelText("Arme").value).toBe("2")
+  })
+
+  it("takes the confirmation back for good once the aim changed", async () => {
+    await player()
+    await choose(BOW.id)
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Montrer au MJ" })))
+    expect(statuses()).toContain("Visée montrée.")
+    const board = screen.getByRole("application", { name: "Carte, visée" })
+    fireEvent.keyDown(board, { key: "ArrowLeft" })
+    fireEvent.keyDown(board, { key: "ArrowRight" })
+    await settle()
+    expect(statuses()).toContain("Le MJ seul.")
+  })
+})
+
 describe("the game master", () => {
   it("gets the options of the current participant, a creature included, with nothing to show", async () => {
     const { container } = await gm(gmCombat(102))
@@ -198,6 +308,35 @@ describe("the game master", () => {
     expect(screen.getByLabelText("Participant").value).toBe("102")
 
     send({ event: "combat_updated", combat: gmCombat(102) })
+    expect(screen.queryByRole("region", { name: "Visée de Alia" })).toBeNull()
+  })
+
+  it("always sees the aim shown, whatever weapon he had chosen, until he chooses another", async () => {
+    const { container, send } = await gm()
+    await choose(BOW.id)
+    expect(count(container, ".zone-cell")).toBe(1)
+    send({ event: "aim_shown", aim: AIM })
+    await settle()
+    expect(count(container, ".zone-cell")).toBe(2)
+    expect(screen.getByLabelText("Arme").value).toBe("")
+
+    await choose(BOW.id)
+    expect(screen.queryByRole("region", { name: "Visée de Alia" })).toBeNull()
+    expect(count(container, ".zone-cell")).toBe(1)
+  })
+
+  it("sees the aim of the next player after a weapon left on an earlier turn", async () => {
+    const { container, send } = await gm(gmCombat(102))
+    await choose(BOW.id)
+    send({ event: "combat_updated", combat: gmCombat(101) })
+    send({ event: "aim_shown", aim: AIM })
+    await settle()
+    expect(count(container, ".zone-cell")).toBe(2)
+  })
+
+  it("ignores an aim that is not of the current turn", async () => {
+    const { send } = await gm(gmCombat(102))
+    send({ event: "aim_shown", aim: AIM })
     expect(screen.queryByRole("region", { name: "Visée de Alia" })).toBeNull()
   })
 

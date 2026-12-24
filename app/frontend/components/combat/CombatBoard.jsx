@@ -82,12 +82,12 @@ function Marks({ map, side, tactics, view }) {
 const helpText = (aiming, directional, labels) => (aiming ? (directional ? labels.help_direction : labels.help_cell) : labels.help_move)
 
 // What is read aloud, once the aim is fixed only: a moving pointer would flood it.
-function aimSentence({ aim, directional, inRange, cells, pawns, ready }, labels) {
+function aimSentence({ aim, directional, inRange, refusal, cells, pawns, ready }, labels) {
   if (!aim.fixed || !ready) return ""
   const touched = touchedTokens(pawns, cells)
   return [
     directional ? labels.directions[aim.direction] : fill(labels.cell, { column: aim.aim.x + 1, row: aim.aim.y + 1 }),
-    !inRange && labels.out_of_range,
+    !inRange && labels[refusal],
     inRange && plural(labels.touched_count, cells.length),
     touched.length > 0 ? fill(labels.touched_names, { names: touched.map(({ name }) => name).join(", ") }) : labels.nobody,
   ].filter(Boolean).join(". ")

@@ -141,6 +141,8 @@ La portée, la forme et la taille sont celles de l'arme, jamais celles de la req
 
 - Le **MJ seul** la reçoit, en direct, calculée sur la carte réelle : arme, cases touchées et tous les pions touchés, créatures cachées comprises. Il applique les dégâts à la main.
 - **[OBLIGATOIRE]** Ni les autres joueurs ni la TV ne la reçoivent, et la réponse au joueur ne dit rien de plus que son propre affichage.
+- Une arme ciblée posée sur un pion qui n'est pas une cible possible (pas de ligne de vue, ou hors du combat) n'est annoncée ni « à portée » ni « touchée », et ne peut pas être montrée au MJ ; l'écran dit pourquoi.
+- L'arme et la visée ne durent que le tour. Chez le MJ, la visée reçue remplace la sienne sur la carte, jusqu'à ce qu'il la ferme, choisisse une arme ou que le tour passe.
 - Rien n'est enregistré : ni action cochée, ni déplacement, ni brouillard. Un compte montre 20 visées par minute au plus.
 
 ## Effet d'une attaque de zone sur le brouillard

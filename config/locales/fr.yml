@@ -1312,8 +1312,13 @@ fr:
             shown_announcement: "%{name} vous montre sa visée : %{weapon}, pions touchés : %{count}."
             pick: "PV"
             pick_label: "PV de %{name} : choisir ce participant"
-            not_fighting: "Hors combat"
             close: "Fermer la visée"
+            no_sight: "Pas de ligne de vue"
+            not_fighting: "Hors combat"
+            refusals:
+              out_of_range: "Visez une case à portée de l'arme."
+              no_sight: "Un obstacle ou la distance cache ce pion : une arme ciblée n'atteint que ce que l'attaquant voit."
+              not_fighting: "Ce pion ne participe pas au combat : le MJ peut l'y ajouter."
         creatures:
           title: "Créatures"
           creature: "Créature du bestiaire"

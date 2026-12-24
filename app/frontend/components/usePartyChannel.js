@@ -42,9 +42,9 @@ function reduce(state, data) {
     // a player's own values come on his personal stream only.
     case "combat_updated":
       return { ...state, combat: data.combat ?? null, me: ownValues(state.me, data.combat ?? null), shownAim: aimOfTurn(state.shownAim, data.combat) }
-    // Game master stream only: what a player is about to do.
+    // Game master stream only: what a player is about to do, during his turn.
     case "aim_shown":
-      return { ...state, shownAim: data.aim }
+      return { ...state, shownAim: aimOfTurn(data.aim, state.combat) ?? state.shownAim }
     case "aim_closed":
       return { ...state, shownAim: null }
     case "me_updated":

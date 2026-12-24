@@ -69,11 +69,11 @@ function withCreatures(tokens, creatureTokens) {
   return [...tokens, ...creatureTokens.map((token) => ({ ...token, id: `creature-${token.id}`, creatureId: token.id, kind: "hostile" }))]
 }
 
-// What the combat draws over the map: the aim of the chosen weapon first, then
-// the aim shown by a player (game master), then the cells of the move.
+// What the combat draws over the map: the aim shown by a player first (game
+// master), then the aim of the chosen weapon, then the cells of the move.
 function combatView(tactics, shownAim) {
-  if (tactics.weapon) return { kind: "aim" }
   if (shownAim) return { kind: "shown", cells: shownAim.cells.map(toCell), aim: shownAim.cell && toCell(shownAim.cell) }
+  if (tactics.weapon) return { kind: "aim" }
   return tactics.fighter ? { kind: "moves" } : null
 }
 
@@ -134,7 +134,8 @@ export default function MapIsland({ partyId, role, labels, createCable, mapPubli
     [move],
   )
 
-  const tactics = useTactics({ partyId, role, combat, me, map, tokens, creatureTokens, characters, enabled: Boolean(labels.combat?.tactics), onError: setRefusal })
+  const closeShownAim = () => applyMove({ event: "aim_closed" })
+  const tactics = useTactics({ partyId, role, combat, me, map, tokens, creatureTokens, characters, shownAim, closeShownAim, enabled: Boolean(labels.combat?.tactics), onError: setRefusal })
   const view = combatView(tactics, role === "gm" ? shownAim : null)
   // The board of an attack draws the pawns itself, over the touched cells.
   const boardDrawsPawns = view?.kind === "aim" || view?.kind === "shown"

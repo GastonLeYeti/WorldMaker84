@@ -39,5 +39,11 @@ export function useAim({ origin, map, directional, initial }) {
     if (name) setDirection(name)
     setFixed(false)
   }
-  return { aim, direction, fixed, toggleFixed: () => setFixed(!fixed), pointAt, press, pressKey, face, fixAt, reset }
+  // Nothing aimed any more, as before the first weapon.
+  const clear = () => {
+    setAim(initial.aim)
+    setDirection(initial.direction)
+    setFixed(false)
+  }
+  return { aim, direction, fixed, clear, toggleFixed: () => setFixed(!fixed), pointAt, press, pressKey, face, fixAt, reset }
 }
