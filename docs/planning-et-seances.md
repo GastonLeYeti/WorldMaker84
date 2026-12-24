@@ -57,7 +57,7 @@ L'objectif est de ramener cette coordination dans l'application, là où vivent 
   lui qui planifie. Son état figure dans le détail nominatif et dans le décompte lus par toute la partie. Personne ne
   répond à sa place : une requête qui désigne son appartenance est refusée sans rien enregistrer.
 - **[TRANCHÉ]** Quand le MJ se déclare absent, l'interface lui propose d'annuler la séance. S'il l'annule, elle est
-  supprimée et l'e-mail d'annulation part aux joueurs. Sinon la séance est maintenue et son absence est visible de la
+  supprimée et l'e-mail d'annulation part aux joueurs. S'il ferme la proposition sans choisir, rien n'est enregistré. Sinon la séance est maintenue et son absence est visible de la
   partie, comme celle d'un joueur. À elle seule, sa réponse n'annule
   pas la séance, ne la modifie pas et n'envoie aucun e-mail.
 - **[TRANCHÉ]** Quand la date ou l'heure d'une séance change, le MJ redevient présent par défaut et les joueurs

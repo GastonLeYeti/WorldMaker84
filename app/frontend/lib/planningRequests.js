@@ -1,6 +1,6 @@
 // Requests of the Planning screen. The server decides: a session is read from
-// GET /planning/sessions and an answer is recorded by PUT; nothing is
-// validated nor computed here.
+// GET /planning/sessions, an answer is recorded by PUT and a session cancelled
+// by DELETE; nothing is validated nor computed here.
 
 const SESSIONS_PATH = "/planning/sessions"
 
@@ -38,5 +38,20 @@ export async function sendAttendance(session, status) {
     return { ok: response.ok, status: data.status }
   } catch {
     return { ok: false, status: undefined }
+  }
+}
+
+// Deletes a session the signed-in account leads; the server checks the right
+// and tells the players by e-mail. Resolves `{ ok }`.
+export async function cancelSession(session) {
+  try {
+    const response = await fetch(`/parties/${session.party.id}/game_sessions/${session.id}`, {
+      method: "DELETE",
+      headers: { "X-CSRF-Token": csrfToken(), Accept: "application/json" },
+      credentials: "same-origin",
+    })
+    return { ok: response.ok }
+  } catch {
+    return { ok: false }
   }
 }

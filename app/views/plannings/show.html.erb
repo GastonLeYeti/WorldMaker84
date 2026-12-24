@@ -12,6 +12,6 @@
     <p class="planning__intro"><%= t(".intro") %></p>
   </header>
 
-  <div data-island="planning" data-island-props="<%= { labels: @labels, profilePath: profile_path }.to_json %>"></div>
+  <div data-island="planning" data-island-props="<%= @island_props.to_json %>"></div>
   <%= vite_javascript_tag "application" %>
 </main>

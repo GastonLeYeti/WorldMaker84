@@ -11,6 +11,7 @@ import MapPublication from "../components/MapPublication"
 import MapSizeField from "../components/MapSizeField"
 import MapTokenList from "../components/MapTokenList"
 import PlanningCalendar from "../components/PlanningCalendar"
+import PlanningCancelPopup from "../components/PlanningCancelPopup"
 import PartyGuestsBlock from "../components/partyGuests/PartyGuestsBlock"
 import PlanningIsland from "../components/PlanningIsland"
 import PlanningSessionList from "../components/PlanningSessionList"
@@ -167,7 +168,8 @@ export const PREVIEWS = {
   "segmented": SegmentedPreview,
   "planning-island": PlanningIsland,
   "planning-calendar": ({ today, ...props }) => <PlanningCalendar today={new Date(today)} onPrevious={noop} onNext={noop} {...props} />,
-  "planning-session-list": (props) => <PlanningSessionList answers={{}} onAnswered={noop} announce={noop} {...props} />,
+  "planning-cancel-popup": (props) => <PlanningCancelPopup onKeep={noop} onCancelSession={noop} onClosed={noop} {...props} />,
+  "planning-session-list": (props) => <PlanningSessionList answers={{}} onAnswered={noop} onCancelled={noop} announce={noop} {...props} />,
   "dice-controls": DiceControlsPreview,
   "dice-modifier": RollModifierPreview,
   "dice-readout": RollReadout,

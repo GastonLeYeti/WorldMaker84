@@ -6,7 +6,7 @@ module ReactIslands
 
     # @label Écran, séances à venir
     def screen
-      mount("planning-island", { labels: samples.planning_labels }, routes: [ sessions_route ])
+      mount("planning-island", { labels: samples.planning_labels, gmLabels: samples.planning_gm_labels }, routes: [ sessions_route ])
     end
 
     # @label Écran, aucune séance
@@ -33,7 +33,12 @@ module ReactIslands
 
     # @label Liste des séances (joueur et MJ)
     def session_list
-      mount("planning-session-list", { status: "ready", sessions: samples.sessions, labels: samples.planning_labels })
+      mount("planning-session-list", { status: "ready", sessions: samples.sessions, labels: samples.planning_labels, gmLabels: samples.planning_gm_labels })
+    end
+
+    # @label Popup du MJ absent (annuler ou garder)
+    def cancel_popup
+      mount("planning-cancel-popup", { session: samples.sessions.first, labels: samples.planning_gm_labels })
     end
 
     # @label Liste des séances, vide

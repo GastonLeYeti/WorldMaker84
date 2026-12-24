@@ -48,7 +48,7 @@ module ReactIslands
     # Upcoming sessions, relative to now so the calendar always shows them.
     def sessions(now: Time.current)
       [
-        session(1, now + 2.days, "gm", "Les Ombres de Vaalen", "online", counts: [ 2, 1, 0, 1 ]),
+        session(1, now + 2.days, "gm", "Les Ombres de Vaalen", "online", own_status: "present", counts: [ 2, 1, 0, 1 ]),
         session(2, now + 4.days, "player", "La Tour d'Ivoire", "at_gm_home", own_status: "maybe", counts: [ 1, 1, 1, 0 ]),
         session(3, now + 9.days, "player", "Les Marches du Nord", "other", details: "Salle des fêtes", counts: [ 3, 0, 0, 1 ])
       ]
@@ -70,6 +70,10 @@ module ReactIslands
 
     def planning_labels
       I18n.t("plannings.show.labels").to_h
+    end
+
+    def planning_gm_labels
+      I18n.t("plannings.show.gm_labels").to_h
     end
 
     def party_guests_labels
