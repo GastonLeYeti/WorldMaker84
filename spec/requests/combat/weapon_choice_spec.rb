@@ -74,17 +74,20 @@ RSpec.describe "Weapon choice", :combat, type: :request do
     Combat.active_for(party).update_columns(placement: false, current_participant_id: participant_of(party, scene[:brom]).id)
     expect(send_json(:get, weapons_path).status).to eq(404)
   end
+end
 
-  describe "GET /parties/:party_id/combat/weapons, isolation" do
-    it_behaves_like "une ressource cloisonnée à la partie" do
-      let(:request_format) { :json }
-      let(:request_verb) { :get }
-      let(:path_for_party) do
-        lambda do |target|
-          own_party = target == party
-          solo_combat(target, own_party ? player : other_table_player, own_party ? game_master : other_table_game_master)
-          combat_path(target, "/weapons")
-        end
+# Apart from the examples above, whose universe is not the one of the matrix.
+RSpec.describe "GET /parties/:party_id/combat/weapons, isolation", :combat, type: :request do
+  include AccountsHelpers
+
+  it_behaves_like "une ressource cloisonnée à la partie" do
+    let(:request_format) { :json }
+    let(:request_verb) { :get }
+    let(:path_for_party) do
+      lambda do |target|
+        own_party = target == party
+        solo_combat(target, own_party ? player : other_table_player, own_party ? game_master : other_table_game_master)
+        combat_path(target, "/weapons")
       end
     end
   end
