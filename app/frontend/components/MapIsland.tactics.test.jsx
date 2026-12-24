@@ -17,7 +17,7 @@ const tactics = {
   cell: "Colonne %{column}, ligne %{row}", reachable: "Accessible", unreachable: "Inaccessible", show: "Montrer au MJ", show_hint: "Le MJ seul.",
   shown: "Visée montrée.", failed: "Échec.", shown_title: "Visée de %{name}", shown_announcement: "%{name} vise : %{weapon}, %{count}.", pick: "PV",
   pick_label: "PV de %{name}", not_fighting: "Hors combat", close: "Fermer", outcome: "Effet", in_range: "À portée", out_of_range: "Hors de portée",
-  touched_cells: "%{count} touchées", touched_names: "Touchés : %{names}", nobody: "Personne", relations: { self: "Vous", attacker: "Lanceur", ally: "Allié", foe: "Hostile" },
+  touched_count: "%{count} touchées", touched_names: "Touchés : %{names}", nobody: "Personne", relations: { self: "Vous", attacker: "Lanceur", ally: "Allié", foe: "Hostile" },
   direction: "Orientation", directions: { n: "Haut", ne: "Haut droite", e: "Droite", se: "Bas droite", s: "Bas", sw: "Bas gauche", w: "Gauche", nw: "Haut gauche" },
   shapes: Object.fromEntries(names.map((name) => [name, { name }])), legend: { title: "Légende", reach: "Case accessible" },
 }

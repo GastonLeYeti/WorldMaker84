@@ -108,7 +108,7 @@ function Outcome({ zone, distance, shielded, touched, attacker, directional, lab
       <div className="zone-panel__facts">
         {!directional && <span className="ds-chip">{plural(labels.distance, distance)}</span>}
         <span className={`ds-chip ds-chip--${zone.inRange ? "success" : "danger"}`}>{directional ? plural(labels.own_range, zone.reach) : verdict}</span>
-        {zone.inRange && <span className="ds-chip">{plural(labels.touched_cells, zone.cells.length)}</span>}
+        {zone.inRange && <span className="ds-chip">{plural(labels.touched_count, zone.cells.length)}</span>}
         {shielded > 0 && <span className="ds-chip ds-chip--warning">{plural(labels.shielded, shielded)}</span>}
       </div>
       <h3>{fill(labels.touched_pawns, { count: touched.length })}</h3>
@@ -133,7 +133,7 @@ export default function ZonePlayground({ map, tokens, range, initial, effects, l
   const sentence = [
     fill(labels.aimed_cell, { column: zone.aim.x + 1, row: zone.aim.y + 1 }),
     zone.inRange ? labels.in_range : labels.out_of_range,
-    zone.inRange && plural(labels.touched_cells, zone.cells.length),
+    zone.inRange && plural(labels.touched_count, zone.cells.length),
     shielded > 0 && plural(labels.shielded, shielded),
     touched.length > 0 ? fill(labels.touched_names, { names: touched.map(({ name }) => name).join(", ") }) : labels.nobody,
   ].filter(Boolean).join(". ")

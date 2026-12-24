@@ -88,7 +88,7 @@ function aimSentence({ aim, directional, inRange, cells, pawns, ready }, labels)
   return [
     directional ? labels.directions[aim.direction] : fill(labels.cell, { column: aim.aim.x + 1, row: aim.aim.y + 1 }),
     !inRange && labels.out_of_range,
-    inRange && plural(labels.touched_cells, cells.length),
+    inRange && plural(labels.touched_count, cells.length),
     touched.length > 0 ? fill(labels.touched_names, { names: touched.map(({ name }) => name).join(", ") }) : labels.nobody,
   ].filter(Boolean).join(". ")
 }

@@ -48,7 +48,7 @@ function Aiming({ tactics, canShow, labels, onError }) {
         <h3 id="attack-outcome-title" className="map-hud__label">{labels.outcome}</h3>
         <div className="zone-panel__facts">
           <span className={`ds-chip ds-chip--${inRange ? "success" : "danger"}`}>{inRange ? labels.in_range : labels.out_of_range}</span>
-          {inRange && <span className="ds-chip">{plural(labels.touched_cells, cells.length)}</span>}
+          {inRange && <span className="ds-chip">{plural(labels.touched_count, cells.length)}</span>}
         </div>
         <TouchedList tokens={touched} attacker={fighter.token} labels={labels} />
       </section>

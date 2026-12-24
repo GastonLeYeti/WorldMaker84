@@ -33,7 +33,7 @@ class MapTabsController < PartyShellController
   # shared with the component library.
   def tactics_labels(texts)
     sheet = I18n.t("library_zones").to_h
-    shared = sheet[:playground].slice(:direction, :directions, :relations, :nobody, :touched_cells, :touched_names, :outcome, :in_range, :out_of_range)
+    shared = sheet[:playground].slice(:direction, :directions, :relations, :nobody, :touched_count, :touched_names, :outcome, :in_range, :out_of_range)
     texts.merge(shared, shapes: sheet[:shapes], legend: sheet[:playground][:legend])
   end
 

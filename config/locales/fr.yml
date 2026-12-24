@@ -1760,7 +1760,7 @@ fr:
         one: "Portée %{count} case"
         other: "Portée %{count} cases"
       touched_pawns: "Pions touchés : %{count}"
-      touched_cells:
+      touched_count:
         one: "%{count} case touchée"
         other: "%{count} cases touchées"
       shielded:

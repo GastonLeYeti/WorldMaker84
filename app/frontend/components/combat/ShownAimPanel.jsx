@@ -29,7 +29,7 @@ export default function ShownAimPanel({ aim, combat, labels, secretLabels, onPic
       <div className="zone-panel__facts">
         <span className="ds-chip">{aim.weapon.name}</span>
         {aim.weapon.damage && <span className="ds-chip">{fill(labels.damage, { damage: aim.weapon.damage })}</span>}
-        <span className="ds-chip">{plural(labels.touched_cells, aim.cells.length)}</span>
+        <span className="ds-chip">{plural(labels.touched_count, aim.cells.length)}</span>
       </div>
       <TouchedList
         tokens={touched}

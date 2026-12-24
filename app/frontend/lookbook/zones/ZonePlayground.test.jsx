@@ -7,7 +7,7 @@ const labels = {
   board: "Carte", shape: "Forme", direction: "Orientation", no_direction: "Aucune", outcome: "Effet", title: "Essai", nobody: "Personne",
   shapes: { cell: shape("Case"), cross: shape("Croix"), circle: shape("Cercle"), line: shape("Ligne"), cone: shape("Cône") }, shielded: "%{count} protégées", wall_hint: "Un mur arrête l'effet.",
   directions: { n: "Haut", ne: "Haut droite", e: "Droite", se: "Bas droite", s: "Bas", sw: "Bas gauche", w: "Gauche", nw: "Haut gauche" },
-  in_range: "À portée", out_of_range: "Hors de portée", distance: "Visée à %{count}", own_range: "Portée %{count}", touched_cells: "%{count} touchées",
+  in_range: "À portée", out_of_range: "Hors de portée", distance: "Visée à %{count}", own_range: "Portée %{count}", touched_count: "%{count} touchées",
   touched_pawns: "Pions : %{count}", aimed_cell: "Case %{column}, %{row}", touched_names: "Touchés : %{names}",
   relations: { self: "Vous", attacker: "Lanceur", ally: "Allié", foe: "Hostile" }, legend: { title: "Légende" },
 }
