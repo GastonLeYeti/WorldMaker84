@@ -7,7 +7,7 @@ const ANSWERS = ["present", "maybe", "absent"]
 
 // The three answers of a member to a session, for himself only. The chosen one
 // is announced by aria-pressed; the confirmation goes to a polite live region
-// of the page (`announce`). With +gmLabels+ (a session the member leads),
+// of the page (`announce(message, failed)`). With +gmLabels+ (a session the member leads),
 // "absent" is not recorded at once: a popup first offers to cancel the session.
 export default function PlanningAnswerControl({ session, current, labels, gmLabels, onAnswered, onCancelled, announce }) {
   const groupRef = useRef(null)
@@ -31,7 +31,7 @@ export default function PlanningAnswerControl({ session, current, labels, gmLabe
     if (busy) return
     if (gmLabels && status === "absent") return setAsking(true)
     const failure = await record(status)
-    if (failure) announce(failure)
+    if (failure) announce(failure, true)
   }
 
   // Safari does not focus a clicked button: the focus is given back explicitly.

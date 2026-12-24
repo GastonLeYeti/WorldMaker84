@@ -1,72 +1,27 @@
 import { useEffect, useRef } from "react"
-import { dateParts, formatTime } from "../lib/planningDates"
-import { fill } from "../lib/fill"
+import { formatTime } from "../lib/planningDates"
+import { sessionMeta } from "../lib/sessionMeta"
 import { useSlide } from "../lib/useSlide"
 import PlanningAnswerControl from "./PlanningAnswerControl"
-
-const STATUS_TONES = { present: "success", maybe: "accent", absent: "danger" }
-
-// Where and how long, from the server's location key and duration.
-function meta(session, labels) {
-  const place = session.location === "other" ? session.location_details : labels[`location_${session.location}`]
-  return [place, fill(labels.duration, { minutes: session.duration_minutes })].filter(Boolean).join(" · ")
-}
-
-// Counts of the answers, one chip per status, "no answer" apart from "absent".
-function Counts({ session, labels }) {
-  const counts = [["present", "present"], ["maybe", "maybe"], ["absent", "absent"], ["no_response", "none"]]
-  return (
-    <ul className="planning-session__counts">
-      {counts.map(([key, tone]) => (
-        <li key={key} className={`planning-session__count planning-session__count--${tone}`}>
-          {fill(labels[`count_${key}`], { count: session.counts[key] })}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-// Who answered what: pseudo and a written status. "No answer" has its own
-// text, distinct from "absent". Read only: nobody answers for another member.
-function Members({ session, labels }) {
-  return (
-    <ul className="planning-session__members" aria-label={labels.members_title}>
-      {session.members.map((member) => {
-        const status = member.status ?? "no_response"
-        return (
-          <li key={member.readable_id} className="planning-session__member">
-            <span className="planning-session__pseudo">{member.pseudo}</span>{" "}
-            <span className={`planning-session__status planning-session__status--${STATUS_TONES[status] || "none"}`}>
-              {labels[`status_${status}`]}
-            </span>
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
+import { AnswerCounts, MemberAnswers } from "./PlanningAnswers"
+import PlanningDateBlock from "./PlanningDateBlock"
 
 // One upcoming session. A player always answers; the game master does too once
 // the page provides the texts of the cancellation popup (+gmLabels+).
 function SessionCard({ session, answer, labels, gmLabels, onAnswered, onCancelled, announce }) {
-  const date = dateParts(session.starts_at)
   const isGm = session.role === "gm"
   const current = answer ?? session.own_status
   return (
     <li className="ds-card planning-session" data-session-id={session.id} data-slide={session.id}>
       <div className="planning-session__head">
-        <div className="planning-session__date" aria-hidden="true">
-          <span className="planning-session__weekday">{date.weekday}</span>
-          <span className="planning-session__day">{date.day}</span>
-          <span className="planning-session__month">{date.month}</span>
-        </div>
+        <PlanningDateBlock startsAt={session.starts_at} />
         <div className="planning-session__body">
           <div className="planning-session__line">
             <span className={`ds-chip${isGm ? " ds-chip--accent" : ""}`}>{isGm ? labels.role_gm : labels.role_player}</span>{" "}
             <time className="planning-session__time" dateTime={session.starts_at}>{formatTime(session.starts_at)}</time>{" "}
           </div>
           <h3 className="planning-session__table">{session.party.name}</h3>
-          <p className="planning-session__meta">{meta(session, labels)}</p>
+          <p className="planning-session__meta">{sessionMeta(session, labels)}</p>
         </div>
       </div>
       {(!isGm || gmLabels) && (
@@ -80,8 +35,8 @@ function SessionCard({ session, answer, labels, gmLabels, onAnswered, onCancelle
           announce={announce}
         />
       )}
-      <Counts session={session} labels={labels} />
-      <Members session={session} labels={labels} />
+      <AnswerCounts session={session} labels={labels} />
+      <MemberAnswers session={session} labels={labels} />
     </li>
   )
 }

@@ -76,6 +76,10 @@ module ReactIslands
       I18n.t("plannings.show.gm_labels").to_h
     end
 
+    def next_session_labels
+      planning_labels.merge(I18n.t("player_party_tabs.show.next_session.labels").to_h)
+    end
+
     def party_guests_labels
       I18n.t("gm_party_tabs.show.players").to_h
     end

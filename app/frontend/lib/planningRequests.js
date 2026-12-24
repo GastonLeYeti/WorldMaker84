@@ -23,6 +23,18 @@ export async function readSessions(month) {
   }
 }
 
+// Next session of one party, answers included; null when none is to come.
+// Resolves `{ ok, session }`.
+export async function readNextSession(partyId) {
+  try {
+    const response = await fetch(`/parties/${partyId}/next_session`, { headers: { Accept: "application/json" }, credentials: "same-origin" })
+    if (!response.ok) return { ok: false }
+    return { ok: true, session: (await response.json()).session }
+  } catch {
+    return { ok: false }
+  }
+}
+
 // Records the answer of the signed-in member to a session (the member is
 // always the account, the server reads no member identifier). Resolves
 // `{ ok, status }` where status is the one the server recorded.

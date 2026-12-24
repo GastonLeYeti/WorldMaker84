@@ -167,6 +167,8 @@ Rails.application.routes.draw do
     resources :game_sessions, only: %i[create update destroy] do
       resource :attendance, only: %i[show update], controller: "game_session_attendances"
     end
+    # Next session to come and the answers of the table, any member, JSON.
+    resource :next_session, only: :show
   end
 
   # Public answer link of a session e-mail, without account nor session: the

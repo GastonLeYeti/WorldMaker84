@@ -1,10 +1,12 @@
-# "Partie" tab of a player: name of the party, the member's own role and the
-# members of the table (pseudo and readable identifier only). Read-only page,
+# "Partie" tab of a player: name of the party, the member's own role, the next
+# session with the answers of the table (React island, the only control of the
+# page) and the members (pseudo and readable identifier only). The page is
 # reserved to the players of the party: nothing reserved to the game master is
 # ever loaded here, so nothing can leak into the page. The game master of the
 # party is redirected to their own Partie tab.
 class PlayerPartyTabsController < PartyShellController
   include PartyMemberList
+  include NextPartySession
 
   shell_tab :party
 
@@ -14,9 +16,17 @@ class PlayerPartyTabsController < PartyShellController
   def show
     @members = members
     @pitch = published_pitch
+    @next_session_props = next_session_props
   end
 
   private
+
+  # The wording of the answers is the one of the Planning.
+  def next_session_props
+    labels = I18n.t("plannings.show.labels").to_h.merge(I18n.t("player_party_tabs.show.next_session.labels").to_h)
+    game_master = @members.find { |member| member.role == "gm" }
+    { partyId: party.id, session: next_party_session, gameMaster: game_master&.account&.fetch(:pseudo), labels: labels }
+  end
 
   # Published version of the pitch, served by the player projection only (never
   # the draft of the game master); nil, hence no block, until it is published

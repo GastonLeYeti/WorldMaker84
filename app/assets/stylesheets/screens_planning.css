@@ -398,6 +398,44 @@
     color: var(--c-danger);
   }
 
+  /* Next session in a player's Partie tab: the card and its title belong to the tab. */
+  .next-session {
+    display: grid;
+    gap: 16px;
+    margin-top: var(--s4);
+  }
+
+  .next-session__when {
+    margin: 0;
+    font-size: var(--t3);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .next-session__answer {
+    display: grid;
+    gap: 10px;
+  }
+
+  .next-session__state,
+  .next-session__error {
+    margin: 0;
+    font-size: var(--t2);
+  }
+
+  .next-session__state {
+    color: var(--c-ink-soft);
+  }
+
+  .next-session__error {
+    color: var(--c-danger);
+    font-weight: 600;
+  }
+
+  .next-session__error:empty {
+    position: absolute;
+  }
+
   /* E-mail notice */
   .planning-notify {
     padding: 18px 20px;
