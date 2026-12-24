@@ -1611,6 +1611,129 @@ fr:
       zoom_level: "%{percent} %"
     reconnect:
       label: "Reconnexion…"
+  library_zones:
+    cells:
+      one: "%{count} case"
+      other: "%{count} cases"
+    shapes:
+      cell:
+        name: "Case"
+        unit: "Taille"
+        size: "Taille unique"
+        rule: "Une seule case, celle qui est visée."
+        usage: "piège posé, tir à l'aveugle, fiole lancée."
+      cross:
+        name: "Croix"
+        unit: "Branches, en cases"
+        size:
+          one: "Branches de %{count}"
+          other: "Branches de %{count}"
+        rule: "La case visée et quatre branches droites."
+        usage: "charge explosive dans des couloirs, sceau au sol."
+      circle:
+        name: "Cercle"
+        unit: "Rayon, en cases"
+        size:
+          one: "Rayon %{count}"
+          other: "Rayon %{count}"
+        rule: "Tout ce qui entoure la case visée, coins arrondis dès le rayon 2."
+        usage: "grenade, boule de feu, nuage toxique."
+      ring:
+        name: "Anneau"
+        unit: "Rayon, en cases"
+        size:
+          one: "Rayon %{count}"
+          other: "Rayon %{count}"
+        rule: "Le bord du cercle seulement : le centre est épargné."
+        usage: "onde de choc autour de soi, mur de flammes qui encercle."
+      line:
+        name: "Ligne"
+        unit: "Longueur, en cases"
+        size:
+          one: "Longueur %{count}"
+          other: "Longueur %{count}"
+        rule: "Une case de large, droit devant, dans huit directions."
+        usage: "lance, rayon, tir qui transperce."
+      cone:
+        name: "Cône"
+        unit: "Longueur, en cases"
+        size:
+          one: "Longueur %{count}"
+          other: "Longueur %{count}"
+        rule: "S'élargit en s'éloignant : 1 case, puis 3, puis 5, puis 7."
+        usage: "souffle, jet de flammes, tir de chevrotine."
+    overview:
+      title: "Formes de zone"
+      intro: "Six formes à comparer pour les attaques de zone. Les couleurs, les tailles et les noms sont une proposition, rien n'est branché dans le jeu."
+      recommended: "Conseillée"
+      optional: "En option"
+      usage: "Exemples :"
+      diagonal: "En diagonale"
+      families:
+        target:
+          title: "Posée sur une case visée"
+          text: "On vise une case à portée de l'arme. La forme se pose dessus et peut déborder de la portée."
+        origin:
+          title: "Lancée depuis le personnage"
+          text: "On choisit une direction parmi huit. La longueur de la forme est la portée de l'arme."
+      circle_note:
+        title: "Pourquoi un cercle arrondi"
+        paragraphs:
+          - "Sur la grille, une diagonale compte pour une case. À la lettre, « toutes les cases à 2 cases du centre » dessinent donc un carré de 5 cases de côté."
+          - "La portée de l'arme garde cette règle stricte : c'est bien un carré. L'effet de zone, lui, perd ses coins dès le rayon 2, pour ressembler à une explosion et se distinguer d'un coup d'œil. Au rayon 1, les deux lectures donnent le même bloc de 9 cases."
+          - "Le carré n'est pas proposé à part : à côté du cercle, il ferait double emploi."
+        strict: "Règle stricte, un carré :"
+        rounded: "Cercle proposé :"
+      cone_note:
+        title: "Pourquoi le cône change d'allure en diagonale"
+        text: "À chaque pas, il touche le même nombre de cases dans les huit directions. Droit devant, cela dessine un triangle ; en diagonale, un bloc carré dont le personnage tient le coin. Aucune orientation n'est plus forte qu'une autre."
+    playground:
+      title: "Essayer une zone"
+      help_cell: "Survolez la carte pour viser, cliquez pour fixer la visée. Au clavier : les flèches déplacent la case visée, Entrée la fixe ou la libère."
+      help_direction: "Survolez la carte pour orienter, cliquez pour fixer la direction. Au clavier : les flèches font tourner la forme, Entrée la fixe ou la libère."
+      board: "Carte d'essai"
+      shape: "Forme de la zone"
+      single_size: "Taille unique : une case."
+      direction: "Orientation"
+      no_direction: "Même dessin de tous les côtés : rien à orienter."
+      directions:
+        "n": "Vers le haut"
+        "ne": "Vers le haut à droite"
+        "e": "Vers la droite"
+        "se": "Vers le bas à droite"
+        "s": "Vers le bas"
+        "sw": "Vers le bas à gauche"
+        "w": "Vers la gauche"
+        "nw": "Vers le haut à gauche"
+      aim_free: "La visée suit la souris."
+      aim_fixed: "Visée fixée."
+      outcome: "Effet de l'attaque"
+      in_range: "À portée"
+      out_of_range: "Hors de portée"
+      distance:
+        one: "Visée à %{count} case"
+        other: "Visée à %{count} cases"
+      own_range:
+        one: "Portée %{count} case"
+        other: "Portée %{count} cases"
+      touched_pawns: "Pions touchés : %{count}"
+      touched_cells:
+        one: "%{count} case touchée"
+        other: "%{count} cases touchées"
+      nobody: "Aucun pion touché"
+      aimed_cell: "Case visée : colonne %{column}, ligne %{row}"
+      touched_names: "Touchés : %{names}"
+      relations:
+        self: "Vous"
+        ally: "Allié"
+        foe: "Hostile"
+      legend:
+        title: "Légende"
+        range: "Portée de l'arme"
+        aim: "Case visée"
+        touched: "Case touchée"
+        pawn: "Pion touché"
+        out: "Hors de portée"
   design_system:
     show:
       title: "Composants du design system"
