@@ -54,6 +54,7 @@ Une instance n'est transmise aux joueurs et à la TV que si sa case est **visibl
 - Pendant la phase, ce n'est le tour de personne : ni tour suivant, ni action cochée, ni visée.
 - Chaque joueur qui combat peut changer la place de son pion : à **6 cases au plus de sa case de départ** (chemin réel, et non depuis sa dernière place), sur une case libre, accessible et visible. Aucun déplacement n'est décompté. Un joueur dont le personnage ne combat pas ne bouge pas.
 - Le MJ place pions et créatures sans limite. La case qu'il choisit pour un personnage devient la **nouvelle case de départ** de son joueur.
+- **[OBLIGATOIRE]** Pendant la phase, un personnage qui combat voit **depuis sa case de départ**, où que son joueur pose le pion : essayer des cases ne découvre rien et n'enrichit pas la mémoire du brouillard. Il voit de nouveau depuis sa case réelle dès que la phase est close, que le combat se termine ou qu'il en est retiré ; le brouillard est alors recalculé et diffusé.
 - Le MJ clôt la phase : le round 1 commence avec le premier participant.
 
 ## PV courants

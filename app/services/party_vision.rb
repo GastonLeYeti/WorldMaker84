@@ -7,6 +7,11 @@
 # the game master switches the memory off (map_states.fog_memory), the fog is
 # binary: the history is neither read nor enriched, only kept as it is.
 #
+# During the placement phase of a combat, a character fighting sees from its
+# start cell, wherever its player puts it: trying cells explores nothing.
+# Whoever ends that (phase closed, combat ended, participant removed) calls
+# recompute_party.
+#
 # Players and TV receive a map where a never seen cell has no kind
 # (TableProjection) and only the pawns standing on a visible cell.
 class PartyVision
@@ -98,12 +103,25 @@ class PartyVision
 
     # Union of the fields of view of +pawns+ on the cells of +map+.
     def field_of_view(map, pawns)
+      starts = placement_starts(map)
+      grid = Fog::CellsGrid.new(map.cells)
       sources = pawns.map do |pawn|
-        { origin: [ pawn.x, pawn.y ], radius: Rules::VisionRadius.call(character: pawn.character).radius }
+        { origin: starts.fetch(pawn.character_id) { [ pawn.x, pawn.y ] }, radius: Rules::VisionRadius.call(character: pawn.character).radius }
       end
+      # A start cell cut off by a resize sees nothing, until the game master
+      # places the pawn again.
+      sources.select! { |source| Fog::SymmetricShadowcasting.inside?(grid, *source[:origin]) }
       return Set.new if sources.empty?
 
-      Fog::SymmetricShadowcasting.visible_union(grid: Fog::CellsGrid.new(map.cells), sources: sources)
+      Fog::SymmetricShadowcasting.visible_union(grid: grid, sources: sources)
+    end
+
+    # { character_id => [x, y] } of the start cells, while a placement phase is
+    # open; empty at any other time.
+    def placement_starts(map)
+      CombatParticipant.joins(:combat).where(combats: { party_id: map.party_id, ended_at: nil, placement: true })
+                       .where.not(start_x: nil).pluck(:character_id, :start_x, :start_y)
+                       .to_h { |character_id, x, y| [ character_id, [ x, y ] ] }
     end
 
     # Pawns of the players online on the party channel.

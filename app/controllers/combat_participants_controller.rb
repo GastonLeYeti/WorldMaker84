@@ -36,6 +36,8 @@ class CombatParticipantsController < ApplicationController
     participant = find_participant
     authorize participant
     CombatEncounter.new(participant.combat).remove(participant)
+    # Out of a placement phase, a character sees from its own cell again.
+    PartyVision.recompute_party(party.id) if participant.start_cell && participant.combat.placement?
     answer_with_combat
   end
 
