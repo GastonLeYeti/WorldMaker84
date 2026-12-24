@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
+import InlineConfirmation from "./InlineConfirmation"
 import { defaultCable } from "./usePartyChannel"
 
 const DATE_FORMAT = new Intl.DateTimeFormat("fr-FR", {
@@ -65,22 +66,6 @@ function useEndingSoon(partyId, createCable, onEndingSoon) {
       if (createCable) consumer.disconnect()
     }
   }, [partyId, createCable, onEndingSoon])
-}
-
-// Inline confirmation of a destructive action: nothing is sent before the
-// game master confirms. Focus moves to "cancel", the safe answer.
-function Confirmation({ id, text, labels, onConfirm, onCancel, busy }) {
-  const cancel = useRef(null)
-  useEffect(() => cancel.current?.focus(), [])
-  return (
-    <div className="tv-mode__confirm" role="group" aria-labelledby={id}>
-      <p id={id} className="tv-mode__confirm-text">{text}</p>
-      <div className="tv-mode__actions">
-        <button type="button" className="ds-button ds-button--danger" onClick={onConfirm} disabled={busy}>{labels.confirm}</button>
-        <button type="button" ref={cancel} className="ds-button ds-button--tertiary" onClick={onCancel}>{labels.cancel}</button>
-      </div>
-    </div>
-  )
 }
 
 // "Mode TV" block of the game master's Partie tab. The server decides: the
@@ -215,10 +200,11 @@ export default function TvModeBlock({ partyId, labels, createCable }) {
             <button type="button" ref={(node) => (triggers.current.cut = node)} className="ds-button ds-button--danger" onClick={() => ask("cut")} disabled={busy}>{labels.cut}</button>
           </div>
           {confirming && (
-            <Confirmation
+            <InlineConfirmation
               id="tv-mode-confirm"
               text={confirming === "cut" ? labels.confirm_cut : labels.confirm_regenerate}
-              labels={labels}
+              confirmLabel={labels.confirm}
+              cancelLabel={labels.cancel}
               busy={busy}
               onConfirm={confirming === "cut" ? cut : regenerate}
               onCancel={cancel}

@@ -103,6 +103,13 @@ reçoit que les chapitres révélés — le filtrage des chapitres non révélé
 > retour vers l'onglet Partie. L'onglet Partie du joueur n'y donne aucun accès. L'action explicite « Régénérer la
 > bible », distincte, relève de l'épic Bible narrative IA.
 
+> **Non maquetté** : le bloc « Joueurs et invitations » de l'onglet Partie du MJ, placé juste sous les membres de la
+> partie. Il réunit l'invitation par identifiant lisible, la liste préparée à la création (« Inviter » ou « Retirer »
+> pour chaque personne), les invitations en attente (révocables tant que la personne n'a pas répondu) et le code de
+> partie (copier, régénérer, révoquer). Seuls les joueurs qui ont rejoint la partie comptent dans les 10 places : une
+> invitation en attente n'en réserve aucune, et le bloc le dit. Table complète : l'invitation est désactivée, motif
+> écrit. Partie fermée : le bloc est en lecture seule.
+
 ## Parcours de création
 
 La création est un parcours en **trois étapes**, une par écran, avec un état réel par étape.

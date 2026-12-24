@@ -17,7 +17,7 @@
   <%# Slots of the blocks still to ship: kept in the markup, hidden, never filled with a placeholder. %>
   <% @sections.each do |name| %>
     <% next if name == "sensitive_actions" && (@closable || @cancellable || @deletable) %>
-    <% next if name == "tv_mode" %>
+    <% next if name.in?(%w[players tv_mode]) %>
     <%= tag.section hidden: true, data: { party_section: name } %>
   <% end %>
 
@@ -53,6 +53,13 @@
         <% end %>
       <% end %>
     </ul>
+  <% end %>
+
+  <%# Placement: the players slot, right under the members: who is at the table, then who is expected there. Reserved to the game master's tab. %>
+  <%= tag.section data: { party_section: "players" } do %>
+    <%= render CardComponent.new(aria: { labelledby: "party-guests-title" }) do %>
+      <div data-island="party-guests" data-island-props="<%= @players_props.to_json %>"></div>
+    <% end %>
   <% end %>
 
   <%# Placement: the tv_mode slot, between the members of the table and the sensitive actions: table-related actions, away from the destructive zone; reserved to the game master's tab (the island hides nothing from a player, it is simply never rendered for one). %>

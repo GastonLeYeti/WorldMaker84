@@ -4,10 +4,11 @@
 # role is answered exactly like an unknown party (404).
 class GmPartyTabsController < PartyShellController
   include PartyMemberList
+  include PartyGuestBlock
 
   # Named slots reserved for the blocks of the next tickets. They are rendered
   # empty and hidden: no control, no placeholder until the ticket that delivers
-  # the block fills its slot (`tv_mode` is filled by the TV mode island).
+  # the block fills its slot (`players` and `tv_mode` are filled by their islands).
   SECTIONS = %w[generation players tv_mode sessions sensitive_actions].freeze
 
   shell_tab :party
@@ -23,6 +24,7 @@ class GmPartyTabsController < PartyShellController
     # The link itself is never handed to the page: the island reads its state
     # by GET /parties/:id/tv_link (the secret is stored hashed).
     @tv_mode_props = { partyId: party.id, labels: I18n.t("gm_party_tabs.show.tv_mode").to_h }
+    @players_props = party_guest_block_props
     @cancellable = cancellable?
     @deletable = deletable?
   end
