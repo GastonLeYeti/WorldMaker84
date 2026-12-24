@@ -11,6 +11,8 @@ class UniverseSeedLoader
 
   FILES = %w[universe.json races.json jobs.json weapons.json creatures.json].freeze
   MODIFIER_KEYS = %w[strength dexterity constitution intelligence wisdom charisma].freeze
+  # An armor protects and deals no damage: it carries none of these keys.
+  ATTACK_KEYS = %w[range_type damage range].freeze
 
   # Loads one folder and returns the official Universe.
   def self.load!(folder) = new(folder).load!
@@ -96,7 +98,23 @@ class UniverseSeedLoader
     {
       kind: entry["kind"], range_type: entry["range_type"], damage: entry["damage"], range: entry["range"],
       rarity: optional_rarity("weapons.json", entry)
-    }
+    }.merge(category_attributes(entry))
+  end
+
+  # An entry without category is a weapon, of armor value 0 unless given.
+  def category_attributes(entry)
+    return armor_attributes(entry) if entry["category"] == "armor"
+
+    { category: entry["category"] || "weapon", armor_value: entry["armor_value"] || 0 }
+  end
+
+  # The armor value is required. The kind may be left out: "melee" is then
+  # stored, the only kind that goes without a range type.
+  def armor_attributes(entry)
+    attack_keys = ATTACK_KEYS.reject { |key| entry[key].nil? }
+    fail_entry("weapons.json", entry, "an armor has no #{attack_keys.join(', ')}") if attack_keys.any?
+
+    { category: "armor", armor_value: entry["armor_value"], kind: entry["kind"] || "melee" }
   end
 
   # "all" sets the flag and clears the list; a list must only cite known names.
