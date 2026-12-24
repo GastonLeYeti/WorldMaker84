@@ -4,7 +4,8 @@
 # start, then queues a new e-mail to each player; any other change keeps them.
 # The follow-up setting can be turned on after the proposal (its job is then
 # queued once) but not turned off again, so a job is never queued twice.
-# Deleting an upcoming session queues a cancellation e-mail to each player.
+# Deleting an upcoming session queues a cancellation e-mail to each player,
+# once: concurrent deletions of one session are serialized on its row.
 # Follow-up and reminder jobs are queued with the start they target and do
 # nothing once the session is gone or moved.
 class GameSessionPlanning
@@ -44,11 +45,17 @@ class GameSessionPlanning
 
   # The e-mail content is frozen before the deletion: the queued jobs never
   # read the session, which is gone by then. A session already started sends
-  # nothing.
+  # nothing. The row is locked first, so that a concurrent deletion waits and
+  # then raises ActiveRecord::RecordNotFound, like any already deleted session.
+  # The e-mails are queued only once the deletion is committed.
   def self.remove(game_session:, now: Time.current)
-    details = cancellation_details(game_session) unless game_session.started?(now)
-    game_session.destroy!
-    notify_cancellation(game_session.party, details) if details
+    GameSession.transaction do
+      game_session.lock!
+      party = game_session.party
+      details = cancellation_details(game_session) unless game_session.started?(now)
+      game_session.destroy!
+      ActiveRecord.after_all_transactions_commit { notify_cancellation(party, details) } if details
+    end
   end
 
   def self.cancellation_details(game_session)
