@@ -41,6 +41,23 @@
     font-size: var(--t4);
   }
 
+  /* 44 px target, without pushing the title of the block down. */
+  .party-tab__planning-link {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--size-control);
+    margin: calc(-1 * var(--s3)) 0;
+    color: var(--c-accent);
+    font-size: var(--t1);
+    font-weight: 600;
+  }
+
+  .party-tab__planning-link:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+
   .party-tab__count {
     margin: 0;
     color: var(--c-ink-soft);

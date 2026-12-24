@@ -51,7 +51,21 @@ module ReactIslands
       mount("planning-session-list", { status: "error", sessions: [], labels: samples.planning_labels })
     end
 
+    # @label Prochaine séance (onglet Partie du joueur)
+    def next_session
+      mount("planning-next-session", next_session_props(samples.sessions.second))
+    end
+
+    # @label Prochaine séance, aucune à venir
+    def next_session_empty
+      mount("planning-next-session", next_session_props(nil))
+    end
+
     private
+
+    def next_session_props(session)
+      { partyId: samples::PARTY_ID, session: session, gameMaster: "Maëlle", labels: samples.next_session_labels }
+    end
 
     def sessions_route
       samples.route("/planning/sessions", body: { sessions: samples.sessions })

@@ -147,7 +147,7 @@ Voir [`parcours-et-ecrans.md`](parcours-et-ecrans.md) pour l'inventaire complet.
 | **Planning** | Connecté | Page à part, hors partie : calendrier mensuel de toutes les parties et liste des séances à venir, avec réponse directe, décompte et détail nominatif sur chacune ; sur celles que l'on mène, réponse du MJ (présent par défaut) et proposition d'annuler s'il se déclare absent |
 | **Proposer une séance** | MJ | Popup depuis le planning ou l'onglet Partie : partie, date, heure, durée, lieu, message, réglages d'envoi, aperçu de l'e-mail |
 | **Onglet Partie (MJ)** | MJ | Carte « Séances » : prochaine séance, réponse du MJ, détail des réponses par joueur, relance, proposition |
-| **Onglet Partie (joueur)** | Joueur | Prochaine séance et boutons de réponse ; décompte des présents |
+| **Onglet Partie (joueur)** | Joueur | Bloc « Prochaine séance » : la première séance à venir de la partie, son auteur, réponse du joueur, décompte et détail nominatif des réponses de la partie, MJ compris ; lien vers le Planning. La date et l'heure sont celles du fuseau du navigateur, comme sur le Planning |
 | **Tableau de bord** | Connecté | Bandeau d'appel à l'action quand une réponse est attendue |
 | **Profil** | Connecté | Réglages de notifications par e-mail |
 

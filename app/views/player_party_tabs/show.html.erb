@@ -9,9 +9,16 @@
     </p>
   </header>
 
-  <%# Slots of the tickets still to ship (next session and attendance answer, planning epic): rendered only once their content exists. %>
+  <%# Placement: first block, the only one that waits for something from the player. %>
+  <%= render CardComponent.new(aria: { labelledby: "party-tab-next-session-title" }) do %>
+    <div class="party-tab__section-head">
+      <h2 id="party-tab-next-session-title" class="party-tab__section-title"><%= t(".next_session.title") %></h2>
+      <%= link_to t(".next_session.planning"), planning_path, class: "party-tab__planning-link", data: { turbo_frame: "_top" } %>
+    </div>
+    <div data-island="next-session" data-island-props="<%= @next_session_props.to_json %>"></div>
+  <% end %>
 
-  <%# Placement: right under the header, before the members: the story of the party comes first. Absent until the game master publishes a non-empty version, so that nothing betrays its existence. %>
+  <%# Placement: before the members: the story of the party comes before the list. Absent until the game master publishes a non-empty version, so that nothing betrays its existence. %>
   <% if @pitch %>
     <%= render CardComponent.new(aria: { labelledby: "party-tab-pitch-title" }) do %>
       <div class="party-tab__section-head">

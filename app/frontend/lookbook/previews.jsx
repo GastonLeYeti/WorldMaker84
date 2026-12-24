@@ -14,6 +14,7 @@ import PlanningCalendar from "../components/PlanningCalendar"
 import PlanningCancelPopup from "../components/PlanningCancelPopup"
 import PartyGuestsBlock from "../components/partyGuests/PartyGuestsBlock"
 import PlanningIsland from "../components/PlanningIsland"
+import PlanningNextSession from "../components/PlanningNextSession"
 import PlanningSessionList from "../components/PlanningSessionList"
 import Segmented from "../components/Segmented"
 import TvModeBlock from "../components/TvModeBlock"
@@ -166,6 +167,7 @@ export const PREVIEWS = {
   "segmented": SegmentedPreview,
   "planning-island": PlanningIsland,
   "planning-calendar": ({ today, ...props }) => <PlanningCalendar today={new Date(today)} onPrevious={noop} onNext={noop} {...props} />,
+  "planning-next-session": PlanningNextSession,
   "planning-cancel-popup": (props) => <PlanningCancelPopup onKeep={noop} onCancelSession={noop} onClosed={noop} {...props} />,
   "planning-session-list": (props) => <PlanningSessionList answers={{}} onAnswered={noop} onCancelled={noop} announce={noop} {...props} />,
   "dice-controls": DiceControlsPreview,

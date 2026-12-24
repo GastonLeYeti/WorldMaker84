@@ -1192,6 +1192,16 @@ fr:
     show:
       title: "Partie : %{name}"
       role_label: "Votre rôle"
+      next_session:
+        title: "Prochaine séance"
+        planning: "Tout mon planning"
+        labels:
+          empty: "Aucune séance à venir. La prochaine apparaîtra ici dès que votre MJ l'aura proposée."
+          proposed_by: "Proposée par %{pseudo}"
+          state_none: "Vous n'avez pas encore répondu."
+          state_present: "Votre réponse est enregistrée : vous serez là."
+          state_maybe: "Votre réponse est enregistrée : peut-être."
+          state_absent: "Votre réponse est enregistrée : vous ne serez pas là."
       members:
         title: "Membres de la partie"
         count:
