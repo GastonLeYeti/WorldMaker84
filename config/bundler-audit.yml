@@ -2,4 +2,7 @@
 # CVEs that are not relevant to the application can be enumerated on the ignore list below.
 
 ignore:
-  - CVE-THAT-DOES-NOT-APPLY
+  # css_parser denial of service (GHSA-6ggc-xqfj-9wpf), no patched release yet. The gem is only pulled in by
+  # lookbook (development group), so it is not installed in production.
+  # Temporary: remove this entry as soon as a fixed css_parser version is published.
+  - CVE-2026-152881
